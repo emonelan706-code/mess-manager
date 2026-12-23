@@ -382,13 +382,27 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 .mm-modal{position:relative;z-index:1}
 @media print{.mm-tabs,.mm-monthbar{display:none}}
 
-/* অ্যাপ খোলার স্প্ল্যাশ: সবুজ পর্দার মাঝখানে বড় লোগো একা ধীরে ফেড/স্কেল হয়ে আসে (~০.৯ সেকেন্ড), পুরোপুরি দেখা অবস্থায় ~২ সেকেন্ড ধরে থাকে, তারপর আস্তে মিলিয়ে মূল পর্দা ভেসে ওঠে (মোট ~৩.৫ সেকেন্ড)। প্রতিবার অ্যাপ খুললেই দেখায়। */
+/* অ্যাপ খোলার স্প্ল্যাশ: সবুজ পর্দার মাঝখানে বড় লোগো একা ধীরে ফেড/স্কেল হয়ে আসে (~০.৯ সেকেন্ড), পুরোপুরি দেখা অবস্থায় ব্রাউজারে ~১ সেকেন্ড আর হোম স্ক্রিনের অ্যাপে (standalone) ~২ সেকেন্ড ধরে থাকে, তারপর আস্তে মিলিয়ে মূল পর্দা ভেসে ওঠে। প্রতিবার খুললেই দেখায়। */
+:root {
+  --mm-splash-out-delay: 1.9s;
+  --mm-app-in-delay: 2s;
+}
+@media (display-mode: standalone) {
+  :root {
+    --mm-splash-out-delay: 2.9s;
+    --mm-app-in-delay: 3s;
+  }
+}
+html.mm-standalone {
+  --mm-splash-out-delay: 2.9s;
+  --mm-app-in-delay: 3s;
+}
 .mm-splash {
   position: fixed; inset: 0; z-index: 200;
   display: flex; align-items: center; justify-content: center;
   padding: 1.5rem;
   background: linear-gradient(160deg, #0d5c43, #116b50 45%, #1aa477);
-  animation: mm-splash-out 0.6s ease 2.9s forwards;
+  animation: mm-splash-out 0.6s ease var(--mm-splash-out-delay) forwards;
 }
 .mm-splash-logo {
   width: min(9rem, 42vw); height: min(9rem, 42vw); border-radius: 2.25rem;
@@ -402,7 +416,7 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 @keyframes mm-splash-out {
   to { opacity: 0; visibility: hidden; }
 }
-.mm-header, .mm-main { animation: mm-app-in 0.7s ease 3s both; }
+.mm-header, .mm-main { animation: mm-app-in 0.7s ease var(--mm-app-in-delay) both; }
 @keyframes mm-app-in {
   from { transform: translateY(10px); }
   to { transform: translateY(0); }
@@ -425,10 +439,13 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
   var icon = document.querySelector('link[rel="icon"]');
   var img = document.getElementById("mm-splash-logo");
   if (icon && img) img.src = icon.href;
+  /* হোম স্ক্রিনের অ্যাপে (standalone) লোগো পুরোপুরি ~২ সেকেন্ড, ব্রাউজারে ~১ সেকেন্ড ধরে থাকে */
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add("mm-standalone");
   setTimeout(function () {
     var splash = document.getElementById("mm-splash");
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-  }, 3600);
+  }, standalone ? 3600 : 2600);
 })();
 </script>
 <header class="mm-header">
