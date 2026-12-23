@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" class="mm-gated">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -438,11 +438,130 @@ html.mm-standalone {
   .mm-header, .mm-main { animation-duration: 0.2s; animation-delay: 0.2s; }
 }
 @media print { .mm-splash { display: none; } }
+/* লগইন গেট: লগইন ছাড়া ভিতরে ঢোকা যাবে না। স্প্ল্যাশের (z 200) নিচে,
+   নোটিশের (z 60) নিচে থাকে; গেট থাকলে অ্যাপের হেডার/মূল অংশ দেখাই যাবে না। */
+html.mm-gated .mm-header, html.mm-gated .mm-main { display: none !important; }
+html:not(.mm-gated) .mm-gate { display: none; }
+.mm-gate {
+  position: fixed; inset: 0; z-index: 45; overflow-y: auto;
+  display: flex; flex-direction: column;
+  justify-content: safe center; align-items: center;
+  padding: 1.25rem 1rem calc(1.25rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: linear-gradient(160deg, #0d5c43, #116b50 45%, #1aa477);
+}
+.mm-gate-card {
+  flex: none; width: 100%; max-width: 26rem;
+  background: var(--card); color: var(--ink);
+  border-radius: 1.25rem; padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+}
+.mm-gate-logo {
+  width: 4.75rem; height: 4.75rem; border-radius: 1.1875rem;
+  display: block; margin: 0 auto 0.75rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+.mm-gate-title { text-align: center; margin: 0; font-size: 1.5rem; line-height: 1.3; }
+.mm-gate-tagline {
+  text-align: center; color: var(--muted); font-size: 0.8125rem;
+  margin: 0.3125rem 0 0.875rem;
+}
+.mm-gate-note {
+  text-align: center; color: var(--muted); font-size: 0.8125rem;
+  line-height: 1.5; margin: 0 0 0.875rem;
+}
+.mm-gate-wait {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  color: var(--muted); font-size: 0.875rem; margin: 0 0 0.875rem;
+}
+.mm-gate-spinner {
+  width: 1rem; height: 1rem; flex: none; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--green);
+  animation: mm-gate-spin 0.8s linear infinite;
+}
+@keyframes mm-gate-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-gate-spinner { animation: none; }
+}
+.mm-gate-google {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  background: #ffffff; color: #1f2937; border: 1px solid var(--line);
+  border-radius: 0.625rem; padding: 0.75rem 0.9375rem;
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+.mm-gate-google:disabled { opacity: 0.55; }
+.mm-gate-divider {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--muted); font-size: 0.75rem; margin: 1rem 0 0.75rem;
+}
+.mm-gate-divider::before, .mm-gate-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
+}
+.mm-gate-modes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.4375rem;
+  margin-bottom: 0.875rem;
+}
+.mm-gate-modes button {
+  border: 0; border-radius: 0.625rem; padding: 0.625rem 0.25rem;
+  background: var(--tab-bg); color: var(--tab-ink);
+  font: inherit; font-size: 0.875rem; cursor: pointer;
+}
+.mm-gate-modes button.active {
+  background: var(--tab-active); color: #ffffff; font-weight: 700;
+}
+.mm-gate-passwrap { position: relative; }
+.mm-gate-passwrap .mm-input { padding-right: 3rem; }
+.mm-gate-eye {
+  position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  width: 2.5rem; height: 2.5rem; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.mm-gate-error {
+  background: var(--danger-bg); color: var(--red);
+  border-radius: 0.625rem; padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem; line-height: 1.5; margin: 0 0 0.75rem;
+}
+.mm-gate-info {
+  background: var(--pill-bg); color: var(--pill-ink);
+  border-radius: 0.625rem; padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem; line-height: 1.5; margin: 0 0 0.75rem;
+}
+.mm-gate-link {
+  background: none; border: 0; color: var(--blue); font: inherit;
+  font-size: 0.8125rem; cursor: pointer; padding: 0.5rem 0 0;
+  width: 100%; text-align: center;
+}
+.mm-gate-link:disabled { opacity: 0.55; }
+.mm-gate-status { text-align: center; margin: 0.625rem 0 0; }
+.mm-gate-offline { display: flex; align-items: center; gap: 0.625rem; }
+.mm-gate-offline button { flex: none; }
+/* ছোট পর্দায় কার্ডটা যাতে স্ক্রল ছাড়াই ফিট হয় */
+@media (max-height: 860px) {
+  .mm-gate { padding-top: 0.75rem; }
+  .mm-gate-card { padding: 1rem 1rem 0.875rem; }
+  .mm-gate-logo { width: 3.25rem; height: 3.25rem; border-radius: 0.8125rem; margin-bottom: 0.5rem; }
+  .mm-gate-title { font-size: 1.25rem; margin-bottom: 0.625rem; }
+  .mm-gate-tagline { display: none; }
+  .mm-gate-note { display: none; }
+  .mm-gate-wait { margin-bottom: 0.625rem; }
+  .mm-gate-divider { margin: 0.75rem 0 0.5rem; }
+  .mm-gate-modes { margin-bottom: 0.625rem; }
+  .mm-gate .mm-field { margin-bottom: 0.5rem; }
+}
+@media print { .mm-gate { display: none !important; } }
+
 </style>
 </head>
 <body>
 <div class="mm-splash" id="mm-splash" aria-hidden="true">
   <img class="mm-splash-logo" id="mm-splash-logo" alt="">
+</div>
+<div class="mm-gate" id="mm-gate">
+  <div class="mm-gate-card" id="mm-gate-inner" role="dialog" aria-modal="true" aria-label="লগইন">
+    <img class="mm-gate-logo" id="mm-gate-logo" alt="">
+    <h1 class="mm-gate-title">মেস ম্যানেজার</h1>
+    <p class="mm-gate-wait"><span class="mm-gate-spinner" aria-hidden="true"></span>লগইন যাচাই হইতেছে…</p>
+  </div>
 </div>
 <script>
 /* স্প্ল্যাশের লোগো: হেডে বসানো এমবেডেড আইকনটাই ব্যবহার হয় (এক ফাইলের কপিতেও চলবে) */
@@ -450,6 +569,8 @@ html.mm-standalone {
   var icon = document.querySelector('link[rel="icon"]');
   var img = document.getElementById("mm-splash-logo");
   if (icon && img) img.src = icon.href;
+  var gateImg = document.getElementById("mm-gate-logo");
+  if (icon && gateImg) gateImg.src = icon.href;
   /* হোম স্ক্রিনের অ্যাপে (standalone) লোগো পুরোপুরি ~২ সেকেন্ড, ব্রাউজারে ~১ সেকেন্ড ধরে থাকে */
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (standalone) document.documentElement.classList.add("mm-standalone");
@@ -887,6 +1008,42 @@ const EN = {
     "নিজের কোড নিজে ব্যবহার করা যাবে না, তবু লগইন হইছে।": "You cannot use your own code, but you are signed in.",
     "বন্ধুর রেফারেলে যোগ হইছেন।": "You joined through your friend's referral.",
     "রেফারেলের তথ্য এখন সেভ/দেখা যাচ্ছে না, লগইন আর হিসাব ঠিকমতো চলবে।": "Referral info cannot be saved/shown right now; sign-in and your accounts work fine.",
+    // লগইন গেট
+    "🔐 অ্যাকাউন্ট": "🔐 Account",
+    "লগইন": "Sign in",
+    "লগইন যাচাই হইতেছে…": "Checking sign-in…",
+    "লগইন করলেই ভিতরে ঢুকতে পারবেন — হিসাব আপনার অ্যাকাউন্টে সেভ থাকবে।": "Sign in to enter — your accounts stay saved in your account.",
+    "অথবা ইমেইল দিয়ে": "or with email",
+    "নতুন অ্যাকাউন্ট": "New account",
+    "নাম (ঐচ্ছিক)": "Name (optional)",
+    "আপনার নাম লিখুন": "Write your name",
+    "ইমেইল": "Email",
+    "আপনার ইমেইল লিখুন": "Write your email",
+    "পাসওয়ার্ড": "Password",
+    "পাসওয়ার্ড লিখুন": "Write your password",
+    "আবার একই পাসওয়ার্ড": "Same password again",
+    "আবার একই পাসওয়ার্ড লিখুন": "Write the same password again",
+    "পাসওয়ার্ড দেখান": "Show password",
+    "পাসওয়ার্ড লুকান": "Hide password",
+    "অ্যাকাউন্ট তৈরি করুন": "Create account",
+    "লগইন হইতেছে…": "Signing in…",
+    "অ্যাকাউন্ট তৈরি হইতেছে…": "Creating account…",
+    "ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।": "Internet connection needed — turn on internet to sign in and try again.",
+    "সঠিক ইমেইল ঠিকানা লিখুন।": "Write a correct email address.",
+    "পাসওয়ার্ড লিখুন।": "Write your password.",
+    "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।": "Password must be at least 6 characters.",
+    "দুইবারের পাসওয়ার্ড মিলে নাই। আবার লিখুন।": "The two passwords do not match. Write again.",
+    "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। আবার দেখে লিখুন।": "Email or password is wrong. Check and write again.",
+    "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। পাসওয়ার্ড দিয়ে লগইন করুন।": "An account already exists with this email. Sign in with your password.",
+    "অনেকবার চেষ্টা করা হয়েছে। একটু পরে আবার চেষ্টা করুন।": "Too many attempts. Try again in a little while.",
+    "ইমেইল দিয়ে লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।": "Email sign-in is not turned on yet. Sign in with Google.",
+    "এই অ্যাকাউন্টটা বন্ধ করা আছে।": "This account is disabled.",
+    "পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইলটা দেখুন।": "A password reset link was sent to your email. Check your email.",
+    "পাসওয়ার্ড বদলানোর লিংক পাঠাতে আগে উপরে আপনার ইমেইলটা লিখুন।": "Write your email above first to get a password reset link.",
+    "লগইন লোড হইতেছে… একটু পরে আবার চেষ্টা করুন।": "Sign-in is loading… try again in a moment.",
+    "আপনার অ্যাকাউন্ট থেকে আগের হিসাব আনা হয়েছে।": "Your previous accounts were brought from your account.",
+    "এই ফোনেও হিসাব আছে, আপনার অ্যাকাউন্টেও হিসাব আছে। কোনটা রাখবেন বেছে নিন — অন্যটা মুছে যাবে।": "There are accounts on this phone and in your account. Choose which to keep — the other will be deleted.",
+    "অনলাইনে (আপনার অ্যাকাউন্টে)": "Online (in your account)",
     "অ্যাপ হিসেবে ইনস্টল করাই আছে।": "Already installed as an app.",
     "Android (Chrome): উপরের ⋮ মেনু → Install app / Add to Home screen। iPhone (Safari): Share বাটন → Add to Home Screen।": "Android (Chrome): ⋮ menu → Install app / Add to Home screen. iPhone (Safari): Share button → Add to Home Screen.",
     "অ্যাপ ইনস্টল": "Install app",
@@ -1481,7 +1638,8 @@ function save() {
 function nid() { return S.nextId++; }
 
 /* ---------- Google লগইন ও অনলাইন সেভ (Firebase) ----------
-   লগইন না করলেও / ইন্টারনেট না থাকলেও অ্যাপ আগের মতোই এই ফোনে চলে।
+   লগইন (Google বা ইমেইল) ছাড়া ভিতরে ঢোকা যায় না — নিচের লগইন গেট।
+   আগে লগইন করা থাকলে ইন্টারনেট ছাড়াও সরাসরি ভিতরে যাওয়া যায়।
    লগইন করলে পুরো হিসাব (ব্যাকআপের একই তথ্য) নিজের Google অ্যাকাউন্টের
    messData/{uid} ডকুমেন্টে সেভ থাকে; অন্য ফোনে/ডিলিটের পর একই Google
    দিয়ে লগইন দিলেই ফিরে আসে। PIN অনলাইনে যায় না। */
@@ -1573,6 +1731,12 @@ function payloadCounts(d) {
 function setCloudStatus(msg) {
   cloudStatus = msg || "";
   refreshCloudPanel();
+  var gs = document.getElementById("gate-status");
+  if (gs) {
+    var show = isGated() && cloudStatus && cloudStatus !== gateError;
+    gs.textContent = show ? cloudStatus : "";
+    gs.style.display = show ? "" : "none";
+  }
 }
 function savedStatusText() {
   var t = "";
@@ -1586,7 +1750,7 @@ var GOOGLE_G_SVG = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden=
   '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
   '<path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 function cloudPanelInner() {
-  var h = "<h2>🔐 Google লগইন</h2>";
+  var h = "<h2>🔐 অ্যাকাউন্ট</h2>";
   if (cloudUser) {
     h += '<p class="mm-note" style="margin-top:0">লগইন করা আছে: <b data-no-translate>' +
       esc(cloudUser.displayName || "") + "</b>" +
@@ -1684,6 +1848,21 @@ function initCloud() {
   cloudLoading = true;
   cloudSdkFailed = false;
   refreshCloudPanel();
+  renderGate();
+  /* SDK/ইন্টারনেট ঝুলে থাকলে গেটে আটকে রাখা যাবে না: আগে লগইন করা
+     থাকলে ভিতরে ঢুকতে দাও (যাচাই/সিঙ্ক পরে হবে), না থাকলে
+     ইন্টারনেটের বার্তা আর আবার চেষ্টার বাটন দেখাও। */
+  if (!authResolved) {
+    clearTimeout(authWaitTimer);
+    authWaitTimer = setTimeout(function () {
+      if (authResolved) return;
+      cloudLoading = false;
+      if (persistedAuthUid()) { hideGate(); return; }
+      cloudSdkFailed = true;
+      renderGate();
+      refreshCloudPanel();
+    }, 12000);
+  }
   var base = "https://www.gstatic.com/firebasejs/10.14.1/";
   loadCloudScript(base + "firebase-app-compat.js")
     .then(function () { return loadCloudScript(base + "firebase-auth-compat.js"); })
@@ -1695,35 +1874,56 @@ function initCloud() {
       cloudDb = firebase.firestore();
       cloudSdkReady = true;
       cloudLoading = false;
-      cloudAuth.getRedirectResult().catch(cloudAuthError);
-      cloudAuth.onAuthStateChanged(onCloudUser);
+      cloudSdkFailed = false;
+      if (!authListenerSet) {
+        authListenerSet = true;
+        cloudAuth.getRedirectResult().catch(cloudAuthError);
+        cloudAuth.onAuthStateChanged(onCloudUser);
+      }
       refreshCloudPanel();
+      renderGate();
       if (cloudSignInPending) {
         cloudSignInPending = false;
         cloudSignIn(false);
       }
     })
     .catch(function () {
+      if (cloudSdkReady) return; /* অন্য চেষ্টায় ইতিমধ্যে লোড হয়ে গেছে */
       cloudLoading = false;
       cloudSdkFailed = true;
       cloudSignInPending = false;
+      if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
       refreshCloudPanel();
+      /* আগে লগইন করা আছে কিন্তু SDK আসে নাই (ইন্টারনেট নাই) — হিসাব
+         এই ফোনেই আছে, ভিতরে ঢুকতে দাও; যাচাই পরে হবে। লগইন করা না
+         থাকলে গেটেই ইন্টারনেটের বার্তা দেখাবে, ভিতরে ঢোকা যাবে না। */
+      if (!cloudUser && persistedAuthUid()) hideGate();
+      else renderGate();
     });
 }
 function onCloudUser(user) {
+  authResolved = true;
+  if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
   var prevUid = cloudUser ? cloudUser.uid : null;
   cloudUser = user || null;
   if (!cloudUser) {
     cloudInitialDone = false;
     cloudPending = false;
     myReferralCode = ""; referralCount = null; referralDoneUid = "";
+    setPersistedAuthUid("");
+    gateBusy = false; gateGoogleBusy = false;
     setCloudStatus("");
+    showGate();
+    renderGate();
     return;
   }
+  setPersistedAuthUid(cloudUser.uid);
+  gateBusy = false; gateGoogleBusy = false;
   if (prevUid !== cloudUser.uid) {
     cloudInitialDone = false;
     myReferralCode = ""; referralCount = null;
   }
+  hideGate();
   refreshCloudPanel();
   reconcileCloud();
   processReferral(cloudUser);
@@ -1741,6 +1941,8 @@ function cloudAuthError(e) {
              code === "auth/user-cancelled") {
     msg = 'লগইন স্ক্রিনটা বন্ধ হয়ে গেছে। আবার চাপ দিন, না আসলে নিচের "লগইন স্ক্রিন না আসলে এখানে চাপ দিন" বাটনে চাপ দিন।';
   }
+  gateGoogleBusy = false;
+  if (isGated()) { gateError = msg; renderGate(); }
   setCloudStatus(msg);
   notice(msg);
 }
@@ -1751,7 +1953,10 @@ function isStandaloneApp() {
 function cloudSignIn(useRedirect) {
   /* রেফারেল কোড থাকলে সেভ করে রাখো — redirect-এ পেজ বদলালেও থাকবে।
      কোড খালি/ভুল হলেও লগইন আটকাবে না। */
-  var refEl = document.getElementById("ref-code");
+  var refEl = isGated()
+    ? document.getElementById("gate-ref-code")
+    : document.getElementById("ref-code");
+  if (!refEl) refEl = document.getElementById("gate-ref-code") || document.getElementById("ref-code");
   if (refEl) setPendingReferral(refEl.value);
   if (!cloudSdkReady || !cloudAuth) {
     cloudSignInPending = true;
@@ -1780,6 +1985,290 @@ function cloudSignIn(useRedirect) {
     }
     cloudAuthError(e);
   }).catch(cloudAuthError);
+}
+
+/* ---------- লগইন গেট: লগইন ছাড়া ভিতরে ঢোকা যাবে না ----------
+   অ্যাপ খুললেই স্প্ল্যাশের নিচে গেট থাকে, অ্যাপের অংশ দেখা/ছোঁয়া যায় না।
+   Firebase-এ লগইন করা থাকলেই গেট সরে অ্যাপ খোলে; আগে লগইন করা থাকলে
+   (সেশন সেভ আছে) সরাসরি ভিতরে যাবে — ইন্টারনেট না থাকলেও। লগআউট
+   করলে আবার গেট। এই ফোনের আগের হিসাব মুছে না — প্রথম লগইনে আগের
+   মতোই মিলিয়ে (দরকার হলে কোনটা রাখবেন জিজ্ঞেস করে) সেভ হয়। */
+var AUTH_UID_KEY = LS_KEY + "-auth-uid";
+var authResolved = false, authListenerSet = false, authWaitTimer = null;
+var gateMode = "login"; /* login | signup */
+var gateBusy = false, gateGoogleBusy = false;
+var gateError = "", gateInfo = "";
+var gateFields = { name: "", email: "", pass: "", pass2: "" };
+function persistedAuthUid() {
+  try { return localStorage.getItem(AUTH_UID_KEY) || ""; } catch (e) { return ""; }
+}
+function setPersistedAuthUid(uid) {
+  try {
+    if (uid) localStorage.setItem(AUTH_UID_KEY, uid);
+    else localStorage.removeItem(AUTH_UID_KEY);
+  } catch (e) { /* জায়গা না থাকলে শুধু এই সেশনে চলবে */ }
+}
+function isGated() { return document.documentElement.classList.contains("mm-gated"); }
+function showGate() {
+  document.documentElement.classList.add("mm-gated");
+  if (typeof closeModal === "function") closeModal();
+}
+function hideGate() {
+  document.documentElement.classList.remove("mm-gated");
+  gateError = ""; gateInfo = "";
+  gateFields.pass = ""; gateFields.pass2 = "";
+}
+function captureGateFields() {
+  var map = { name: "gate-name", email: "gate-email", pass: "gate-pass", pass2: "gate-pass2" };
+  for (var k in map) {
+    var el = document.getElementById(map[k]);
+    if (el) gateFields[k] = el.value;
+  }
+  var ref = document.getElementById("gate-ref-code");
+  if (ref) referralInput = sanitizeRefCode(ref.value);
+}
+var EYE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_OFF_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';
+function gatePassField(label, id, autocomplete) {
+  return '<div class="mm-field"><label class="mm-label" for="' + id + '">' + label + "</label>" +
+    '<div class="mm-gate-passwrap">' +
+    '<input id="' + id + '" class="mm-input" type="password" autocomplete="' + autocomplete + '" ' +
+    'aria-label="' + label + '" placeholder="' + label + ' লিখুন" value="' +
+    esc(id === "gate-pass" ? gateFields.pass : gateFields.pass2) + '">' +
+    '<button type="button" class="mm-gate-eye" data-eye="' + id + '" aria-label="পাসওয়ার্ড দেখান">' +
+    EYE_SVG + "</button></div></div>";
+}
+function renderGate() {
+  var root = document.getElementById("mm-gate-inner");
+  if (!root) return;
+  captureGateFields();
+  var active = document.activeElement;
+  var activeId = active && root.contains(active) ? active.id : "";
+  var icon = document.querySelector('link[rel="icon"]');
+  var title = (S.settings && S.settings.appTitle) || "মেস ম্যানেজার";
+  var h = '<img class="mm-gate-logo" alt="" src="' + esc(icon ? icon.href : "") + '">' +
+    '<h1 class="mm-gate-title"><span data-no-translate>' + esc(title) + "</span></h1>" +
+    '<p class="mm-gate-tagline">' + esc((S.settings && S.settings.tagline) || "") + "</p>";
+  /* আগে লগইন করা আছে — সেশন যাচাই শেষ হলেই সরাসরি ভিতরে, ফর্মের দরকার নাই */
+  if (!authResolved && persistedAuthUid() && !cloudSdkFailed) {
+    h += '<p class="mm-gate-wait"><span class="mm-gate-spinner" aria-hidden="true"></span>লগইন যাচাই হইতেছে…</p>';
+    root.innerHTML = h;
+    applyPrefs();
+    return;
+  }
+  var sdkReady = cloudSdkReady && !!cloudAuth;
+  var busy = gateBusy || gateGoogleBusy;
+  h += '<p class="mm-gate-note">লগইন করলেই ভিতরে ঢুকতে পারবেন — হিসাব আপনার অ্যাকাউন্টে সেভ থাকবে।</p>';
+  if (cloudSdkFailed) {
+    h += '<div class="mm-gate-error mm-gate-offline" role="alert"><span>ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।</span>' +
+      '<button type="button" class="mm-secondary" id="gate-retry">আবার চেষ্টা করুন</button></div>';
+  } else if (!authResolved) {
+    h += '<p class="mm-gate-wait"><span class="mm-gate-spinner" aria-hidden="true"></span>লগইন যাচাই হইতেছে…</p>';
+  }
+  if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
+  if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
+  h += '<button type="button" class="mm-gate-google" id="gate-google"' +
+    (sdkReady && !busy ? "" : " disabled") + ">" + GOOGLE_G_SVG +
+    (sdkReady ? "Google দিয়ে লগইন করুন" : "Google লগইন লোড হইতেছে…") + "</button>";
+  if (sdkReady) {
+    h += '<button type="button" class="mm-secondary" id="gate-google-alt" style="width:100%;margin-top:.5rem"' +
+      (busy ? " disabled" : "") + ">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>";
+  }
+  h += '<div class="mm-gate-divider"><span>অথবা ইমেইল দিয়ে</span></div>';
+  h += '<div class="mm-gate-modes" role="group" aria-label="লগইন">' +
+    '<button type="button" id="gate-mode-login" class="' + (gateMode === "login" ? "active" : "") + '">লগইন</button>' +
+    '<button type="button" id="gate-mode-signup" class="' + (gateMode === "signup" ? "active" : "") + '">নতুন অ্যাকাউন্ট</button></div>';
+  h += '<form id="gate-form" novalidate>';
+  if (gateMode === "signup") {
+    h += '<div class="mm-field"><label class="mm-label" for="gate-name">নাম (ঐচ্ছিক)</label>' +
+      '<input id="gate-name" class="mm-input" type="text" autocomplete="name" aria-label="নাম (ঐচ্ছিক)" ' +
+      'placeholder="আপনার নাম লিখুন" value="' + esc(gateFields.name) + '"></div>';
+  }
+  h += '<div class="mm-field"><label class="mm-label" for="gate-email">ইমেইল</label>' +
+    '<input id="gate-email" class="mm-input" type="email" autocomplete="email" inputmode="email" ' +
+    'autocapitalize="none" spellcheck="false" aria-label="ইমেইল" placeholder="আপনার ইমেইল লিখুন" value="' +
+    esc(gateFields.email) + '"></div>';
+  h += gatePassField("পাসওয়ার্ড", "gate-pass", gateMode === "signup" ? "new-password" : "current-password");
+  if (gateMode === "signup") {
+    h += gatePassField("আবার একই পাসওয়ার্ড", "gate-pass2", "new-password");
+  }
+  h += '<div class="mm-field"><label class="mm-label" for="gate-ref-code">রেফারেল কোড (ঐচ্ছিক)</label>' +
+    '<input id="gate-ref-code" class="mm-input" data-no-translate autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
+    'aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
+    esc(referralInput) + '">' +
+    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু refer করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
+  h += '<button type="submit" class="mm-primary" id="gate-submit"' +
+    (sdkReady && !busy ? "" : " disabled") + ">" +
+    (gateBusy
+      ? (gateMode === "signup" ? "অ্যাকাউন্ট তৈরি হইতেছে…" : "লগইন হইতেছে…")
+      : (gateMode === "signup" ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন")) + "</button>";
+  if (gateMode === "login") {
+    h += '<button type="button" class="mm-gate-link" id="gate-forgot"' +
+      (sdkReady && !busy ? "" : " disabled") + ">পাসওয়ার্ড ভুলে গেছি</button>";
+  }
+  h += "</form>";
+  if (isGated() && cloudStatus && cloudStatus !== gateError) {
+    h += '<p class="mm-note mm-gate-status" id="gate-status">' + esc(cloudStatus) + "</p>";
+  } else {
+    h += '<p class="mm-note mm-gate-status" id="gate-status" style="display:none"></p>';
+  }
+  root.innerHTML = h;
+  bindGate();
+  applyPrefs();
+  if (activeId) {
+    var el = document.getElementById(activeId);
+    if (el && el.tagName === "INPUT") {
+      el.focus();
+      try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+    }
+  }
+}
+function bindGate() {
+  var google = document.getElementById("gate-google");
+  if (google) google.addEventListener("click", function () { gateGoogleSignIn(false); });
+  var googleAlt = document.getElementById("gate-google-alt");
+  if (googleAlt) googleAlt.addEventListener("click", function () { gateGoogleSignIn(true); });
+  var retry = document.getElementById("gate-retry");
+  if (retry) retry.addEventListener("click", function () { gateError = ""; initCloud(); });
+  var modeLogin = document.getElementById("gate-mode-login");
+  if (modeLogin) modeLogin.addEventListener("click", function () {
+    if (gateMode !== "login") { gateMode = "login"; gateError = ""; gateInfo = ""; renderGate(); }
+  });
+  var modeSignup = document.getElementById("gate-mode-signup");
+  if (modeSignup) modeSignup.addEventListener("click", function () {
+    if (gateMode !== "signup") { gateMode = "signup"; gateError = ""; gateInfo = ""; renderGate(); }
+  });
+  var form = document.getElementById("gate-form");
+  if (form) form.addEventListener("submit", gateEmailSubmit);
+  var forgot = document.getElementById("gate-forgot");
+  if (forgot) forgot.addEventListener("click", gateForgotPassword);
+  var ref = document.getElementById("gate-ref-code");
+  if (ref) ref.addEventListener("input", function () { setPendingReferral(ref.value); });
+  var eyes = document.querySelectorAll(".mm-gate-eye");
+  Array.prototype.forEach.call(eyes, function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-eye"));
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.innerHTML = show ? EYE_OFF_SVG : EYE_SVG;
+      btn.setAttribute("aria-label", show ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান");
+      input.focus();
+    });
+  });
+}
+function gateGoogleSignIn(useRedirect) {
+  captureGateFields();
+  var ref = document.getElementById("gate-ref-code");
+  if (ref) setPendingReferral(ref.value);
+  gateError = ""; gateInfo = "";
+  gateGoogleBusy = true;
+  renderGate();
+  cloudSignIn(useRedirect);
+  /* popup অনেকক্ষণ ঝুলে থাকলে বাটন আবার চালু করে দাও */
+  setTimeout(function () {
+    if (gateGoogleBusy && isGated()) { gateGoogleBusy = false; renderGate(); }
+  }, 120000);
+}
+function authErrorBn(e) {
+  var code = (e && e.code) || "";
+  if (code === "auth/invalid-email") return "সঠিক ইমেইল ঠিকানা লিখুন।";
+  if (code === "auth/user-not-found" || code === "auth/wrong-password" ||
+      code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") {
+    return "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। আবার দেখে লিখুন।";
+  }
+  if (code === "auth/email-already-in-use") {
+    return "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। পাসওয়ার্ড দিয়ে লগইন করুন।";
+  }
+  if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+  if (code === "auth/network-request-failed") {
+    return "ইন্টারনেটে সমস্যা — লগইন হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।";
+  }
+  if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা করা হয়েছে। একটু পরে আবার চেষ্টা করুন।";
+  if (code === "auth/operation-not-allowed") {
+    return "ইমেইল দিয়ে লগইন এখনো চালু হয়নি। Google দিয়ে লগইন করুন।";
+  }
+  if (code === "auth/user-disabled") return "এই অ্যাকাউন্টটা বন্ধ করা আছে।";
+  if (code === "auth/unauthorized-domain") {
+    return "এই লিংক থেকে Google লগইন অনুমোদিত না। GitHub লিংক থেকে অ্যাপ খুলে লগইন করুন।";
+  }
+  return "লগইন হয়নি। আবার চেষ্টা করুন।";
+}
+function gateSdkGuard() {
+  if (cloudSdkReady && cloudAuth) return true;
+  gateError = cloudSdkFailed
+    ? "ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।"
+    : "লগইন লোড হইতেছে… একটু পরে আবার চেষ্টা করুন।";
+  renderGate();
+  return false;
+}
+function gateEmailSubmit(ev) {
+  ev.preventDefault();
+  captureGateFields();
+  gateError = ""; gateInfo = "";
+  if (!gateSdkGuard()) return;
+  var email = gateFields.email.trim();
+  var pass = gateFields.pass;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    gateError = "সঠিক ইমেইল ঠিকানা লিখুন।"; renderGate(); return;
+  }
+  if (!pass) { gateError = "পাসওয়ার্ড লিখুন।"; renderGate(); return; }
+  if (gateMode === "signup") {
+    if (pass.length < 6) { gateError = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"; renderGate(); return; }
+    if (pass !== gateFields.pass2) {
+      gateError = "দুইবারের পাসওয়ার্ড মিলে নাই। আবার লিখুন।"; renderGate(); return;
+    }
+  }
+  var ref = document.getElementById("gate-ref-code");
+  if (ref) setPendingReferral(ref.value);
+  gateBusy = true;
+  renderGate();
+  var wasSignup = gateMode === "signup";
+  var name = gateFields.name.trim();
+  var p = wasSignup
+    ? cloudAuth.createUserWithEmailAndPassword(email, pass)
+    : cloudAuth.signInWithEmailAndPassword(email, pass);
+  p.then(function (cred) {
+    gateBusy = false;
+    if (wasSignup && name && cred && cred.user && cred.user.updateProfile) {
+      cred.user.updateProfile({ displayName: name })
+        .then(function () { refreshCloudPanel(); })
+        .catch(function () { /* নাম সেভ না হলেও লগইন/হিসাব চলবে */ });
+    }
+    /* গেট সরানো, হিসাব মেলানো আর রেফারেল onCloudUser-এ হবে */
+  }).catch(function (e) {
+    gateBusy = false;
+    gateError = authErrorBn(e);
+    if (e && e.code === "auth/email-already-in-use") gateMode = "login";
+    renderGate();
+  });
+}
+function gateForgotPassword() {
+  captureGateFields();
+  gateError = ""; gateInfo = "";
+  if (!gateSdkGuard()) return;
+  var email = gateFields.email.trim();
+  if (!email) {
+    gateError = "পাসওয়ার্ড বদলানোর লিংক পাঠাতে আগে উপরে আপনার ইমেইলটা লিখুন।";
+    renderGate(); return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    gateError = "সঠিক ইমেইল ঠিকানা লিখুন।"; renderGate(); return;
+  }
+  gateBusy = true;
+  renderGate();
+  var done = function () {
+    gateBusy = false;
+    gateInfo = "পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইলটা দেখুন।";
+    renderGate();
+  };
+  cloudAuth.sendPasswordResetEmail(email).then(done).catch(function (e) {
+    var code = (e && e.code) || "";
+    if (code === "auth/user-not-found" || code === "auth/invalid-credential") { done(); return; }
+    gateBusy = false;
+    gateError = authErrorBn(e);
+    renderGate();
+  });
 }
 
 /* ---------- রেফারেল: নিজের কোড, কে refer করলো, কয়জন যোগ দিলো ----------
@@ -1992,7 +2481,7 @@ function applyCloudData(parsed) {
   try { applyImport(parsed); }
   finally { cloudApplying = false; }
   cloudInitialDone = true;
-  notice("Google অ্যাকাউন্ট থেকে আগের হিসাব আনা হয়েছে।");
+  notice("আপনার অ্যাকাউন্ট থেকে আগের হিসাব আনা হয়েছে।");
   return uploadCloud(true);
 }
 function askCloudConflict(cloudParsed, doc, uid) {
@@ -2006,8 +2495,8 @@ function askCloudConflict(cloudParsed, doc, uid) {
         { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
     } catch (e) { when = ""; }
   }
-  var h = '<p class="mm-note" style="margin-top:0">এই ফোনেও হিসাব আছে, Google অ্যাকাউন্টেও হিসাব আছে। কোনটা রাখবেন বেছে নিন — অন্যটা মুছে যাবে।</p>' +
-    '<div class="mm-day-card" style="margin-bottom:.5rem"><b>অনলাইনে (Google অ্যাকাউন্টে)</b><br>' +
+  var h = '<p class="mm-note" style="margin-top:0">এই ফোনেও হিসাব আছে, আপনার অ্যাকাউন্টেও হিসাব আছে। কোনটা রাখবেন বেছে নিন — অন্যটা মুছে যাবে।</p>' +
+    '<div class="mm-day-card" style="margin-bottom:.5rem"><b>অনলাইনে (আপনার অ্যাকাউন্টে)</b><br>' +
     esc(payloadCounts(cloudParsed)) + when + "</div>" +
     '<div class="mm-day-card" style="margin-bottom:.75rem"><b>এই ফোনে</b><br>' +
     esc(payloadCounts(buildBackupPayload())) + "</div>" +
@@ -3946,6 +4435,7 @@ if (typeof EN === "object" && EN) {
   EN["ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।"] =
     "Install it on the home screen to open it with one tap; accounts work without internet too. You can also use Chrome's menu (⋮) → Install app / Add to Home screen.";
 }
+renderGate();
 initCloud();
 runAutoMeals();
 render();
