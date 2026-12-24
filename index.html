@@ -852,14 +852,23 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 #kpis .mm-kpi{padding:10px 12px}
 #kpis .mm-kpi strong{font-size:19px}
 }
-/* বাজার: কে কিনেছে + কোন খাত — একাধিক সিলেক্টের চিপ (ডেমোর মতো) */
-.mm-multi-hint{color:var(--muted);font-weight:500;font-size:.8125rem}
-.mm-multi-chips{display:flex;gap:7px;flex-wrap:wrap}
-.mm-multi-chips button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font:inherit;font-weight:600;font-size:.90625rem;color:var(--muted);min-height:40px;transition:.18s;background:var(--card);cursor:pointer}
-.mm-multi-chips button.on{background:var(--accent,#079e57);border-color:var(--accent,#079e57);color:#fff}
-.mm-multi-chips button.on::before{content:"✓ "}
-html[data-theme="binance"] .mm-multi-chips button.on{color:#181a20}
-.mm-multi-chips button:active{transform:scale(.96)}
+/* বাজার: কে কিনেছে + কোন খাত — আগের ড্রপডাউন ঘর, চাপ দিলে আগের
+   লিস্টটাই হুবহু (একই সারি, একই লেখা, ডানদিকে একই গোল চিহ্ন);
+   শুধু একাধিক গোল একসাথে ভরা যায়, লিস্ট খোলাই থাকে, বাইরে
+   চাপ দিলে বন্ধ */
+.mm-multi-field-btn{width:100%;display:flex;align-items:center;gap:8px;padding:.8125rem .9375rem;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:1.0667rem;background:var(--input-bg);min-height:52px;text-align:left;color:var(--ink);cursor:pointer}
+.mm-multi-field-btn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-multi-field-btn span.empty{color:var(--muted)}
+.mm-multi-field-btn svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.mm-pick-wrap{position:fixed;inset:0;z-index:80}
+.mm-pick-wrap .mm-pick-scrim{position:absolute;inset:0;width:100%;background:rgba(6,25,16,.52);border:0;padding:0;cursor:pointer}
+.mm-pick-panel{position:absolute;left:50%;transform:translateX(-50%);width:min(528px,calc(100% - 46px));top:16%;max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:4px;box-shadow:var(--shadow)}
+.mm-pick-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:3.73rem;padding:0 12px;font:inherit;font-size:1.0667rem;text-align:left;color:var(--ink);background:var(--card);border:0;cursor:pointer}
+.mm-pick-row + .mm-pick-row{border-top:1px solid var(--line)}
+.mm-pick-row:active{background:var(--surface2)}
+.mm-pick-circle{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);position:relative}
+.mm-pick-row.on .mm-pick-circle{border-color:var(--accent)}
+.mm-pick-row.on .mm-pick-circle::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
 .mm-meal-rate-line b{color:var(--green);font-size:14.5px}
 .mm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mm-sec-head h2{margin:0}
@@ -6646,6 +6655,7 @@ function navCloseOverlaysUi(keepSeq) {
   navOverlays.forEach(function (o) { if (o.seq === keepSeq) keepType = o.type; });
   navInternal = true;
   try {
+    if (keepType !== "pick" && typeof closePick === "function") closePick();
     if (keepType !== "calc" && typeof closeCalc === "function") closeCalc(false);
     if (keepType !== "modal" && modalCloseFn) modalCloseFn();
     if (keepType !== "chat" && typeof closeSupport === "function") closeSupport();
@@ -6757,88 +6767,144 @@ function memberSelect(name, ariaLabel, opts) {
   });
   return h + "</select>";
 }
-/* একাধিক সিলেক্টের চিপ: চাপ দিলে অন/অফ, "সবাই"/"সব খাত" চাপলে একসাথে সব
-   (সব অন থাকলে আবার চাপলে সব অফ) — ডেমোর হুবহু আচরণ */
-function multiFieldHtml(label, group, items, selected, allLabel, noTranslate) {
-  var sel = selected.map(String);
-  var allOn = items.length > 0 && items.every(function (it) {
-    return sel.indexOf(String(it.value)) >= 0;
-  });
-  var h = '<div class="mm-field mm-wide"><label class="mm-label">' + esc(label) +
-    ' <span class="mm-multi-hint">(একাধিক সিলেক্ট করা যাবে)</span></label>' +
-    '<div class="mm-multi-chips" data-multi="' + group + '" role="group" aria-label="' + esc(label) + '">' +
-    '<button type="button" data-multi-all="1" aria-pressed="' + allOn + '"' +
-    (allOn ? ' class="on"' : "") + ">" + esc(allLabel) + "</button>";
-  items.forEach(function (it) {
-    var on = sel.indexOf(String(it.value)) >= 0;
-    h += '<button type="button" data-multi-chip="' + esc(it.value) + '" aria-pressed="' + on + '"' +
-      (on ? ' class="on"' : "") + (noTranslate ? " data-no-translate" : "") + ">" +
-      esc(it.label) + "</button>";
-  });
-  return h + "</div></div>";
-}
-function buyerChipsHtml(selectedIds) {
-  var items = S.members.map(function (m) { return { value: m.id, label: m.name }; });
-  (selectedIds || []).forEach(function (id) {
-    if (!items.some(function (it) { return Number(it.value) === Number(id); })) {
-      items.unshift({ value: id, label: nameOf(id) });
+/* বাজার একাধিক সিলেক্ট: আগের ড্রপডাউন ঘরটাই — চাপ দিলে আগের সারি-লিস্ট
+   খোলে (ডানদিকে গোল চিহ্ন), ২-৩টায় চাপ দিলে একাধিক অন/অফ হয়, লিস্ট
+   খোলাই থাকে, বাইরে চাপ দিলে বন্ধ। বেছে নেওয়াগুলো ঘরে
+   কমা দিয়ে জোড়া দেখায়। একটাই এন্ট্রি, একটাই টাকা — ভাগ হয় না। */
+function multiItemsOf(group, selected) {
+  var items = group === "buyer"
+    ? S.members.map(function (m) { return { value: String(m.id), label: m.name }; })
+    : MARKET_CATEGORIES.map(function (c) { return { value: c, label: c }; });
+  (selected || []).forEach(function (v) {
+    v = String(v);
+    if (!items.some(function (it) { return it.value === v; })) {
+      items.unshift({ value: v, label: group === "buyer" ? nameOf(Number(v)) : v });
     }
   });
-  if (!items.length) {
-    return '<div class="mm-field mm-wide"><label class="mm-label">কে কিনেছে?</label>' +
+  return items;
+}
+function multiOrderedSel(group, selected) {
+  var sel = (selected || []).map(String);
+  return multiItemsOf(group, sel)
+    .filter(function (it) { return sel.indexOf(it.value) >= 0; })
+    .map(function (it) { return it.value; });
+}
+function multiFieldText(group, selected) {
+  var items = multiItemsOf(group, selected);
+  return multiOrderedSel(group, selected).map(function (v) {
+    var it = items.find(function (x) { return x.value === v; });
+    return it ? it.label : v;
+  }).join(", ");
+}
+function multiFieldHtml(label, group, selected, noTranslate) {
+  var sel = multiOrderedSel(group, selected || []);
+  var txt = multiFieldText(group, sel);
+  return '<div class="mm-field"><label class="mm-label">' + esc(label) + "</label>" +
+    '<button type="button" class="mm-multi-field-btn" data-multi-open="' + group + '"' +
+    ' data-multi-selected="' + esc(JSON.stringify(sel)) + '"' +
+    ' aria-label="' + esc(label) + '" aria-haspopup="listbox" aria-expanded="false">' +
+    '<span class="' + (txt ? "" : "empty") + '"' +
+    (noTranslate && txt ? " data-no-translate" : "") + ">" +
+    esc(txt || "বেছে নাও") + "</span>" +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>';
+}
+function buyerFieldHtml(selectedIds) {
+  if (!S.members.length && !(selectedIds || []).length) {
+    return '<div class="mm-field"><label class="mm-label">কে কিনেছে?</label>' +
       emptyHtml("আগে সদস্য যোগ করুন।") + "</div>";
   }
-  return multiFieldHtml("কে কিনেছে?", "buyer", items, selectedIds || [], "সবাই", true);
+  return multiFieldHtml("কে কিনেছে?", "buyer", selectedIds || [], true);
 }
-function categoryChipsHtml(selectedCats) {
-  var items = MARKET_CATEGORIES.map(function (c) { return { value: c, label: c }; });
-  (selectedCats || []).forEach(function (c) {
-    if (MARKET_CATEGORIES.indexOf(c) < 0) items.unshift({ value: c, label: c });
+function categoryFieldHtml(selectedCats) {
+  return multiFieldHtml("কোন খাত?", "category", selectedCats || [], false);
+}
+var pickState = null;
+function refreshMultiFieldBtn(btn) {
+  var group = btn.getAttribute("data-multi-open");
+  var sel = [];
+  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
+  sel = multiOrderedSel(group, sel);
+  btn.setAttribute("data-multi-selected", JSON.stringify(sel));
+  var txt = multiFieldText(group, sel);
+  var span = btn.querySelector("span");
+  if (span) {
+    span.textContent = txt || "বেছে নাও";
+    span.classList.toggle("empty", !txt);
+    if (group === "buyer" && txt) span.setAttribute("data-no-translate", "");
+    else span.removeAttribute("data-no-translate");
+  }
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function closePick() {
+  if (!pickState) return;
+  var st = pickState;
+  pickState = null;
+  if (st.wrap && st.wrap.parentNode) st.wrap.parentNode.removeChild(st.wrap);
+  if (st.btn) st.btn.setAttribute("aria-expanded", "false");
+  document.removeEventListener("keydown", st.onKey, true);
+  navCloseOverlay("pick");
+}
+function openPick(btn) {
+  closePick();
+  var group = btn.getAttribute("data-multi-open");
+  var sel = [];
+  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
+  sel = sel.map(String);
+  var items = multiItemsOf(group, sel);
+  var label = group === "buyer" ? "কে কিনেছে?" : "কোন খাত?";
+  var wrap = document.createElement("div");
+  wrap.className = "mm-pick-wrap";
+  var rows = items.map(function (it) {
+    var on = sel.indexOf(it.value) >= 0;
+    return '<button type="button" class="mm-pick-row' + (on ? " on" : "") +
+      '" data-pick="' + esc(it.value) + '" role="option" aria-selected="' + on + '">' +
+      "<span" + (group === "buyer" ? " data-no-translate" : "") + ">" +
+      esc(it.label) + '</span><i class="mm-pick-circle"></i></button>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="mm-pick-scrim" data-close-pick aria-label="বন্ধ করুন"></button>' +
+    '<div class="mm-pick-panel" role="listbox" aria-multiselectable="true" aria-label="' +
+    esc(label) + '"><div class="mm-pick-list">' + rows + "</div></div>";
+  document.body.appendChild(wrap);
+  btn.setAttribute("aria-expanded", "true");
+  var onKey = function (e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePick(); }
+  };
+  pickState = { wrap: wrap, btn: btn, group: group, onKey: onKey };
+  document.addEventListener("keydown", onKey, true);
+  navOpenOverlay("pick");
+  wrap.querySelector("[data-close-pick]").addEventListener("click", closePick);
+  wrap.querySelector(".mm-pick-list").addEventListener("click", function (e) {
+    var row = e.target.closest ? e.target.closest("[data-pick]") : null;
+    if (!row || !pickState) return;
+    var v = row.getAttribute("data-pick");
+    var cur = [];
+    try { cur = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (err) {}
+    cur = cur.map(String);
+    var i = cur.indexOf(v);
+    if (i >= 0) cur.splice(i, 1); else cur.push(v);
+    btn.setAttribute("data-multi-selected", JSON.stringify(cur));
+    row.classList.toggle("on", i < 0);
+    row.setAttribute("aria-selected", String(i < 0));
+    refreshMultiFieldBtn(btn);
   });
-  return multiFieldHtml("কোন খাত?", "category", items, selectedCats || [], "সব খাত", false);
+  if (typeof applyPrefs === "function") applyPrefs();
 }
-function bindMultiChips(root) {
+function bindMultiFields(root) {
   if (!root) return;
-  root.querySelectorAll("[data-multi]").forEach(function (wrap) {
-    if (wrap.getAttribute("data-multi-bound")) return;
-    wrap.setAttribute("data-multi-bound", "1");
-    var refresh = function () {
-      var btns = wrap.querySelectorAll("[data-multi-chip]");
-      var allBtn = wrap.querySelector("[data-multi-all]");
-      var allOn = btns.length > 0 && Array.prototype.every.call(btns, function (b) {
-        return b.classList.contains("on");
-      });
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
-      });
-      if (allBtn) {
-        allBtn.classList.toggle("on", allOn);
-        allBtn.setAttribute("aria-pressed", String(allOn));
-      }
-    };
-    wrap.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest("button") : null;
-      if (!btn || !wrap.contains(btn)) return;
-      if (btn.getAttribute("data-multi-all")) {
-        var btns = wrap.querySelectorAll("[data-multi-chip]");
-        var allOn = btns.length > 0 && Array.prototype.every.call(btns, function (b) {
-          return b.classList.contains("on");
-        });
-        btns.forEach(function (b) { b.classList.toggle("on", !allOn); });
-      } else {
-        btn.classList.toggle("on");
-      }
-      refresh();
-    });
-    refresh();
+  root.querySelectorAll("[data-multi-open]").forEach(function (btn) {
+    if (btn.getAttribute("data-multi-bound")) return;
+    btn.setAttribute("data-multi-bound", "1");
+    btn.addEventListener("click", function () { openPick(btn); });
   });
 }
 function multiSelected(root, group) {
   if (!root) return [];
-  var wrap = root.querySelector('[data-multi="' + group + '"]');
-  if (!wrap) return [];
-  return Array.prototype.map.call(wrap.querySelectorAll("[data-multi-chip].on"),
-    function (b) { return b.getAttribute("data-multi-chip"); });
+  var btn = root.querySelector('[data-multi-open="' + group + '"]');
+  if (!btn) return [];
+  var sel = [];
+  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
+  return multiOrderedSel(group, sel);
 }
 function amountInput(name, ariaLabel, value) {
   return '<input name="' + name + '" aria-label="' + esc(ariaLabel) +
@@ -9522,9 +9588,9 @@ function viewHome(d, sums) {
 function viewMarket(d) {
   var h = '<div class="mm-panel"><h2>🛒 নতুন বাজার/খরচ যোগ করুন</h2><form id="market-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
+  h += buyerFieldHtml(S.members.length ? [S.members[0].id] : []);
   h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" placeholder="যেমন: চাল, ডাল, ডিম" required>');
-  h += buyerChipsHtml(S.members.length ? [S.members[0].id] : []);
-  h += categoryChipsHtml([MARKET_CATEGORIES[0]]);
+  h += categoryFieldHtml([MARKET_CATEGORIES[0]]);
   h += field("টাকার পরিমাণ",
     '<div class="mm-amount-photo">' + amountInput("amount", "টাকার পরিমাণ") +
     '<button type="button" class="mm-photo-btn" id="market-photo-btn" aria-label="বাজারের রসিদের ছবি যোগ করুন">' +
@@ -10608,7 +10674,7 @@ function receipt(title, date, id, who, detail, amount) {
 }
 function bindView(d, sums) {
   var view = document.getElementById("view");
-  bindMultiChips(view);
+  bindMultiFields(view);
   view.querySelectorAll("[data-goto-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
       tab = b.getAttribute("data-goto-tab");
@@ -11003,8 +11069,8 @@ function openEdit(kind, id) {
   var h = '<form id="edit-form">';
   if (kind === "market") {
     h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" value="' + esc(row.item) + '">');
-    h += buyerChipsHtml(buyerIdsOf(row));
-    h += categoryChipsHtml(categoriesOf(row));
+    h += buyerFieldHtml(buyerIdsOf(row));
+    h += categoryFieldHtml(categoriesOf(row));
   }
   if (kind === "extra") h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
   if (kind === "guest") {
@@ -11029,7 +11095,7 @@ function openEdit(kind, id) {
     '<button type="button" class="mm-secondary" id="edit-cancel">বাতিল</button>' +
     '<button type="submit" class="mm-primary">সেভ করুন</button></div></form>';
   var m = openModal(titles[kind], h);
-  bindMultiChips(m);
+  bindMultiFields(m);
   uiEdit = { kind: kind, id: id };
   saveUiState();
   m.querySelectorAll(".mm-amount-input").forEach(function (input) {
@@ -11982,9 +12048,7 @@ if (typeof EN === "object" && EN) {
   EN["আরো অপশন"] = "More options";
   EN["আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।"] = "All sections from your original file, organized here — tap what you need.";
   EN["মিলের হিসাবে হাতে আছে"] = "Meal balance in hand";
-  EN["সবাই"] = "Everyone";
-  EN["সব খাত"] = "All categories";
-  EN["(একাধিক সিলেক্ট করা যাবে)"] = "(you can select more than one)";
+  EN["বেছে নাও"] = "Select";
   EN["অন্তত একজন ব্যক্তি সিলেক্ট করো"] = "Select at least one person";
   EN["অন্তত একটা খাত সিলেক্ট করো"] = "Select at least one category";
   EN["খাত"] = "Category";
