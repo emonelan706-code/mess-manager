@@ -1143,6 +1143,97 @@ html.mm-admin .mm-adm-name-wrap input:focus{border-color:#6d4bd8;background:var(
 :root[data-theme="dark"] .mm-app-notice{background:linear-gradient(135deg,#3a2c07,#2c2105);border-color:rgba(242,201,76,.55);color:#ffe9a8}
 @media(max-width:380px){.adm-name{font-size:21px}.adm-logo{width:52px;height:52px;border-radius:15px}.adm-strip-stat b{font-size:23px}.adm-strip-stat small{font-size:11.5px}.adm-active small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.adm-bell,.adm-save-btn,.adm-notice-remove{transition:none}}
+
+/* ===== অনুমোদিত ডেমো: White / Black / Blue থিম (শুধু কালার বদলায়) ===== */
+html[data-theme="white"]{color-scheme:light;--bg:#f0f2f5;--card:#ffffff;--surface2:#f0f2f5;--ink:#050505;--muted:#65676b;--green:#079e57;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--line:#e4e6eb;--blue:#1877f2;--accent:#1877f2;--accent2:#0b5ed7;--accent-soft:#e7f3ff;--tab-bg:#f0f2f5;--tab-ink:#65676b;--tab-active:#1877f2;--secondary-bg:#e7f3ff;--secondary-ink:#0b5ed7;--danger-bg:#fdecec;--input-bg:#f0f2f5;--pill-bg:#e7f3ff;--pill-ink:#0b5ed7;--select-all-bg:#f0f2f5;--shadow:0 10px 30px rgba(0,0,0,.10);--shadow-sm:0 2px 10px rgba(0,0,0,.07);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#f0f2f5;--calc-op-bg:#e7f3ff;--calc-op-ink:#0b5ed7;--nav-bg:rgba(255,255,255,.96);--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
+html[data-theme="blue"]{color-scheme:light;--bg:#e1edfc;--card:#ffffff;--surface2:#eaf2fe;--ink:#0a1f44;--muted:#4a648f;--green:#079e57;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--line:#c3d9f7;--blue:#0b6bff;--accent:#0b6bff;--accent2:#0047c7;--accent-soft:#d6e7ff;--tab-bg:#eaf2fe;--tab-ink:#4a648f;--tab-active:#0b6bff;--secondary-bg:#d6e7ff;--secondary-ink:#0047c7;--danger-bg:#fdecec;--input-bg:#eaf2fe;--pill-bg:#d6e7ff;--pill-ink:#0047c7;--select-all-bg:#eaf2fe;--shadow:0 10px 30px rgba(11,107,255,.16);--shadow-sm:0 2px 10px rgba(11,107,255,.10);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#eaf2fe;--calc-op-bg:#d6e7ff;--calc-op-ink:#0047c7;--nav-bg:rgba(255,255,255,.96);--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
+html[data-theme="black"]{color-scheme:dark;--bg:#000000;--card:#16181d;--surface2:#22252c;--ink:#f5f6f7;--muted:#a8adb3;--green:#2fbf71;--brand2:#2fbf71;--brand-deep:#5eeaa5;--red:#ff5a5a;--line:#2c3038;--blue:#2d88ff;--accent:#2d88ff;--accent2:#1877f2;--accent-soft:#263951;--tab-bg:#22252c;--tab-ink:#a8adb3;--tab-active:#2d88ff;--secondary-bg:#263951;--secondary-ink:#8fc1ff;--danger-bg:#33181a;--input-bg:#22252c;--pill-bg:#263951;--pill-ink:#8fc1ff;--select-all-bg:#22252c;--shadow:0 10px 30px rgba(0,0,0,.65);--shadow-sm:0 2px 10px rgba(0,0,0,.55);--receipt-bg:#16181d;--calc-bg:#16181d;--calc-key:#22252c;--calc-op-bg:#263951;--calc-op-ink:#8fc1ff;--nav-bg:rgba(22,24,29,.96);--purple-bg:#221a3d;--purple-ink:#b49aff}
+html[data-theme] body{background:var(--bg)}
+html[data-theme] .mm-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px rgba(24,119,242,.30)}
+html[data-theme] .mm-calc-done{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+html[data-theme] .mm-switch.on{background:var(--accent)}
+html[data-theme] .mm-font-option.active{background:var(--accent);border-color:var(--accent)}
+html[data-theme] .mm-tabs button.active{background:var(--accent-soft);color:var(--accent)}
+html[data-theme="black"] .mm-tabs button.active{color:#8fc1ff}
+html[data-theme] .mm-gate{background:linear-gradient(160deg,var(--accent),var(--accent2))}
+html[data-theme="black"] .mm-gate{background:#000}
+html[data-theme] .mm-gate-card{background:var(--card);color:var(--ink)}
+html[data-theme] .mm-support-pill{background:#fff;color:var(--accent2)}
+html[data-theme="black"] .mm-support-pill{background:var(--accent);color:#fff}
+html[data-theme="white"] .mm-hero{background:linear-gradient(145deg,#e7f0fe,#f4f9ff 60%,#eaf4ff);color:var(--ink);border:1px solid #cfe2fb;box-shadow:var(--shadow-sm)}
+html[data-theme="white"] .mm-hero-lbl,html[data-theme="white"] .mm-hero-note{color:var(--muted)}
+html[data-theme="white"] .mm-hero-big{color:var(--accent)}
+html[data-theme="white"] .mm-hero-bar{background:rgba(24,119,242,.16)}
+html[data-theme="white"] .mm-hero-bar i{background:linear-gradient(90deg,var(--accent),#42a5f5)}
+html[data-theme="blue"] .mm-hero{background:linear-gradient(145deg,#0b6bff,#0047c7 60%,#00337f);box-shadow:0 18px 36px rgba(11,107,255,.38)}
+html[data-theme="black"] .mm-hero{background:linear-gradient(145deg,#1c2733,#0d1420 60%,#000);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme="black"] .mm-hero-bar i{background:var(--accent)}
+html[data-theme] .mm-theme-btn{color:var(--accent)}
+html[data-theme] .mm-theme-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 10px 22px rgba(24,119,242,.35)}
+/* উপরের অপশন কার্ড ছোট (ডেমোর মতো) */
+.mm-opt-item{flex-basis:64px;padding:8px 2px 7px;border-radius:16px;gap:5px}
+.mm-opt-item .mm-cat-ic{width:38px;height:38px;border-radius:12px}
+.mm-opt-item .mm-cat-ic svg{width:19px;height:19px}
+.mm-opt-lbl{font-size:11.5px;line-height:1.25}
+/* থিম বাছাই: শুধু নাম, ছোট কার্ড */
+.mm-theme-opts{display:grid;gap:10px}
+.mm-theme-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;min-height:58px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);font:inherit;color:var(--ink);cursor:pointer}
+.mm-theme-opt b{flex:1;font-size:17px}
+.mm-theme-opt .sw{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--card)}
+.mm-theme-opt .sw-white{background:#ffffff}.mm-theme-opt .sw-black{background:#000000}.mm-theme-opt .sw-blue{background:#0b6bff}
+.mm-theme-opt .tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.mm-theme-opt .tick svg{width:15px;height:15px;opacity:0}
+.mm-theme-opt.on{border-color:var(--accent);background:var(--accent-soft)}
+html[data-theme="black"] .mm-theme-opt.on{background:var(--surface2)}
+.mm-theme-opt.on .tick{background:var(--accent);border-color:var(--accent)}
+.mm-theme-opt.on .tick svg{opacity:1}
+/* লগইন স্ক্রিনের কোণায় ছোট ভাষা পিল */
+.mm-gate-lang{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:5;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mm-gate-lang button{border:0;background:transparent;color:#65676b;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;min-height:32px;border-radius:999px;cursor:pointer}
+.mm-gate-lang button.on{background:var(--accent,#1877f2);color:#fff}
+html[data-theme="black"] .mm-gate-lang{background:rgba(34,37,44,.96)}html[data-theme="black"] .mm-gate-lang button{color:#a8adb3}html[data-theme="black"] .mm-gate-lang button.on{color:#fff}
+html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
+.mm-gate{position:relative}
+/* ইমেইল যাচাই স্ক্রিন */
+.mm-verify{text-align:center}
+.mm-verify-art{position:relative;width:210px;height:168px;margin:14px auto 2px;display:grid;place-items:center}
+.mm-verify-art::before,.mm-verify-art::after{content:"";position:absolute;border-radius:50%;border:1.5px solid var(--accent-soft)}
+.mm-verify-art::before{width:176px;height:176px}
+.mm-verify-art::after{width:214px;height:214px;opacity:.6}
+.mm-verify-env{position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.22));animation:mmFloaty 4.5s ease-in-out infinite}
+@keyframes mmFloaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.mm-verify-env{animation:none}}
+.mm-verify-check{position:absolute;z-index:2;right:16px;bottom:20px;width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,var(--accent),var(--accent2));border:4px solid var(--card);display:grid;place-items:center;color:#fff;box-shadow:0 12px 26px rgba(24,119,242,.40)}
+.mm-verify-check svg{width:24px;height:24px}
+.mm-verify h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:29px;line-height:1.3;margin:12px 0 8px}
+.mm-verify h2 em{font-style:normal;color:var(--accent)}
+.mm-verify .v-sub{color:var(--muted);font-size:15px;line-height:1.65;margin:0 auto 18px;max-width:340px}
+.mm-verify-email{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:7px 7px 7px 12px;margin-bottom:16px;text-align:left}
+.mm-verify-email .ve-ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.mm-verify-email .ve-ic svg{width:17px;height:17px}
+.mm-verify-email .ve-txt{flex:1;min-width:0;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-verify-email button{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:transparent;border:0;cursor:pointer}
+.mm-verify-email button svg{width:18px;height:18px}
+.mm-verify-main{width:100%;padding:15px 20px;border-radius:18px;color:#fff;font-size:17.5px;font-weight:700;min-height:58px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 16px 32px rgba(24,119,242,.35);display:flex;align-items:center;justify-content:center;gap:11px;border:0;cursor:pointer;font-family:inherit}
+.mm-verify-main:disabled{opacity:.6}
+.mm-verify-main svg{width:22px;height:22px;flex:none}
+.mm-verify-resend{margin:18px 0 4px;font-size:15.5px;color:var(--muted)}
+.mm-verify-resend button{color:var(--accent);font-weight:700;font-size:15.5px;padding:6px 4px;min-height:40px;background:none;border:0;cursor:pointer;font-family:inherit}
+.mm-verify-resend button:disabled{color:var(--muted);cursor:default;opacity:.65}
+.mm-verify-timer{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.mm-verify-timer b{color:var(--accent)}
+.mm-verify-back{color:var(--ink);font-weight:700;font-size:15.5px;padding:10px 20px;min-height:46px;border:1.5px solid var(--line);border-radius:999px;margin-top:8px;background:var(--card);cursor:pointer;font-family:inherit}
+.mm-verify-logout{display:block;margin:12px auto 0;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;min-height:40px;background:none;border:0;cursor:pointer;font-family:inherit}
+.mm-verify-feats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.mm-verify-feats div{color:var(--muted);font-size:12.5px;line-height:1.5}
+.mm-verify-feats div+div{border-left:1px solid var(--line)}
+.mm-verify-feats svg{width:24px;height:24px;color:var(--accent);display:block;margin:0 auto 7px}
+/* অ্যাডমিন মোড সব থিমেই বেগুনি */
+html.mm-admin[data-theme]{--bg:#f1eefc;--card:#ffffff;--surface2:#f5f2fd;--ink:#1d1433;--muted:#6f6390;--green:#6d28d9;--brand2:#7c3aed;--brand-deep:#4c1d95;--line:#e3dcf5;--accent:#7c3aed;--accent2:#5b21b6;--accent-soft:#ede9fe;--tab-bg:#f5f2fd;--tab-ink:#6f6390;--tab-active:#4c1d95;--secondary-bg:#ede9fe;--secondary-ink:#5b21b6;--input-bg:#f5f2fd;--pill-bg:#ede9fe;--pill-ink:#5b21b6;--select-all-bg:#f5f2fd;--nav-bg:rgba(255,255,255,.94);--purple-bg:#ede9fe;--purple-ink:#5b21b6}
+html.mm-admin[data-theme="black"]{--bg:#000000;--card:#14101f;--surface2:#1c1630;--ink:#f1edfd;--muted:#a99cc9;--green:#8b5cf6;--brand2:#a78bfa;--brand-deep:#c4b5fd;--line:#2a2145;--accent:#8b5cf6;--accent2:#7c3aed;--accent-soft:#241a45;--tab-bg:#1c1630;--tab-ink:#a99cc9;--tab-active:#c4b5fd;--secondary-bg:#241a45;--secondary-ink:#c4b5fd;--input-bg:#1c1630;--pill-bg:#241a45;--pill-ink:#c4b5fd;--select-all-bg:#1c1630;--nav-bg:rgba(20,16,31,.96);--purple-bg:#241a45;--purple-ink:#b49aff;--receipt-bg:#120e1d;--calc-bg:#14101f;--calc-key:#1c1630;--calc-op-bg:#241a45;--calc-op-ink:#c4b5fd}
+html.mm-admin[data-theme] .mm-hero{background:linear-gradient(145deg,#7c3aed,#5b21b6 60%,#3b1478);color:#fff;border:0}
+html.mm-admin[data-theme] .mm-hero-lbl,html.mm-admin[data-theme] .mm-hero-note{color:rgba(255,255,255,.85)}
+html.mm-admin[data-theme] .mm-hero-big{color:#fff}
 </style>
 </head>
 <body>
@@ -1150,6 +1241,7 @@ html.mm-admin .mm-adm-name-wrap input:focus{border-color:#6d4bd8;background:var(
   <img class="mm-splash-logo" id="mm-splash-logo" alt="">
 </div>
 <div class="mm-gate" id="mm-gate">
+  <div class="mm-gate-lang" role="group" aria-label="ভাষা"><button type="button" data-gate-lang="bn" data-no-translate>বাংলা</button><button type="button" data-gate-lang="en" data-no-translate>English</button></div>
   <div class="mm-gate-card" id="mm-gate-inner" role="dialog" aria-modal="true" aria-label="লগইন">
     <img class="mm-gate-logo" id="mm-gate-logo" alt="">
     <h1 class="mm-gate-title">মেস ম্যানেজার</h1>
@@ -1710,7 +1802,7 @@ const EN = {
     "এই ব্রাউজারের ভিতরে Google লগইন হবে না। লিংকটা Chrome ব্রাউজারে খুলে লগইন করুন।": "Google sign-in does not work inside this browser. Open the link in Chrome and sign in.",
     "রেফারেল কোড (ঐচ্ছিক)": "Referral code (optional)",
     "বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন": "Enter a friend's code if you have one, otherwise leave it empty",
-    "কোড না থাকলেও লগইন হবে। বন্ধু refer করে থাকলে তার কোডটা এখানে বসবে।": "Sign-in works without a code too. If a friend referred you, their code goes here.",
+    "কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।": "Sign-in works without a code too. If a friend referred you, their code goes here.",
     "👥 বন্ধুদের refer করুন": "👥 Refer your friends",
     "আপনার রেফারেল কোড:": "Your referral code:",
     "লিংক কপি করুন": "Copy link",
@@ -1802,6 +1894,469 @@ const EN = {
     "মাস ঠিকমতো দিন": "Enter a valid month",
     "মিল সংখ্যা ১ বা তার বেশি হতে হবে": "Meals must be 1 or more",
     "উত্তর লিখুন": "Write the answer",
+    "রেফারেল কোড (ঐচ্ছিক)": "Referral code (optional)",
+    "বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন": "Enter a friend's code, or leave it empty",
+    "বাজার, জমা, মিল, বাসা ভাড়া, ধার-বাকি, ক্যালেন্ডার, রিপোর্ট, সদস্য, ম্যানেজার, সেটিং, All Clear — কিছুই বাদ নাই। ডানদিকের ফোনে লগইন করে ঘুরে দেখো।": "Market, deposits, meals, rent, dues, calendar, reports, members, manager, settings, All Clear — nothing is left out. Log in on the phone on the right and look around.",
+    "বাজার, জমা, মিল, বাসা ভাড়া ও অন্যান্য আর ধার-বাকির হিসাব চিরদিনের জন্য মুছে যাবে। সব ডাটা মুছতে আগে আপনার PIN দিন। ভুল PIN দিলে কিছুই মুছবে না।": "Market, deposit, meals, rent & others and loan accounts will be deleted forever. Enter your PIN first to delete all data. A wrong PIN deletes nothing.",
+    "একাধিক ফোনে অনলাইন ব্যাকআপ চালু আছে। চাইলে ফাইল হিসেবেও ব্যাকআপ ডাউনলোড করে রাখতে পারো, পরে আপলোড করে ফিরিয়ে আনা যাবে।": "Online backup across phones is on. You can also download a backup file and upload it later to restore.",
+    "📊 মাসিক ভিত্তিক রিপোর্ট — উপরের মাস নির্বাচন করে ওই মাসের রিপোর্ট দেখুন। আগের মাসের তথ্যও নির্বাচন করে দেখা যাবে।": "📊 Monthly report — select a month above to see that month's report. Previous months can be viewed too.",
+    "তোমার অ্যাকাউন্ট সুরক্ষিত রাখতে আমরা তোমার ইমেইলে একটি যাচাই লিংক পাঠিয়েছি। লিংকে চাপ দিলেই অ্যাকাউন্ট চালু হবে।": "To keep your account safe, we sent a verification link to your email. Tap the link to activate your account.",
+    "অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ থাকবে — বাজার-মিলের হিসাব থাকবে না। হিসাবের জন্য সাধারণ আইডি দিয়ে ঢুকো।": "The admin ID only has admin work — no market/meal accounts. Use a normal ID for accounts.",
+    "PIN সেট করা আছে। বদলাতে বর্তমান PIN দিয়ে নতুন PIN বসান। হিসাব মুছতে (All Clear) এই PIN লাগবে।": "A PIN is set. To change it, enter the current PIN and set a new one. This PIN is needed to clear accounts (All Clear).",
+    "ডিসেম্বর মাসের সব বাজার খরচ — কোনো বাজারে চাপ দিলে এডিট করা যাবে, রসিদের ছবিও দেখা যাবে।": "All market expenses for December — tap any item to edit it and see its receipt photo.",
+    "👤 ম্যানেজারের তথ্য — অ্যাপের নাম, ম্যানেজারের নাম আর PDF-এর লেখা এখান থেকে বদলানো যাবে।": "👤 Manager info — change the app name, manager's name and PDF text from here.",
+    "বাজার, জমা, মিল, বাসা ভাড়া ও অন্যান্য আর ধার-বাকির হিসাব চিরদিনের জন্য মুছে যাবে।": "Market, deposit, meals, rent & others and loan accounts will be deleted forever.",
+    "ব্যবহারকারীদের মেসেজ দেখুন ও রিপ্লাই দিন। রিপ্লাই দিতে যেকোনো মেসেজে ট্যাপ করুন।": "See user messages and reply. Tap any message to reply.",
+    "নতুন লোগো JPG বা PNG আপলোড করুন। আপলোড করলেই লগইন স্ক্রিনের লোগোও বদলে যাবে।": "Upload a new JPG or PNG logo. The login screen logo will change too.",
+    "— নতুন অ্যাকাউন্ট খুললে ইমেইলে যাচাই লিংক যাবে, যাচাই হলেই ভিতরে ঢোকা যাবে।": "— creating a new account sends a verification link to your email; verify it to enter.",
+    "হিসাব করার ক্যালকুলেটর — ＋ যোগ, − বিয়োগ, × গুণ, ÷ ভাগ করে ফলাফল বসাও।": "Calculator — use + add, − subtract, × multiply, ÷ divide and set the result.",
+    "কোনো সমস্যা হলে এখানে লিখুন। ছবি, ভিডিও বা ভয়েস মেসেজও পাঠাতে পারবেন।": "Write here if you have any problem. You can also send photos, videos or voice messages.",
+    "আসসালামু আলাইকুম ভাই, আমি নতুন মেসে উঠছি। অ্যাপটা কেমনে ব্যবহার করবো?": "Assalamu Alaikum Bhai, I just moved into a new mess. How do I use the app?",
+    "নোটিশ লিখলেই এখানে প্রিভিউ দেখাইবো — ইউজারের হোমে এমন ব্যানার যাইবো।": "Write a notice to see a preview here — this banner goes to users' home.",
+    "মেসের সব সদস্য — নতুন সদস্য যোগ করা, নাম বদলানো আর মুছা এখান থেকে।": "All mess members — add new members, rename and delete from here.",
+    "প্রতিটা খরচ আলাদা আলাদা লিখুন — বাসা ভাড়া একটা, গ্যাস বিল আরেকটা।": "Write each expense separately — house rent is one, gas bill is another.",
+    "অ্যাডমিন হিসেবে ঢুকছো ভাই — এখানে শুধু অ্যাডমিনের কাজ, হিসাব নাই": "You're in as admin Bhai — only admin work here, no accounts",
+    "আজ কে কোন বেলা খাবে ট্যাপ করে অন/অফ করো, অথবা নিচে মিল যোগ করো।": "Tap to turn today's meals on/off for each member, or add meals below.",
+    "মাস বন্ধ করলে ওই মাসে নতুন বাজার, জমা ও মিল যোগ করা বন্ধ থাকবে।": "Closing the month stops new market, deposit and meal entries for that month.",
+    "এই রিপোর্ট মেস ম্যানেজার অ্যাপ থেকে তৈরি। হিসাব মিলিয়ে নিন।": "This report was made with the Mess Manager app. Please verify the accounts.",
+    "বুঝছি ভাই, বিষয়টা দেখে জানাচ্ছি। আর কিছু জানার থাকলে লিখুন।": "Understood Bhai, I'll check and let you know. Write if you need anything else.",
+    "কে কত টাকা জমা দিলো — রসিদ বাটনে লেনদেনের রসিদ ডাউনলোড হবে।": "Who deposited how much — tap the receipt button to download the transaction receipt.",
+    "কোন মাসের হিসাব দেখবে বেছে নাও। আগের মাসের তথ্যও দেখা যাবে।": "Choose which month's account to view. Previous months can be viewed too.",
+    "কে কার কাছ থেকে ধার নিলো, কে পরিশোধ করলো — সব হিসাব এখানে।": "Who borrowed from whom and who repaid — all of it is here.",
+    "আসসালামু আলাইকুম ভাই! মেস ম্যানেজার লাইভ সাপোর্টে স্বাগতম।": "Assalamu Alaikum Bhai! Welcome to Mess Manager Live Support.",
+    "কে মুছলে তার জমা, মিল আর বাজারের তথ্যও মুছে যাবে। নিশ্চিত?": "Deleting them also deletes their deposit, meals and market data. Sure?",
+    "যাচাই লিংক পাঠানো যায়নি — যাচাই স্ক্রিন থেকে আবার পাঠাও।": "Could not send the verification link — resend it from the verification screen.",
+    "নতুন আপডেট এসেছে — এখন বাজারের রসিদের ছবিও যোগ করা যাবে।": "A new update is here — you can now add photos of market receipts too.",
+    "এই লেখাটা দেখে বুঝো কোন সাইজটা আরাম — পছন্দটা মনে থাকবে।": "Use this text to see which size feels comfortable — your choice will be remembered.",
+    "আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।": "All sections from your old file, organised here — tap what you need.",
+    "ঠিক আছে ভাই, নোট করে রাখলাম। ধন্যবাদ মেসেজ দেওয়ার জন্য।": "Okay Bhai, I've noted it down. Thanks for messaging.",
+    "যেমন: কাল রাত ১০টায় অ্যাপ আপডেট হবে, একটু অপেক্ষা কইরো।": "e.g. The app will update tomorrow at 10 pm, please wait a bit.",
+    "এখনো যাচাই হয়নি — ইমেইলের লিংকে চাপ দিয়ে আবার চেক করো।": "Not verified yet — tap the link in your email, then check again.",
+    "বাদ দেওয়া আছে: হাসান হৃদয় — ২৫ ডিসেম্বর (অটো মিল বাদ)": "Skipped: Hasan Hridoy — 25 December (auto meal off)",
+    "প্রথম পৃষ্ঠায় মিলের হিসাব, তারপর বাসা ভাড়া ও অন্যান্য": "Meal account on the first page, then rent & others",
+    "বাজার খরচের হিসাবটা একটু দেখবেন, গত মাসের মোট কত হইছিল?": "Please check the market expense account, how much was last month's total?",
+    "তিনটা থিম — সাদা, কালো, নীল · ফন্ট সাইজ, বাংলা/ইংরেজি": "Three themes — White, Black, Blue · font size, Bangla/English",
+    "চেক করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not check — turn on the internet and try again.",
+    "যাচাই লিংক পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।": "Could not send the verification link — try again in a moment.",
+    "আগে ইমেইল যাচাই করো ভাই — যাচাই ছাড়া ঢোকা যাবে না": "Verify your email first Bhai — you can't enter without verification",
+    "মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়েছি, দেখবেন প্লিজ 🙏": "I sent money by mobile banking, please check 🙏",
+    "নোটিশ পাঠানো হইছে — ইউজারদের হোমে ব্যানার দেখাইবো": "Notice sent — the banner will show on users' home",
+    "ডিসেম্বর ২০২৬ — প্রতিদিন মোট কত মিল হলো এক নজরে।": "December 2026 — total meals per day at a glance.",
+    "টাকার পরিমাণ দাও — ঘরে চাপ দিলে ক্যালকুলেটর আসবে": "Enter an amount — tap the field for the calculator",
+    "মেস ম্যানেজার অ্যাপে যোগ দাও, আমার রেফারেল কোড:": "Join the Mess Manager app, my referral code:",
+    "লেখাগুলো সেভ হইছে — PDF-এও এই নাম-স্বাক্ষর যাবে": "Texts saved — this name and signature will go in the PDF too",
+    "কোনো সদস্য নেই। সদস্য ট্যাব থেকে নাম যোগ করুন।": "No members yet. Add names from the Members tab.",
+    "ঠিক ইমেইল দাও ভাই — যাচাই লিংক ওই ইমেইলেই যাবে": "Enter a valid email Bhai — the verification link will go there",
+    "এই মাস বন্ধ — আগে মাসিক রিপোর্ট থেকে মাস খুলুন": "This month is closed — open it from the Monthly Report first",
+    "মেসেজ পাইছি ভাই, একটু অপেক্ষা করুন — দেখতেছি।": "Got your message Bhai, please wait a moment — I'm checking.",
+    "নতুন লোগো বসে গেছে — লগইন স্ক্রিনেও দেখা যাবে": "New logo is set — it will show on the login screen too",
+    "নোটিশ সরানো হইছে — ইউজারের হোমে আর দেখাইবো না": "Notice removed — it won't show on users' home anymore",
+    "যাচাই লিংক আবার পাঠানো হইছে — ইমেইল চেক করো।": "Verification link sent again — check your email.",
+    "হোম স্ক্রিনে যোগ করুন — Play Store লাগবে না": "Add to home screen — no Play Store needed",
+    "অ্যাডমিন প্যানেল · সহজ হিসাব, নিশ্চিন্ত মেস": "Admin Panel · Easy accounts, worry-free mess",
+    "পাঠানোর লেখা কপি হইছে — বন্ধুকে পাঠিয়ে দাও": "Share text copied — send it to your friend",
+    "বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।": "If a friend referred you, their code goes here.",
+    "অ্যাপের ভাষা বেছে নাও — বাংলা অথবা ইংরেজি।": "Choose the app language — Bangla or English.",
+    "খরচের ধরন — কিসের খরচ? (আলাদা আলাদা লিখুন)": "Expense type — what is it for? (write separately)",
+    "PIN বদলানো হইছে। সিকিউরিটি প্রশ্নও সেভ আছে": "PIN changed. The security question is saved too",
+    "৮. ধার ও বাকি · নিচে ম্যানেজারের স্বাক্ষর": "8. Loans & dues · manager's signature below",
+    "মোট ১২৮ জন · আজ জয়েন ২ জন · নমুনা তালিকা": "Total 128 people · 2 joined today · sample list",
+    "এই ডিভাইসে ভয়েস রেকর্ড করা যাচ্ছে না ভাই": "Voice can't be recorded on this device Bhai",
+    "রেকর্ড হচ্ছে — থামাতে আবার মাইকে চাপ দাও": "Recording — tap the mic again to stop",
+    "মাইকের অনুমতি দিলে ভয়েস পাঠানো যাবে ভাই": "Allow the microphone to send voice Bhai",
+    "ম্যানেজারের স্বাক্ষর (PDF-এর নিচে যাবে)": "Manager's signature (goes at the bottom of the PDF)",
+    "ভিতরের নাম-টাকা সব নমুনা, আসল হিসাব না।": "The names and amounts inside are samples, not real accounts.",
+    "সব ইউজারের হোমে ব্যানার হিসেবে দেখাইবো।": "It will show as a banner on every user's home.",
+    "পাইছি ভাই, জমায় যোগ করে দিছি। ধন্যবাদ!": "Got it Bhai, added to the deposit. Thanks!",
+    "যাচাই লিংক পাঠানো হইছে — ইমেইল চেক করো": "Verification link sent — check your email",
+    "বন্ধুকে লিংক পাঠালে সে যোগ দিতে পারবে": "Send the link to a friend so they can join",
+    "রসিদ তৈরি করা যায়নি, আবার চেষ্টা করো": "Couldn't create the receipt, try again",
+    "অ্যাপ খুললেই বাকি দিনের মিল বসে যাবে": "Remaining days' meals are added when the app opens",
+    "৫. তারিখ অনুযায়ী দৈনিক মিলের তালিকা": "5. Daily meal list by date",
+    "এই জিমেইল দিয়ে অ্যাকাউন্ট খোলা হইছে": "Account opened with this Gmail",
+    "সব হিসাব একবারে মুছে ফেলা — সাবধানে!": "Delete all accounts at once — careful!",
+    "টাকার ঘরে চাপ দিলে ক্যালকুলেটর আসবে।": "Tap the amount field for the calculator.",
+    "প্রোফাইল, নিরাপত্তা আর অ্যাপের অপশন": "Profile, security and app options",
+    "ধার নিলো নাকি পরিশোধ করলো বেছে নাও।": "Choose whether they borrowed or repaid.",
+    "লগইন স্ক্রিন ও হোমে এই নাম দেখাবে।": "This name shows on the login screen and home.",
+    "ভাই, আজ দুপুরের মিল ২টা যুক্ত হবে?": "Bhai, will 2 lunch meals be added today?",
+    "ছবিটা পড়া যায়নি, আবার চেষ্টা করো": "Couldn't read the photo, try again",
+    "তারিখ অনুযায়ী দৈনিক মিলের তালিকা": "Daily meal list by date",
+    "অটো মিল, অতিথি মিল, মাস বন্ধ, PDF": "Auto meals, guest meals, month lock, PDF",
+    "বাসা ভাড়া ও অন্যান্যের তথ্য নেই।": "No rent & others data.",
+    "জনপ্রতি লিখলেই মোট অটো হিসাব হইবো": "Write per-person and the total is calculated automatically",
+    "📄 মাসিক PDF রিপোর্ট ডাউনলোড করুন": "📄 Download Monthly PDF Report",
+    "২. সম্পূর্ণ বাজার / খরচের তালিকা": "2. Full market / expense list",
+    "PIN / পাসওয়ার্ড ভুলে গেলে লাগবে": "Needed if you forget your PIN / password",
+    "নিচে মেনু বার + “আরো”তে সব সেকশন": "Bottom menu bar + all sections in “More”",
+    "এখন আবার যাচাই লিংক পাঠাতে পারবে": "You can resend the verification link now",
+    "প্রথম স্ক্রিনে পার্সেন্ট দেখাইবো": "the percent will show on the first screen",
+    "টাকার ঘরে চাপ দিলেই ক্যালকুলেটর": "Tap any amount field for the calculator",
+    "(ঐচ্ছিক — বন্ধুর কোড থাকলে দাও)": "(optional — if you have a friend's code)",
+    "ডিসেম্বর মাসের হিসাব বন্ধ হইছে": "December's account is closed",
+    "১. সদস্যভিত্তিক চূড়ান্ত হিসাব": "1. Member-wise final account",
+    "জমা, মিল, অতিথি মিল, পাবে/দিবে": "Deposit, meals, guest meals, gets/pays",
+    "সদস্য সংখ্যা (সদস্য থেকে অটো):": "Number of members (auto from members):",
+    "পাসওয়ার্ড অন্তত ৬ অক্ষরের দাও": "Password must be at least 6 characters",
+    "ছবির ফাইল দাও ভাই (JPG বা PNG)": "Give an image file Bhai (JPG or PNG)",
+    "সবার নির্বাচন তুলে দেওয়া হইছে": "Selection cleared for everyone",
+    "ডিসেম্বর মাসের হিসাব খোলা হইছে": "December's account is open",
+    "৪. সদস্যের টাকা যোগ / উত্তোলন": "4. Member money add / withdraw",
+    "সেভ করলেই ইউজারদের হোমে যাইবো": "Saving sends it to users' home screens",
+    "যাচাই লিংক আবার পাঠানো হইছে —": "Verification link resent —",
+    "ভুল PIN — ব্যাকআপ বসানো হয়নি": "Wrong PIN — backup not restored",
+    "আগে জনপ্রতি বা মোট বাজেট লেখো": "Write the per-person or total budget first",
+    "৬. বাসা ভাড়া ও অন্যান্য খরচ": "6. Rent & other expenses",
+    "যেমন: ডিসেম্বরের বিদ্যুৎ বিল": "e.g. December electricity bill",
+    "নতুন PIN ৪–৮ সংখ্যার হতে হবে": "New PIN must be 4–8 digits",
+    "📄 মাসিক PDF রিপোর্ট ডাউনলোড": "📄 Download Monthly PDF Report",
+    "ভাড়া ও সব বিল আলাদা হিসাবে": "Rent & all bills in a separate account",
+    "ভয়েস রেকর্ড করা যায়নি ভাই": "Voice couldn't be recorded Bhai",
+    "তারিখের মিল বাদ দেওয়া হইছে": "meals skipped for that date",
+    "মিল, অটো মিল, দৈনিক তালিকা": "Meals, auto meals, daily list",
+    "খাতভিত্তিক খরচের গোল চার্ট": "Category expense pie chart",
+    "ইউজার যেমন দেখবো (প্রিভিউ)": "How users will see it (preview)",
+    "সাপোর্ট মেসেজের নোটিফিকেশন": "Support message notifications",
+    "মেস ম্যানেজার লাইভ সাপোর্ট": "Mess Manager Live Support",
+    "নতুন PIN বসান (৪–৮ সংখ্যা)": "Set a new PIN (4–8 digits)",
+    "মোট বাজেট সরাসরি লেখা হইছে": "Total budget written directly",
+    "নতুন সাপোর্ট মেসেজ নাই ভাই": "No new support messages Bhai",
+    "ভুল PIN — কিছুই মুছা হয়নি": "Wrong PIN — nothing was deleted",
+    "ম্যানেজারের নাম (বাংলায়)": "Manager's name (in Bangla)",
+    "আপনার কোডে যোগ দিছে: ৪ জন": "Joined with your code: 4 people",
+    "— চাইলে সরাসরিও লেখা যাবে": "— or write it directly",
+    "নাম, পরিচিতি, PDF-এর লেখা": "Name, tagline, PDF text",
+    "কে কত টাকা জমা দিলো লিখো।": "Write who deposited how much.",
+    "যেমন: বাড়ি যাওয়ার ভাড়া": "e.g. fare to go home",
+    "ব্যাকআপ ফাইল পাওয়া গেছে:": "Backup file found:",
+    "অটো মিল সেটিংস সেভ হয়েছে": "Auto meal settings saved",
+    "আগের ধার শোধ, অগ্রিম আছে": "Previous due cleared, advance remains",
+    "সহজ হিসাব, নিশ্চিন্ত মেস": "Easy accounts, worry-free mess",
+    "তারিখ অনুযায়ী অতিথি মিল": "Guest meals by date",
+    "গুরুত্বপূর্ণ হিসাব (মিল)": "Key account (meals)",
+    "JSON ফাইল হিসেবে সংরক্ষণ": "Save as a JSON file",
+    "সাহায্য, মতামত ও যোগাযোগ": "Help, feedback & contact",
+    "PIN, ফন্ট, ভাষা, ব্যাকআপ": "PIN, font, language, backup",
+    "বর্তমান লোগো আপডেট করুন।": "Update the current logo.",
+    "আগে অ্যাপের নাম লিখো ভাই": "Write the app name first Bhai",
+    "বাসা ভাড়া/বিল সেভ হইছে:": "Rent/bill saved:",
+    "নিজের পকেট থেকে দিয়েছে": "Paid from own pocket",
+    "আগের ব্যাকআপ পুনরুদ্ধার": "Restore a previous backup",
+    "ক্যালেন্ডার ও অতিথি মিল": "Calendar & guest meals",
+    "PIN দিয়ে সব ডাটা মুছুন": "Delete all data with PIN",
+    "সাপোর্ট মেসেজের রিপ্লাই": "Reply to support message",
+    "(মিলের হিসাবে মিশবে না)": "(won't mix with the meal account)",
+    "ফোন রিচার্জ ও অন্যান্য": "Phone recharge & others",
+    "মিল, খরচ ও বাজার হিসাব": "Meals, expenses & market accounts",
+    "পাসওয়ার্ড / PIN বদলাও": "Change Password / PIN",
+    "৪–৮ সংখ্যার গোপন PIN ·": "Secret 4–8 digit PIN ·",
+    "সমস্যা হলে মেসেজ পাঠাও": "Send a message if there's a problem",
+    "জমা ও টাকা যোগ/উত্তোলন": "Deposits & money add/withdraw",
+    "রিপোর্ট, PDF, মাস বন্ধ": "Report, PDF, month close",
+    "সদস্য যোগ, এডিট, মুছুন": "Add, edit, delete members",
+    "ভয়েস মেসেজ রেকর্ড করো": "Record a voice message",
+    "যেমন: মেসের ক্যাশ থেকে": "e.g. from mess cash",
+    "অ্যাপের নাম বদলে গেছে:": "App name changed to:",
+    "বাজেট মুছে দেওয়া হইছে": "Budget removed",
+    "অ্যাপের ভাষা বেছে নাও।": "Choose the app language.",
+    "আপনি মিলের কাছে পাবেন": "You will get from the meal account",
+    "🤝 ধার/পরিশোধ যোগ করুন": "🤝 Add Loan/Repayment",
+    "আমার প্রিয় খাবার কী?": "What is my favourite food?",
+    "⚠️ সব ডাটা মুছে ফেলুন": "⚠️ Delete All Data",
+    "মোট জমা, ব্যয়, চার্ট": "Total deposit, expense, chart",
+    "যেমন: আগের মাসের ফেরত": "e.g. last month's refund",
+    "রেফারেল লিংক কপি হইছে": "Referral link copied",
+    "রিপ্লাই পাঠানো হইছে —": "Reply sent —",
+    "অতিথির নিজের নাম লেখো": "Write the guest's own name",
+    "সদস্য হিসেবে যোগ হইছে": "added as a member",
+    "ম্যানেজারের হাতে আছে": "In the manager's hand",
+    "গুগল দিয়ে লগইন করুন": "Log in with Google",
+    "সাপোর্টে যোগাযোগ করো": "Contact Support",
+    "ছবি বা ভিডিও যোগ করো": "Add a photo or video",
+    "যেমন: বড় বাজার থেকে": "e.g. from the big market",
+    "আগে নোটিশটা লিখো ভাই": "Write the notice first Bhai",
+    "ব্যাকআপ ডাউনলোড হইছে": "Backup downloaded",
+    "বাড়ি যাওয়ার ভাড়া": "Fare to go home",
+    "মিল আপনার কাছে পাবে": "The meal account will get from you",
+    "মিল রেটে ধরা হয় না": "Not counted in meal rate",
+    "৩. টাকা জমার তালিকা": "3. Money deposit list",
+    "ধার নেওয়া ও পরিশোধ": "Borrowing & repayment",
+    "সাপোর্ট অনলাইনে আছে": "Support is online",
+    "অ্যাকাউন্ট খুলতেছে…": "Creating account…",
+    "রসিদ ডাউনলোড হইছে —": "Receipt downloaded —",
+    "অতিথি মিল যোগ হইছে:": "Guest meals added:",
+    "নতুন PIN বসানো হইছে": "New PIN set",
+    "রসিদের ছবি যোগ হইছে": "Receipt photo added",
+    "অতিথি মিলের তালিকা": "Guest Meal List",
+    "বাজারে ব্যয় হইছে:": "Spent on market:",
+    "লিংক পাঠানো হয়েছে": "has been sent to your email",
+    "যেমন: আরিফুল ইসলাম": "e.g. Ariful Islam",
+    "ইমেইল যাচাই হইছে ✓": "Email verified ✓",
+    "ভিডিও বেছে নাও ভাই": "Choose a video Bhai",
+    "টাকা উত্তোলন হইছে:": "Money withdrawn:",
+    "অটো মিল চালু হইছে": "Auto meals turned on",
+    "PDF-এ যা যা থাকবে": "What the PDF will contain",
+    "জনপ্রতি বাজেট (৳)": "Budget per person (Tk)",
+    "অ্যাপ ইনস্টল করুন": "Install App",
+    "নতুন সুন্দর লুকে।": "in a fresh new look.",
+    "আবার পাঠাতে পারবে": "You can resend in",
+    "লোগো পরিবর্তন করো": "Change the logo",
+    "রসিদের ছবি দেখো ✓": "View receipt photo ✓",
+    "যেমন: দুপুরের মিল": "e.g. lunch meal",
+    "যেমন: রাতের খাবার": "e.g. dinner",
+    "ঠিকমতো হিসাব বসাও": "Enter a valid amount",
+    "অটো মিল বন্ধ হইছে": "Auto meals turned off",
+    "সিকিউরিটি প্রশ্ন:": "Security question:",
+    "অ্যাকাউন্ট খুলুন": "Create Account",
+    "আসসালামু আলাইকুম": "Assalamu Alaikum",
+    "মেসের ক্যাশ থেকে": "From mess cash",
+    "বাজার খরচ ও রসিদ": "Market expenses & receipts",
+    "স্প্যাম ফোল্ডারও": "Check the spam",
+    "ইনবক্সে ফিরে যাও": "Back to inbox",
+    "রিপ্লাই লিখুন...": "Write a reply...",
+    "টাকার পরিমাণ (৳)": "Amount (Tk)",
+    "মুছে দেওয়া হইছে": "removed",
+    "তুলে দেওয়া হইছে": "cleared",
+    "ছবি বেছে নাও ভাই": "Choose a photo Bhai",
+    "সদস্যের নাম লেখো": "Write the member's name",
+    "হ্যাঁ, বন্ধ করুন": "Yes, close it",
+    "গ্যাস সিলিন্ডার": "Gas Cylinder",
+    "লিংক ১৫ মিনিটের": "Link valid for",
+    "সাপোর্ট লিখতেছে": "Support is typing",
+    "রসিদের ছবি দেখো": "View receipt photo",
+    "ধার লেনদেন নেই।": "No loan transactions.",
+    "অতিথির মিল নেই।": "No guest meals.",
+    "বাদ দেওয়া হইছে": "skipped",
+    "(মনে রাখা হইছে)": "(saved)",
+    "বাজেট সেভ হইছে:": "Budget saved:",
+    "বাজার সেভ হইছে:": "Market saved:",
+    "জনের প্রত্যেকের": "members, each",
+    "নাম বদলানো হইছে": "Name changed",
+    "সব ডাটা মুছবেন?": "Delete all data?",
+    "লিংকে চাপ দিলেই": "Tap the link to",
+    "অ্যাকাউন্ট চালু": "activate your account",
+    "আজ রাতের খাবার": "Tonight's Dinner",
+    "হিসাব করে বসাও": "Calculate & Set",
+    "নোটিশ বন্ধ করো": "Close notice",
+    "সব ব্যবহারকারী": "All Users",
+    "মেসেজ লিখুন...": "Write a message...",
+    "জমার তথ্য নেই।": "No deposit data.",
+    "মুছে ফেলা হইছে": "deleted",
+    "কী কিনেছে লেখো": "Write what was bought",
+    "এইমাত্র (এডিট)": "Just now (edited)",
+    "টাকা যোগ হইছে:": "Money added:",
+    "মিল সংখ্যা দাও": "Enter the number of meals",
+    "মোট বাজার/খরচ": "Total market/expenses",
+    "মাসের বাজারের": "market budget",
+    "জনের বাকি আছে": "members still due",
+    "৭. অতিথির মিল": "7. Guest meals",
+    "ফেরত দিতে হবে": "Must pay back",
+    "কোনো বাকি নাই": "No dues",
+    "মোট বাজেট (৳)": "Total Budget (Tk)",
+    "ইমেইল চেক করো": "Check Email",
+    "সমস্যা হচ্ছে?": "Having a problem?",
+    "সাপোর্ট মেসেজ": "Support Messages",
+    "সেভ করে পাঠাও": "Save & Send",
+    "রিপ্লাই লিখুন": "Write a reply",
+    "রিপ্লাই পাঠাও": "Send reply",
+    "কোনো তথ্য নেই": "No data",
+    "বন্ধ করা হইছে": "closed",
+    "মনে রাখা হইছে": "saved",
+    "জমা যোগ হইছে:": "Deposit added:",
+    "লাইভ সাপোর্ট": "Live Support",
+    "প্যারাসিটামল": "Paracetamol",
+    "মিল যোগ করুন": "Add Meals",
+    "জনে সমান ভাগ": "split equally",
+    "রসিদের ছবিসহ": "With receipt photos",
+    "অ্যাপ সাজানো": "Appearance",
+    "ডেটা ব্যাকআপ": "Data Backup",
+    "নতুন যোগ করো": "Add New",
+    "তোমার ইমেইলে": "A verification link",
+    "ইমেইল আসেনি?": "Didn't get the email?",
+    "আবার পাঠাও ⟳": "Resend ⟳",
+    "জন্য কার্যকর": "15 minutes",
+    "নমুনা সংখ্যা": "Sample numbers",
+    "নোটিশ পাঠানো": "Send Notice",
+    "অ্যাপের লোগো": "App logo",
+    "কীভাবে দিলো?": "How did they pay?",
+    "ডাউনলোড হইছে": "downloaded",
+    "কে দিয়ে দাও": "give it to them",
+    "রেফারেল কোড:": "Referral code:",
+    "হ্যাঁ, মুছুন": "Yes, delete",
+    "ফেব্রুয়ারি": "February",
+    "এখন সক্রিয়": "Active now",
+    "শেষ সক্রিয়": "Last active",
+    "ম্যানেজারের": "Manager's",
+    "রাতের খাবার": "Dinner",
+    "দুপুরের মিল": "Lunch Meal",
+    "খরচের চার্ট": "Expense Chart",
+    "আজকের বাজার": "Today's Market",
+    "থিম / কালার": "Theme / Color",
+    "আগের ফাইলের": "All options from",
+    "ইমেইল যাচাই": "Email verification",
+    "ইমেইল বদলাও": "Change email",
+    "অ্যাপ সেটিং": "App Settings",
+    "মেসেজ লিখুন": "Write a message",
+    "মেসেজ পাঠাও": "Send message",
+    "বদলানো হইছে": "changed",
+    "পাঠানো হইছে": "sent",
+    "ভাষা: বাংলা": "Language: Bangla",
+    "ভিডিওটা বড়": "The video is large",
+    "সদস্য মুছুন": "Delete Member",
+    "ক্যালেন্ডার": "Calendar",
+    "সেপ্টেম্বর": "September",
+    "সপ্তাহ আগে": "week ago",
+    "খরচ হয়েছে": "has been spent",
+    "লগইনে ফিরো": "Back to Login",
+    "নোটিফিকেশন": "Notifications",
+    "পরিসংখ্যান": "Statistics",
+    "আজ সক্রিয়": "Active Today",
+    "এই সপ্তাহে": "This Week",
+    "লোগো বদলাও": "Change Logo",
+    "নোটিশ লিখো": "Write a notice",
+    "নোটিশ সরাও": "Remove Notice",
+    "পাঠানো ছবি": "Sent photo",
+    "বসানো হইছে": "set",
+    "ফন্ট সাইজ:": "Font size:",
+    "লিংক পাঠাও": "Send Link",
+    "লগআউট হইছে": "Logged out",
+    "সদস্য এডিট": "Edit Member",
+    "সেভ হয়েছে": "saved",
+    "প্রতিদিনের": "Daily",
+    "প্লে স্টোর": "Play Store",
+    "আবার পাঠাও": "Resend",
+    "জানুয়ারি": "January",
+    "মিনিট আগে": "minutes ago",
+    "ঘণ্টা আগে": "hour ago",
+    "কাঁচামরিচ": "Green Chilies",
+    "বিরিয়ানি": "Biriyani",
+    "বার বাজার": "market trips",
+    "মাছ, সবজি": "Fish, vegetables",
+    "আজকের মিল": "Today's Meals",
+    "পাবে/দিবে": "Gets/Pays",
+    "ফেরত পাবে": "Will get back",
+    "জমা উঠছে:": "Deposit collected:",
+    "লগইন করুন": "Log In",
+    "তোমার নাম": "Your name",
+    "মোট ইউজার": "Total Users",
+    "নোটিশ নাই": "No notice",
+    "পিছনে যাও": "Go back",
+    "চালু হইছে": "turned on",
+    "বন্ধ হইছে": "turned off",
+    "খোলা হইছে": "opened",
+    "টাকা যোগ": "Add Money",
+    "ডিসেম্বর": "December",
+    "যোগ দিছে": "Joined",
+    "আজ জয়েন": "Joined today",
+    "আরো অপশন": "More Options",
+    "হাতে নগদ": "Cash in Hand",
+    "জন সদস্য": "members",
+    "জমা দেখো": "See deposits",
+    "বাকি জমা": "Deposit Due",
+    "সব অপশন,": "your old file,",
+    "(ঐচ্ছিক)": "(optional)",
+    "যাচাইকরণ": "verification",
+    "অ্যাডমিন": "Admin",
+    "নাম মুছো": "Clear name",
+    "বন্ধ করো": "Close",
+    "যোগ হইছে": "added",
+    "কপি হইছে": "copied",
+    "ঢুকতেছে…": "Logging in…",
+    "প্রতিদিন": "Daily",
+    "অক্টোবর": "October",
+    "নভেম্বর": "November",
+    "এইমাত্র": "Just now",
+    "দিন আগে": "days ago",
+    "সাপোর্ট": "Support",
+    "সদস্যের": "Member's",
+    "বাজারের": "Market",
+    "অ্যাপের": "App",
+    "রুই মাছ": "Rui Fish",
+    "এই মাসে": "This month",
+    "অটো মিল": "Auto Meals",
+    "সেভ করো": "Save",
+    "চেক করো": "folder too",
+    "নতুন জন": "new people",
+    "যোগাযোগ": "Contact",
+    "উত্তোলন": "Withdraw",
+    "রিপোর্ট": "Report",
+    "এপ্রিল": "April",
+    "মে মাস": "May",
+    "সেটিংস": "Settings",
+    "অতিথির": "Guest's",
+    "রসিদের": "Receipt",
+    "জ্বরের": "Fever",
+    "ইংরেজি": "English",
+    "হিসাব:": "Calculation:",
+    "নিরাপদ": "Safe",
+    "অনলাইন": "Online",
+    "হয়েছে": "done",
+    "ইমেইল:": "Email:",
+    "পিডিএফ": "PDF",
+    "জেপিজি": "JPG",
+    "পিএনজি": "PNG",
+    "মার্চ": "March",
+    "জুলাই": "July",
+    "আগস্ট": "August",
+    "মঙ্গল": "Tue",
+    "শুক্র": "Fri",
+    "দুপুর": "Noon",
+    "বিকাল": "Afternoon",
+    "বিকেল": "Afternoon",
+    "গতকাল": "Yesterday",
+    "মেসের": "Mess",
+    "মাসের": "Month's",
+    "টাকার": "Money",
+    "মিলের": "Meal",
+    "মুরগি": "Chicken",
+    "লিটার": "litre",
+    "বিকাশ": "bKash",
+    "ক্যাশ": "Cash",
+    "নোটিশ": "Notice",
+    "অ্যাপ": "App",
+    "বাংলা": "Bangla",
+    "যেমন:": "e.g.:",
+    "যাচাই": "verification",
+    "ইউজার": "Users",
+    "তুমি:": "You:",
+    "ভিডিও": "Video",
+    "ডিসে": "Dec",
+    "বৃহঃ": "Thu",
+    "সকাল": "Morning",
+    "এখনই": "Just now",
+    "নতুন": "New",
+    "ওষুধ": "Medicine",
+    "কেজি": "kg",
+    "রকেট": "Rocket",
+    "বাকি": "Remaining",
+    "মাসে": "this month",
+    "রসিদ": "Receipt",
+    "সাদা": "White",
+    "কালো": "Black",
+    "জন ×": "people ×",
+    "হইছে": "done",
+    "থিম:": "Theme:",
+    "গুগল": "Google",
+    "জেসন": "JSON",
+    "জুন": "June",
+    "শনি": "Sat",
+    "রবি": "Sun",
+    "সোম": "Mon",
+    "বুধ": "Wed",
+    "রাত": "Night",
+    "আরো": "More",
+    "মেস": "Mess",
+    "মোট": "Total",
+    "তেল": "Oil",
+    "নগদ": "Nagad",
+    "নীল": "Blue",
+    "এটা": "This is a",
+    "ছবি": "Photo",
+    "পিন": "PIN",
+    "এসি": "AC",
+    "পরে": "later",
+    "আজ": "Today",
+    "অআ": "Aa"
 };
 const PHRASES = Object.keys(EN)
     .filter((k) => k.trim().length >= 2)
@@ -2342,9 +2897,9 @@ try {
     }
   }
 } catch (e) { /* নষ্ট হলে নতুন করে শুরু */ }
-if (!S.theme) {
-  S.theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-}
+if (S.theme === "dark") S.theme = "black";
+if (S.theme === "light" || !S.theme) S.theme = "white";
+if (["white", "black", "blue"].indexOf(S.theme) < 0) S.theme = "white";
 function save() {
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(S));
@@ -2506,7 +3061,7 @@ function cloudPanelInner() {
     '<input id="ref-code" class="mm-input" data-no-translate autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
     'aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
     esc(referralInput) + '"></div>' +
-    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু refer করে থাকলে তার কোডটা এখানে বসবে।</p>';
+    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।</p>';
   if (referralNote) h += '<p class="mm-note">' + esc(referralNote) + "</p>";
   if (cloudSdkFailed) {
     h += '<p class="mm-note">ইন্টারনেট ছাড়া Google লগইন হবে না। ইন্টারনেট চালু করে আবার চেষ্টা করুন। হিসাব এই ফোনে আগের মতোই চলবে।</p>' +
@@ -2654,6 +3209,16 @@ function onCloudUser(user) {
     cloudInitialDone = false;
     myReferralCode = ""; referralCount = null;
   }
+  if (needsEmailVerification(cloudUser)) {
+    /* যাচাই হয়নি — গেটেই যাচাই স্ক্রিন, হিসাব/রেফারেল/অ্যাডমিন চলবে না */
+    syncAdminMode();
+    loadAppConfig();
+    showGate();
+    renderGate();
+    render();
+    return;
+  }
+  stopVerifyTimer();
   hideGate();
   refreshCloudPanel();
   syncAdminMode();
@@ -2779,12 +3344,142 @@ function gatePassField(label, id, autocomplete) {
     '<button type="button" class="mm-gate-eye" data-eye="' + id + '" aria-label="পাসওয়ার্ড দেখান">' +
     EYE_SVG + "</button></div></div>";
 }
+
+/* ---------- ইমেইল যাচাই: যাচাই ছাড়া ভিতরে ঢোকা যাবে না ----------
+   ইমেইল/পাসওয়ার্ড অ্যাকাউন্ট খুললেই Firebase যাচাই লিংক পাঠায়।
+   যাচাই না হওয়া পর্যন্ত গেটে যাচাই স্ক্রিন থাকে — হিসাব সিঙ্ক,
+   রেফারেল, অ্যাডমিন কিছুই চলবে না। Google (যাচাই করা) সরাসরি ঢোকে। */
+var verifyCooldownUntil = 0;
+var verifyTimerId = null;
+var verifyBusy = false;
+function needsEmailVerification(user) {
+  return !!(user && user.email && !user.emailVerified);
+}
+function verifySecondsLeft() {
+  return Math.max(0, Math.ceil((verifyCooldownUntil - Date.now()) / 1000));
+}
+function paintVerifyTimer() {
+  var btn = document.getElementById("verify-resend");
+  var tm = document.getElementById("verify-timer");
+  if (!btn || !tm) { stopVerifyTimer(); return; }
+  var left = verifySecondsLeft();
+  if (left <= 0) {
+    btn.disabled = false;
+    tm.textContent = "এখন আবার যাচাই লিংক পাঠাতে পারবে";
+    stopVerifyTimer();
+  } else {
+    btn.disabled = true;
+    var mm = String(Math.floor(left / 60)).padStart(2, "0");
+    var ss = String(left % 60).padStart(2, "0");
+    tm.innerHTML = "আবার পাঠাতে পারবে <b>" + bnNum(mm) + ":" + bnNum(ss) + "</b> পরে";
+  }
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function stopVerifyTimer() {
+  if (verifyTimerId) { clearInterval(verifyTimerId); verifyTimerId = null; }
+}
+function startVerifyTimer() {
+  stopVerifyTimer();
+  paintVerifyTimer();
+  if (verifySecondsLeft() > 0) verifyTimerId = setInterval(paintVerifyTimer, 1000);
+}
+function sendVerificationEmail(user) {
+  if (!user || !user.sendEmailVerification) return Promise.resolve(false);
+  verifyCooldownUntil = Date.now() + 45000;
+  return user.sendEmailVerification().then(function () { return true; })
+    .catch(function () { return false; });
+}
+function verifyCheck() {
+  if (verifyBusy || !cloudUser) return;
+  verifyBusy = true; gateError = ""; gateInfo = "";
+  renderGate();
+  cloudUser.reload().then(function () {
+    var u = (cloudAuth && cloudAuth.currentUser) || cloudUser;
+    verifyBusy = false;
+    if (u && u.emailVerified) {
+      stopVerifyTimer();
+      gateInfo = "";
+      onCloudUser(u);
+    } else {
+      gateError = "এখনো যাচাই হয়নি — ইমেইলের লিংকে চাপ দিয়ে আবার চেক করো।";
+      renderGate();
+    }
+  }).catch(function () {
+    verifyBusy = false;
+    gateError = "চেক করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।";
+    renderGate();
+  });
+}
+function verifyResend() {
+  if (!cloudUser || verifySecondsLeft() > 0) return;
+  gateError = ""; gateInfo = "";
+  sendVerificationEmail(cloudUser).then(function (ok) {
+    if (ok) gateInfo = "যাচাই লিংক আবার পাঠানো হইছে — ইমেইল চেক করো।";
+    else gateError = "যাচাই লিংক পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
+    renderGate();
+  });
+  renderGate();
+}
+function verifyBackToLogin(mode) {
+  stopVerifyTimer();
+  gateError = ""; gateInfo = "";
+  gateMode = mode === "signup" ? "signup" : "login";
+  if (cloudUser && cloudUser.email) gateFields.email = cloudUser.email;
+  cloudSignOut();
+}
+function renderVerifyGate(root) {
+  var email = (cloudUser && cloudUser.email) || gateFields.email || "";
+  var left = verifySecondsLeft();
+  var h = '<div class="mm-verify">' +
+    '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
+    '<h1 class="mm-gate-title"><span data-no-translate>' + esc(effectiveAppName()) + "</span></h1>" +
+    '<div class="mm-verify-art" aria-hidden="true">' +
+    '<svg class="mm-verify-env" width="180" height="130" viewBox="0 0 190 138" fill="none">' +
+    '<defs><linearGradient id="mmEnvBody" x1="0" y1="0" x2="190" y2="138" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#e7f3ff"/><stop offset="1" stop-color="#bcd9fb"/></linearGradient>' +
+    '<linearGradient id="mmEnvSide" x1="0" y1="138" x2="95" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#1877f2"/><stop offset="1" stop-color="#42a5f5"/></linearGradient></defs>' +
+    '<rect x="6" y="10" width="178" height="118" rx="16" fill="url(#mmEnvBody)"/>' +
+    '<path d="M6 122V26l84 58-84 38Z" fill="url(#mmEnvSide)" opacity=".92"/>' +
+    '<path d="M184 122V26l-84 58 84 38Z" fill="#d6e7ff"/>' +
+    '<path d="M10 14h170L95 82 10 14Z" fill="#ffffff"/>' +
+    '<path d="M10 14h170L95 82 10 14Z" fill="none" stroke="#c3d9f7" stroke-width="2" stroke-linejoin="round"/></svg>' +
+    '<span class="mm-verify-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>' +
+    "<h2>তোমার ইমেইলে <em>যাচাই</em><br>লিংক পাঠানো হয়েছে</h2>" +
+    '<p class="v-sub">তোমার অ্যাকাউন্ট সুরক্ষিত রাখতে আমরা তোমার ইমেইলে একটি যাচাই লিংক পাঠিয়েছি। লিংকে চাপ দিলেই অ্যাকাউন্ট চালু হবে।</p>';
+  if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
+  if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
+  h += '<div class="mm-verify-email"><span class="ve-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>' +
+    '<span class="ve-txt" data-no-translate>' + esc(email) + "</span>" +
+    '<button type="button" id="verify-edit" aria-label="ইমেইল বদলাও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div>' +
+    '<button type="button" class="mm-verify-main" id="verify-check"' + (verifyBusy ? " disabled" : "") + ">" +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>' +
+    "<span>" + (verifyBusy ? "যাচাই হইতেছে…" : "ইমেইল চেক করো") + "</span>" +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
+    '<p class="mm-verify-resend">ইমেইল আসেনি? <button type="button" id="verify-resend"' +
+    (left > 0 ? " disabled" : "") + ">আবার পাঠাও</button></p>" +
+    '<p class="mm-verify-timer" id="verify-timer"></p>' +
+    '<button type="button" class="mm-verify-back" id="verify-back">লগইনে ফিরো</button>' +
+    '<button type="button" class="mm-verify-logout" id="verify-logout">লগ আউট করুন</button>' +
+    '<div class="mm-verify-feats">' +
+    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>নিরাপদ<br>যাচাইকরণ</div>' +
+    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>লিংকে চাপ দিলেই<br>অ্যাকাউন্ট চালু</div>' +
+    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2-8Z"/></svg>স্প্যাম ফোল্ডারও<br>চেক করো</div>' +
+    "</div></div>";
+  root.innerHTML = h;
+  document.getElementById("verify-check").addEventListener("click", verifyCheck);
+  document.getElementById("verify-resend").addEventListener("click", verifyResend);
+  document.getElementById("verify-back").addEventListener("click", function () { verifyBackToLogin("login"); });
+  document.getElementById("verify-logout").addEventListener("click", function () { verifyBackToLogin("login"); });
+  document.getElementById("verify-edit").addEventListener("click", function () { verifyBackToLogin("signup"); });
+  applyPrefs();
+  startVerifyTimer();
+}
 function renderGate() {
   var root = document.getElementById("mm-gate-inner");
   if (!root) return;
   captureGateFields();
   var active = document.activeElement;
   var activeId = active && root.contains(active) ? active.id : "";
+  if (needsEmailVerification(cloudUser)) { renderVerifyGate(root); return; }
   var title = effectiveAppName();
   var h = '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
     '<h1 class="mm-gate-title"><span data-no-translate>' + esc(title) + "</span></h1>" +
@@ -2833,10 +3528,10 @@ function renderGate() {
     h += gatePassField("আবার একই পাসওয়ার্ড", "gate-pass2", "new-password");
   }
   h += '<div class="mm-field"><label class="mm-label" for="gate-ref-code">রেফারেল কোড (ঐচ্ছিক)</label>' +
-    '<input id="gate-ref-code" class="mm-input" data-no-translate autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
+    '<input id="gate-ref-code" class="mm-input" autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
     'aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
     esc(referralInput) + '">' +
-    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু refer করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
+    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
   h += '<button type="submit" class="mm-primary" id="gate-submit"' +
     (sdkReady && !busy ? "" : " disabled") + ">" +
     (gateBusy
@@ -2970,6 +3665,15 @@ function gateEmailSubmit(ev) {
     : cloudAuth.signInWithEmailAndPassword(email, pass);
   p.then(function (cred) {
     gateBusy = false;
+    if (wasSignup && cred && cred.user && needsEmailVerification(cred.user)) {
+      sendVerificationEmail(cred.user).then(function (ok) {
+        if (!ok) {
+          gateError = "যাচাই লিংক পাঠানো যায়নি — যাচাই স্ক্রিন থেকে আবার পাঠাও।";
+          verifyCooldownUntil = 0;
+        }
+        renderGate();
+      });
+    }
     if (wasSignup && name && cred && cred.user && cred.user.updateProfile) {
       cred.user.updateProfile({ displayName: name })
         .then(function () { refreshCloudPanel(); })
@@ -3164,6 +3868,7 @@ function cloudDocRef(uid) {
 }
 function scheduleCloudSync(delay) {
   if (cloudHold || cloudApplying) return;
+  if (needsEmailVerification(cloudUser)) return;
   if (!cloudUser || isAdmin()) return;
   if (!cloudInitialDone) { cloudPending = true; return; }
   clearTimeout(cloudTimer);
@@ -3172,6 +3877,7 @@ function scheduleCloudSync(delay) {
 }
 function uploadCloud(force) {
   if (!cloudUser || !cloudDb || cloudHold) return Promise.resolve(false);
+  if (needsEmailVerification(cloudUser)) return Promise.resolve(false);
   if (!cloudInitialDone && !force) { cloudPending = true; return Promise.resolve(false); }
   if (!navigator.onLine) {
     cloudPending = true;
@@ -3585,7 +4291,7 @@ function budgetBoxHtml(sums, budgetTotal) {
 /* ---------- হোমের উপরে বাকি ৮ অপশনের সোয়াইপ সারি ---------- */
 function optRowHtml() {
   if (tab !== "home") return "";
-  var keys = ["extras", "dues", "calendar", "reports", "people", "manager", "managerInfo"];
+  var keys = ["extras", "dues", "calendar", "reports", "people", "manager"];
   var h = '<div class="mm-opt-row" aria-label="আরো অপশন">';
   keys.forEach(function (k) {
     var t = TABS.find(function (x) { return x[0] === k; });
@@ -5129,10 +5835,24 @@ function bindAdmin() {
 }
 
 /* ---------- মূল পর্দা ---------- */
+var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল" };
+function normTheme() {
+  if (S.theme === "dark") S.theme = "black";
+  if (["white", "black", "blue"].indexOf(S.theme) < 0) S.theme = "white";
+  return S.theme;
+}
 function applyPrefs() {
+  normTheme();
   document.documentElement.dataset.theme = S.theme;
   document.documentElement.dataset.fontSize = S.fontSize;
-  document.documentElement.style.colorScheme = S.theme;
+  document.documentElement.style.colorScheme = S.theme === "black" ? "dark" : "light";
+  var tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute("content",
+    document.documentElement.classList.contains("mm-admin") ? "#5b21b6" :
+    S.theme === "black" ? "#000000" : S.theme === "blue" ? "#0b6bff" : "#1877f2");
+  document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
+    b.classList.toggle("on", b.getAttribute("data-gate-lang") === (S.lang === "en" ? "en" : "bn"));
+  });
   if (typeof setAppLanguage === "function") setAppLanguage(S.lang === "en" ? "en" : "bn");
 }
 function render() {
@@ -5145,12 +5865,10 @@ function render() {
   document.getElementById("app-tagline").textContent = s.tagline || "";
   document.getElementById("app-tagline").toggleAttribute("data-no-translate", !!(s.tagline && s.tagline !== DEFAULT_SETTINGS.tagline));
   var themeBtn = document.getElementById("theme-btn");
-  themeBtn.setAttribute("aria-label", S.theme === "dark" ? "হোয়াইট থিম চালু করুন" : "ডার্ক থিম চালু করুন");
-  themeBtn.setAttribute("aria-pressed", S.theme === "dark" ? "true" : "false");
-  themeBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
-    (S.theme === "dark"
-      ? "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"
-      : "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z") + '"/></svg>';
+  themeBtn.setAttribute("aria-label", "সেটিং");
+  themeBtn.removeAttribute("aria-pressed");
+  themeBtn.classList.toggle("on", tab === "managerInfo");
+  themeBtn.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>';
   var nav = document.getElementById("tabs");
   var mainTabs = ["home", "market", "deposit", "meals"];
   nav.innerHTML = NAV_ITEMS.map(function (t) {
@@ -5726,12 +6444,12 @@ function viewSettings(d, sums) {
   var h = '<div class="mm-set-head"><h2>সেটিং</h2></div><div class="mm-set-group">';
   h += setMenuRowHtml("profile", "ic-blue", SET_ICONS.profile, "প্রোফাইল", "");
   h += setMenuRowHtml("security", "ic-green", SET_ICONS.security, "নিরাপত্তা", "");
-  h += setMenuRowHtml("language", "ic-purple", SET_ICONS.language, "ভাষা (language)",
+  h += setMenuRowHtml("language", "ic-purple", SET_ICONS.language, "ভাষা",
     S.lang === "en" ? '<span data-no-translate>English</span>' : "বাংলা");
   h += setMenuRowHtml("font", "ic-pink",
     '<span style="font-size:18px;line-height:1">A</span><span style="font-size:12px;line-height:1;align-self:flex-end;margin-bottom:11px">A</span>',
     "ফন্ট সাইজ", fontLabels[S.fontSize] || "মিডিয়াম-ছোট");
-  h += setMenuRowHtml("dark", "ic-navy", SET_ICONS.dark, "ডার্ক মোড", S.theme === "dark" ? "চালু" : "বন্ধ");
+  h += setMenuRowHtml("dark", "ic-navy", SET_ICONS.dark, "থিম / কালার", THEME_NAMES[normTheme()]);
   h += '</div><div class="mm-set-group">';
   h += setMenuRowHtml("budget", "ic-green", SET_ICONS.budget, "বাজেট",
     budgetTotal > 0 ? money(budgetTotal) : "লেখা নাই");
@@ -5812,8 +6530,8 @@ function setSubHtml(d, sums) {
     return h + "</div>";
   }
   if (setSub === "language") {
-    h += setSubHeadHtml("ভাষা (language)");
-    h += '<div class="mm-panel"><p class="mm-note" style="margin-top:0">অ্যাপের ভাষা বেছে নাও — বাংলা অথবা English।</p>' +
+    h += setSubHeadHtml("ভাষা");
+    h += '<div class="mm-panel"><p class="mm-note" style="margin-top:0">অ্যাপের ভাষা বেছে নাও।</p>' +
       '<div class="mm-font-options mm-lang-options" role="group" aria-label="ভাষা / Language">' +
       [["bn", "বাংলা"], ["en", "English"]].map(function (o) {
         return '<button type="button" data-lang="' + o[0] + '" data-no-translate aria-label="' + o[1] + '" aria-pressed="' +
@@ -5834,13 +6552,15 @@ function setSubHtml(d, sums) {
     return h;
   }
   if (setSub === "dark") {
-    h += setSubHeadHtml("ডার্ক মোড");
-    h += '<div class="mm-card" style="overflow:hidden"><div class="mm-set-row">' +
-      '<span class="mm-cat-ic ic-navy">' + SET_ICONS.dark + "</span>" +
-      '<span class="mid"><b>ডার্ক মোড</b><small>কালো ব্যাকগ্রাউন্ড, রাতে চোখের জন্য আরাম</small></span>' +
-      '<button type="button" class="mm-switch' + (S.theme === "dark" ? " on" : "") +
-      '" id="dark-switch" role="switch" aria-checked="' + (S.theme === "dark") + '" aria-label="ডার্ক মোড"></button>' +
-      "</div></div>";
+    h += setSubHeadHtml("থিম / কালার");
+    h += '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম / কালার">' +
+      ["white", "black", "blue"].map(function (t) {
+        var on = normTheme() === t;
+        return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
+          '" data-theme-choice="' + t + '" role="radio" aria-checked="' + on +
+          '" aria-label="' + THEME_NAMES[t] + '"><span class="sw sw-' + t + '"></span><b>' +
+          THEME_NAMES[t] + '</b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
+      }).join("") + "</div>";
     return h;
   }
   if (setSub === "budget") {
@@ -6634,10 +7354,11 @@ function bindSettings(view) {
       render(); window.scrollTo(0, 0);
     });
   });
-  var darkSwitch = document.getElementById("dark-switch");
-  if (darkSwitch) darkSwitch.addEventListener("click", function () {
-    S.theme = S.theme === "dark" ? "light" : "dark";
-    save(); render();
+  document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.theme = b.getAttribute("data-theme-choice");
+      save(); render();
+    });
   });
   if (document.getElementById("budget-per")) updateBudgetPreview();
   var budgetSave = document.getElementById("budget-save");
@@ -7154,8 +7875,13 @@ function makeReportPdf(d, sums, btn) {
 
 /* ---------- শুরু ---------- */
 document.getElementById("theme-btn").addEventListener("click", function () {
-  S.theme = S.theme === "dark" ? "light" : "dark";
-  save(); render();
+  tab = "managerInfo"; setSub = null; render(); window.scrollTo(0, 0);
+});
+document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    S.lang = b.getAttribute("data-gate-lang") === "en" ? "en" : "bn";
+    save(); renderGate(); render();
+  });
 });
 document.getElementById("month-input").addEventListener("change", function (e) {
   if (/^\d{4}-\d{2}$/.test(e.target.value)) { month = e.target.value; render(); }
@@ -7174,10 +7900,10 @@ window.addEventListener("appinstalled", function () {
 if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener("load", function () {
     /* GitHub Pages-এ sw.js index.html-এর পাশেই থাকে (পুরো অ্যাপের আওতা);
-       অন্য জায়গায় data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjMiOwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
+       অন্য জায়গায় assets/sw.js থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
     var onGithub = /\.github\.io$/i.test(window.location.hostname);
-    var first = onGithub ? "sw.js" : "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjMiOwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=";
-    var second = onGithub ? "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjMiOwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=" : "sw.js";
+    var first = onGithub ? "sw.js" : "assets/sw.js";
+    var second = onGithub ? "assets/sw.js" : "sw.js";
     navigator.serviceWorker.register(first).catch(function () {
       return navigator.serviceWorker.register(second);
     }).catch(function () {
