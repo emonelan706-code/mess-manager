@@ -1479,6 +1479,11 @@ html[data-theme="binance"] .mm-update-go{color:#1e2329}
 .mm-update-overlay.forced{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .mm-update-overlay.forced .mm-update-card{box-shadow:var(--shadow)}
 .mm-update-overlay.forced .mm-update-actions{grid-template-columns:1fr}
+/* বাধ্যতামূলক আপডেট (GitHub রিলিজ): লগইন গেট/চ্যাট/মোডাল/স্প্ল্যাশ —
+   সবকিছুর উপরে, আপডেট ছাড়া পিছনের কিছুই ছোঁয়া যাবে না */
+.mm-force-update-overlay{z-index:500;background:var(--bg)}
+.mm-update-appname{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:21px;font-weight:700;line-height:1.4;margin:0 0 10px}
+html.mm-force-update,html.mm-force-update body{overflow:hidden}
 /* অ্যাডমিনের আপডেট পাঠানো + ইউজারের আপডেট সেটিং */
 .adm-update-input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:15px;font-size:16px;line-height:1.45;background:var(--surface2);color:var(--ink);outline:none;min-height:52px;font-family:inherit;box-sizing:border-box}
 .adm-update-input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
@@ -1678,6 +1683,7 @@ html.mm-admin[data-theme="sky"] .adm-bell-badge,html.mm-admin[data-theme="sky"] 
 </main>
 <div id="modal-root"></div>
 <div id="update-root"></div>
+<div id="force-update-root"></div>
 <div id="calc-root"></div>
 <div class="mm-notice" id="notice" role="status" style="display:none"></div>
 <!-- live support chat -->
@@ -7342,6 +7348,10 @@ function showUpdateOverlay(st) {
   if (typeof applyPrefs === "function") applyPrefs();
 }
 function evaluateUpdatePrompt() {
+  /* বাধ্যতামূলক আপডেটের পর্দা থাকলে অ্যাডমিনের নোটিশ-ডায়ালগ আসবে না */
+  if (typeof forceUpdateBlocking === "function" && forceUpdateBlocking()) {
+    closeUpdateOverlay(); return updateStatus();
+  }
   if (isAdmin()) { closeUpdateOverlay(); return updateStatus(); }
   var st = updateStatus();
   if (!st.available) { closeUpdateOverlay(); return st; }
@@ -7355,6 +7365,184 @@ function evaluateUpdatePrompt() {
   showUpdateOverlay(st);
   return st;
 }
+/* ---------- বাধ্যতামূলক আপডেট (GitHub রিলিজ) ----------
+   অ্যাডমিনের নোটিশ-সিস্টেমের থেকে আলাদা আর অটোমেটিক: GitHub-এ
+   (emonelan706-code/mess-manager) নতুন রিলিজ বের হলেই পুরনো APK
+   আর চলবে না — পুরো পর্দা আটকে শুধু "আপডেট করো" বাটন থাকবে, পরে/
+   বন্ধ করার কোনো অপশন নাই, ব্যাক বাটনেও পর্দা সরবে না। চেক ব্যর্থ
+   হলে (অফলাইন/রেট-লিমিট) অ্যাপ স্বাভাবিক চলবে — ভুল করে কাউকে
+   আটকে দেওয়া হবে না। শেষ সফল চেক ৩০ মিনিট ক্যাশে থাকে; জানা নতুন
+   ভার্সন থাকলে নেট ছাড়াও পর্দা আসবে। ওয়েব/Pages সংস্করণ নিজে
+   আপডেট হয়ে যায় বলে ওখানে এই পর্দা আসার কথা না। */
+var FORCE_UPDATE_KEY = "mess-manager-force-update-check-v1";
+var FORCE_UPDATE_API =
+  "https://api.github.com/repos/emonelan706-code/mess-manager/releases/latest";
+var FORCE_UPDATE_TTL = 30 * 60 * 1000;
+var forceUpdateVersion = ""; /* ব্লক করা নতুন ভার্সন; খালি = ব্লক নাই */
+var forceUpdateSig = "";
+var forceUpdateChecking = false;
+var forceUpdateLastAttempt = 0;
+function forceUpdateBlocking() {
+  return typeof forceUpdateVersion === "string" && !!forceUpdateVersion;
+}
+function readForceUpdateCache() {
+  try {
+    var c = JSON.parse(localStorage.getItem(FORCE_UPDATE_KEY) || "null");
+    if (c && typeof c === "object") {
+      return { version: cleanVersion(c.version),
+        checkedAt: Number(c.checkedAt) || 0 };
+    }
+  } catch (e) { /* ক্যাশ নষ্ট হলে নতুন করে চেক হবে */ }
+  return { version: "", checkedAt: 0 };
+}
+function forceUpdateApkUrl(version) {
+  return "https://github.com/emonelan706-code/mess-manager/releases/download/v" +
+    version + "/mess-manager.apk";
+}
+function setForceUpdateInert(on) {
+  var sels = [".mm-header", ".mm-main", "#mm-gate", "#chatScreen",
+    "#adminChatScreen", "#modal-root", "#update-root", "#calc-root", "#notice"];
+  sels.forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    try { el.inert = !!on; } catch (e) {}
+    if (on) el.setAttribute("inert", "");
+    else el.removeAttribute("inert");
+  });
+}
+function pushForceUpdateTrap() {
+  /* ব্যাক বাটন/জেসচারে পর্দা পেরোনো যাবে না: ব্যাক চাপলেই আবার
+     এই পর্দার এন্ট্রি বসে যাবে, অ্যাপের ভিতরে ফেরা হবে না */
+  try { history.pushState({ mmForceUpdate: 1 }, ""); } catch (e) {}
+}
+function showForceUpdate(version) {
+  var v = cleanVersion(version);
+  if (!v || compareVersion(v, APP_VERSION) <= 0) return;
+  var en = typeof effectiveLang === "function" && effectiveLang() === "en";
+  var name = typeof effectiveAppName === "function"
+    ? effectiveAppName() : "মেস ম্যানেজার";
+  var logo = typeof effectiveLogo === "function" ? effectiveLogo() : "";
+  var sig = v + "|" + (en ? "en" : "bn") + "|" + name + "|" + logo;
+  var wasBlocking = forceUpdateBlocking();
+  forceUpdateVersion = v;
+  if (forceUpdateSig === sig &&
+      document.getElementById("force-update-overlay")) return;
+  forceUpdateSig = sig;
+  var root = document.getElementById("force-update-root");
+  if (!root) return;
+  root.innerHTML =
+    '<div class="mm-update-overlay forced mm-force-update-overlay"' +
+    ' id="force-update-overlay" role="alertdialog" aria-modal="true"' +
+    ' aria-label="' + (en ? "A new update is available" : "নতুন আপডেট আসছে") + '">' +
+    '<div class="mm-update-card">' +
+    (logo
+      ? '<img class="mm-update-logo" id="force-update-logo" alt="" src="' +
+        esc(logo) + '">'
+      : '<span class="mm-update-ic">' + UPDATE_ICON + "</span>") +
+    '<div class="mm-update-appname" id="force-update-name" data-no-translate>' +
+    esc(name) + "</div>" +
+    "<h2>" + (en ? "A new update is available" : "নতুন আপডেট আসছে") + "</h2>" +
+    "<p>" + (en
+      ? "The app will not run without updating. Install the new version v" +
+        esc(v) + "."
+      : "আপডেট ছাড়া অ্যাপ চলবে না। নতুন ভার্সন v" + esc(v) +
+        " install করো।") + "</p>" +
+    '<div class="mm-update-vers">' +
+    '<span class="mm-update-ver"><small>' +
+    (en ? "Current" : "এখন আছো") + '</small><b data-no-translate>v' +
+    esc(APP_VERSION) + "</b></span>" +
+    '<span class="mm-update-arrow" aria-hidden="true">→</span>' +
+    '<span class="mm-update-ver"><small>' +
+    (en ? "New version" : "নতুন ভার্সন") + '</small><b data-no-translate>v' +
+    esc(v) + "</b></span></div>" +
+    '<div class="mm-update-actions">' +
+    '<a class="mm-update-go" id="force-update-go" href="' +
+    esc(forceUpdateApkUrl(v)) + '" target="_blank" rel="noopener noreferrer">' +
+    UPDATE_ICON + (en ? "Update" : "আপডেট করো") + "</a>" +
+    "</div></div></div>";
+  document.documentElement.classList.add("mm-force-update");
+  setForceUpdateInert(true);
+  closeUpdateOverlay();
+  if (!wasBlocking) pushForceUpdateTrap();
+  var go = document.getElementById("force-update-go");
+  if (go) {
+    try { go.focus({ preventScroll: true }); } catch (e) { go.focus(); }
+  }
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function hideForceUpdate() {
+  if (!forceUpdateBlocking() &&
+      !document.getElementById("force-update-overlay")) return;
+  forceUpdateVersion = "";
+  forceUpdateSig = "";
+  var root = document.getElementById("force-update-root");
+  if (root) root.innerHTML = "";
+  document.documentElement.classList.remove("mm-force-update");
+  setForceUpdateInert(false);
+}
+function refreshForceUpdate() {
+  /* ভাষা/লোগো/নাম বদলালে পর্দাটাও সেই অনুযায়ী বদলাবে */
+  if (forceUpdateBlocking()) showForceUpdate(forceUpdateVersion);
+}
+function checkForceUpdate() {
+  /* APK-র Gmail বাছাইয়ের পেজ (?nativeauth=1) অ্যাপ না — ওখানে ব্লক নয় */
+  if (document.documentElement.classList.contains("mm-nativeauth")) return;
+  var cached = readForceUpdateCache();
+  /* জানা নতুন ভার্সন থাকলে নেটের অপেক্ষা ছাড়াই এখনই ব্লক */
+  if (cached.version && compareVersion(cached.version, APP_VERSION) > 0) {
+    showForceUpdate(cached.version);
+  }
+  var now = Date.now();
+  if (forceUpdateChecking) return;
+  if (cached.checkedAt && now - cached.checkedAt < FORCE_UPDATE_TTL &&
+      cached.checkedAt - now < FORCE_UPDATE_TTL) return;
+  /* ব্যর্থ চেকের পরপরই আবার চেষ্টা নয় (রেট-লিমিট বাঁচাতে) */
+  if (forceUpdateLastAttempt && now - forceUpdateLastAttempt < 2 * 60 * 1000) return;
+  if (!window.fetch) return;
+  forceUpdateChecking = true;
+  forceUpdateLastAttempt = now;
+  var ctrl = null, timer = null;
+  try {
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      timer = setTimeout(function () {
+        try { ctrl.abort(); } catch (e) {}
+      }, 8000);
+    }
+  } catch (e) { ctrl = null; }
+  var opts = { headers: { Accept: "application/vnd.github+json" },
+    cache: "no-store" };
+  if (ctrl) opts.signal = ctrl.signal;
+  fetch(FORCE_UPDATE_API, opts).then(function (res) {
+    if (!res || !res.ok) throw new Error("update-check");
+    return res.json();
+  }).then(function (data) {
+    var v = cleanVersion(data && data.tag_name);
+    if (!v) throw new Error("update-check");
+    try {
+      localStorage.setItem(FORCE_UPDATE_KEY,
+        JSON.stringify({ version: v, checkedAt: Date.now() }));
+    } catch (e) {}
+    if (compareVersion(v, APP_VERSION) > 0) showForceUpdate(v);
+    else hideForceUpdate();
+  }).catch(function () {
+    /* অফলাইন/রেট-লিমিট/সার্ভার সমস্যা: ব্লক নয়, অ্যাপ স্বাভাবিক চলবে।
+       আগে থেকে জানা নতুন ভার্সনের ব্লক থাকলে সেটা থেকেই যাবে। */
+  }).then(function () {
+    forceUpdateChecking = false;
+    if (timer) clearTimeout(timer);
+  });
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible") checkForceUpdate();
+});
+window.addEventListener("pageshow", function (ev) {
+  if (ev.persisted) checkForceUpdate();
+});
+window.addEventListener("online", function () { checkForceUpdate(); });
+window.addEventListener("popstate", function () {
+  if (forceUpdateBlocking()) pushForceUpdateTrap();
+});
 var appConfig = { logo: "", appName: "", noticeText: "", noticeAt: 0,
   update: { version: "", url: "", mandatoryAfterSkips: 1, updatedAt: 0 } };
 var appConfigLoaded = false;
@@ -7405,6 +7593,10 @@ function applyAppConfigDom() {
   if (splashImg && logo) splashImg.src = logo;
   var gateImg = document.getElementById("mm-gate-logo");
   if (gateImg && logo) gateImg.src = logo;
+  var forceImg = document.getElementById("force-update-logo");
+  if (forceImg && logo) forceImg.src = logo;
+  var forceName = document.getElementById("force-update-name");
+  if (forceName) forceName.textContent = name;
   var fav = document.querySelector('link[rel="icon"]');
   if (fav && logo) fav.href = logo;
   var chatTitle = document.querySelector("#chatScreen .chat-head h3");
@@ -8647,6 +8839,7 @@ function applyPrefs() {
     b.classList.toggle("on", b.getAttribute("data-gate-lang") === lang);
   });
   if (typeof setAppLanguage === "function") setAppLanguage(lang);
+  if (typeof refreshForceUpdate === "function") refreshForceUpdate();
 }
 function render() {
   navOnRender();
@@ -11381,6 +11574,7 @@ runAutoMeals();
 render();
 setTimeout(restoreUiScroll, 80);
 evaluateUpdatePrompt();
+checkForceUpdate();
 })();
 
 </script>
