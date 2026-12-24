@@ -1207,14 +1207,12 @@ html[data-theme] .mm-theme-btn.on{background:var(--accent);color:#fff;border-col
 .mm-opt-item .mm-cat-ic{width:38px;height:38px;border-radius:12px}
 .mm-opt-item .mm-cat-ic svg{width:19px;height:19px}
 .mm-opt-lbl{font-size:11.5px;line-height:1.25}
-/* থিম বাছাই: শুধু নাম, ছোট কার্ড */
-.mm-theme-opts{display:grid;gap:10px}
-.mm-theme-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;min-height:58px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);font:inherit;color:var(--ink);cursor:pointer}
-.mm-theme-opt b{flex:1;font-size:17px}
-.mm-theme-opt .sw{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--card)}
-.mm-theme-opt .sw-white{background:#ffffff}.mm-theme-opt .sw-black{background:#000000}.mm-theme-opt .sw-blue{background:#0b6bff}
-.mm-theme-opt .tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
-.mm-theme-opt .tick svg{width:15px;height:15px;opacity:0}
+/* থিম বাছাই: শুধু নাম, ছোট ছোট সারি (ইউজার + অ্যাডমিন) */
+.mm-theme-opts{display:grid;gap:6px}
+.mm-theme-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 12px;min-height:40px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);font:inherit;color:var(--ink);cursor:pointer}
+.mm-theme-opt b{flex:1;font-size:15px;line-height:1.3}
+.mm-theme-opt .tick{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.mm-theme-opt .tick svg{width:11px;height:11px;opacity:0}
 .mm-theme-opt.on{border-color:var(--accent);background:var(--accent-soft)}
 html[data-theme="black"] .mm-theme-opt.on{background:var(--surface2)}
 .mm-theme-opt.on .tick{background:var(--accent);border-color:var(--accent)}
@@ -1303,7 +1301,7 @@ html[data-theme="binance"] .mm-theme-btn.on{color:#1e2329}
 html[data-theme="binance"] .mm-gate-lang{background:rgba(30,35,41,.96)}
 html[data-theme="binance"] .mm-gate-lang button{color:#9aa7b4}
 html[data-theme="binance"] .mm-gate-lang button.on{color:#1e2329}
-.mm-theme-opt .sw-binance{background:linear-gradient(135deg,#0b0e11 0 52%,#f0b90b 52% 100%)}
+html[data-theme="binance"] .mm-theme-opt.on .tick{color:#1e2329}
 html.mm-admin[data-theme="white"]{--bg:#f5f3fb;--card:#ffffff;--surface2:#f1edfd;--ink:#1d1433;--muted:#6f6390;--green:#6d28d9;--brand2:#7c3aed;--brand-deep:#4c1d95;--line:#e3dcf5;--accent:#7c3aed;--accent2:#5b21b6;--accent-soft:#ede9fe;--tab-bg:#f1edfd;--tab-ink:#6f6390;--tab-active:#4c1d95;--secondary-bg:#ede9fe;--secondary-ink:#5b21b6;--input-bg:#f5f2fd;--pill-bg:#ede9fe;--pill-ink:#5b21b6;--select-all-bg:#f1edfd;--nav-bg:rgba(255,255,255,.94);--purple-bg:#ede9fe;--purple-ink:#5b21b6}
 html.mm-admin[data-theme="blue"]{--purple-bg:#ede9fe;--purple-ink:#6d4bd8}
 html.mm-admin[data-theme="black"]{--bg:#000000;--card:#14101f;--surface2:#1c1630;--ink:#f1edfd;--muted:#a99cc9;--green:#8b5cf6;--brand2:#a78bfa;--brand-deep:#c4b5fd;--line:#2a2145;--accent:#8b5cf6;--accent2:#7c3aed;--accent-soft:#241a45;--tab-bg:#1c1630;--tab-ink:#a99cc9;--tab-active:#c4b5fd;--secondary-bg:#241a45;--secondary-ink:#c4b5fd;--input-bg:#1c1630;--pill-bg:#241a45;--pill-ink:#c4b5fd;--select-all-bg:#1c1630;--nav-bg:rgba(20,16,31,.96);--purple-bg:#241a45;--purple-ink:#b49aff;--receipt-bg:#120e1d;--calc-bg:#14101f;--calc-key:#1c1630;--calc-op-bg:#241a45;--calc-op-ink:#c4b5fd}
@@ -3159,7 +3157,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "1.6"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "1.7"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -7274,7 +7272,7 @@ function viewAdmin() {
         var on = adminPrefs.theme === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-adm-theme="' + t + '" role="radio" aria-checked="' + on +
-          '" aria-label="' + ADMIN_THEME_NAMES[t] + '"><span class="sw sw-' + t + '"></span>' +
+          '" aria-label="' + ADMIN_THEME_NAMES[t] + '">' +
           '<b data-no-translate>' + ADMIN_THEME_NAMES[t] + '</b>' +
           '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
       }).join("") + "</div>";
@@ -9024,7 +9022,7 @@ function setSubHtml(d, sums) {
         var on = normTheme() === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-theme-choice="' + t + '" role="radio" aria-checked="' + on +
-          '" aria-label="' + THEME_NAMES[t] + '"><span class="sw sw-' + t + '"></span><b>' +
+          '" aria-label="' + THEME_NAMES[t] + '"><b>' +
           THEME_NAMES[t] + '</b><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
       }).join("") + "</div>";
     return h;
