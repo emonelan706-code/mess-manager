@@ -897,16 +897,21 @@ button.mm-set-row{cursor:pointer}
 .mm-acct-head{display:flex;align-items:center;gap:10px;margin:24px 2px 6px}
 .mm-acct-head h3{margin:0;font-size:18px}
 .mm-acct-card{overflow:hidden}
-.mm-acct-row{display:flex;align-items:center;gap:13px;padding:14px 16px;width:100%;text-align:left;min-height:72px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;transition:background .15s}
-.mm-acct-row+.mm-acct-row{border-top:1px solid var(--line)}
+.mm-acct-row-wrap{display:flex;align-items:stretch}
+.mm-acct-row-wrap+.mm-acct-row-wrap{border-top:1px solid var(--line)}
+.mm-acct-row-wrap.on{background:var(--pill-bg)}
+.mm-acct-row{flex:1;min-width:0;display:flex;align-items:center;gap:13px;padding:14px 2px 14px 16px;text-align:left;min-height:72px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;transition:background .15s}
 .mm-acct-row:active{background:var(--surface2)}
+.mm-acct-remove{flex:none;width:48px;border:0;background:none;color:var(--red);cursor:pointer;display:grid;place-items:center;padding:0;font:inherit}
+.mm-acct-remove-ic{width:34px;height:34px;border-radius:50%;background:var(--danger-bg);display:grid;place-items:center;transition:transform .15s}
+.mm-acct-remove-ic svg{width:17px;height:17px}
+.mm-acct-remove:active .mm-acct-remove-ic{transform:scale(.88)}
 .mm-acct-row .mm-avatar{width:48px;height:48px;font-size:17px;position:relative;overflow:visible}
 .mm-acct-row .mm-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .mm-acct-row .mm-avatar .dot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--card)}
 .mm-acct-row .mid{flex:1;min-width:0}
 .mm-acct-row .mid b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mm-acct-row .mid small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block;overflow-wrap:anywhere}
-.mm-acct-row.on{background:var(--pill-bg)}
 .mm-acct-now{flex:none;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;white-space:nowrap}
 html.mm-admin .mm-acct-now{background:#6d28d9}
 .mm-acct-switch-btn{flex:none;background:var(--surface2);border:1.5px solid var(--line);color:var(--brand-deep);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;white-space:nowrap}
@@ -918,8 +923,8 @@ html.mm-admin .mm-acct-add{border-color:rgba(124,58,237,.5);color:#6d28d9}
 .mm-acct-add:active{transform:scale(.98)}
 .mm-gate-accts{margin:0 0 .875rem;text-align:left}
 .mm-gate-accts h3{margin:0 0 .5rem;font-size:.9375rem;text-align:center}
-.mm-gate-acct-row{border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.mm-gate-acct-row+.mm-gate-acct-row{margin-top:8px;border-top:1px solid var(--line)}
+.mm-gate-acct-wrap{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.mm-gate-acct-wrap+.mm-gate-acct-wrap{margin-top:8px}
 .mm-add-acct-error{background:var(--danger-bg);color:var(--red);border-radius:.625rem;padding:.625rem .75rem;font-size:.8125rem;line-height:1.5;margin:0 0 .75rem}
 .mm-set-app{display:flex;align-items:center;gap:15px;padding:17px 18px;margin:0 0 16px}
 .mm-set-app-logo{flex:none;width:58px;height:58px;border-radius:17px;box-shadow:0 10px 22px rgba(7,158,87,.35)}
@@ -1801,6 +1806,11 @@ const EN = {
     "আগের অ্যাকাউন্টে ফিরে আসছো।": "Back to your previous account.",
     "এই অ্যাকাউন্ট এই ফোনে আগেই আছে — ওইটাতেই সুইচ হইতেছে।": "This account is already on this phone — switching to it.",
     "ইন্টারনেট চালু করে আবার চেষ্টা করুন — অ্যাকাউন্ট সুইচে লগইন যাচাই লাগবে।": "Turn on the internet and try again — switching accounts needs login verification.",
+    "মুছে ফেলো": "Remove",
+    "এই অ্যাকাউন্টটা তালিকা থেকে সরাবা?": "Remove this account from the list?",
+    "শুধু এই ফোনের তালিকা থেকে সরবে — অ্যাকাউন্ট আর অনলাইনের হিসাব মুছবে না।": "It will only be removed from this phone's list — the account and its online records will not be deleted.",
+    "অ্যাকাউন্টটা তালিকা থেকে সরানো হইছে।": "Account removed from the list.",
+    "পাশের × চাপ দিলে ওই অ্যাকাউন্টটা এই ফোনের তালিকা থেকে সরবে।": "Tap the × beside an account to remove it from this phone's list.",
     "অতি ছোট": "Extra Small",
     "ছোট": "Small",
     "মিডিয়াম-ছোট": "Medium-Small",
@@ -3343,7 +3353,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.3"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.4"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -4181,6 +4191,72 @@ function switchToAccount(uid) {
   }
   openAddAccountModal(entry); /* সেশন শেষ — আবার লগইন করলেই সুইচ */
 }
+/* তালিকা থেকে একটা অ্যাকাউন্ট সরানো — শুধু এই ফোনের সেভ করা তালিকা
+   আর ওই অ্যাকাউন্টের এই ফোনের লগইন সেশনটাই সরবে। Firebase অ্যাকাউন্ট,
+   অনলাইনের হিসাব আর অন্য অ্যাকাউন্টগুলো একদমই ছোঁয়া হবে না — পরে
+   আবার লগইন করলেই অ্যাকাউন্টটা তালিকায় ফিরে আসবে, হিসাবসহ। */
+function removeSavedAccount(uid) {
+  var entry = accountEntry(uid);
+  if (!entry) return;
+  confirmModal("এই অ্যাকাউন্টটা তালিকা থেকে সরাবা? " +
+    "শুধু এই ফোনের তালিকা থেকে সরবে — অ্যাকাউন্ট আর অনলাইনের হিসাব মুছবে না।",
+    function () {
+      var current = accountEntry(uid);
+      if (!current) return;
+      var isCurrent = !!(cloudUser && cloudUser.uid === uid) ||
+        (!cloudUser && persistedAuthUid() === uid);
+      if (addReturnUid === uid) addReturnUid = "";
+      if (pendingAddTargetUid === uid) clearPendingAdd();
+      if (isCurrent && cloudUser && cloudAuth) {
+        /* এখনকার অ্যাকাউন্ট সরালে আগে তালিকা থেকে সরিয়ে লগআউট হয়ে
+           লগইন পেজে যাবে — বাকি অ্যাকাউন্টগুলো ওই পেজের তালিকাতেই থাকবে */
+        forgetAccount(uid);
+        if (persistedAuthUid() === uid) setPersistedAuthUid("");
+        cloudSignOut({ toGate: true,
+          noticeMsg: "অ্যাকাউন্টটা তালিকা থেকে সরানো হইছে।" });
+        return;
+      }
+      var appName = current.appName;
+      var inst = accountApps[appName];
+      var slotUser = inst && (inst.auth.currentUser || inst.user);
+      forgetAccount(uid);
+      if (persistedAuthUid() === uid) setPersistedAuthUid("");
+      var finish = function () {
+        if (isCurrent) {
+          /* লাইভ সেশন ছিল না (অফলাইনে ঢোকা) — তবু লগইন পেজেই যাবে,
+             অন্য অ্যাকাউন্টে নিজে নিজে সুইচ হবে না */
+          suppressAutoSwitch = true;
+          onCloudUser(null);
+          suppressAutoSwitch = false;
+        } else if (isGated()) {
+          renderGate();
+        } else {
+          render();
+        }
+        notice("অ্যাকাউন্টটা তালিকা থেকে সরানো হইছে।");
+      };
+      if (inst && slotUser && slotUser.uid === uid) {
+        /* ওই অ্যাকাউন্টের এই ফোনের সেশনটাও শেষ করে দাও, না হলে
+           অ্যাপ আবার খুললে তালিকায় ফিরে আসতে পারে */
+        var wasActive = appName === activeAppName;
+        if (wasActive) {
+          loggingOutAppName = appName;
+          suppressAutoSwitch = true;
+        }
+        inst.auth.signOut().catch(function () {}).then(function () {
+          if (wasActive) {
+            loggingOutAppName = "";
+            suppressAutoSwitch = false;
+          } else if (appName !== "[DEFAULT]") {
+            cleanupTempApp(appName);
+          }
+          finish();
+        });
+      } else {
+        finish();
+      }
+    });
+}
 function onCloudUser(user) {
   authResolved = true;
   if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
@@ -4873,6 +4949,11 @@ function bindGate() {
   document.querySelectorAll("[data-gate-account]").forEach(function (b) {
     b.addEventListener("click", function () {
       switchToAccount(b.getAttribute("data-gate-account"));
+    });
+  });
+  document.querySelectorAll("[data-remove-account]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      removeSavedAccount(b.getAttribute("data-remove-account"));
     });
   });
   var google = document.getElementById("gate-google");
@@ -9183,8 +9264,9 @@ function accountRowHtml(entry, index, gate) {
       !isAdminEmail(entry.email)) {
     sub += " · " + bnNum(entry.members) + " জন সদস্য";
   }
-  return '<button type="button" class="mm-acct-row' + (on ? " on" : "") +
-    (gate ? " mm-gate-acct-row" : "") + '" ' +
+  return '<div class="mm-acct-row-wrap' + (on ? " on" : "") +
+    (gate ? " mm-gate-acct-wrap" : "") + '">' +
+    '<button type="button" class="mm-acct-row" ' +
     (gate ? 'data-gate-account="' : 'data-switch-account="') + esc(entry.uid) +
     '" aria-pressed="' + on + '">' + avatar +
     '<span class="mid"><b><span data-no-translate>' + esc(name) + "</span>" +
@@ -9192,7 +9274,13 @@ function accountRowHtml(entry, index, gate) {
     (on ? '<span class="mm-acct-now">এখন আছো ✓</span>'
         : '<span class="mm-acct-switch-btn">' +
           (needsLogin ? "আবার লগইন" : "সুইচ করো") + "</span>") +
-    "</button>";
+    "</button>" +
+    '<button type="button" class="mm-acct-remove" data-remove-account="' +
+    esc(entry.uid) + '" aria-label="মুছে ফেলো" title="মুছে ফেলো">' +
+    '<span class="mm-acct-remove-ic"><svg viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.6" stroke-linecap="round" ' +
+    'aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>' +
+    "</div>";
 }
 function accountRowsHtml() {
   return rememberedAccounts.map(function (entry, i) {
@@ -9204,7 +9292,7 @@ function accountsSectionHtml(withHeading) {
   if (withHeading) {
     h += '<div class="mm-acct-head"><h3>এই ফোনের অ্যাকাউন্ট</h3></div>';
   }
-  h += '<p class="mm-note">এক ফোনে একাধিক অ্যাকাউন্ট রাখা যাবে — যেকোনোটায় চাপ দিলেই সাথে সাথে সুইচ হবে, লগ আউট লাগবে না। প্রতিটা অ্যাকাউন্টের হিসাব আলাদা, একটার হিসাব আরেকটায় মিশবে না।</p>';
+  h += '<p class="mm-note">এক ফোনে একাধিক অ্যাকাউন্ট রাখা যাবে — যেকোনোটায় চাপ দিলেই সাথে সাথে সুইচ হবে, লগ আউট লাগবে না। প্রতিটা অ্যাকাউন্টের হিসাব আলাদা, একটার হিসাব আরেকটায় মিশবে না। পাশের × চাপ দিলে ওই অ্যাকাউন্টটা এই ফোনের তালিকা থেকে সরবে।</p>';
   h += '<div class="mm-card mm-acct-card">' +
     (rememberedAccounts.length ? accountRowsHtml()
       : emptyHtml("এখনো কোনো অ্যাকাউন্ট মনে রাখা নাই।")) + "</div>";
@@ -9224,6 +9312,11 @@ function bindAccountRows(view) {
   view.querySelectorAll("[data-switch-account]").forEach(function (b) {
     b.addEventListener("click", function () {
       switchToAccount(b.getAttribute("data-switch-account"));
+    });
+  });
+  view.querySelectorAll("[data-remove-account]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      removeSavedAccount(b.getAttribute("data-remove-account"));
     });
   });
   view.querySelectorAll("[data-add-account]").forEach(function (b) {
