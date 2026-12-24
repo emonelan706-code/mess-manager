@@ -1219,9 +1219,10 @@ html.mm-admin .mm-adm-name-wrap input:focus{border-color:#6d4bd8;background:var(
 @media(max-width:380px){.adm-name{font-size:21px}.adm-logo{width:52px;height:52px;border-radius:15px}.adm-strip-stat b{font-size:23px}.adm-strip-stat small{font-size:11.5px}.adm-active small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.adm-bell,.adm-save-btn,.adm-notice-remove{transition:none}}
 
-/* ===== অনুমোদিত ডেমো: White / Black / Blue থিম (শুধু কালার বদলায়) ===== */
+/* ===== অনুমোদিত ডেমো: White / Black / Blue / Green থিম (শুধু কালার বদলায়) ===== */
 html[data-theme="white"]{color-scheme:light;--bg:#f0f2f5;--card:#ffffff;--surface2:#f0f2f5;--ink:#050505;--muted:#65676b;--green:#079e57;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--line:#e4e6eb;--blue:#1877f2;--accent:#1877f2;--accent2:#0b5ed7;--accent-soft:#e7f3ff;--tab-bg:#f0f2f5;--tab-ink:#65676b;--tab-active:#1877f2;--secondary-bg:#e7f3ff;--secondary-ink:#0b5ed7;--danger-bg:#fdecec;--input-bg:#f0f2f5;--pill-bg:#e7f3ff;--pill-ink:#0b5ed7;--select-all-bg:#f0f2f5;--shadow:0 10px 30px rgba(0,0,0,.10);--shadow-sm:0 2px 10px rgba(0,0,0,.07);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#f0f2f5;--calc-op-bg:#e7f3ff;--calc-op-ink:#0b5ed7;--nav-bg:rgba(255,255,255,.96);--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
 html[data-theme="blue"]{color-scheme:light;--bg:#e1edfc;--card:#ffffff;--surface2:#eaf2fe;--ink:#0a1f44;--muted:#4a648f;--green:#079e57;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--line:#c3d9f7;--blue:#0b6bff;--accent:#0b6bff;--accent2:#0047c7;--accent-soft:#d6e7ff;--tab-bg:#eaf2fe;--tab-ink:#4a648f;--tab-active:#0b6bff;--secondary-bg:#d6e7ff;--secondary-ink:#0047c7;--danger-bg:#fdecec;--input-bg:#eaf2fe;--pill-bg:#d6e7ff;--pill-ink:#0047c7;--select-all-bg:#eaf2fe;--shadow:0 10px 30px rgba(11,107,255,.16);--shadow-sm:0 2px 10px rgba(11,107,255,.10);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#eaf2fe;--calc-op-bg:#d6e7ff;--calc-op-ink:#0047c7;--nav-bg:rgba(255,255,255,.96);--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
+html[data-theme="green"]{color-scheme:light;--bg:#f2f9f4;--card:#ffffff;--surface2:#e9f6ee;--ink:#0c2417;--muted:#5c7264;--green:#079e57;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--line:#d7ecdf;--blue:#079e57;--accent:#079e57;--accent2:#056b3c;--accent-soft:#dff3e7;--tab-bg:#e9f6ee;--tab-ink:#5c7264;--tab-active:#079e57;--secondary-bg:#dff3e7;--secondary-ink:#056b3c;--danger-bg:#fdecec;--input-bg:#eef7f1;--pill-bg:#dff3e7;--pill-ink:#056b3c;--select-all-bg:#e9f6ee;--shadow:0 10px 30px rgba(7,158,87,.14);--shadow-sm:0 2px 10px rgba(7,158,87,.09);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#e9f6ee;--calc-op-bg:#dff3e7;--calc-op-ink:#056b3c;--nav-bg:rgba(255,255,255,.97);--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
 html[data-theme="black"]{color-scheme:dark;--bg:#000000;--card:#16181d;--surface2:#22252c;--ink:#f5f6f7;--muted:#a8adb3;--green:#2fbf71;--brand2:#2fbf71;--brand-deep:#5eeaa5;--red:#ff5a5a;--line:#2c3038;--blue:#2d88ff;--accent:#2d88ff;--accent2:#1877f2;--accent-soft:#263951;--tab-bg:#22252c;--tab-ink:#a8adb3;--tab-active:#2d88ff;--secondary-bg:#263951;--secondary-ink:#8fc1ff;--danger-bg:#33181a;--input-bg:#22252c;--pill-bg:#263951;--pill-ink:#8fc1ff;--select-all-bg:#22252c;--shadow:0 10px 30px rgba(0,0,0,.65);--shadow-sm:0 2px 10px rgba(0,0,0,.55);--receipt-bg:#16181d;--calc-bg:#16181d;--calc-key:#22252c;--calc-op-bg:#263951;--calc-op-ink:#8fc1ff;--nav-bg:rgba(22,24,29,.96);--purple-bg:#221a3d;--purple-ink:#b49aff}
 html[data-theme] body{background:var(--bg)}
 html[data-theme] .mm-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px rgba(24,119,242,.30)}
@@ -1241,6 +1242,16 @@ html[data-theme="white"] .mm-hero-big{color:var(--accent)}
 html[data-theme="white"] .mm-hero-bar{background:rgba(24,119,242,.16)}
 html[data-theme="white"] .mm-hero-bar i{background:linear-gradient(90deg,var(--accent),#42a5f5)}
 html[data-theme="blue"] .mm-hero{background:linear-gradient(145deg,#0b6bff,#0047c7 60%,#00337f);box-shadow:0 18px 36px rgba(11,107,255,.38)}
+/* সবুজ থিম: সাদা পেছন, সবুজ ব্যালান্স কার্ড, হালকা সবুজ টাইল, নিচের মেনুতে সবুজ সক্রিয় */
+html[data-theme="green"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(6,193,103,.16),transparent 60%),var(--bg)}
+html[data-theme="green"] .mm-hero{background:linear-gradient(145deg,#0bc46e,#079e57 55%,#045c34);color:#fff;border:0;box-shadow:0 18px 36px rgba(7,158,87,.35)}
+html[data-theme="green"] .mm-hero-bar i{background:#fff}
+html[data-theme="green"] .mm-opt-item{background:#eef8f1;border-color:#d7ecdf}
+html[data-theme="green"] .mm-opt-item .mm-cat-ic{background:#ffffff;color:var(--accent);box-shadow:0 2px 8px rgba(7,158,87,.12)}
+html[data-theme="green"] .mm-stat-grid .mm-kpi:first-child{background:#e9f7ee;border-color:#cdeeda}
+html[data-theme="green"] .mm-stat-grid .mm-kpi:last-child{background:#fdeeee;border-color:#f6d5d5}
+html[data-theme="green"] .mm-tabs{border-color:#d7ecdf;box-shadow:0 16px 40px rgba(7,158,87,.20)}
+html[data-theme="green"] .mm-primary,html[data-theme="green"] .mm-theme-btn.on,html[data-theme="green"] .mm-verify-check{box-shadow:0 12px 26px rgba(7,158,87,.35)}
 html[data-theme="black"] .mm-hero{background:linear-gradient(145deg,#1c2733,#0d1420 60%,#000);border:1px solid var(--line);box-shadow:var(--shadow)}
 html[data-theme="black"] .mm-hero-bar i{background:var(--accent)}
 html[data-theme] .mm-theme-btn{color:var(--accent)}
@@ -1328,7 +1339,7 @@ html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
 .mm-reset-done-ic svg{width:34px;height:34px}
 .mm-reset .mm-primary{width:100%}
 .mm-reset .mm-secondary{width:100%;margin-top:.6rem}
-/* ===== অ্যাডমিনের আলাদা থিম: White / Black / Blue / Binance =====
+/* ===== অ্যাডমিনের আলাদা থিম: White / Black / Blue / Binance / Green =====
    ইউজারের থিম আগের মতোই; অ্যাডমিনের পছন্দ আলাদা সেভ থাকে।
    Binance থিম কালো পেছনে সোনালি রং। সব থিমেই অ্যাডমিন ব্যাজ বেগুনি,
    যাতে অ্যাডমিন আর ইউজার এক দেখায় আলাদা বোঝা যায়। */
@@ -1452,6 +1463,9 @@ html[data-theme="binance"] .mm-update-go{color:#1e2329}
 @media(prefers-reduced-motion:reduce){.adm-gear{transition:none}}
 html.mm-admin[data-theme="white"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(124,58,237,.16),transparent 60%),var(--bg)}
 html.mm-admin[data-theme="blue"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(11,107,255,.20),transparent 60%),var(--bg)}
+html.mm-admin[data-theme="green"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(7,158,87,.18),transparent 60%),var(--bg)}
+html.mm-admin[data-theme="green"] .q-green{background:#e6f7ee;color:#079e57}
+html.mm-admin[data-theme="green"] .ic-green{background:#d9f5e3;color:#0a9d58}
 html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{background:var(--bg)}
 .adm-profile-card + .mm-set-group{margin-bottom:18px}
 @media print{.mm-update-overlay,.mm-update-banner{display:none!important}}
@@ -2297,7 +2311,7 @@ const EN = {
     "বাদ দেওয়া আছে: হাসান হৃদয় — ২৫ ডিসেম্বর (অটো মিল বাদ)": "Skipped: Hasan Hridoy — 25 December (auto meal off)",
     "প্রথম পৃষ্ঠায় মিলের হিসাব, তারপর বাসা ভাড়া ও অন্যান্য": "Meal account on the first page, then rent & others",
     "বাজার খরচের হিসাবটা একটু দেখবেন, গত মাসের মোট কত হইছিল?": "Please check the market expense account, how much was last month's total?",
-    "তিনটা থিম — সাদা, কালো, নীল · ফন্ট সাইজ, বাংলা/ইংরেজি": "Three themes — White, Black, Blue · font size, Bangla/English",
+    "চারটা থিম — সাদা, কালো, নীল, সবুজ · ফন্ট সাইজ, বাংলা/ইংরেজি": "Four themes — White, Black, Blue, Green · font size, Bangla/English",
     "চেক করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not check — turn on the internet and try again.",
     "আগে ইমেইল যাচাই করো ভাই — যাচাই ছাড়া ঢোকা যাবে না": "Verify your email first Bhai — you can't enter without verification",
     "মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়েছি, দেখবেন প্লিজ 🙏": "I sent money by mobile banking, please check 🙏",
@@ -2707,6 +2721,8 @@ const EN = {
     "তেল": "Oil",
     "নগদ": "Nagad",
     "নীল": "Blue",
+    "সবুজ": "Green",
+    "মাসের বাজেট আগে লিখে রাখো — প্রথম স্ক্রিনের সবুজ কার্ডে দেখাইবো বাজেটের কত পার্সেন্ট জমা উঠছে আর কত পার্সেন্ট বাজারে ব্যয় হইছে। টাকার ঘরে চাপ দিলে ক্যালকুলেটর আসবে।": "Write the monthly budget first — the green card on the first screen will show what percent of the budget has been deposited and what percent has been spent on market. Tap a money field and the calculator will open.",
     "এটা": "This is a",
     "ছবি": "Photo",
     "পিন": "PIN",
@@ -3427,7 +3443,7 @@ function normalizeState(parsed) {
   });
   if (st.theme === "dark") st.theme = "black";
   if (st.theme === "light" || !st.theme) st.theme = "white";
-  if (["white", "black", "blue"].indexOf(st.theme) < 0) st.theme = "white";
+  if (["white", "black", "blue", "green"].indexOf(st.theme) < 0) st.theme = "white";
   if (typeof st.nextId !== "number" || !(st.nextId > 0)) st.nextId = 1;
   return st;
 }
@@ -6679,7 +6695,7 @@ var NOTICE_DISMISSED_KEY = "mess-manager-notice-dismissed-v1";
 var USER_SEEN_KEY = "mess-manager-user-seen-v1";
 /* অ্যাডমিনের নিজের থিম/ফন্ট/ভাষা — ইউজারের পছন্দ থেকে পুরো আলাদা সেভ।
    ডিফল্ট Binance (কালো-সোনালি), যাতে অ্যাডমিন পেজ এক দেখায় আলাদা বোঝা যায়। */
-var ADMIN_THEME_NAMES = { white: "White", black: "Black", blue: "Blue", binance: "Binance" };
+var ADMIN_THEME_NAMES = { white: "White", black: "Black", blue: "Blue", binance: "Binance", green: "Green" };
 var FONT_LABELS = { "extra-small": "অতি ছোট", small: "ছোট", "medium-small": "মিডিয়াম-ছোট", medium: "মিডিয়াম", large: "বড়" };
 var adminPrefs = { theme: "binance", fontSize: "medium-small", lang: "bn" };
 try {
@@ -7605,7 +7621,7 @@ function viewAdmin() {
     normAdminPrefs();
     return admSubHeadHtml("থিম", "settings") +
       '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম">' +
-      ["white", "black", "blue", "binance"].map(function (t) {
+      ["white", "black", "blue", "binance", "green"].map(function (t) {
         var on = adminPrefs.theme === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-adm-theme="' + t + '" role="radio" aria-checked="' + on +
@@ -8150,10 +8166,10 @@ function bindAdmin() {
 }
 
 /* ---------- মূল পর্দা ---------- */
-var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল" };
+var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল", green: "সবুজ" };
 function normTheme() {
   if (S.theme === "dark") S.theme = "black";
-  if (["white", "black", "blue"].indexOf(S.theme) < 0) S.theme = "white";
+  if (["white", "black", "blue", "green"].indexOf(S.theme) < 0) S.theme = "white";
   return S.theme;
 }
 function applyPrefs() {
@@ -8169,6 +8185,7 @@ function applyPrefs() {
     theme === "binance" ? "#0b0e11" :
     theme === "black" ? "#000000" :
     theme === "blue" ? "#0b6bff" :
+    theme === "green" ? "#079e57" :
     admin ? "#5b21b6" : "#1877f2");
   document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
     b.classList.toggle("on", b.getAttribute("data-gate-lang") === lang);
@@ -9360,7 +9377,7 @@ function setSubHtml(d, sums) {
   if (setSub === "dark") {
     h += setSubHeadHtml("থিম / কালার");
     h += '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম / কালার">' +
-      ["white", "black", "blue"].map(function (t) {
+      ["white", "black", "blue", "green"].map(function (t) {
         var on = normTheme() === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-theme-choice="' + t + '" role="radio" aria-checked="' + on +
