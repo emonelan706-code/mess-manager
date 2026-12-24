@@ -832,29 +832,76 @@ button.mm-set-row{cursor:pointer}
 .mm-support-pill svg{width:18px;height:18px;flex:none}
 .mm-support-pill:active{transform:scale(.94)}
 .mm-gate-support{position:absolute;right:20px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:2}
-.mm-support-wrap{position:fixed;inset:0;z-index:90;display:none}
-.mm-support-wrap.open{display:block}
-.mm-support-scrim{position:absolute;inset:0;background:rgba(6,25,16,.52);border:0;width:100%;cursor:pointer}
-.mm-support-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:12px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:94dvh;overflow-y:auto;box-shadow:0 -18px 44px rgba(0,0,0,.3)}
-@media(min-width:600px){.mm-support-sheet{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);border-radius:28px 28px 0 0}}
-.mm-support-grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
-.mm-support-sheet h3{margin:0 0 6px;font-size:21px;font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
-.mm-support-sheet .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.55}
-.mm-support-list{display:grid;gap:10px;margin-bottom:16px;max-height:38vh;overflow-y:auto}
-.mm-support-empty{color:var(--muted);font-size:14.5px;margin:0;text-align:center;padding:16px;background:var(--surface2);border-radius:16px;line-height:1.55}
-.mm-support-msg{justify-self:end;max-width:88%;background:var(--pill-bg);border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:11px 14px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
-.mm-support-msg small{display:block;color:var(--brand-deep);font-weight:700;font-size:12.5px;margin-top:4px;text-align:right}
-.mm-support-msg img{display:block;max-width:220px;width:100%;border-radius:12px;margin-bottom:6px}
-#supportText{min-height:96px;width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:15px;font-size:16px;background:var(--input-bg);color:var(--ink);outline:none;font-family:inherit;resize:vertical}
-#supportText:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(6,193,103,.15)}
-.mm-support-shot-preview{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:13px}
-.mm-support-shot-preview img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.mm-support-shot-preview .mid{flex:1;min-width:0}
-.mm-support-shot-preview .mid b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm-support-shot-preview .mid small{color:var(--muted);font-size:13px}
-.mm-support-error{display:none;color:var(--red);background:var(--danger-bg);border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.55;margin-bottom:13px}
+/* live support chat (full screen, QomaRix-style) */
+.chat-screen{position:fixed;inset:0;z-index:90;font-family:"Hind Siliguri",sans-serif;display:none;flex-direction:column;background:#edf1ee;color:#17211b}
+.chat-screen.open{display:flex;animation:chatIn .32s ease both}
+.chat-head{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;padding:14px 14px 12px;background:#e6edf5}
+.chat-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#17211b}
+.chat-back:active{background:rgba(20,40,30,.08)}
+.chat-back svg{width:25px;height:25px}
+.chat-head h3{margin:0;text-align:center;font-size:19px;font-weight:700;line-height:1.3}
+.chat-avatar{justify-self:end;position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#0bc46e,#056b3c);box-shadow:0 6px 16px rgba(7,158,87,.35)}
+.chat-avatar svg{width:23px;height:23px}
+.chat-avatar .dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2.5px solid #e6edf5}
+.chat-body{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;padding:16px 14px 12px;background-color:#edf1ee;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%23079e57' stroke-opacity='0.09' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 26l16-7-7 16-3.5-6.5z'/%3E%3Ccircle cx='96' cy='28' r='10'/%3E%3Crect x='20' y='82' width='30' height='21' rx='7'/%3E%3Cpath d='M28 103l-3 8 11-8'/%3E%3Cpath d='M92 88l14 9-14 9z'/%3E%3Cpath d='M64 52l3.2 7 7.3 1-5.3 5 1.3 7.2L64 68.7l-6.5 3.5L58.8 65l-5.3-5 7.3-1z'/%3E%3Cpath d='M112 58c3-4 10-2 10 3 0 4-5 7-10 10-5-3-10-6-10-10 0-5 7-7 10-3z'/%3E%3C/g%3E%3C/svg%3E")}
+.chat-body::-webkit-scrollbar{display:none}
+.chat-day{align-self:center;background:rgba(255,255,255,.88);color:#5c6d62;font-size:12.5px;font-weight:600;padding:4px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(10,50,30,.08);margin-bottom:6px}
+.chat-msg{max-width:79%;padding:9px 12px 6px;border-radius:17px;font-size:15.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap;box-shadow:0 2px 7px rgba(10,50,30,.10);animation:chatPop .25s ease both}
+.chat-msg.from-support{align-self:flex-start;background:#ffffff;border-top-left-radius:5px}
+.chat-msg.from-user{align-self:flex-end;background:#c9f5da;border-top-right-radius:5px}
+.chat-msg .chat-meta{display:block;text-align:right;font-size:11.5px;color:#71837a;margin-top:2px;line-height:1.3}
+.chat-msg.from-user .chat-meta{color:#2e7d54}
+.chat-msg.media{padding:5px 5px 4px}
+.chat-msg.media img,.chat-msg.media video{display:block;width:100%;max-width:248px;border-radius:13px;background:#dfe8e1}
+.chat-msg.media .chat-meta{padding:3px 7px 2px}
+.chat-msg audio{display:block;width:224px;max-width:100%;height:40px}
+.chat-typing{align-self:flex-start;background:#fff;border-radius:17px;border-top-left-radius:5px;padding:13px 16px;box-shadow:0 2px 7px rgba(10,50,30,.10);display:flex;gap:5px}
+.chat-typing i{width:8px;height:8px;border-radius:50%;background:#9db4a7;animation:chatDot 1.1s ease-in-out infinite}
+.chat-typing i:nth-child(2){animation-delay:.18s}
+.chat-typing i:nth-child(3){animation-delay:.36s}
+@keyframes chatDot{0%,100%{transform:none;opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+.chat-composer{flex:none;position:relative;padding:8px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chat-bar{display:flex;align-items:center;gap:3px;background:#fff;border:1px solid #dde6de;border-radius:999px;padding:5px 6px 5px 7px;box-shadow:0 8px 24px rgba(10,50,30,.13)}
+.chat-attach{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#26332b}
+.chat-attach:active{background:#eef4ef}
+.chat-attach svg{width:23px;height:23px}
+.chat-input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:16px;line-height:1.45;padding:9px 3px;resize:none;max-height:112px;color:#17211b}
+.chat-input::placeholder{color:#7b8a80}
+.chat-mic,.chat-send{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.chat-mic{color:#26332b}
+.chat-mic:active{background:#eef4ef}
+.chat-mic svg{width:24px;height:24px}
+.chat-mic.recording{background:#fdecec;color:#e5484d}
+.chat-send{display:none;background:linear-gradient(145deg,#0bc46e,#079e57);color:#fff;box-shadow:0 8px 18px rgba(7,158,87,.4)}
+.chat-send svg{width:21px;height:21px;margin-left:-2px}
+.chat-send:active{transform:scale(.92)}
+.chat-bar.has-text .chat-send{display:grid}
+.chat-bar.has-text .chat-mic{display:none}
+.chat-rec-info{flex:1;min-width:0;display:none;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:#c62f36;padding:0 4px}
+.chat-rec-info .rec-dot{flex:none;width:11px;height:11px;border-radius:50%;background:#e5484d;animation:chatDot 1s ease-in-out infinite}
+.chat-bar.recording .chat-input{display:none}
+.chat-bar.recording .chat-rec-info{display:flex}
+.chat-bar.recording .chat-send{display:none}
+.chat-bar.recording .chat-mic{display:grid}
+.chat-attach-menu{position:absolute;left:14px;bottom:calc(100% - 2px);width:216px;background:#fff;border-radius:19px;box-shadow:0 18px 42px rgba(10,40,25,.24);padding:5px;display:none;z-index:3;transform-origin:bottom left}
+.chat-attach-menu.open{display:block;animation:chatPop .22s ease both}
+.chat-attach-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:13px 14px;font-size:16.5px;font-weight:500;color:#17211b;border-radius:14px;min-height:52px}
+.chat-attach-menu button:active{background:#eef4ef}
+.chat-attach-menu button + button{border-top:1px solid #edf1ee;border-radius:0 0 14px 14px}
+.chat-attach-menu svg{width:24px;height:24px;color:#3c4a41;flex:none}
+@keyframes chatIn{from{transform:translateX(6%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes chatPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+:where(.chat-screen) button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+:where(.chat-screen) textarea{font:inherit}
+@media(min-width:700px){.chat-screen{left:50%;right:auto;transform:translateX(-50%);width:min(640px,100%);box-shadow:0 0 60px rgba(6,40,25,.35)}}
+.chat-msg.failed{background:#fdecec}
+.chat-msg .chat-retry{display:block;margin-top:5px;color:#c62f36;font-weight:700;font-size:13.5px;text-align:right;width:100%}
+.chat-sys{align-self:center;max-width:88%;background:rgba(255,255,255,.92);color:#5c6d62;font-size:13px;line-height:1.5;text-align:center;padding:7px 14px;border-radius:14px;box-shadow:0 2px 8px rgba(10,50,30,.08)}
+.chat-toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,16px);max-width:88%;background:#17211b;color:#fff;font-size:14.5px;line-height:1.5;text-align:center;padding:11px 18px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:5}
+.chat-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.chat-screen.open,.chat-msg,.chat-attach-menu.open{animation:none}.chat-typing i,.chat-rec-info .rec-dot{animation:none}}
 @media(prefers-reduced-motion:reduce){.mm-opt-item,.mm-budget-box,.mm-support-pill,.mm-switch,.mm-switch::after{transition:none}}
-@media print{.mm-opt-row,.mm-support-pill,.mm-support-wrap{display:none!important}}
+@media print{.mm-opt-row,.mm-support-pill,.chat-screen{display:none!important}}
 
 </style>
 </head>
@@ -918,33 +965,46 @@ button.mm-set-row{cursor:pointer}
 <div id="modal-root"></div>
 <div id="calc-root"></div>
 <div class="mm-notice" id="notice" role="status" style="display:none"></div>
-<div class="mm-support-wrap" id="supportWrap">
-  <button type="button" class="mm-support-scrim" data-close-support aria-label="Support বন্ধ করুন"></button>
-  <div class="mm-support-sheet" role="dialog" aria-modal="true" aria-label="Support">
-    <div class="mm-support-grab"></div>
-    <h3>Support</h3>
-    <p class="sub">সমস্যা হলে বা সাহায্য লাগলে এখানেই মেসেজ লেখো — অ্যাপের ভিতর থেকেই পাঠানো যাবে।</p>
-    <div class="mm-support-list" id="supportList">
-      <p class="mm-support-empty" id="supportEmpty">এখনো কোনো মেসেজ পাঠানো হয়নি।</p>
-    </div>
-    <form id="supportForm">
-      <div class="mm-field">
-        <label class="mm-label" for="supportText">মেসেজ</label>
-        <textarea id="supportText" placeholder="তোমার মেসেজ লেখো…"></textarea>
+<!-- live support chat -->
+    <section class="chat-screen" id="chatScreen" role="dialog" aria-modal="true" aria-label="মেস ম্যানেজার লাইভ সাপোর্ট">
+      <header class="chat-head">
+        <button class="chat-back" id="chatBack" type="button" aria-label="পিছনে যাও">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <h3>মেস ম্যানেজার লাইভ সাপোর্ট</h3>
+        <div class="chat-avatar" aria-label="সাপোর্ট অনলাইনে আছে">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="2"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 2h-2.5"/></svg>
+          <span class="dot"></span>
+        </div>
+      </header>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-toast" id="chatToast" role="status"></div>
+      <div class="chat-composer">
+        <div class="chat-attach-menu" id="chatAttachMenu">
+          <button type="button" id="chatPhotoBtn">ছবি
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.7"/><path d="m21 15.5-4.6-4.6L6 21"/></svg>
+          </button>
+          <button type="button" id="chatVideoBtn">ভিডিও
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.8 6-3.6v9.6l-6-3.6"/></svg>
+          </button>
+        </div>
+        <div class="chat-bar" id="chatBar">
+          <button class="chat-attach" id="chatAttachBtn" type="button" aria-label="ছবি বা ভিডিও যোগ করো">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <textarea class="chat-input" id="chatInput" rows="1" placeholder="মেসেজ লিখুন..." aria-label="মেসেজ লিখুন"></textarea>
+          <div class="chat-rec-info" id="chatRecInfo"><span class="rec-dot"></span><span id="chatRecTime">০:০০</span><span>রেকর্ড হচ্ছে — থামাতে আবার মাইকে চাপ দাও</span></div>
+          <button class="chat-mic" id="chatMicBtn" type="button" aria-label="ভয়েস মেসেজ রেকর্ড করো">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+          </button>
+          <button class="chat-send" id="chatSendBtn" type="button" aria-label="মেসেজ পাঠাও">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <input id="chatPhotoFile" type="file" accept="image/*" style="display:none">
+        <input id="chatVideoFile" type="file" accept="video/*" style="display:none">
       </div>
-      <button class="mm-secondary" type="button" id="supportShotBtn" style="width:100%;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:9px">স্ক্রিনশট যোগ করো</button>
-      <input id="supportShotFile" type="file" accept="image/*" aria-label="স্ক্রিনশট" style="display:none">
-      <div class="mm-support-shot-preview" id="supportShotPreview" style="display:none">
-        <img id="supportShotImg" alt="যোগ করা স্ক্রিনশট">
-        <span class="mid"><b id="supportShotName"></b><small id="supportShotSize"></small></span>
-        <button class="mm-danger" type="button" id="supportShotRemove">সরাও</button>
-      </div>
-      <p class="mm-support-error" id="supportError" role="alert"></p>
-      <button class="mm-primary" type="submit" id="supportSendBtn" style="width:100%">পাঠাও</button>
-      <button class="mm-secondary" type="button" id="supportClose" style="width:100%;margin-top:11px">বন্ধ করো</button>
-    </form>
-  </div>
-</div>
+    </section>
 <script>
 /* ভাষা: বাংলা (ডিফল্ট) / English।
    অ্যাপের লেখা বাংলায় লেখা; English বেছে নিলে পর্দার লেখা অনুবাদ তালিকা
@@ -3417,66 +3477,119 @@ function downloadBazarReceiptPng(x) {
   } else draw();
 }
 
-/* ---------- Support (অ্যাপের ভিতরেই মেসেজ, Firestore-এ যায়) ---------- */
-var supportMessages = [], supportShot = null, supportSending = false;
-function supportError(msg) {
-  var el = document.getElementById("supportError");
-  if (!el) return;
-  el.textContent = msg || "";
-  el.style.display = msg ? "block" : "none";
-}
-function renderSupportMessages() {
-  var list = document.getElementById("supportList");
-  if (!list) return;
-  list.innerHTML = "";
-  if (!supportMessages.length) {
-    var empty = document.createElement("p");
-    empty.className = "mm-support-empty"; empty.id = "supportEmpty";
-    empty.textContent = "এখনো কোনো মেসেজ পাঠানো হয়নি।";
-    list.appendChild(empty);
-    return;
+/* ---------- লাইভ সাপোর্ট চ্যাট (ডেমোর মতোই; মেসেজ Firestore-এ যায়) ----------
+   প্রতিটা ডিভাইসের নিজের থ্রেড: supportThreads/{threadId}/messages
+   threadId localStorage-এ আলাদা key-তে থাকে, লগআউটেও মুছে না।
+   সাপোর্টের উত্তর (sender:"support") Firestore console থেকে ওই থ্রেডে
+   যোগ করলেই এখানে বামদিকের বাবলে দেখাবে। শুভেচ্ছা আর অটো-রিপ্লাই
+   শুধু এই পর্দার, Firestore-এ যায় না। */
+var CHAT_THREAD_KEY = "mess-manager-support-thread-v1";
+var chatLocal = [], chatRemote = [], chatTyping = false, chatAutoReplied = false;
+var chatUnsub = null, chatSysNote = "", chatRemoteSig = "", chatLocalSeq = 0;
+function chatThreadId() {
+  var id = "";
+  try { id = localStorage.getItem(CHAT_THREAD_KEY) || ""; } catch (e) {}
+  if (!/^[A-Za-z0-9_-]{24,80}$/.test(id)) {
+    var bytes = new Uint8Array(24);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    id = "t_" + Array.prototype.map.call(bytes, function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+    try { localStorage.setItem(CHAT_THREAD_KEY, id); } catch (e) {}
   }
-  supportMessages.forEach(function (msg) {
+  return id;
+}
+function chatTimeOf(ts) {
+  var d = ts ? new Date(ts) : new Date(), h = d.getHours() % 12;
+  if (h === 0) h = 12;
+  var m = d.getMinutes();
+  return bnDigits(h) + ":" + bnDigits(m < 10 ? "0" + m : m);
+}
+var chatToastTimer = null;
+function chatToast(msg) {
+  var t = document.getElementById("chatToast");
+  if (!t) { notice(msg); return; }
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(chatToastTimer);
+  chatToastTimer = setTimeout(function () { t.classList.remove("show"); }, 3400);
+}
+function chatAllMessages() {
+  var remoteIds = {};
+  chatRemote.forEach(function (m) { if (m.docId) remoteIds[m.docId] = true; });
+  var list = [
+    { from: "support", text: "আসসালামু আলাইকুম ভাই! মেস ম্যানেজার লাইভ সাপোর্টে স্বাগতম।", ts: 1 },
+    { from: "support", text: "কোনো সমস্যা হলে এখানে লিখুন। ছবি, ভিডিও বা ভয়েস মেসেজও পাঠাতে পারবেন।", ts: 2 }
+  ];
+  chatRemote.concat(chatLocal).forEach(function (m) {
+    if (m.localId && m.docId && remoteIds[m.docId]) return; /* সার্ভারেরটাই থাকবে */
+    list.push(m);
+  });
+  list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+  return list;
+}
+function renderChat(forceScroll) {
+  var body = document.getElementById("chatBody");
+  if (!body) return;
+  var stick = forceScroll || (body.scrollHeight - body.scrollTop - body.clientHeight < 140);
+  body.innerHTML = "";
+  var day = document.createElement("div");
+  day.className = "chat-day"; day.textContent = "আজ";
+  body.appendChild(day);
+  chatAllMessages().forEach(function (msg) {
     var bubble = document.createElement("div");
-    bubble.className = "mm-support-msg";
+    var hasMedia = !!(msg.img || msg.video);
+    bubble.className = "chat-msg " + (msg.from === "user" ? "from-user" : "from-support") +
+      (hasMedia ? " media" : "") + (msg.status === "failed" ? " failed" : "");
     if (msg.img) {
       var img = document.createElement("img");
-      img.src = msg.img; img.alt = "পাঠানো স্ক্রিনশট";
+      img.src = msg.img; img.alt = "পাঠানো ছবি";
       bubble.appendChild(img);
     }
+    if (msg.video) {
+      var vid = document.createElement("video");
+      vid.src = msg.video; vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+      bubble.appendChild(vid);
+    }
+    if (msg.audio) {
+      var aud = document.createElement("audio");
+      aud.src = msg.audio; aud.controls = true; aud.preload = "metadata";
+      bubble.appendChild(aud);
+    }
     if (msg.text) bubble.appendChild(document.createTextNode(msg.text));
-    var tick = document.createElement("small");
-    tick.textContent = "পাঠানো হইছে ✓" + (msg.img && msg.sizeKb ? " · " + bnNum(msg.sizeKb) + " KB" : "");
-    bubble.appendChild(tick);
-    list.appendChild(bubble);
+    var meta = document.createElement("span");
+    meta.className = "chat-meta";
+    var metaText = (msg.sizeLabel ? msg.sizeLabel + " · " : "") + chatTimeOf(msg.ts > 2 ? msg.ts : 0);
+    if (msg.from === "user") {
+      if (msg.status === "sending") metaText += " · পাঠানো হইতেছে…";
+      else if (msg.status === "failed") metaText += " · পাঠানো যায়নি";
+      else metaText += " ✓✓";
+    }
+    meta.textContent = metaText;
+    bubble.appendChild(meta);
+    if (msg.status === "failed" && msg.payload) {
+      var retry = document.createElement("button");
+      retry.type = "button"; retry.className = "chat-retry";
+      retry.textContent = "আবার পাঠাও ↻";
+      retry.addEventListener("click", function () { chatDeliver(msg); });
+      bubble.appendChild(retry);
+    }
+    body.appendChild(bubble);
   });
-  list.scrollTop = list.scrollHeight;
-}
-function clearSupportShot() {
-  supportShot = null;
-  var prev = document.getElementById("supportShotPreview");
-  if (prev) prev.style.display = "none";
-  var img = document.getElementById("supportShotImg");
-  if (img) img.removeAttribute("src");
-  var nm = document.getElementById("supportShotName");
-  if (nm) nm.textContent = "";
-  var sz = document.getElementById("supportShotSize");
-  if (sz) sz.textContent = "";
-}
-function openSupport() {
-  renderSupportMessages();
-  supportError("");
-  var wrap = document.getElementById("supportWrap");
-  if (wrap) wrap.classList.add("open");
-  setTimeout(function () {
-    var t = document.getElementById("supportText");
-    if (t) t.focus();
-  }, 120);
-  applyPrefs();
-}
-function closeSupport() {
-  var wrap = document.getElementById("supportWrap");
-  if (wrap) wrap.classList.remove("open");
+  if (chatSysNote) {
+    var sys = document.createElement("div");
+    sys.className = "chat-sys"; sys.textContent = chatSysNote;
+    body.appendChild(sys);
+  }
+  if (chatTyping) {
+    var typing = document.createElement("div");
+    typing.className = "chat-typing";
+    typing.setAttribute("aria-label", "সাপোর্ট লিখতেছে");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    body.appendChild(typing);
+  }
+  if (stick) body.scrollTop = body.scrollHeight;
 }
 /* লগইনের আগেও Support চলবে — Firebase SDK না থাকলে লোড করে অপেক্ষা করো */
 function waitForCloudDb() {
@@ -3494,110 +3607,281 @@ function waitForCloudDb() {
     }, 250);
   });
 }
-function sendSupportMessage(text) {
-  var shot = supportShot;
-  if (shot && shot.dataUrl.length > 900000) {
-    return Promise.reject({ code: "support/screenshot-too-large" });
-  }
-  return waitForCloudDb().then(function (db) {
-    return db.collection("supportMessages").add({
-      message: text,
-      screenshot: shot ? shot.dataUrl : "",
-      screenshotSizeKb: shot ? shot.sizeKb : 0,
+function chatErrorText(err) {
+  var code = (err && err.code) || "";
+  if (code === "permission-denied")
+    return "মেসেজ পাঠানো যায়নি — সার্ভারের অনুমতি এখনো চালু হয়নি। একটু পরে আবার চেষ্টা করুন।";
+  if (code === "support/sdk-unavailable" || code === "unavailable" || !navigator.onLine)
+    return "ইন্টারনেটে সমস্যা — মেসেজ পাঠানো যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।";
+  return "মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।";
+}
+function chatDeliver(msg) {
+  msg.status = "sending";
+  renderChat(true);
+  var p = msg.payload;
+  waitForCloudDb().then(function (db) {
+    return db.collection("supportThreads").doc(chatThreadId()).collection("messages").add({
+      text: p.text || "",
+      screenshot: p.screenshot || "",
+      kind: p.kind,
+      media: p.media || "",
+      sender: "user",
+      threadId: chatThreadId(),
       uid: cloudUser ? cloudUser.uid : "",
       email: cloudUser ? (cloudUser.email || "") : "",
       name: cloudUser ? (cloudUser.displayName || "") : "",
-      anonymous: !cloudUser,
-      month: month,
-      clientTime: new Date().toISOString(),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
+  }).then(function (ref) {
+    msg.status = "sent";
+    msg.docId = ref && ref.id ? ref.id : "";
+    chatSysNote = "";
+    renderChat(true);
+    if (!chatAutoReplied) {
+      chatAutoReplied = true;
+      setTimeout(function () { chatTyping = true; renderChat(true); }, 650);
+      setTimeout(function () {
+        chatTyping = false;
+        chatLocal.push({ from: "support", text: "মেসেজ পাইছি ভাই, একটু অপেক্ষা করুন — দেখতেছি।", ts: Date.now() });
+        renderChat(true);
+      }, 2100);
+    }
+  }).catch(function (err) {
+    msg.status = "failed";
+    renderChat(true);
+    chatToast(chatErrorText(err));
+  });
+}
+function chatPushUser(view, payload) {
+  var msg = {
+    localId: ++chatLocalSeq, from: "user", ts: Date.now(), status: "sending",
+    text: view.text || "", img: view.img || "", video: view.video || "",
+    audio: view.audio || "", sizeLabel: view.sizeLabel || "", payload: payload
+  };
+  chatLocal.push(msg);
+  chatDeliver(msg);
+  return msg;
+}
+function chatSubscribe() {
+  if (chatUnsub) return;
+  waitForCloudDb().then(function (db) {
+    if (chatUnsub) return;
+    chatUnsub = db.collection("supportThreads").doc(chatThreadId()).collection("messages")
+      .orderBy("createdAt", "asc").limit(200)
+      .onSnapshot(function (snap) {
+        var msgs = [];
+        snap.forEach(function (doc) {
+          var d = doc.data() || {};
+          var ts = 0;
+          try { ts = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0; } catch (e) {}
+          msgs.push({
+            docId: doc.id,
+            from: d.sender === "support" ? "support" : "user",
+            text: typeof d.text === "string" ? d.text : "",
+            img: typeof d.screenshot === "string" && d.screenshot ? d.screenshot : "",
+            video: d.kind === "video" && d.media ? d.media : "",
+            audio: d.kind === "voice" && d.media ? d.media : "",
+            ts: ts || Date.now(), status: "sent"
+          });
+        });
+        var sig = msgs.map(function (m) { return m.docId; }).join(",");
+        chatRemote = msgs;
+        if (sig !== chatRemoteSig) { chatRemoteSig = sig; chatSysNote = ""; renderChat(false); }
+      }, function (err) {
+        chatUnsub = null;
+        chatSysNote = (err && err.code) === "permission-denied"
+          ? "আগের মেসেজ দেখা যাচ্ছে না — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+          : "আগের মেসেজ দেখা যাচ্ছে না — ইন্টারনেট চালু করে আবার খুলুন।";
+        renderChat(false);
+      });
+  }).catch(function () {
+    chatSysNote = "আগের মেসেজ দেখা যাচ্ছে না — ইন্টারনেট চালু করে আবার খুলুন।";
+    renderChat(false);
+  });
+}
+function closeChatMenu() {
+  var m = document.getElementById("chatAttachMenu");
+  if (m) m.classList.remove("open");
+}
+function openSupport() {
+  closeChatMenu();
+  renderChat(true);
+  var screen = document.getElementById("chatScreen");
+  if (screen) screen.classList.add("open");
+  renderChat(true);
+  chatSubscribe();
+  applyPrefs();
+}
+function closeSupport() {
+  closeChatMenu();
+  stopChatRecording(true);
+  var screen = document.getElementById("chatScreen");
+  if (screen) screen.classList.remove("open");
+  if (chatUnsub) { try { chatUnsub(); } catch (e) {} chatUnsub = null; }
+}
+function syncChatBar() {
+  var input = document.getElementById("chatInput"), bar = document.getElementById("chatBar");
+  if (!input || !bar) return;
+  bar.classList.toggle("has-text", input.value.trim().length > 0);
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 112) + "px";
+}
+function sendChatText() {
+  var input = document.getElementById("chatInput");
+  var text = input.value.trim();
+  if (!text) return;
+  if (text.length >= 5000) { chatToast("মেসেজটা অনেক বড়, ছোট করে পাঠান"); return; }
+  input.value = "";
+  syncChatBar();
+  chatPushUser({ text: text }, { kind: "text", text: text, screenshot: "", media: "" });
+  input.focus();
+}
+/* ছবি: ~1080px JPEG 0.7-এ ছোট করে, সাইজ বাবলে দেখায় */
+function chatSendPhoto(file) {
+  if (file.type && file.type.indexOf("image/") !== 0) { chatToast("ছবি বেছে নিন"); return; }
+  var url = URL.createObjectURL(file), img = new Image();
+  img.onload = function () {
+    URL.revokeObjectURL(url);
+    function compress(maxSide, quality) {
+      var scale = Math.min(1, maxSide / Math.max(img.naturalWidth || maxSide, img.naturalHeight || maxSide));
+      var w = Math.max(1, Math.round((img.naturalWidth || maxSide) * scale));
+      var h = Math.max(1, Math.round((img.naturalHeight || w) * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+    var dataUrl = compress(1080, 0.7);
+    if (dataUrl.length > 700000) dataUrl = compress(720, 0.6);
+    if (dataUrl.length >= 900000) { chatToast("ছবিটা অনেক বড় — আরেকটু ছোট ছবি পাঠান"); return; }
+    var bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+    var kb = Math.max(1, Math.round(bytes / 1024));
+    chatPushUser(
+      { img: dataUrl, sizeLabel: bnDigits(kb) + " KB" },
+      { kind: "photo", text: "", screenshot: dataUrl, media: "" });
+  };
+  img.onerror = function () { URL.revokeObjectURL(url); chatToast("ছবিটা পড়া যায়নি, আবার চেষ্টা করুন"); };
+  img.src = url;
+}
+function chatSizeLabel(bytes) {
+  var mb = bytes / (1024 * 1024);
+  return mb >= 1 ? bnDigits(mb.toFixed(1)) + " MB" : bnDigits(Math.max(1, Math.round(bytes / 1024))) + " KB";
+}
+function chatSendMediaFile(file, kind) {
+  /* data URL 900000 অক্ষরের নিচে থাকলেই পাঠানো যাবে (~675KB ফাইল) */
+  if (file.size > 660000) { chatToast("ভিডিও/ভয়েসটা বড়, ছোট করে পাঠান"); return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var dataUrl = String(reader.result || "");
+    if (dataUrl.length >= 900000) { chatToast("ভিডিও/ভয়েসটা বড়, ছোট করে পাঠান"); return; }
+    var view = { sizeLabel: chatSizeLabel(file.size) };
+    if (kind === "video") view.video = dataUrl; else view.audio = dataUrl;
+    chatPushUser(view, { kind: kind, text: "", screenshot: "", media: dataUrl });
+  };
+  reader.onerror = function () { chatToast("ফাইলটা পড়া যায়নি, আবার চেষ্টা করুন"); };
+  reader.readAsDataURL(file);
+}
+/* ভয়েস নোট */
+var chatRecorder = null, chatChunks = [], chatRecStream = null;
+var chatRecTimer = null, chatRecStart = 0, chatRecDiscard = false;
+function chatRecClock() {
+  var s = Math.floor((Date.now() - chatRecStart) / 1000);
+  var el = document.getElementById("chatRecTime");
+  if (el) el.textContent = bnDigits(Math.floor(s / 60)) + ":" + bnDigits((s % 60) < 10 ? "0" + (s % 60) : (s % 60));
+}
+function stopChatRecording(discard) {
+  if (!chatRecorder || chatRecorder.state === "inactive") return;
+  chatRecDiscard = !!discard;
+  try { chatRecorder.stop(); } catch (e) {}
+}
+function endChatRecordingUI() {
+  clearInterval(chatRecTimer); chatRecTimer = null;
+  var bar = document.getElementById("chatBar"), mic = document.getElementById("chatMicBtn");
+  if (bar) bar.classList.remove("recording");
+  if (mic) mic.classList.remove("recording");
+  if (chatRecStream) { chatRecStream.getTracks().forEach(function (t) { t.stop(); }); chatRecStream = null; }
+}
+function toggleChatRecording() {
+  if (chatRecorder && chatRecorder.state === "recording") { stopChatRecording(false); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    chatToast("এই ডিভাইসে ভয়েস রেকর্ড করা যাচ্ছে না");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    chatRecStream = stream; chatChunks = []; chatRecDiscard = false;
+    var mime = "";
+    ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg"].forEach(function (m) {
+      if (!mime && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m;
+    });
+    try { chatRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (err) { endChatRecordingUI(); chatToast("ভয়েস রেকর্ড করা যায়নি"); return; }
+    chatRecorder.ondataavailable = function (e) { if (e.data && e.data.size) chatChunks.push(e.data); };
+    chatRecorder.onstop = function () {
+      var discard = chatRecDiscard;
+      var blob = new Blob(chatChunks, { type: (chatRecorder && chatRecorder.mimeType) || "audio/webm" });
+      endChatRecordingUI(); chatRecorder = null;
+      if (!discard && blob.size) {
+        var ext = blob.type.indexOf("mp4") >= 0 ? "m4a" : "webm";
+        chatSendMediaFile(new File([blob], "voice." + ext, { type: blob.type }), "voice");
+      }
+    };
+    chatRecorder.start();
+    chatRecStart = Date.now(); chatRecClock();
+    document.getElementById("chatBar").classList.add("recording");
+    document.getElementById("chatMicBtn").classList.add("recording");
+    chatRecTimer = setInterval(chatRecClock, 500);
+  }).catch(function () {
+    chatToast("মাইকের অনুমতি দিলে ভয়েস পাঠানো যাবে");
   });
 }
 function bindSupport() {
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("[data-support-open]")) { openSupport(); return; }
-    if (e.target.closest && e.target.closest("[data-close-support]")) closeSupport();
   });
-  var closeBtn = document.getElementById("supportClose");
-  if (closeBtn) closeBtn.addEventListener("click", closeSupport);
-  var shotBtn = document.getElementById("supportShotBtn");
-  var shotFile = document.getElementById("supportShotFile");
-  if (shotBtn && shotFile) shotBtn.addEventListener("click", function () { shotFile.click(); });
-  var shotRemove = document.getElementById("supportShotRemove");
-  if (shotRemove) shotRemove.addEventListener("click", clearSupportShot);
-  if (shotFile) shotFile.addEventListener("change", function () {
-    var file = shotFile.files && shotFile.files[0];
-    shotFile.value = "";
-    if (!file) return;
-    if (file.type && file.type.indexOf("image/") !== 0) { supportError("স্ক্রিনশট হিসেবে ছবি বেছে নাও।"); return; }
-    var url = URL.createObjectURL(file), img = new Image();
-    img.onload = function () {
-      URL.revokeObjectURL(url);
-      function compress(maxW, quality) {
-        var scale = Math.min(1, maxW / (img.naturalWidth || maxW));
-        var w = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
-        var h = Math.max(1, Math.round((img.naturalHeight || w) * scale));
-        var canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
-        var ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        return canvas.toDataURL("image/jpeg", quality);
-      }
-      var dataUrl = compress(1080, 0.7);
-      if (dataUrl.length > 700000) dataUrl = compress(720, 0.6);
-      var bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
-      var kb = Math.max(1, Math.round(bytes / 1024));
-      if (dataUrl.length > 900000) { supportError("ছবিটা অনেক বড় — আরেকটু ছোট স্ক্রিনশট দাও।"); return; }
-      supportError("");
-      supportShot = { dataUrl: dataUrl, name: file.name, sizeKb: kb };
-      document.getElementById("supportShotImg").src = dataUrl;
-      document.getElementById("supportShotName").textContent = file.name;
-      document.getElementById("supportShotSize").textContent = bnNum(kb) + " KB";
-      document.getElementById("supportShotPreview").style.display = "flex";
-    };
-    img.onerror = function () { URL.revokeObjectURL(url); supportError("ছবিটা পড়া যায়নি, আবার চেষ্টা করো।"); };
-    img.src = url;
+  document.addEventListener("keydown", function (e) {
+    var screen = document.getElementById("chatScreen");
+    if (e.key === "Escape" && screen && screen.classList.contains("open")) closeSupport();
   });
-  var form = document.getElementById("supportForm");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (supportSending) return;
-    var textEl = document.getElementById("supportText");
-    var text = textEl.value.trim();
-    if (!text && !supportShot) { supportError("মেসেজ লেখো বা স্ক্রিনশট যোগ করো।"); textEl.focus(); return; }
-    var btn = document.getElementById("supportSendBtn");
-    var shotAtSend = supportShot;
-    supportSending = true;
-    supportError("");
-    if (btn) { btn.disabled = true; btn.textContent = "পাঠানো হইতেছে…"; }
-    sendSupportMessage(text).then(function () {
-      supportMessages.push({
-        text: text,
-        img: shotAtSend ? shotAtSend.dataUrl : "",
-        sizeKb: shotAtSend ? shotAtSend.sizeKb : 0
-      });
-      textEl.value = "";
-      clearSupportShot();
-      renderSupportMessages();
-      notice("মেসেজ পাঠানো হইছে।");
-    }).catch(function (err) {
-      var code = (err && err.code) || "";
-      if (code === "permission-denied") {
-        supportError("মেসেজ পাঠানো যায়নি — সার্ভারের অনুমতি (Firestore rules-এ supportMessages) এখনো চালু হয়নি। মেসেজটা এখানেই আছে, পরে আবার চেষ্টা করো।");
-      } else if (code === "support/screenshot-too-large") {
-        supportError("স্ক্রিনশটটা অনেক বড় — ছোট ছবি দাও, নাইলে স্ক্রিনশট সরিয়ে পাঠাও।");
-      } else if (code === "support/sdk-unavailable" || code === "unavailable" || !navigator.onLine) {
-        supportError("ইন্টারনেটে সমস্যা — মেসেজ পাঠানো যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করো।");
-      } else {
-        supportError("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করো।");
-      }
-    }).then(function () {
-      supportSending = false;
-      if (btn) { btn.disabled = false; btn.textContent = "পাঠাও"; }
+  var back = document.getElementById("chatBack");
+  if (back) back.addEventListener("click", closeSupport);
+  var attachBtn = document.getElementById("chatAttachBtn");
+  if (attachBtn) attachBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    document.getElementById("chatAttachMenu").classList.toggle("open");
+  });
+  var screen = document.getElementById("chatScreen");
+  if (screen) screen.addEventListener("click", function (e) {
+    if (!e.target.closest(".chat-attach-menu") && !e.target.closest("#chatAttachBtn")) closeChatMenu();
+  });
+  var input = document.getElementById("chatInput");
+  if (input) {
+    input.addEventListener("input", function () { closeChatMenu(); syncChatBar(); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatText(); }
     });
+  }
+  var sendBtn = document.getElementById("chatSendBtn");
+  if (sendBtn) sendBtn.addEventListener("click", sendChatText);
+  var photoBtn = document.getElementById("chatPhotoBtn"), photoFile = document.getElementById("chatPhotoFile");
+  if (photoBtn && photoFile) photoBtn.addEventListener("click", function () { closeChatMenu(); photoFile.click(); });
+  if (photoFile) photoFile.addEventListener("change", function () {
+    var file = photoFile.files && photoFile.files[0];
+    photoFile.value = "";
+    if (file) chatSendPhoto(file);
   });
+  var videoBtn = document.getElementById("chatVideoBtn"), videoFile = document.getElementById("chatVideoFile");
+  if (videoBtn && videoFile) videoBtn.addEventListener("click", function () { closeChatMenu(); videoFile.click(); });
+  if (videoFile) videoFile.addEventListener("change", function () {
+    var file = videoFile.files && videoFile.files[0];
+    videoFile.value = "";
+    if (!file) return;
+    if (file.type && file.type.indexOf("video/") !== 0) { chatToast("ভিডিও বেছে নিন"); return; }
+    chatSendMediaFile(file, "video");
+  });
+  var micBtn = document.getElementById("chatMicBtn");
+  if (micBtn) micBtn.addEventListener("click", toggleChatRecording);
 }
 
 /* ---------- মূল পর্দা ---------- */
