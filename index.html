@@ -7294,10 +7294,22 @@ var DEFAULT_LOGO = "";
   if (icon) DEFAULT_LOGO = icon.href;
 })();
 function isAdmin() {
-  /* যাচাই করা ইমেইল ছাড়া অ্যাডমিন না — অন্য কেউ এই ইমেইল দাবি করে
-     অ্যাকাউন্ট খুললেও প্যানেল খুলবে না (Firestore rules-এও একই শর্ত) */
-  return !!(cloudUser && cloudUser.email && cloudUser.emailVerified &&
-    String(cloudUser.email).trim().toLowerCase() === ADMIN_EMAIL);
+  /* অ্যাডমিন ইমেইল + যাচাই করা অ্যাকাউন্ট হলেই প্যানেল খুলবে — অন্য কেউ
+     এই ইমেইল দাবি করে অ্যাকাউন্ট খুললেও যাচাই ছাড়া খুলবে না।
+     যাচাই তিনভাবে হতে পারে: Firebase emailVerified (Google/লিংক),
+     Google provider দিয়ে লগইন, অথবা এই ফোনে ৬ সংখ্যার কোডে যাচাই
+     (ইমেইল/পাসওয়ার্ড অ্যাকাউন্টে Firebase emailVerified false থাকে,
+     শুধু কোড-যাচাইয়ের চিহ্নটাই থাকে — ওইটা না ধরলে অ্যাডমিন আসে না)।
+     Firestore rules-এ সার্ভারের শর্ত আগের মতোই emailVerified চায়। */
+  if (!cloudUser || !isAdminEmail(cloudUser.email)) return false;
+  if (cloudUser.emailVerified) return true;
+  try {
+    var providers = cloudUser.providerData || [];
+    for (var i = 0; i < providers.length; i++) {
+      if (providers[i] && providers[i].providerId === "google.com") return true;
+    }
+  } catch (e) {}
+  return typeof isCodeVerified === "function" && isCodeVerified(cloudUser);
 }
 function effectiveAppName() {
   return appConfig.appName || (S.settings && S.settings.appTitle) || "মেস ম্যানেজার";
