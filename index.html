@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="বাজার, জমা, মিল আর মাসিক হিসাব — সব এক জায়গায়">
 <meta name="theme-color" content="#079e57">
+<script>
+/* APK থেকে Chrome-এ Gmail বাছাইয়ের পেজ (?nativeauth=1): অ্যাপের পর্দা
+   না দেখিয়ে শুধু Gmail বাছাই/অ্যাপে ফেরার ছোট স্ক্রিনটাই আসবে। */
+try {
+  if (new URLSearchParams(window.location.search).get("nativeauth") === "1") {
+    document.documentElement.classList.add("mm-nativeauth");
+  }
+} catch (e) { /* প্যারামিটার না পড়া গেলে সাধারণ অ্যাপই খুলবে */ }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
@@ -477,6 +486,34 @@ html.mm-no-splash .mm-header, html.mm-no-splash .mm-main { animation: none; }
    নোটিশের (z 60) নিচে থাকে; গেট থাকলে অ্যাপের হেডার/মূল অংশ দেখাই যাবে না। */
 html.mm-gated .mm-header, html.mm-gated .mm-main { display: none !important; }
 html:not(.mm-gated) .mm-gate { display: none; }
+/* APK-র জন্য Chrome-এ Gmail বাছাই (?nativeauth=1): শুধু এই স্ক্রিনটাই */
+.mm-nativeauth-screen { display: none; }
+html.mm-nativeauth .mm-splash, html.mm-nativeauth .mm-gate,
+html.mm-nativeauth .mm-header, html.mm-nativeauth .mm-main,
+html.mm-nativeauth .mm-tabs { display: none !important; }
+html.mm-nativeauth .mm-nativeauth-screen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.25rem 1rem calc(1.25rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: linear-gradient(160deg, #0b7bff, #0456b8);
+}
+.mm-nativeauth-card {
+  width: 100%; max-width: 24rem; text-align: center;
+  background: #ffffff; color: #0b2a5b; border-radius: 26px;
+  padding: 1.75rem 1.25rem 1.5rem;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+.mm-nativeauth-card h1 {
+  margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.3;
+  font-family: "Baloo Da 2", "Hind Siliguri", sans-serif;
+}
+.mm-nativeauth-card p { margin: 0; color: #5b7aa6; line-height: 1.5; }
+.mm-nativeauth-btn {
+  display: block; width: 100%; margin-top: 1.125rem;
+  padding: 0.875rem 1rem; border: 0; border-radius: 16px;
+  background: #0b7bff; color: #ffffff; font: inherit; font-weight: 700;
+  text-decoration: none; cursor: pointer; box-sizing: border-box;
+}
 .mm-gate {
   position: fixed; inset: 0; z-index: 45; overflow-y: auto;
   display: flex; flex-direction: column;
@@ -1545,6 +1582,14 @@ html.mm-admin[data-theme="sky"] .adm-bell-badge,html.mm-admin[data-theme="sky"] 
     <button class="mm-support-pill" type="button" data-support-open aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>Support</button>
   </div>
 </div>
+<div class="mm-nativeauth-screen" id="mm-nativeauth-screen" role="dialog" aria-modal="true" aria-label="Google লগইন">
+  <div class="mm-nativeauth-card">
+    <h1 id="nativeauth-title">Gmail বেছে নাও</h1>
+    <p id="nativeauth-msg">Google লগইন খুলতেছে…</p>
+    <a class="mm-nativeauth-btn" id="nativeauth-open" href="#" style="display:none">অ্যাপে ফিরো</a>
+    <button type="button" class="mm-nativeauth-btn" id="nativeauth-retry" style="display:none">আবার চেষ্টা করো</button>
+  </div>
+</div>
 <script>
 /* স্প্ল্যাশের লোগো: হেডে বসানো এমবেডেড আইকনটাই ব্যবহার হয় (এক ফাইলের কপিতেও চলবে) */
 (function () {
@@ -2152,8 +2197,6 @@ const EN = {
     "পরে ঠিক করবো": "Decide later",
     "কোন হিসাব রাখবেন ঠিক না করা পর্যন্ত অনলাইনে সেভ হবে না। সেটিং থেকে \"এখন সেভ করুন\" চাপলে আবার বেছে নিতে পারবেন।": "Nothing will save online until you choose which accounts to keep. Press \"Save now\" in Settings to choose again.",
     "অনলাইনের হিসাবও মুছা হয়েছে।": "The online accounts were deleted too.",
-    "লগইন স্ক্রিন না আসলে এখানে চাপ দিন": "Tap here if the sign-in screen does not appear",
-    "লগইন স্ক্রিনটা বন্ধ হয়ে গেছে। আবার চাপ দিন, না আসলে নিচের \"লগইন স্ক্রিন না আসলে এখানে চাপ দিন\" বাটনে চাপ দিন।": "The sign-in screen closed. Tap again, and if it does not appear, tap the \"Tap here if the sign-in screen does not appear\" button below.",
     "এই ব্রাউজারের ভিতরে Google লগইন হবে না। লিংকটা Chrome ব্রাউজারে খুলে লগইন করুন।": "Google sign-in does not work inside this browser. Open the link in Chrome and sign in.",
     "রেফারেল কোড (ঐচ্ছিক)": "Referral code (optional)",
     "বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন": "Enter a friend's code if you have one, otherwise leave it empty",
@@ -2174,6 +2217,18 @@ const EN = {
     "🔐 অ্যাকাউন্ট": "🔐 Account",
     "লগইন": "Sign in",
     "লগইন যাচাই হইতেছে…": "Checking sign-in…",
+    "Gmail বেছে নাও": "Choose your Gmail",
+    "Chrome-এ Gmail বেছে নাও, তারপর অ্যাপে ফিরবা": "Choose your Gmail in Chrome, then you will return to the app",
+    "অ্যাপে ফিরতেছো…": "Returning to the app…",
+    "অ্যাপ না খুললে নিচের বাটনে চাপ দাও।": "If the app does not open, tap the button below.",
+    "অ্যাপে ফিরো": "Return to the app",
+    "আবার চেষ্টা করো": "Try again",
+    "লগইন হয়নি": "Sign-in did not work",
+    "লগইন হয়নি, আবার চাপ দাও।": "Sign-in did not work, tap again.",
+    "লগইন হয়নি, আবার চেষ্টা করো।": "Sign-in did not work, please try again.",
+    "ইন্টারনেট নাই, লগইন হয়নি।": "No internet, sign-in did not work.",
+    "Chrome-এ খুলে লগইন করো।": "Open in Chrome and sign in.",
+    "এই লিংক থেকে Google লগইন হবে না।": "Google sign-in will not work from this link.",
     "লগইন করলেই ভিতরে ঢুকতে পারবেন — হিসাব আপনার অ্যাকাউন্টে সেভ থাকবে।": "Sign in to enter — your accounts stay saved in your account.",
     "অথবা ইমেইল দিয়ে": "or with email",
     "নতুন অ্যাকাউন্ট": "New account",
@@ -2352,7 +2407,6 @@ const EN = {
     "বাজার খরচের হিসাবটা একটু দেখবেন, গত মাসের মোট কত হইছিল?": "Please check the market expense account, how much was last month's total?",
     "চারটা থিম — সাদা, কালো, নীল, সবুজ · ফন্ট সাইজ, বাংলা/ইংরেজি": "Four themes — White, Black, Blue, Green · font size, Bangla/English",
     "চেক করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not check — turn on the internet and try again.",
-    "আগে ইমেইল যাচাই করো ভাই — যাচাই ছাড়া ঢোকা যাবে না": "Verify your email first Bhai — you can't enter without verification",
     "মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়েছি, দেখবেন প্লিজ 🙏": "I sent money by mobile banking, please check 🙏",
     "নোটিশ পাঠানো হইছে — ইউজারদের হোমে ব্যানার দেখাইবো": "Notice sent — the banner will show on users' home",
     "ডিসেম্বর ২০২৬ — প্রতিদিন মোট কত মিল হলো এক নজরে।": "December 2026 — total meals per day at a glance.",
@@ -3717,7 +3771,7 @@ function setCloudStatus(msg) {
   refreshCloudPanel();
   var gs = document.getElementById("gate-status");
   if (gs) {
-    var show = isGated() && cloudStatus && cloudStatus !== gateError;
+    var show = isGated() && cloudStatus && !gateError && !gateInfo;
     gs.textContent = show ? cloudStatus : "";
     gs.style.display = show ? "" : "none";
   }
@@ -3776,13 +3830,12 @@ function cloudPanelInner() {
   if (cloudSdkFailed) {
     h += '<p class="mm-note">ইন্টারনেট ছাড়া Google লগইন হবে না। ইন্টারনেট চালু করে আবার চেষ্টা করুন। হিসাব এই ফোনে আগের মতোই চলবে।</p>' +
       '<button type="button" class="mm-secondary" id="cloud-retry" style="width:100%">আবার চেষ্টা করুন</button>';
-  } else if (!cloudSdkReady) {
+  } else if (!cloudSdkReady && !hasAndroidBridge()) {
     h += '<button type="button" class="mm-primary" id="cloud-login" disabled style="width:100%">' +
       GOOGLE_G_SVG + "Google লগইন লোড হইতেছে…</button>";
   } else {
     h += '<button type="button" class="mm-primary" id="cloud-login" style="width:100%">' +
-      GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>" +
-      '<button type="button" class="mm-secondary" id="cloud-login-alt" style="width:100%;margin-top:.5rem">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>';
+      GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>";
   }
   if (cloudStatus) h += '<p class="mm-note">' + esc(cloudStatus) + "</p>";
   return h;
@@ -3817,8 +3870,6 @@ function bindCloudPanel() {
   if (refShare) refShare.addEventListener("click", shareReferralLink);
   var login = document.getElementById("cloud-login");
   if (login) login.addEventListener("click", function () { cloudSignIn(false); });
-  var loginAlt = document.getElementById("cloud-login-alt");
-  if (loginAlt) loginAlt.addEventListener("click", function () { cloudSignIn(true); });
   var retry = document.getElementById("cloud-retry");
   if (retry) retry.addEventListener("click", initCloud);
   var logout = document.getElementById("cloud-logout");
@@ -3850,6 +3901,10 @@ function initCloud() {
     authWaitTimer = setTimeout(function () {
       if (authResolved) return;
       cloudLoading = false;
+      if (nativeAuthMode) {
+        nativeAuthChromeError("ইন্টারনেট নাই, লগইন হয়নি।");
+        return;
+      }
       if (persistedCanEnter()) { hideGate(); return; }
       cloudSdkFailed = true;
       renderGate();
@@ -3872,7 +3927,13 @@ function initCloud() {
       refreshCloudPanel();
       renderGate();
       loadAppConfig();
-      if (cloudSignInPending) {
+      if (nativeAuthTokenQueue) {
+        /* APK থেকে টোকেন আগেই এসে গেছে — এখন লগইনটা চালাও */
+        var queuedToken = nativeAuthTokenQueue;
+        nativeAuthTokenQueue = "";
+        cloudSignInPending = false;
+        signInWithNativeToken(queuedToken);
+      } else if (cloudSignInPending) {
         cloudSignInPending = false;
         cloudSignIn(false);
       }
@@ -3883,6 +3944,7 @@ function initCloud() {
       cloudSdkFailed = true;
       cloudSignInPending = false;
       if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
+      if (nativeAuthMode) nativeAuthChromeError("ইন্টারনেট নাই, লগইন হয়নি।");
       refreshCloudPanel();
       /* আগে লগইন করা আছে কিন্তু SDK আসে নাই (ইন্টারনেট নাই) — হিসাব
          এই ফোনেই আছে, ভিতরে ঢুকতে দাও; যাচাই পরে হবে। লগইন করা না
@@ -3992,6 +4054,9 @@ function onAccountAuth(appName, user) {
   else if (user && (!current || current.uid !== user.uid)) return;
   inst.user = user || null;
   inst.resolved = true;
+  /* Chrome-এ Gmail বাছাইয়ের পেজে অ্যাপের ভিতরের কাজ (সিঙ্ক/রেফারেল/
+     অ্যাডমিন) চলবে না — টোকেনটা অ্যাপে পাঠানোই এখানকার কাজ */
+  if (nativeAuthMode) return;
   if (user && confirmingAppNames[appName] && pendingAddAppName !== appName) {
     return; /* যোগ করার লগইন — ফলাফল নিশ্চিত হলেই তালিকা/সুইচ */
   }
@@ -4036,8 +4101,13 @@ function setupAccountApps() {
   names.forEach(function (name) { ensureAccountApp(name); });
   var inst = accountApps[activeAppName] || accountApps["[DEFAULT]"];
   if (inst) { cloudAuth = inst.auth; cloudDb = inst.db; }
-  /* redirect লগইন (APK/WebView-তে পুরো পেজে Google) শেষে ফিরে এলে
-     ফলাফলটা ধরো — যে slot-এই লগইন হোক না কেন */
+  if (nativeAuthMode) {
+    /* Chrome-এ Gmail বাছাই: redirect-এর ফলাফল শুধু এই slot-এই ধরো,
+       টোকেন পেলেই অ্যাপে ফেরত পাঠাও */
+    startNativeAuthChrome();
+    return;
+  }
+  /* redirect লগইন শেষে ফিরে এলে ফলাফলটা ধরো — যে slot-এই লগইন হোক */
   names.forEach(function (name) {
     if (accountApps[name]) {
       accountApps[name].auth.getRedirectResult().catch(function (e) {
@@ -4182,19 +4252,23 @@ function onCloudUser(user) {
 }
 function cloudAuthError(e) {
   var code = (e && e.code) || "";
-  var msg = "লগইন হয়নি। আবার চেষ্টা করুন।";
+  var msg = "লগইন হয়নি, আবার চেষ্টা করো।";
   if (code === "auth/unauthorized-domain") {
-    msg = "এই লিংক থেকে Google লগইন অনুমোদিত না। GitHub লিংক থেকে অ্যাপ খুলে লগইন করুন।";
+    msg = "এই লিংক থেকে Google লগইন হবে না।";
   } else if (code === "auth/network-request-failed") {
-    msg = "ইন্টারনেটে সমস্যা — লগইন হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।";
+    msg = "ইন্টারনেট নাই, লগইন হয়নি।";
   } else if (code === "auth/disallowed-useragent" || code === "auth/operation-not-supported-in-this-environment") {
-    msg = "এই ব্রাউজারের ভিতরে Google লগইন হবে না। লিংকটা Chrome ব্রাউজারে খুলে লগইন করুন।";
+    msg = "Chrome-এ খুলে লগইন করো।";
   } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" ||
              code === "auth/user-cancelled") {
-    msg = 'লগইন স্ক্রিনটা বন্ধ হয়ে গেছে। আবার চাপ দিন, না আসলে নিচের "লগইন স্ক্রিন না আসলে এখানে চাপ দিন" বাটনে চাপ দিন।';
+    msg = "লগইন হয়নি, আবার চাপ দাও।";
   }
   gateGoogleBusy = false;
-  if (isGated()) { gateError = msg; renderGate(); }
+  if (isGated()) {
+    /* গেটে একটাই ছোট ভুলের লেখা — উপরে-নিচে আর কিছু জমবে না */
+    gateError = msg; gateInfo = ""; renderGate();
+    return;
+  }
   setCloudStatus(msg);
   notice(msg);
 }
@@ -4222,6 +4296,9 @@ function cloudSignIn(useRedirect) {
     : document.getElementById("ref-code");
   if (!refEl) refEl = document.getElementById("gate-ref-code") || document.getElementById("ref-code");
   if (refEl) setPendingReferral(refEl.value);
+  /* APK-র ভিতরে Google পেজ খুলবে না — Chrome-এ ফোনের Gmail
+     অ্যাকাউন্ট বাছাই হবে, টোকেন নিয়ে অ্যাপেই ফিরবে */
+  if (hasAndroidBridge()) { openNativeAuth(null); return; }
   if (!cloudSdkReady || !cloudAuth) {
     cloudSignInPending = true;
     setCloudStatus("Google লগইন লোড হইতেছে…");
@@ -4711,27 +4788,24 @@ function renderGate() {
     return;
   }
   var sdkReady = cloudSdkReady && !!cloudAuth;
+  var googleReady = sdkReady || hasAndroidBridge();
   var busy = gateBusy || gateGoogleBusy;
-  h += '<p class="mm-gate-note">লগইন করলেই ভিতরে ঢুকতে পারবেন — হিসাব আপনার অ্যাকাউন্টে সেভ থাকবে।</p>';
-  if (pendingVerify) {
-    h += '<p class="mm-gate-info" role="status">আগে ইমেইল যাচাই করো ভাই — যাচাই ছাড়া ঢোকা যাবে না</p>';
-  }
   h += gateAccountsHtml();
-  if (cloudSdkFailed) {
-    h += '<div class="mm-gate-error mm-gate-offline" role="alert"><span>ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।</span>' +
+  /* একটাই ছোট বার্তা: ভুল হইলে ভুল, না হইলে অপেক্ষার লেখা।
+     এমনিতে লগইন পেজে কোনো ব্যানার থাকবে না। */
+  if (gateError) {
+    h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
+  } else if (gateInfo) {
+    h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
+  } else if (cloudSdkFailed) {
+    h += '<div class="mm-gate-error mm-gate-offline" role="alert"><span>ইন্টারনেট নাই, লগইন হয়নি।</span>' +
       '<button type="button" class="mm-secondary" id="gate-retry">আবার চেষ্টা করুন</button></div>';
   } else if (!authResolved) {
     h += '<p class="mm-gate-wait"><span class="mm-gate-spinner" aria-hidden="true"></span>লগইন যাচাই হইতেছে…</p>';
   }
-  if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
-  if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
   h += '<button type="button" class="mm-gate-google" id="gate-google"' +
-    (sdkReady && !busy ? "" : " disabled") + ">" + GOOGLE_G_SVG +
-    (sdkReady ? "Google দিয়ে লগইন করুন" : "Google লগইন লোড হইতেছে…") + "</button>";
-  if (sdkReady) {
-    h += '<button type="button" class="mm-secondary" id="gate-google-alt" style="width:100%;margin-top:.5rem"' +
-      (busy ? " disabled" : "") + ">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>";
-  }
+    (googleReady && !busy ? "" : " disabled") + ">" + GOOGLE_G_SVG +
+    (googleReady ? "Google দিয়ে লগইন করুন" : "Google লগইন লোড হইতেছে…") + "</button>";
   h += '<div class="mm-gate-divider"><span>অথবা ইমেইল দিয়ে</span></div>';
   h += '<div class="mm-gate-modes" role="group" aria-label="লগইন">' +
     '<button type="button" id="gate-mode-login" class="' + (gateMode === "login" ? "active" : "") + '">লগইন</button>' +
@@ -4753,8 +4827,7 @@ function renderGate() {
   h += '<div class="mm-field"><label class="mm-label" for="gate-ref-code">রেফারেল কোড (ঐচ্ছিক)</label>' +
     '<input id="gate-ref-code" class="mm-input" autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
     'aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
-    esc(referralInput) + '">' +
-    '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
+    esc(referralInput) + '"></div>';
   h += '<button type="submit" class="mm-primary" id="gate-submit"' +
     (sdkReady && !busy ? "" : " disabled") + ">" +
     (gateBusy
@@ -4766,7 +4839,8 @@ function renderGate() {
       (!busy ? "" : " disabled") + ">পাসওয়ার্ড ভুলে গেছি</button>";
   }
   h += "</form>";
-  if (isGated() && cloudStatus && cloudStatus !== gateError) {
+  if (isGated() && cloudStatus && !gateError && !gateInfo &&
+      cloudStatus !== gateError) {
     h += '<p class="mm-note mm-gate-status" id="gate-status">' + esc(cloudStatus) + "</p>";
   } else {
     h += '<p class="mm-note mm-gate-status" id="gate-status" style="display:none"></p>';
@@ -4790,8 +4864,6 @@ function bindGate() {
   });
   var google = document.getElementById("gate-google");
   if (google) google.addEventListener("click", function () { gateGoogleSignIn(false); });
-  var googleAlt = document.getElementById("gate-google-alt");
-  if (googleAlt) googleAlt.addEventListener("click", function () { gateGoogleSignIn(true); });
   var retry = document.getElementById("gate-retry");
   if (retry) retry.addEventListener("click", function () { gateError = ""; initCloud(); });
   var modeLogin = document.getElementById("gate-mode-login");
@@ -4834,6 +4906,234 @@ function gateGoogleSignIn(useRedirect) {
     if (gateGoogleBusy && isGated()) { gateGoogleBusy = false; renderGate(); }
   }, 120000);
 }
+
+/* ---------- ফোনের Gmail বাছাই (APK) ----------
+   APK-র WebView-তে Google পেজ খুললে ফোনের Gmail অ্যাকাউন্ট দেখায় না,
+   নিজে ইমেইল লিখতে হয়। তাই APK-তে Google বাটন Chrome খোলে
+   (?nativeauth=1) — Chrome ফোনের Gmail অ্যাকাউন্টগুলা দেখায়, বেছে
+   নিলে টোকেন messmanager://auth দিয়ে অ্যাপে ফিরে আসে, অ্যাপের
+   wrapper window.__nativeAuthToken(token) ডাকে। সাধারণ ওয়েবে
+   আগের মতোই popup/redirect লগইন চলবে। */
+var NATIVE_AUTH_URL =
+  "https://emonelan706-code.github.io/mess-manager/?nativeauth=1";
+var NATIVE_AUTH_STAGE_KEY = "mm-nativeauth-stage";
+var nativeAuthMode = false;
+try {
+  nativeAuthMode =
+    new URLSearchParams(window.location.search).get("nativeauth") === "1";
+} catch (e) { nativeAuthMode = false; }
+var nativeAuthTokenQueue = "";
+var nativeAuthTarget = null; /* অ্যাকাউন্ট যোগের slot, না হইলে null */
+var nativeAuthStarted = false;
+function hasAndroidBridge() {
+  return !!(window.AndroidBridge &&
+    typeof window.AndroidBridge.openExternalAuth === "function");
+}
+function nativeAuthWaitingNote() {
+  return "Chrome-এ Gmail বেছে নাও, তারপর অ্যাপে ফিরবা";
+}
+function openNativeAuth(target) {
+  nativeAuthTarget = target || null;
+  try {
+    window.AndroidBridge.openExternalAuth(NATIVE_AUTH_URL);
+  } catch (e) {
+    nativeAuthTarget = null;
+    if (isGated()) {
+      gateGoogleBusy = false;
+      gateError = "লগইন হয়নি, আবার চাপ দাও।"; gateInfo = "";
+      renderGate();
+    } else if (target) {
+      showAddError("লগইন হয়নি, আবার চাপ দাও।");
+    } else {
+      notice("লগইন হয়নি, আবার চাপ দাও।");
+    }
+    return;
+  }
+  if (target) {
+    var info = document.getElementById("add-info");
+    if (info) {
+      info.textContent = nativeAuthWaitingNote();
+      info.style.display = "block";
+      applyPrefs();
+    }
+  } else if (isGated()) {
+    gateGoogleBusy = false;
+    gateError = ""; gateInfo = nativeAuthWaitingNote();
+    renderGate();
+  } else {
+    setCloudStatus(nativeAuthWaitingNote());
+    notice(nativeAuthWaitingNote());
+  }
+}
+function nativeAuthErrorText(e) {
+  var code = (e && e.code) || "";
+  if (code === "auth/network-request-failed") {
+    return "ইন্টারনেট নাই, লগইন হয়নি।";
+  }
+  if (code === "auth/unauthorized-domain") {
+    return "এই লিংক থেকে Google লগইন হবে না।";
+  }
+  return "লগইন হয়নি, আবার চেষ্টা করো।";
+}
+function nativeAuthFailed(e, target) {
+  var msg = nativeAuthErrorText(e);
+  gateGoogleBusy = false;
+  if (target) {
+    setAddBusy(false);
+    showAddError(msg);
+  } else if (isGated()) {
+    gateError = msg; gateInfo = "";
+    renderGate();
+  } else {
+    setCloudStatus(msg);
+    notice(msg);
+  }
+}
+function signInWithNativeToken(token) {
+  var target = nativeAuthTarget;
+  nativeAuthTarget = null;
+  var appName = target && target.appName ? target.appName : activeAppName;
+  var inst = ensureAccountApp(appName);
+  if (!inst || !inst.auth) {
+    nativeAuthTarget = target;
+    nativeAuthTokenQueue = token;
+    initCloud();
+    return;
+  }
+  if (target) setAddBusy(true);
+  else if (isGated()) {
+    gateError = ""; gateInfo = "লগইন হইতেছে…";
+    renderGate();
+  }
+  var credential = firebase.auth.GoogleAuthProvider.credential(token);
+  inst.auth.signInWithCredential(credential).then(function (cred) {
+    if (target) {
+      var err = handleAccountLoginResult(cred.user, appName, {
+        targetUid: target.targetUid, added: !target.targetUid });
+      if (err) { setAddBusy(false); showAddError(err); }
+    }
+    /* সাধারণ লগইনে onAuthStateChanged-ই ভিতরে নেবে — অ্যাডমিন,
+       উপস্থিতি, সিঙ্ক, রেফারেল সব আগের মতোই চলবে */
+  }).catch(function (e) { nativeAuthFailed(e, target); });
+}
+window.__nativeAuthToken = function (token) {
+  token = String(token || "").trim();
+  if (!token) { nativeAuthFailed(null, nativeAuthTarget); nativeAuthTarget = null; return; }
+  if (!cloudSdkReady || !window.firebase || !firebase.auth) {
+    nativeAuthTokenQueue = token;
+    if (isGated()) {
+      gateError = ""; gateInfo = "লগইন হইতেছে…";
+      if (document.readyState !== "loading") renderGate();
+    }
+    initCloud();
+    return;
+  }
+  signInWithNativeToken(token);
+};
+/* টোকেন পেজ তৈরি হওয়ার আগেই এসে গেলে wrapper এখানে রেখে দেয় */
+if (window.__pendingNativeAuthToken) {
+  var pendingNativeToken = window.__pendingNativeAuthToken;
+  window.__pendingNativeAuthToken = "";
+  window.__nativeAuthToken(pendingNativeToken);
+}
+/* ----- Chrome-এর দিক (?nativeauth=1): Gmail বেছে টোকেন অ্যাপে পাঠাও ----- */
+function nativeAuthStage() {
+  try { return sessionStorage.getItem(NATIVE_AUTH_STAGE_KEY) || ""; }
+  catch (e) { return ""; }
+}
+function setNativeAuthStage(stage) {
+  try {
+    if (stage) sessionStorage.setItem(NATIVE_AUTH_STAGE_KEY, stage);
+    else sessionStorage.removeItem(NATIVE_AUTH_STAGE_KEY);
+  } catch (e) { /* sessionStorage না থাকলেও একবারের চেষ্টা চলবে */ }
+}
+function nativeAuthScreen(title, msg, mode) {
+  var titleEl = document.getElementById("nativeauth-title");
+  var msgEl = document.getElementById("nativeauth-msg");
+  var openEl = document.getElementById("nativeauth-open");
+  var retryEl = document.getElementById("nativeauth-retry");
+  if (titleEl) titleEl.textContent = title;
+  if (msgEl) msgEl.textContent = msg;
+  if (openEl) openEl.style.display = mode === "open" ? "block" : "none";
+  if (retryEl) retryEl.style.display = mode === "retry" ? "block" : "none";
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function nativeAuthChromeError(msg) {
+  nativeAuthScreen("লগইন হয়নি", msg || "লগইন হয়নি, আবার চেষ্টা করো।", "retry");
+}
+function nativeAuthReturnToApp(idToken) {
+  var url = "messmanager://auth?token=" + encodeURIComponent(idToken);
+  setNativeAuthStage("");
+  var openEl = document.getElementById("nativeauth-open");
+  if (openEl) openEl.setAttribute("href", url);
+  nativeAuthScreen("অ্যাপে ফিরতেছো…",
+    "অ্যাপ না খুললে নিচের বাটনে চাপ দাও।", "open");
+  window.location.assign(url);
+}
+function nativeAuthProvider() {
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  return provider;
+}
+function nativeAuthRedirect() {
+  setNativeAuthStage("redirect");
+  nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
+  cloudAuth.signInWithRedirect(nativeAuthProvider())
+    .catch(function (e) { nativeAuthChromeError(nativeAuthErrorText(e)); });
+}
+function nativeAuthPopupOnce(force) {
+  if (!force && nativeAuthStage() === "popup") {
+    nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
+    return;
+  }
+  setNativeAuthStage("popup");
+  nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
+  cloudAuth.signInWithPopup(nativeAuthProvider()).then(function (cred) {
+    var idToken = cred && cred.credential && cred.credential.idToken;
+    if (idToken) nativeAuthReturnToApp(idToken);
+    else nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
+  }).catch(function (e) {
+    nativeAuthChromeError(nativeAuthErrorText(e));
+  });
+}
+function startNativeAuthChrome() {
+  if (!nativeAuthMode || nativeAuthStarted || !cloudAuth) return;
+  nativeAuthStarted = true;
+  nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
+  cloudAuth.getRedirectResult().then(function (res) {
+    var idToken = res && res.credential && res.credential.idToken;
+    if (idToken) { nativeAuthReturnToApp(idToken); return; }
+    var user = (res && res.user) || cloudAuth.currentUser;
+    if (user) {
+      /* redirect থেকে ফিরেছে কিন্তু টোকেন আসে নাই — popup-এ একবার
+         Gmail বেছে টোকেনটা নাও, বারবার ঘুরবে না */
+      nativeAuthPopupOnce(false);
+      return;
+    }
+    if (nativeAuthStage()) {
+      /* আগেই একবার গিয়ে ফিরেছে, লগইন হয়নি — নিজে নিজে আবার যাবে না */
+      nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
+      return;
+    }
+    nativeAuthRedirect();
+  }).catch(function (e) {
+    nativeAuthChromeError(nativeAuthErrorText(e));
+  });
+}
+(function () {
+  var retryEl = document.getElementById("nativeauth-retry");
+  if (!retryEl) return;
+  retryEl.addEventListener("click", function () {
+    if (!cloudSdkReady || !cloudAuth) {
+      nativeAuthStarted = false;
+      nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
+      initCloud();
+      return;
+    }
+    if (cloudAuth.currentUser) nativeAuthPopupOnce(true);
+    else { setNativeAuthStage(""); nativeAuthRedirect(); }
+  });
+})();
 function authErrorBn(e) {
   var code = (e && e.code) || "";
   if (code === "auth/invalid-email") return "সঠিক ইমেইল ঠিকানা লিখুন।";
@@ -4846,7 +5146,7 @@ function authErrorBn(e) {
   }
   if (code === "auth/weak-password") return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
   if (code === "auth/network-request-failed") {
-    return "ইন্টারনেটে সমস্যা — লগইন হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।";
+    return "ইন্টারনেট নাই, লগইন হয়নি।";
   }
   if (code === "auth/too-many-requests") return "অনেকবার চেষ্টা করা হয়েছে। একটু পরে আবার চেষ্টা করুন।";
   if (code === "auth/operation-not-allowed") {
@@ -4854,14 +5154,14 @@ function authErrorBn(e) {
   }
   if (code === "auth/user-disabled") return "এই অ্যাকাউন্টটা বন্ধ করা আছে।";
   if (code === "auth/unauthorized-domain") {
-    return "এই লিংক থেকে Google লগইন অনুমোদিত না। GitHub লিংক থেকে অ্যাপ খুলে লগইন করুন।";
+    return "এই লিংক থেকে Google লগইন হবে না।";
   }
-  return "লগইন হয়নি। আবার চেষ্টা করুন।";
+  return "লগইন হয়নি, আবার চেষ্টা করো।";
 }
 function gateSdkGuard() {
   if (cloudSdkReady && cloudAuth) return true;
   gateError = cloudSdkFailed
-    ? "ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।"
+    ? "ইন্টারনেট নাই, লগইন হয়নি।"
     : "লগইন লোড হইতেছে… একটু পরে আবার চেষ্টা করুন।";
   renderGate();
   return false;
@@ -8954,7 +9254,7 @@ function showAddError(msg) {
 }
 function setAddBusy(busy) {
   addAcctBusy = busy;
-  ["add-google", "add-google-alt", "add-submit", "add-cancel", "add-forgot"].forEach(function (id) {
+  ["add-google", "add-submit", "add-cancel", "add-forgot"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.disabled = busy;
   });
@@ -8993,8 +9293,7 @@ function renderAddAccountModal() {
   h += '<p class="mm-add-acct-error" id="add-error" role="alert" style="display:none"></p>' +
     '<p class="mm-gate-info" id="add-info" role="status" style="display:none"></p>';
   h += '<button type="button" class="mm-gate-google" id="add-google">' +
-    GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>" +
-    '<button type="button" class="mm-secondary" id="add-google-alt" style="width:100%;margin-top:.5rem">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>';
+    GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>";
   h += '<div class="mm-gate-divider"><span>অথবা ইমেইল দিয়ে</span></div>';
   if (!target) {
     h += '<div class="mm-gate-modes" role="group" aria-label="লগইন">' +
@@ -9035,18 +9334,16 @@ function renderAddAccountModal() {
   var m = openModal(title, h);
   var shade = document.querySelector(".mm-modal-shade");
   if (shade) shade.addEventListener("click", function () {
-    if (!addAcctBusy) cleanupAddTemp();
+    if (!addAcctBusy) { nativeAuthTarget = null; cleanupAddTemp(); }
   });
   m.querySelector("#add-cancel").addEventListener("click", function () {
     if (addAcctBusy) return;
+    nativeAuthTarget = null;
     cleanupAddTemp();
     closeModal();
   });
   m.querySelector("#add-google").addEventListener("click", function () {
     addAccountGoogle(false);
-  });
-  m.querySelector("#add-google-alt").addEventListener("click", function () {
-    addAccountGoogle(true);
   });
   m.querySelectorAll("[data-add-mode]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -9191,6 +9488,11 @@ function addAccountGoogle(useRedirect) {
     return;
   }
   var targetUid = addAcctTargetUid;
+  /* APK-তে Chrome-এ Gmail বাছাই হবে, টোকেন এই slot-এই লগইন করবে */
+  if (hasAndroidBridge()) {
+    openNativeAuth({ appName: got.appName, targetUid: targetUid });
+    return;
+  }
   var provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   var startRedirect = function () {
@@ -9233,7 +9535,7 @@ function addAccountGoogle(useRedirect) {
       code === "auth/popup-closed-by-user" ||
       code === "auth/cancelled-popup-request" ||
       code === "auth/user-cancelled"
-        ? 'লগইন স্ক্রিনটা বন্ধ হয়ে গেছে। আবার চাপ দিন, না আসলে নিচের "লগইন স্ক্রিন না আসলে এখানে চাপ দিন" বাটনে চাপ দিন।'
+        ? 'লগইন হয়নি, আবার চাপ দাও।'
         : authErrorBn(e));
   });
 }
