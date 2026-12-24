@@ -1575,6 +1575,45 @@ html.mm-admin[data-theme="sky"] .adm-logo,html.mm-admin[data-theme="sky"] .adm-l
 html.mm-admin[data-theme="sky"] .adm-save-btn{background:linear-gradient(135deg,#2d9bff,#0b7bff);color:#ffffff;box-shadow:0 12px 26px rgba(11,123,255,.32)}
 html.mm-admin[data-theme="sky"] .adm-bell-badge,html.mm-admin[data-theme="sky"] .adm-unread{background:#0b7bff;color:#ffffff}
 
+/* ===== অনুমোদিত ডেমো আসল অ্যাপে: নিচের ভাসমান মেনু + ডেমোর লেখা =====
+   শুধু এই দুইটা: (১) মেনু ডেমোর মতো ভাসমান গোল বার, কালার থিমের সাথে
+   মিলানো; (২) লেখা ডেমোর মাপে — ডেমোতে ভিত্তি 16px, এখানে rem-এর
+   ভিত্তি 15px ছিল বলে সব লেখা ডেমোর চেয়ে ছোট দেখাতো। ফন্ট Hind
+   Siliguri + Baloo Da 2 দুই জায়গাতেই একই, তাই ধাপগুলো ডেমোর
+   zoom ধাপের (0.8/0.9/1/1.1/1.2) সমান করে দেওয়া হলো। */
+/* লেখা: ডেমোর মাপ */
+html{font-size:16px}
+html[data-font-size="extra-small"]{font-size:12.8px}
+html[data-font-size="small"]{font-size:14.4px}
+html[data-font-size="medium-small"]{font-size:16px}
+html[data-font-size="medium"]{font-size:17.6px}
+html[data-font-size="large"]{font-size:19.2px}
+body{font-family:"Hind Siliguri",system-ui,"Noto Sans Bengali",sans-serif}
+button,input,select,textarea{font-family:inherit}
+.mm-primary{font-size:1.09375rem} /* ডেমোর btn-main 17.5px */
+/* নিচের মেনু: ডেমোর ভাসমান বার, থিমের কালারে */
+html .mm-tabs,html[data-theme] .mm-tabs{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+  width:min(680px,calc(100% - 28px));
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;
+  background:var(--nav-bg);border:1px solid var(--line);border-radius:28px;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);backdrop-filter:blur(14px);
+  padding:8px 6px;
+}
+html .mm-tabs button,html[data-theme] .mm-tabs button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-height:54px;padding:7px 0 5px;border-radius:18px;background:transparent;
+  color:var(--muted);font-weight:600;font-size:13px;line-height:1.4;transition:.25s;
+}
+html .mm-tabs button svg,html[data-theme] .mm-tabs button svg{width:24px;height:24px;transition:.25s}
+html .mm-tabs button.active,html[data-theme] .mm-tabs button.active{
+  background:var(--accent-soft,var(--pill-bg));color:var(--accent);font-weight:600;
+}
+html .mm-tabs button.active svg,html[data-theme] .mm-tabs button.active svg{transform:translateY(-2px) scale(1.08)}
+@media(prefers-reduced-motion:reduce){.mm-tabs button,.mm-tabs button svg{transition:none}}
+@media print{.mm-tabs{display:none!important}}
+
 </style>
 </head>
 <body>
