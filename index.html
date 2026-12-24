@@ -717,6 +717,145 @@ html.mm-gated .mm-tabs{display:none!important}
 @media(prefers-reduced-motion:reduce){.mm-tabs button,.mm-tabs button svg,.mm-primary,.mm-more-item{transition:none}}
 @media print{.mm-tabs{display:none}.mm-main{padding-bottom:1rem}}
 
+
+/* ===== অনুমোদিত ডেমোর লুক: অপশন সারি, বাজেট বক্স, সেটিং তালিকা, রসিদ, Support ===== */
+:root{--purple-bg:#ece7fe;--purple-ink:#6d4bd8}
+:root[data-theme="dark"]{--purple-bg:#221a3d;--purple-ink:#b49aff}
+html[data-font-size="extra-small"]{font-size:11.5px}
+.mm-font-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mm-lang-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:599px){.mm-font-option{font-size:.75rem;padding:.5rem .125rem}}
+/* হোমের উপরে সোয়াইপ করা যায় এমন বাকি ৮ অপশনের সারি */
+.mm-opt-row{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;margin:0 -1.125rem .25rem;padding:2px 1.125rem 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.mm-opt-row::-webkit-scrollbar{display:none}
+.mm-opt-item{flex:0 0 76px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.2s;font:inherit;color:var(--ink);cursor:pointer}
+.mm-opt-item .mm-cat-ic{width:46px;height:46px;border-radius:15px}
+.mm-opt-item .mm-cat-ic svg{width:23px;height:23px}
+.mm-opt-lbl{font-size:12.5px;font-weight:600;line-height:1.35;text-align:center;min-height:34px}
+.mm-opt-item:active{transform:scale(.96)}
+.mm-opt-item.danger .mm-opt-lbl{color:var(--red)}
+/* সবুজ কার্ড + ছোট বাজেট বক্স (ধার-বাকির বেগুনি) */
+.mm-hero-top{display:flex;align-items:stretch;gap:12px;position:relative;z-index:1}
+.mm-hero-main{flex:1;min-width:0}
+.mm-hero-big{white-space:nowrap}
+.mm-budget-box{flex:0 0 84px;align-self:flex-start;margin:-11px -9px 0 0;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:4px 5px;border-radius:10px;background:var(--purple-bg);border:1px solid rgba(109,75,216,.30);box-shadow:0 6px 14px rgba(0,60,35,.20);text-align:left;line-height:1.32;letter-spacing:-.2px;transition:.2s;font:inherit;cursor:pointer}
+.mm-budget-box:active{transform:scale(.97)}
+.mm-budget-box span{display:block;white-space:nowrap}
+.mm-budget-box .bb-total{color:#1e56d8;font-size:8.8px;font-weight:700}
+.mm-budget-box .bb-baki{color:#52645a;font-size:8.8px;font-weight:600}
+.mm-budget-box .bb-uthche{color:#6d28d9;font-size:8.8px;font-weight:700;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(109,75,216,.32)}
+.mm-budget-box .bb-pct{color:#7c3aed;font-size:8.8px;font-weight:600}
+:root[data-theme="dark"] .mm-budget-box{border-color:rgba(167,139,250,.38)}
+:root[data-theme="dark"] .mm-budget-box .bb-total{color:#aed8ff}
+:root[data-theme="dark"] .mm-budget-box .bb-baki{color:#d9e8de}
+:root[data-theme="dark"] .mm-budget-box .bb-uthche{color:#e3d3ff;border-top-color:rgba(227,211,255,.34)}
+:root[data-theme="dark"] .mm-budget-box .bb-pct{color:#d6c2ff}
+@media(max-width:380px){.mm-hero{padding:18px}.mm-hero-top{gap:10px}.mm-hero-big{font-size:37px}.mm-budget-box{flex-basis:80px;padding:4px 5px;margin:-9px -7px 0 0}.mm-budget-box .bb-total,.mm-budget-box .bb-baki,.mm-budget-box .bb-uthche,.mm-budget-box .bb-pct{font-size:8.4px}}
+.mm-stat-grid{grid-template-columns:1fr 1fr}
+@media(min-width:700px){.mm-stat-grid{grid-template-columns:1fr 1fr}}
+.mm-meal-rate-line{margin-top:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--shadow-sm);text-align:center;font-size:13.5px;color:var(--muted)}
+.mm-meal-rate-line b{color:var(--green);font-size:14.5px}
+.mm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mm-sec-head h2{margin:0}
+.mm-sec-link{color:var(--green);font-weight:700;font-size:.9375rem;background:none;border:0;cursor:pointer;font:inherit;padding:6px 4px;min-height:36px}
+.mm-guest-line{font-size:12px;line-height:1.4;min-height:17px;color:var(--muted)}
+.mm-amt-col{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mm-amt-col small{font-size:12.5px;font-weight:700;color:var(--muted)}
+/* বাজার সারি: বিস্তারিত লুকানো, পাশে ছোট রসিদ আইকন */
+.mm-bazar-row{display:flex;align-items:center;gap:13px;padding:.875rem 0;border-bottom:1px solid var(--line)}
+.mm-bazar-row:last-child{border-bottom:0}
+.mm-bazar-row .mid{flex:1;min-width:0}
+.mm-bazar-row .mid b{display:block;font-size:1rem;line-height:1.3;word-break:break-word}
+.mm-receipt-thumb{flex:none;width:44px;height:52px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--muted);padding:0;cursor:pointer}
+.mm-receipt-thumb svg{width:20px;height:20px}
+.mm-bazar-actions{display:flex;gap:6px;align-items:center}
+.mm-report-lines div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:1rem}
+.mm-report-lines div+div{border-top:1px dashed var(--line)}
+.mm-report-lines span{color:var(--muted)}
+.mm-receipt-paper{background:#fff;color:#222;border-radius:6px;padding:22px 20px;box-shadow:0 8px 26px rgba(0,0,0,.25);font-size:14.5px;line-height:1.7;margin:16px 0}
+.mm-receipt-paper h4{margin:0;text-align:center;font-size:19px}
+.mm-receipt-paper .ctr{text-align:center;color:#666}
+.mm-receipt-paper hr{border:none;border-top:1.5px dashed #bbb;margin:12px 0}
+.mm-receipt-paper .lr{display:flex;justify-content:space-between;gap:16px}
+.mm-receipt-paper .lr b{text-align:right}
+.mm-receipt-paper img{width:100%;border-radius:6px;display:block}
+/* সেটিং তালিকা (প্রথম ছবির টাইপ) */
+.mm-set-head{text-align:center;margin:10px 0 18px}
+.mm-set-head h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:30px;margin:0;line-height:1.2}
+.mm-set-group{display:grid;gap:9px;margin-bottom:22px}
+.mm-set-menu-row{position:relative;display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:13px 16px;min-height:68px;transition:background .15s;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);font:inherit;color:var(--ink);cursor:pointer}
+.mm-set-menu-row:active{background:var(--surface2)}
+.mm-set-menu-ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;white-space:nowrap}
+.mm-set-menu-ic svg{width:25px;height:25px}
+.ic-blue{background:#dbeafe;color:#2563eb}.ic-green{background:#d9f5e3;color:#0a9d58}
+.ic-purple{background:#e9e2fd;color:#6d4bd8}.ic-pink{background:#fde2ec;color:#e11d63}
+.ic-navy{background:#e2e6f5;color:#27336e}.ic-teal{background:#d7f3f1;color:#0d9488}
+.ic-orange{background:#ffe9d2;color:#ea7a0a}.ic-red{background:#fde2e2;color:#e5484d}
+:root[data-theme="dark"] .ic-blue{background:#16283f}:root[data-theme="dark"] .ic-green{background:#0d2b1d}
+:root[data-theme="dark"] .ic-purple{background:#241a45}:root[data-theme="dark"] .ic-pink{background:#3a1626}
+:root[data-theme="dark"] .ic-navy{background:#1c2242;color:#aebaf5}:root[data-theme="dark"] .ic-teal{background:#0c2b29}
+:root[data-theme="dark"] .ic-orange{background:#38230d}:root[data-theme="dark"] .ic-red{background:#38171a}
+.mm-set-menu-lbl{flex:1;min-width:0;font-size:17.5px;font-weight:600;line-height:1.35}
+.mm-set-menu-val{flex:none;color:var(--muted);font-size:15.5px;font-weight:500;white-space:nowrap}
+.mm-set-menu-chev{flex:none;color:var(--muted);display:grid;place-items:center}
+.mm-set-menu-chev svg{width:20px;height:20px}
+.mm-set-menu-row.logout-menu .mm-set-menu-lbl{color:var(--red)}
+.mm-set-menu-row.logout-menu .mm-set-menu-chev{color:#f0a3a6}
+.mm-set-sub-head{display:flex;align-items:center;gap:13px;margin:6px 0 16px}
+.mm-set-back{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.mm-set-back:active{transform:scale(.93)}
+.mm-set-back svg{width:21px;height:21px}
+.mm-set-sub-head h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:25px;margin:0;line-height:1.2}
+.mm-set-row{display:flex;align-items:center;gap:14px;padding:15px 16px;width:100%;text-align:left;min-height:60px;background:none;border:0;font:inherit;color:var(--ink)}
+button.mm-set-row{cursor:pointer}
+.mm-set-row+.mm-set-row{border-top:1px solid var(--line)}
+.mm-set-row .mm-cat-ic{width:42px;height:42px;border-radius:13px}
+.mm-set-row .mm-cat-ic svg{width:21px;height:21px}
+.mm-set-row .mid{flex:1;min-width:0}
+.mm-set-row .mid b{display:block;font-size:16.5px;line-height:1.3}
+.mm-set-row .mid small{color:var(--muted);font-size:13.5px;display:block;line-height:1.45;word-break:break-word}
+.mm-set-app{display:flex;align-items:center;gap:15px;padding:17px 18px;margin:0 0 16px}
+.mm-set-app-logo{flex:none;width:58px;height:58px;border-radius:17px;box-shadow:0 10px 22px rgba(7,158,87,.35)}
+.mm-set-app .mid{flex:1;min-width:0}
+.mm-set-app .mid b{display:block;font-size:20px;line-height:1.25}
+.mm-set-app .mid small{color:var(--muted);font-size:14px;display:block;line-height:1.45}
+.mm-switch{flex:none;width:54px;height:32px;min-height:32px;border-radius:999px;background:var(--line);position:relative;transition:.25s;padding:0;border:0;cursor:pointer}
+.mm-switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.25s}
+.mm-switch.on{background:var(--green)}
+.mm-switch.on::after{left:25px}
+.mm-more-item.support{border:2px solid var(--green);background:var(--pill-bg)}
+.mm-more-item.support b{font-size:17px;color:var(--brand-deep)}
+/* Support */
+.mm-support-corner-row{display:flex;justify-content:flex-end}
+.mm-chart-support{margin-top:12px}
+.mm-support-pill{display:flex;align-items:center;gap:7px;padding:9px 15px;min-height:42px;border-radius:999px;color:#fff;font-weight:700;font-size:14.5px;line-height:1;background:linear-gradient(145deg,#0bc46e,#079e57);box-shadow:0 10px 24px rgba(7,158,87,.42);transition:.2s;border:0;cursor:pointer;font:inherit}
+.mm-support-pill svg{width:18px;height:18px;flex:none}
+.mm-support-pill:active{transform:scale(.94)}
+.mm-gate-support{position:absolute;right:20px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:2}
+.mm-support-wrap{position:fixed;inset:0;z-index:90;display:none}
+.mm-support-wrap.open{display:block}
+.mm-support-scrim{position:absolute;inset:0;background:rgba(6,25,16,.52);border:0;width:100%;cursor:pointer}
+.mm-support-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:12px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:94dvh;overflow-y:auto;box-shadow:0 -18px 44px rgba(0,0,0,.3)}
+@media(min-width:600px){.mm-support-sheet{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);border-radius:28px 28px 0 0}}
+.mm-support-grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.mm-support-sheet h3{margin:0 0 6px;font-size:21px;font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
+.mm-support-sheet .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.55}
+.mm-support-list{display:grid;gap:10px;margin-bottom:16px;max-height:38vh;overflow-y:auto}
+.mm-support-empty{color:var(--muted);font-size:14.5px;margin:0;text-align:center;padding:16px;background:var(--surface2);border-radius:16px;line-height:1.55}
+.mm-support-msg{justify-self:end;max-width:88%;background:var(--pill-bg);border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:11px 14px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+.mm-support-msg small{display:block;color:var(--brand-deep);font-weight:700;font-size:12.5px;margin-top:4px;text-align:right}
+.mm-support-msg img{display:block;max-width:220px;width:100%;border-radius:12px;margin-bottom:6px}
+#supportText{min-height:96px;width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:15px;font-size:16px;background:var(--input-bg);color:var(--ink);outline:none;font-family:inherit;resize:vertical}
+#supportText:focus{border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(6,193,103,.15)}
+.mm-support-shot-preview{display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:13px}
+.mm-support-shot-preview img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.mm-support-shot-preview .mid{flex:1;min-width:0}
+.mm-support-shot-preview .mid b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-support-shot-preview .mid small{color:var(--muted);font-size:13px}
+.mm-support-error{display:none;color:var(--red);background:var(--danger-bg);border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.55;margin-bottom:13px}
+@media(prefers-reduced-motion:reduce){.mm-opt-item,.mm-budget-box,.mm-support-pill,.mm-switch,.mm-switch::after{transition:none}}
+@media print{.mm-opt-row,.mm-support-pill,.mm-support-wrap{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -728,6 +867,9 @@ html.mm-gated .mm-tabs{display:none!important}
     <img class="mm-gate-logo" id="mm-gate-logo" alt="">
     <h1 class="mm-gate-title">মেস ম্যানেজার</h1>
     <p class="mm-gate-wait"><span class="mm-gate-spinner" aria-hidden="true"></span>লগইন যাচাই হইতেছে…</p>
+  </div>
+  <div class="mm-gate-support">
+    <button class="mm-support-pill" type="button" data-support-open aria-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>Support</button>
   </div>
 </div>
 <script>
@@ -765,6 +907,7 @@ html.mm-gated .mm-tabs{display:none!important}
 </header>
 <main class="mm-main">
   <nav class="mm-tabs" id="tabs" aria-label="মূল মেনু"></nav>
+  <div id="optrow"></div>
   <div class="mm-monthbar">
     <b>হিসাবের মাস</b>
     <input type="month" id="month-input" aria-label="হিসাবের মাস" class="mm-input">
@@ -775,6 +918,33 @@ html.mm-gated .mm-tabs{display:none!important}
 <div id="modal-root"></div>
 <div id="calc-root"></div>
 <div class="mm-notice" id="notice" role="status" style="display:none"></div>
+<div class="mm-support-wrap" id="supportWrap">
+  <button type="button" class="mm-support-scrim" data-close-support aria-label="Support বন্ধ করুন"></button>
+  <div class="mm-support-sheet" role="dialog" aria-modal="true" aria-label="Support">
+    <div class="mm-support-grab"></div>
+    <h3>Support</h3>
+    <p class="sub">সমস্যা হলে বা সাহায্য লাগলে এখানেই মেসেজ লেখো — অ্যাপের ভিতর থেকেই পাঠানো যাবে।</p>
+    <div class="mm-support-list" id="supportList">
+      <p class="mm-support-empty" id="supportEmpty">এখনো কোনো মেসেজ পাঠানো হয়নি।</p>
+    </div>
+    <form id="supportForm">
+      <div class="mm-field">
+        <label class="mm-label" for="supportText">মেসেজ</label>
+        <textarea id="supportText" placeholder="তোমার মেসেজ লেখো…"></textarea>
+      </div>
+      <button class="mm-secondary" type="button" id="supportShotBtn" style="width:100%;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:9px">স্ক্রিনশট যোগ করো</button>
+      <input id="supportShotFile" type="file" accept="image/*" aria-label="স্ক্রিনশট" style="display:none">
+      <div class="mm-support-shot-preview" id="supportShotPreview" style="display:none">
+        <img id="supportShotImg" alt="যোগ করা স্ক্রিনশট">
+        <span class="mid"><b id="supportShotName"></b><small id="supportShotSize"></small></span>
+        <button class="mm-danger" type="button" id="supportShotRemove">সরাও</button>
+      </div>
+      <p class="mm-support-error" id="supportError" role="alert"></p>
+      <button class="mm-primary" type="submit" id="supportSendBtn" style="width:100%">পাঠাও</button>
+      <button class="mm-secondary" type="button" id="supportClose" style="width:100%;margin-top:11px">বন্ধ করো</button>
+    </form>
+  </div>
+</div>
 <script>
 /* ভাষা: বাংলা (ডিফল্ট) / English।
    অ্যাপের লেখা বাংলায় লেখা; English বেছে নিলে পর্দার লেখা অনুবাদ তালিকা
@@ -799,6 +969,52 @@ const EN = {
     "মোট ব্যয়": "Total Expense",
     "প্রতি মিল রেট": "Meal Rate",
     "মেস ম্যানেজার": "Mess Manager",
+    "প্রোফাইল": "Profile",
+    "নিরাপত্তা": "Security",
+    "ভাষা (language)": "Language",
+    "ভাষা": "Language",
+    "ফন্ট সাইজ": "Font Size",
+    "ডার্ক মোড": "Dark Mode",
+    "বাজেট": "Budget",
+    "মোট বাজেট": "Total budget",
+    "মোট বাজেট লেখা নাই": "No budget set",
+    "সেটিংয়ে লেখো": "Set it in Settings",
+    "লেখা নাই": "Not set",
+    "উঠছে": "Collected",
+    "বেশি উঠছে": "Extra collected",
+    "ব্যাকআপ": "Backup",
+    "অ্যাপ ইনস্টল": "Install App",
+    "বন্ধুকে শেয়ার করুন": "Share with Friends",
+    "লগ আউট করুন": "Log Out",
+    "অতি ছোট": "Extra Small",
+    "ছোট": "Small",
+    "মিডিয়াম-ছোট": "Medium-Small",
+    "মিডিয়াম": "Medium",
+    "বড়": "Large",
+    "চালু": "On",
+    "বন্ধ": "Off",
+    "মাসিক সদস্য হিসাব": "Monthly Member Account",
+    "সব দেখো": "See all",
+    "জমা দিছে": "Deposited",
+    "অতিথি মিল": "Guest meals",
+    "জনপ্রতি বাজেট": "Budget per person",
+    "বাজেট সেভ করো": "Save budget",
+    "বাজেট মুছে দাও": "Remove budget",
+    "রসিদ ডাউনলোড": "Download receipt",
+    "মেসের লেনদেনের রসিদ": "Mess Transaction Receipt",
+    "ম্যানেজারের স্বাক্ষর": "Manager Signature",
+    "পরিমাণ": "Amount",
+    "খাত": "Category",
+    "কখন": "When",
+    "নাম": "Name",
+    "জিমেইল": "Gmail",
+    "রেফারেল কোড": "Referral Code",
+    "সংযুক্ত": "Connected",
+    "ইনস্টল": "Install",
+    "কপি": "Copy",
+    "মাসের বাজেট — সেটিংয়ে বদলাও": "Monthly budget — change in Settings",
+    "বিস্তারিত দেখো": "See details",
+    "ফিরে যাও": "Go back",
     "বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়": "Market • Deposit • Meals • Monthly accounts — all in one place",
     "হিসাব আনা হচ্ছে…": "Loading accounts…",
     "হিসাব আনা গেল না।": "Could not load the accounts.",
@@ -1771,11 +1987,13 @@ function todayISO() {
 var today = todayISO();
 var month = today.slice(0, 7);
 var tab = "home";
+var setSub = null; /* সেটিংয়ের খোলা উপ-পর্দা (null = তালিকা) */
+var currentSums = null;
 
 function defaultState() {
   return {
     members: [], market: [], deposits: [], adjustments: [], mealEntries: [],
-    extras: [], debts: [], guests: [], monthLocks: [],
+    extras: [], debts: [], guests: [], monthLocks: [], budgets: {},
     settings: Object.assign({}, DEFAULT_SETTINGS),
     autoMeals: { enabled: false, startDate: "", dailyCount: 1, skips: [] },
     pin: null, pinRecovery: null,
@@ -1792,6 +2010,7 @@ try {
     if (parsed && typeof parsed === "object") {
       S = Object.assign(defaultState(), parsed);
       S.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings || {});
+      if (!S.budgets || typeof S.budgets !== "object" || Array.isArray(S.budgets)) S.budgets = {};
       S.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [] }, parsed.autoMeals || {});
     }
   }
@@ -1892,7 +2111,8 @@ function cloudPayloadString() {
 function localDataEmpty() {
   return !S.members.length && !S.market.length && !S.deposits.length &&
     !S.adjustments.length && !S.mealEntries.length && !S.extras.length &&
-    !S.debts.length && !S.guests.length;
+    !S.debts.length && !S.guests.length &&
+    !Object.keys(S.budgets || {}).length;
 }
 function payloadCounts(d) {
   return "সদস্য: " + bnNum((d.people || []).length) +
@@ -1978,12 +2198,21 @@ function cloudPanelInner() {
 function cloudPanelHtml() {
   return '<div class="mm-panel" id="cloud-panel">' + cloudPanelInner() + "</div>";
 }
+var lastProfileSig = "";
 function refreshCloudPanel() {
   var panel = document.getElementById("cloud-panel");
-  if (!panel) return;
-  panel.innerHTML = cloudPanelInner();
-  bindCloudPanel();
-  applyPrefs();
+  if (panel) {
+    panel.innerHTML = cloudPanelInner();
+    bindCloudPanel();
+    applyPrefs();
+    return;
+  }
+  /* প্রোফাইল/শেয়ার উপ-পর্দা খোলা থাকলে রেফারেল তথ্য এলে আবার আঁকো */
+  if (tab === "managerInfo" && (setSub === "profile" || setSub === "share")) {
+    var sig = (cloudUser ? cloudUser.uid : "") + "|" + myReferralCode + "|" +
+      referralCount + "|" + cloudStatus + "|" + referralNote;
+    if (sig !== lastProfileSig) { lastProfileSig = sig; render(); }
+  }
 }
 function bindCloudPanel() {
   var refInput = document.getElementById("ref-code");
@@ -2580,7 +2809,11 @@ function shareReferralLink() {
   } else copyReferralLink();
 }
 function cloudSignOut() {
-  if (!cloudAuth) return;
+  if (!cloudAuth) {
+    notice("ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+    initCloud();
+    return;
+  }
   clearTimeout(cloudTimer);
   cloudAuth.signOut().then(function () {
     notice("লগআউট হইছে। হিসাব এই ফোনে থাকবে।");
@@ -2967,6 +3200,406 @@ function runAutoMeals() {
   return added;
 }
 
+
+/* ---------- মাসের বাজেট (সেটিংয়ে লেখা, মাস অনুযায়ী সেভ) ---------- */
+var MONTH_NAMES_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+function bnDigits(v) {
+  return String(v).replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[Number(d)]; });
+}
+function monthNameBn(m) {
+  var parts = String(m || "").split("-");
+  return MONTH_NAMES_BN[(Number(parts[1]) || 1) - 1] || "";
+}
+function budgetEntry() {
+  var b = (S.budgets || {})[month];
+  return b && typeof b === "object" ? b : null;
+}
+/* জনপ্রতি বাজেট হলে সদস্য বদলালে মোট অটো বদলায়; সরাসরি মোট লিখলে সেটাই থাকে */
+function budgetTotalOf(b) {
+  if (!b) return 0;
+  if (b.direct) return Number(b.total) || 0;
+  return (Number(b.per) || 0) * S.members.length;
+}
+function budgetPct(part, total) { return total > 0 ? Math.round(part / total * 100) : 0; }
+function budgetBoxHtml(sums, budgetTotal) {
+  var h = '<button type="button" class="mm-budget-box" id="budget-box" aria-label="মাসের বাজেট — সেটিংয়ে বদলাও">';
+  if (budgetTotal > 0) {
+    var baki = budgetTotal - sums.deposit;
+    h += '<span class="bb-total">মোট বাজেট ' + money(budgetTotal) + "</span>" +
+      '<span class="bb-baki">' + (baki > 0
+        ? "বাকি " + money(baki) + " (" + bnNum(budgetPct(baki, budgetTotal)) + "%)"
+        : baki < 0
+          ? "বেশি উঠছে " + money(-baki) + " (" + bnNum(budgetPct(-baki, budgetTotal)) + "%)"
+          : "বাকি " + money(0) + " (০%)") + "</span>" +
+      '<span class="bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
+      '<span class="bb-pct">' + bnNum(budgetPct(sums.deposit, budgetTotal)) + "% উঠছে</span>";
+  } else {
+    h += '<span class="bb-total">মোট বাজেট লেখা নাই</span>' +
+      '<span class="bb-baki">সেটিংয়ে লেখো</span>' +
+      '<span class="bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
+      '<span class="bb-pct">—% উঠছে</span>';
+  }
+  return h + "</button>";
+}
+
+/* ---------- হোমের উপরে বাকি ৮ অপশনের সোয়াইপ সারি ---------- */
+function optRowHtml() {
+  if (tab !== "home") return "";
+  var keys = ["extras", "dues", "calendar", "reports", "people", "manager", "managerInfo"];
+  var h = '<div class="mm-opt-row" aria-label="আরো অপশন">';
+  keys.forEach(function (k) {
+    var t = TABS.find(function (x) { return x[0] === k; });
+    var m = MORE_META[k] || ["", "q-green", ""];
+    h += '<button type="button" class="mm-opt-item" data-opt-tab="' + k + '">' +
+      '<span class="mm-cat-ic ' + m[1] + '">' + navIcon(m[2]) + "</span>" +
+      '<span class="mm-opt-lbl">' + esc(t ? t[1] : k) + "</span></button>";
+  });
+  h += '<button type="button" class="mm-opt-item danger" id="opt-all-clear" aria-label="All Clear — সব ডাটা মুছো">' +
+    '<span class="mm-cat-ic q-red">' + navIcon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/>') + "</span>" +
+    '<span class="mm-opt-lbl">All Clear</span></button>';
+  return h + "</div>";
+}
+
+/* ---------- বাজার সারি, বিস্তারিত ও সাদা রসিদ কার্ড ---------- */
+var RECEIPT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21Z"/><path d="M9 8h6M9 12h6"/></svg>';
+function bazarCatMeta(cat) {
+  var cart = '<circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>';
+  var map = {
+    "মাংস": [cart, "q-red"], "মাছ": [cart, "q-blue"],
+    "সবজি": ['<path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16Z"/><path d="M4 21c4-6 8-10 12-12"/>', "q-green"],
+    "চাল": [cart, "q-amber"], "ডাল": [cart, "q-amber"], "ডিম": [cart, "q-amber"],
+    "তেল-মসলা": [cart, "q-purple"],
+    "জ্বালানি": ['<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-2.5 2-5 5-5 8.5A7 7 0 0 0 12 22Z"/>', "q-red"],
+    "ওষুধ": ['<path d="M12 5v14M5 12h14"/>', "q-green"],
+    "অন্যান্য": [cart, "q-blue"]
+  };
+  return map[cat] || [cart, "q-green"];
+}
+function bazarRowHtml(x) {
+  var meta = bazarCatMeta(x.category);
+  return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
+    '<div class="mid"><b data-no-translate>' + esc(x.item) + "</b></div>" +
+    '<button type="button" class="mm-receipt-thumb" data-bazar-detail="' + x.id + '" aria-label="বিস্তারিত দেখো">' + RECEIPT_ICON + "</button>" +
+    '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
+    '<span class="mm-bazar-actions">' +
+    '<button type="button" class="mm-secondary" aria-label="এডিট" data-edit="market:' + x.id + '">এডিট</button>' +
+    '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
+    "</span></div></div>";
+}
+function receiptDateBn(dateStr) {
+  var parts = String(dateStr || "").split("-");
+  if (parts.length !== 3) return String(dateStr || "");
+  return bnDigits(Number(parts[2])) + " " + (MONTH_NAMES_BN[(Number(parts[1]) || 1) - 1] || "") + " " + bnDigits(parts[0]);
+}
+function managerSig() { return (S.settings && S.settings.manager) || "Emon"; }
+/* সাদা রসিদ কার্ড — রসিদের ছবি থাকুক বা না থাকুক সব বাজারের বিস্তারিতেই থাকে;
+   ডাউনলোডের PNG-তেও হুবহু এই একই লাইনগুলোই যায় */
+function receiptCardHtml(x) {
+  return '<div class="mm-receipt-paper">' +
+    "<h4>মেসের লেনদেনের রসিদ</h4>" + '<div class="ctr">বাজারের রসিদ</div>' +
+    (x.photo ? '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি" style="margin-top:12px">' : "") + "<hr>" +
+    '<div class="lr"><span>বিবরণ</span><b data-no-translate>' + esc(x.item || "—") + "</b></div>" +
+    '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
+    '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
+    '<div class="lr"><span>তারিখ</span><span>' + esc(receiptDateBn(x.date)) + "</span></div><hr>" +
+    '<div class="ctr">ম্যানেজারের স্বাক্ষর<br><b data-no-translate>' + esc(managerSig()) + "</b></div></div>";
+}
+function showBazarDetail(id) {
+  var x = S.market.find(function (r) { return r.id === id; });
+  if (!x) return;
+  var body = '<div class="mm-report-lines">' +
+    '<div><span>খাত</span><b>' + esc(x.category || "অন্যান্য") + "</b></div>" +
+    '<div><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
+    '<div><span>কখন</span><b>' + esc(receiptDateBn(x.date)) + "</b></div>" +
+    (x.note ? '<div><span>বিবরণ</span><b data-no-translate>' + esc(x.note) + "</b></div>" : "") +
+    '<div><span>টাকা</span><b style="color:var(--red)">−' + money(x.amount) + "</b></div></div>" +
+    receiptCardHtml(x) +
+    '<div class="mm-split">' +
+    '<button type="button" class="mm-primary" id="bazar-receipt-dl">রসিদ ডাউনলোড</button>' +
+    '<button type="button" class="mm-secondary" id="bazar-receipt-pdf">PDF ডাউনলোড</button>' +
+    '<button type="button" class="mm-secondary" id="bazar-detail-close">বন্ধ করো</button></div>';
+  var m = openModal("বিস্তারিত", body);
+  m.querySelector("#bazar-receipt-dl").addEventListener("click", function () { downloadBazarReceiptPng(x); });
+  m.querySelector("#bazar-receipt-pdf").addEventListener("click", function () {
+    receipt("বাজারের রসিদ", x.date, x.id, nameOf(x.buyerId), x.item, x.amount);
+  });
+  m.querySelector("#bazar-detail-close").addEventListener("click", closeModal);
+  applyPrefs();
+}
+/* একটা বাজারের রসিদ আলাদা ছবি (PNG) — সাদা কার্ডের হুবহু একই লাইন */
+function downloadBazarReceiptPng(x) {
+  var rows = [
+    ["বিবরণ", x.item],
+    ["পরিমাণ", money(x.amount)],
+    ["কে কিনেছে", nameOf(x.buyerId)],
+    ["তারিখ", receiptDateBn(x.date)]
+  ];
+  function draw() {
+    var W = 900, pad = 44, inner = W - pad * 2;
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    function wrap(text, maxW) {
+      var words = String(text).split(" "), lines = [], line = "";
+      words.forEach(function (w) {
+        var test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
+      });
+      if (line) lines.push(line);
+      return lines.length ? lines : [""];
+    }
+    ctx.font = '600 33px "Hind Siliguri",sans-serif';
+    var rowLines = rows.map(function (r) { return wrap(r[1], inner - 250); });
+    var rowH = rowLines.map(function (l) { return Math.max(62, l.length * 44 + 20); });
+    var rowsH = rowH.reduce(function (a, h) { return a + h; }, 0);
+    var H = pad + 196 + rowsH + 150 + pad;
+    cv.width = W; cv.height = H;
+    ctx.fillStyle = "#e9f2ec"; ctx.fillRect(0, 0, W, H);
+    function rr(rx, ry, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(rx + r, ry); ctx.arcTo(rx + w, ry, rx + w, ry + h, r);
+      ctx.arcTo(rx + w, ry + h, rx, ry + h, r); ctx.arcTo(rx, ry + h, rx, ry, r);
+      ctx.arcTo(rx, ry, rx + w, ry, r); ctx.closePath();
+    }
+    ctx.save();
+    ctx.shadowColor = "rgba(10,60,35,.22)"; ctx.shadowBlur = 34; ctx.shadowOffsetY = 10;
+    rr(pad, pad, inner, H - pad * 2, 26); ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.restore();
+    rr(pad, pad, inner, 14, 7); ctx.fillStyle = "#079e57"; ctx.fill();
+    var cx = W / 2, y = pad + 92;
+    ctx.textAlign = "center"; ctx.fillStyle = "#14211a";
+    ctx.font = '700 47px "Baloo Da 2","Hind Siliguri",sans-serif';
+    ctx.fillText("মেসের লেনদেনের রসিদ", cx, y);
+    ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
+    ctx.fillText("বাজারের রসিদ", cx, y + 46);
+    y += 88;
+    function dashed(yy) {
+      ctx.save(); ctx.strokeStyle = "#c3d2c8"; ctx.lineWidth = 2.5; ctx.setLineDash([9, 8]);
+      ctx.beginPath(); ctx.moveTo(pad + 38, yy); ctx.lineTo(W - pad - 38, yy); ctx.stroke(); ctx.restore();
+    }
+    dashed(y); y += 16;
+    rows.forEach(function (r, i) {
+      var top = y, lines = rowLines[i];
+      ctx.textAlign = "left"; ctx.font = '400 31px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
+      ctx.fillText(r[0], pad + 38, top + 44);
+      ctx.textAlign = "right";
+      ctx.font = (r[0] === "পরিমাণ" ? '700 36px' : '600 33px') + ' "Hind Siliguri",sans-serif';
+      ctx.fillStyle = "#14211a";
+      lines.forEach(function (l, j) { ctx.fillText(l, W - pad - 38, top + 44 + j * 44); });
+      y += rowH[i];
+      if (i < rows.length - 1) {
+        ctx.save(); ctx.strokeStyle = "#e1eae4"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad + 38, y); ctx.lineTo(W - pad - 38, y); ctx.stroke(); ctx.restore();
+      }
+    });
+    y += 14; dashed(y);
+    ctx.textAlign = "center"; ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
+    ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 58);
+    ctx.font = '700 38px "Baloo Da 2","Hind Siliguri",sans-serif'; ctx.fillStyle = "#14211a";
+    ctx.fillText(managerSig(), cx, y + 112);
+    var name = "রসিদ-" + String(x.item).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".png";
+    function done() { notice("রসিদ ডাউনলোড হইছে।"); }
+    if (cv.toBlob) {
+      cv.toBlob(function (blob) {
+        if (blob) { downloadBlob(blob, name); done(); }
+        else notice("রসিদ তৈরি করা যায়নি, আবার চেষ্টা করুন।");
+      }, "image/png");
+    } else {
+      var a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); done();
+    }
+  }
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load('700 47px "Baloo Da 2"'),
+      document.fonts.load('600 33px "Hind Siliguri"'),
+      document.fonts.load('400 31px "Hind Siliguri"')
+    ]).then(draw, draw);
+  } else draw();
+}
+
+/* ---------- Support (অ্যাপের ভিতরেই মেসেজ, Firestore-এ যায়) ---------- */
+var supportMessages = [], supportShot = null, supportSending = false;
+function supportError(msg) {
+  var el = document.getElementById("supportError");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.style.display = msg ? "block" : "none";
+}
+function renderSupportMessages() {
+  var list = document.getElementById("supportList");
+  if (!list) return;
+  list.innerHTML = "";
+  if (!supportMessages.length) {
+    var empty = document.createElement("p");
+    empty.className = "mm-support-empty"; empty.id = "supportEmpty";
+    empty.textContent = "এখনো কোনো মেসেজ পাঠানো হয়নি।";
+    list.appendChild(empty);
+    return;
+  }
+  supportMessages.forEach(function (msg) {
+    var bubble = document.createElement("div");
+    bubble.className = "mm-support-msg";
+    if (msg.img) {
+      var img = document.createElement("img");
+      img.src = msg.img; img.alt = "পাঠানো স্ক্রিনশট";
+      bubble.appendChild(img);
+    }
+    if (msg.text) bubble.appendChild(document.createTextNode(msg.text));
+    var tick = document.createElement("small");
+    tick.textContent = "পাঠানো হইছে ✓" + (msg.img && msg.sizeKb ? " · " + bnNum(msg.sizeKb) + " KB" : "");
+    bubble.appendChild(tick);
+    list.appendChild(bubble);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+function clearSupportShot() {
+  supportShot = null;
+  var prev = document.getElementById("supportShotPreview");
+  if (prev) prev.style.display = "none";
+  var img = document.getElementById("supportShotImg");
+  if (img) img.removeAttribute("src");
+  var nm = document.getElementById("supportShotName");
+  if (nm) nm.textContent = "";
+  var sz = document.getElementById("supportShotSize");
+  if (sz) sz.textContent = "";
+}
+function openSupport() {
+  renderSupportMessages();
+  supportError("");
+  var wrap = document.getElementById("supportWrap");
+  if (wrap) wrap.classList.add("open");
+  setTimeout(function () {
+    var t = document.getElementById("supportText");
+    if (t) t.focus();
+  }, 120);
+  applyPrefs();
+}
+function closeSupport() {
+  var wrap = document.getElementById("supportWrap");
+  if (wrap) wrap.classList.remove("open");
+}
+/* লগইনের আগেও Support চলবে — Firebase SDK না থাকলে লোড করে অপেক্ষা করো */
+function waitForCloudDb() {
+  return new Promise(function (resolve, reject) {
+    if (cloudDb) { resolve(cloudDb); return; }
+    initCloud();
+    var waited = 0;
+    var timer = setInterval(function () {
+      waited += 250;
+      if (cloudDb) { clearInterval(timer); resolve(cloudDb); }
+      else if (cloudSdkFailed || waited >= 15000) {
+        clearInterval(timer);
+        reject({ code: "support/sdk-unavailable" });
+      }
+    }, 250);
+  });
+}
+function sendSupportMessage(text) {
+  var shot = supportShot;
+  if (shot && shot.dataUrl.length > 900000) {
+    return Promise.reject({ code: "support/screenshot-too-large" });
+  }
+  return waitForCloudDb().then(function (db) {
+    return db.collection("supportMessages").add({
+      message: text,
+      screenshot: shot ? shot.dataUrl : "",
+      screenshotSizeKb: shot ? shot.sizeKb : 0,
+      uid: cloudUser ? cloudUser.uid : "",
+      email: cloudUser ? (cloudUser.email || "") : "",
+      name: cloudUser ? (cloudUser.displayName || "") : "",
+      anonymous: !cloudUser,
+      month: month,
+      clientTime: new Date().toISOString(),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  });
+}
+function bindSupport() {
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-support-open]")) { openSupport(); return; }
+    if (e.target.closest && e.target.closest("[data-close-support]")) closeSupport();
+  });
+  var closeBtn = document.getElementById("supportClose");
+  if (closeBtn) closeBtn.addEventListener("click", closeSupport);
+  var shotBtn = document.getElementById("supportShotBtn");
+  var shotFile = document.getElementById("supportShotFile");
+  if (shotBtn && shotFile) shotBtn.addEventListener("click", function () { shotFile.click(); });
+  var shotRemove = document.getElementById("supportShotRemove");
+  if (shotRemove) shotRemove.addEventListener("click", clearSupportShot);
+  if (shotFile) shotFile.addEventListener("change", function () {
+    var file = shotFile.files && shotFile.files[0];
+    shotFile.value = "";
+    if (!file) return;
+    if (file.type && file.type.indexOf("image/") !== 0) { supportError("স্ক্রিনশট হিসেবে ছবি বেছে নাও।"); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      function compress(maxW, quality) {
+        var scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+        var w = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
+        var h = Math.max(1, Math.round((img.naturalHeight || w) * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        return canvas.toDataURL("image/jpeg", quality);
+      }
+      var dataUrl = compress(1080, 0.7);
+      if (dataUrl.length > 700000) dataUrl = compress(720, 0.6);
+      var bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+      var kb = Math.max(1, Math.round(bytes / 1024));
+      if (dataUrl.length > 900000) { supportError("ছবিটা অনেক বড় — আরেকটু ছোট স্ক্রিনশট দাও।"); return; }
+      supportError("");
+      supportShot = { dataUrl: dataUrl, name: file.name, sizeKb: kb };
+      document.getElementById("supportShotImg").src = dataUrl;
+      document.getElementById("supportShotName").textContent = file.name;
+      document.getElementById("supportShotSize").textContent = bnNum(kb) + " KB";
+      document.getElementById("supportShotPreview").style.display = "flex";
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); supportError("ছবিটা পড়া যায়নি, আবার চেষ্টা করো।"); };
+    img.src = url;
+  });
+  var form = document.getElementById("supportForm");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (supportSending) return;
+    var textEl = document.getElementById("supportText");
+    var text = textEl.value.trim();
+    if (!text && !supportShot) { supportError("মেসেজ লেখো বা স্ক্রিনশট যোগ করো।"); textEl.focus(); return; }
+    var btn = document.getElementById("supportSendBtn");
+    var shotAtSend = supportShot;
+    supportSending = true;
+    supportError("");
+    if (btn) { btn.disabled = true; btn.textContent = "পাঠানো হইতেছে…"; }
+    sendSupportMessage(text).then(function () {
+      supportMessages.push({
+        text: text,
+        img: shotAtSend ? shotAtSend.dataUrl : "",
+        sizeKb: shotAtSend ? shotAtSend.sizeKb : 0
+      });
+      textEl.value = "";
+      clearSupportShot();
+      renderSupportMessages();
+      notice("মেসেজ পাঠানো হইছে।");
+    }).catch(function (err) {
+      var code = (err && err.code) || "";
+      if (code === "permission-denied") {
+        supportError("মেসেজ পাঠানো যায়নি — সার্ভারের অনুমতি (Firestore rules-এ supportMessages) এখনো চালু হয়নি। মেসেজটা এখানেই আছে, পরে আবার চেষ্টা করো।");
+      } else if (code === "support/screenshot-too-large") {
+        supportError("স্ক্রিনশটটা অনেক বড় — ছোট ছবি দাও, নাইলে স্ক্রিনশট সরিয়ে পাঠাও।");
+      } else if (code === "support/sdk-unavailable" || code === "unavailable" || !navigator.onLine) {
+        supportError("ইন্টারনেটে সমস্যা — মেসেজ পাঠানো যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করো।");
+      } else {
+        supportError("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করো।");
+      }
+    }).then(function () {
+      supportSending = false;
+      if (btn) { btn.disabled = false; btn.textContent = "পাঠাও"; }
+    });
+  });
+}
+
 /* ---------- মূল পর্দা ---------- */
 function applyPrefs() {
   document.documentElement.dataset.theme = S.theme;
@@ -2978,6 +3611,7 @@ function render() {
   applyPrefs();
   var d = monthData();
   var sums = computeSums(d);
+  currentSums = sums;
   var s = S.settings;
   document.getElementById("app-title").innerHTML = "<span data-no-translate>" + esc(s.appTitle || "মেস ম্যানেজার") + "</span>";
   document.getElementById("app-tagline").textContent = s.tagline || "";
@@ -2998,26 +3632,54 @@ function render() {
   }).join("");
   nav.querySelectorAll("[data-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
-      tab = b.getAttribute("data-tab"); render(); window.scrollTo(0, 0);
+      tab = b.getAttribute("data-tab");
+      if (tab === "managerInfo") setSub = null;
+      render(); window.scrollTo(0, 0);
     });
   });
   var monthInput = document.getElementById("month-input");
   if (monthInput.value !== month) monthInput.value = month;
+  var optRow = document.getElementById("optrow");
+  if (optRow) {
+    optRow.innerHTML = optRowHtml();
+    optRow.querySelectorAll("[data-opt-tab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        tab = b.getAttribute("data-opt-tab");
+        if (tab === "managerInfo") setSub = null;
+        render(); window.scrollTo(0, 0);
+      });
+    });
+    var optClear = document.getElementById("opt-all-clear");
+    if (optClear) optClear.addEventListener("click", openAllClear);
+  }
   var mealBalance = sums.deposit - sums.marketTotal;
-  var spentPct = sums.deposit > 0 ? Math.min(100, Math.max(0, sums.marketTotal / sums.deposit * 100)) : 0;
-  document.getElementById("kpis").innerHTML =
-    '<div class="mm-hero"><div class="mm-hero-lbl">মিলের হিসাবে হাতে আছে</div>' +
-    '<div class="mm-hero-big">' + money(mealBalance) + "</div>" +
-    '<div class="mm-hero-bar"><i style="width:' + spentPct + '%"></i></div>' +
-    '<div class="mm-hero-note">' + (sums.deposit > 0
+  var budgetTotal = budgetTotalOf(budgetEntry());
+  var spentPct, heroNote;
+  if (budgetTotal > 0) {
+    spentPct = Math.min(100, budgetPct(sums.marketTotal, budgetTotal));
+    heroNote = monthNameBn(month) + " মাসের বাজারের " + bnNum(budgetPct(sums.marketTotal, budgetTotal)) + "% খরচ হয়েছে";
+  } else {
+    spentPct = sums.deposit > 0 ? Math.min(100, Math.max(0, sums.marketTotal / sums.deposit * 100)) : 0;
+    heroNote = sums.deposit > 0
       ? "এই মাসের জমার " + bnNum(Math.round(spentPct)) + "% বাজারে খরচ হয়েছে"
-      : "এখনো জমা হয়নি") + "</div></div>" +
+      : "এখনো জমা হয়নি";
+  }
+  document.getElementById("kpis").innerHTML =
+    '<div class="mm-hero"><div class="mm-hero-top"><div class="mm-hero-main">' +
+    '<div class="mm-hero-lbl">মিলের হিসাবে হাতে আছে</div>' +
+    '<div class="mm-hero-big">' + money(mealBalance) + "</div></div>" +
+    budgetBoxHtml(sums, budgetTotal) + "</div>" +
+    '<div class="mm-hero-bar"><i style="width:' + spentPct + '%"></i></div>' +
+    '<div class="mm-hero-note">' + heroNote + "</div></div>" +
     '<div class="mm-stat-grid">' +
     '<div class="mm-card mm-kpi"><small style="color:var(--green);font-weight:650">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + '</strong><div class="mm-kpi-sub">' + bnNum(d.members.length) + " জন সদস্য</div></div>" +
     '<div class="mm-card mm-kpi"><small style="color:var(--red);font-weight:650">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
-    '<div class="mm-card mm-kpi"><small>মোট বাজার</small><strong>' + money(sums.marketTotal) + '</strong><div class="mm-kpi-sub">' + bnNum(d.market.length) + " বার বাজার</div></div>" +
-    '<div class="mm-card mm-kpi"><small>প্রতি মিল রেট</small><strong>' + money(sums.rate) + '</strong><div class="mm-kpi-sub">মোট মিল ' + bnNum(sums.meals) + "</div></div>" +
-    "</div>";
+    "</div>" +
+    '<div class="mm-meal-rate-line"><span>মিল রেট</span> <b>' + money(sums.rate) + "</b></div>";
+  var budgetBox = document.getElementById("budget-box");
+  if (budgetBox) budgetBox.addEventListener("click", function () {
+    tab = "managerInfo"; setSub = "budget"; render(); window.scrollTo(0, 0);
+  });
   var view = document.getElementById("view");
   var views = {
     home: viewHome, market: viewMarket, deposit: viewDeposit, meals: viewMeals,
@@ -3062,7 +3724,10 @@ var MORE_META = {
 function viewMore() {
   var h = '<h2 class="mm-page-title">আরো অপশন</h2>' +
     '<p class="mm-page-sub">আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।</p>' +
-    '<div class="mm-more-grid">';
+    '<div class="mm-more-grid">' +
+    '<button type="button" class="mm-card mm-more-item support" data-support-open aria-label="Support">' +
+    '<span class="mm-cat-ic q-green">' + navIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>') + "</span>" +
+    "<span><b>Support</b><small>সমস্যা হলে মেসেজ পাঠাও</small></span></button>";
   TABS.forEach(function (t) {
     var m = MORE_META[t[0]] || ["", "q-green", ""];
     h += '<button type="button" class="mm-card mm-more-item" data-goto-tab="' + t[0] + '">' +
@@ -3111,27 +3776,35 @@ function expenseChartHtml(d, sums) {
 
 /* ---------- সারাংশ ---------- */
 function viewHome(d, sums) {
-  var h = "";
+  var h = pdfPanelHtml();
+  h += '<div class="mm-panel"><div class="mm-sec-head"><h2>মাসিক সদস্য হিসাব</h2>' +
+    '<button type="button" class="mm-sec-link" data-goto-tab="deposit">জমা দেখো</button></div>';
   if (!d.members.length) {
-    h += '<div class="mm-panel"><h2>মাসিক সদস্য হিসাব</h2>' +
-      emptyHtml("এখনো সদস্য যোগ করা হয়নি। সদস্য ট্যাব থেকে নাম যোগ করুন।") + "</div>";
+    h += emptyHtml("এখনো সদস্য যোগ করা হয়নি। সদস্য ট্যাব থেকে নাম যোগ করুন।");
   } else {
-    h += '<div class="mm-panel"><h2>🍚 মিলের হিসাব</h2>';
     var avatarColors = ["#079e57", "#2f6fed", "#d97706", "#6d4bd8", "#e5484d", "#06a6c1"];
     d.members.forEach(function (p, i) {
       var paid = memberMealPaid(d, p.id);
-      var eaten = memberMeals(d, p.id);
-      h += rowItem(
-        '<div class="mm-member-line"><span class="mm-avatar" data-no-translate style="background:' +
-          avatarColors[i % avatarColors.length] + '">' + esc(String(p.name || "?").trim().charAt(0) || "?") + "</span>" +
-          "<div>" + nameHtml(p.id) + '<div class="mm-sub">মোট মিল ' + bnNum(eaten) +
-          " • মিল খরচ " + money(eaten * sums.rate) + "</div></div></div>",
-        "জমা " + money(paid), "var(--green)");
+      var guest = memberGuestMeals(d, p.id);
+      h += '<div class="mm-rowitem"><div class="mm-member-line">' +
+        '<span class="mm-avatar" data-no-translate style="background:' +
+        avatarColors[i % avatarColors.length] + '">' + esc(String(p.name || "?").trim().charAt(0) || "?") + "</span>" +
+        "<div>" + nameHtml(p.id) +
+        '<div class="mm-guest-line">' + (guest > 0 ? "অতিথি মিল " + bnNum(guest) + "টা" : "&nbsp;") + "</div></div></div>" +
+        '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--green)">' + money(paid) + "</span>" +
+        "<small>জমা দিছে</small></div></div>";
     });
-    h += "</div>";
   }
+  h += "</div>";
+  h += '<div class="mm-panel"><div class="mm-sec-head"><h2>সাম্প্রতিক বাজার</h2>' +
+    '<button type="button" class="mm-sec-link" data-goto-tab="market">সব দেখো</button></div>';
+  if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
+  d.market.slice(0, 3).forEach(function (x) { h += bazarRowHtml(x); });
+  h += "</div>";
   h += expenseChartHtml(d, sums);
-  h += pdfPanelHtml();
+  h += '<div class="mm-support-corner-row mm-chart-support">' +
+    '<button type="button" class="mm-support-pill" data-support-open aria-label="Support">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>Support</button></div>';
   return h;
 }
 
@@ -3149,14 +3822,7 @@ function viewMarket(d) {
   h += '</div><button type="submit" class="mm-primary">বাজার যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>বাজারের তালিকা</h2>';
   if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
-  d.market.forEach(function (x) {
-    h += rowItem(
-      "<div><b data-no-translate>" + esc(x.item) + '</b><div class="mm-sub">' + esc(x.date) +
-        ' • কিনেছে: <span data-no-translate>' + esc(nameOf(x.buyerId)) + "</span>" +
-        (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") +
-        (x.photo ? ' • <a href="#" data-photo="' + x.id + '">রসিদের ছবি</a>' : "") + "</div></div>",
-      "ব্যয় " + money(x.amount), "var(--red)", rowActions("market", x.id, { pdf: true }));
-  });
+  d.market.forEach(function (x) { h += bazarRowHtml(x); });
   return h + "</div>";
 }
 
@@ -3433,62 +4099,279 @@ function pinField(label, id) {
   return field(label, '<input id="' + id + '" aria-label="' + esc(label) +
     '" class="mm-input pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">');
 }
-function viewSettings() {
-  var pinSet = !!S.pin;
-  var savedQuestion = S.pinRecovery ? S.pinRecovery.question : "";
-  var h = cloudPanelHtml() +
-    '<div class="mm-panel"><h2>🔒 পাসওয়ার্ড (PIN) সেটিং</h2>' +
-    '<p class="mm-note">এই PIN All Clear (সব ডাটা মুছা) আর ব্যাকআপ বসানোর সময় লাগবে — PIN ছাড়া কিছুই মুছবে না। PIN মাস বদলালেও বদলায় না।</p>';
-  if (pinSet) {
-    h += '<p class="mm-note">PIN সেট করা আছে। বদলাতে চাইলে বর্তমান PIN দিয়ে নতুন PIN সেট করুন। ' +
-      (savedQuestion
-        ? 'সিকিউরিটি প্রশ্ন সেট করা আছে: <b data-no-translate>' + esc(savedQuestion) + "</b>"
-        : "সিকিউরিটি প্রশ্ন এখনো সেট করা নাই — নিচে প্রশ্ন আর উত্তর দিয়ে সেট করে রাখুন, PIN ভুলে গেলে কাজে লাগবে।") + "</p>";
+function setMenuRowHtml(open, iconCls, iconSvg, label, val) {
+  return '<button type="button" class="mm-set-menu-row" data-set-open="' + open + '">' +
+    '<span class="mm-set-menu-ic ' + iconCls + '">' + iconSvg + "</span>" +
+    '<span class="mm-set-menu-lbl">' + label + "</span>" +
+    (val ? '<span class="mm-set-menu-val">' + val + "</span>" : "") +
+    '<span class="mm-set-menu-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>';
+}
+function setSubHeadHtml(title) {
+  return '<div class="mm-set-sub-head"><button type="button" class="mm-set-back" data-set-back aria-label="ফিরে যাও">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>' +
+    "<h2>" + title + "</h2></div>";
+}
+var SET_ICONS = {
+  profile: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c.8-3.8 4-5.7 8-5.7s7.2 1.9 8 5.7c.1.6-.4 1-1 1H5c-.6 0-1.1-.4-1-1Z"/></svg>',
+  security: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm-1.2 14.6-3-3 1.4-1.4 1.6 1.6 4-4 1.4 1.4-5.4 5.4Z"/></svg>',
+  language: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2s1.3-6.6 3.9-9.2Z"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 15.2A9.3 9.3 0 1 1 8.8 3.4a7.4 7.4 0 1 0 11.8 11.8Z"/></svg>',
+  budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  backup: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18.5H7Zm5-9.2 3.2 3.2h-2.1v3.5h-2.2v-3.5H8.8L12 9.3Z"/></svg>',
+  install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="3"/><circle cx="17.5" cy="18.5" r="3"/><path d="m8.6 10.6 6.3-3.7 1 1.7-6.3 3.7-1-1.7Zm0 2.8 1-1.7 6.3 3.7-1 1.7-6.3-3.7Z"/></svg>',
+  support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="2"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 2h-2.5"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h11"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v6m0 0 2.5-2.5M12 13 9.5 10.5M12 18h.01"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
+};
+function referralRowsHtml(withShareButton) {
+  var h = "";
+  if (myReferralCode) {
+    h += '<div class="mm-set-row"><span class="mm-cat-ic q-green">' + SET_ICONS.gift + "</span>" +
+      '<span class="mid"><b>রেফারেল কোড</b><small><b data-no-translate>' + esc(myReferralCode) +
+      '</b> · <span data-no-translate>' + esc(referralLink()) + "</span></small></span>" +
+      '<button type="button" class="mm-secondary" id="ref-copy">কপি</button></div>' +
+      '<div style="padding:0 16px 14px"><input id="ref-link" class="mm-input" readonly data-no-translate aria-label="রেফারেল লিংক" value="' +
+      esc(referralLink()) + '"></div>' +
+      '<div class="mm-set-row"><span class="mm-cat-ic q-green">' + SET_ICONS.users + "</span>" +
+      '<span class="mid"><b>আপনার কোডে যোগ দিছে: ' +
+      (referralCount !== null ? bnNum(referralCount) : "—") + ' জন</b>' +
+      "<small>বন্ধুকে লিংক পাঠালে সে যোগ দিতে পারবে</small></span>" +
+      (withShareButton ? "" : '<button type="button" class="mm-secondary" data-set-open="share">বন্ধুকে পাঠান</button>') +
+      "</div>";
+    if (withShareButton) {
+      h += '<div style="padding:14px 16px"><button type="button" class="mm-primary" id="ref-share" style="width:100%">বন্ধুকে শেয়ার করুন</button></div>';
+    }
   } else {
-    h += '<p class="mm-note">আগে নিজের একটা PIN সেট করুন। সাথে সিকিউরিটি প্রশ্ন আর উত্তরও দিয়ে রাখুন — PIN ভুলে গেলে ওই উত্তর দিয়ে নতুন PIN বসাতে পারবেন।</p>';
+    h += '<div class="mm-set-row"><span class="mm-cat-ic q-green">' + SET_ICONS.gift + "</span>" +
+      '<span class="mid"><b>রেফারেল কোড</b><small>' +
+      (referralNote ? esc(referralNote) : "লগইন করা থাকলে আপনার রেফারেল কোড এখানে আসবে।") +
+      "</small></span></div>";
   }
-  h += '<form id="pin-form" style="margin-top:.5rem">';
-  if (pinSet) h += pinField("বর্তমান PIN", "pin-current");
-  h += '<div class="mm-grid">' +
-    pinField(pinSet ? "নতুন PIN (৪–৮ সংখ্যা)" : "PIN সেট করুন (৪–৮ সংখ্যা)", "pin-new") +
-    pinField("আবার একই PIN লিখুন", "pin-again") + "</div>";
-  h += field(savedQuestion ? "নতুন সিকিউরিটি প্রশ্ন (বদলাতে চাইলে)" : "সিকিউরিটি প্রশ্ন (PIN ভুলে গেলে লাগবে)",
-    '<input id="pin-question" aria-label="সিকিউরিটি প্রশ্ন" class="mm-input" placeholder="যেমন: আমার প্রিয় খাবার কী?">');
-  h += field("সিকিউরিটি প্রশ্নের উত্তর",
-    '<input id="pin-answer" aria-label="সিকিউরিটি প্রশ্নের উত্তর" class="mm-input" type="password" autocomplete="off" placeholder="উত্তরটা মনে রাখুন">');
-  h += '<p class="mm-error" id="pin-error" role="alert" style="display:none"></p>' +
-    '<button type="submit" class="mm-secondary" style="width:100%">' + (pinSet ? "PIN বদলান" : "PIN সেট করুন") + "</button></form>";
-  if (pinSet) h += '<button type="button" class="mm-secondary" id="forgot-btn" style="width:100%;margin-top:.5rem">পাসওয়ার্ড ভুলে গেছি</button>';
-  h += "</div>";
-  var fontOpts = [["small", "ছোট", 13], ["medium-small", "মিডিয়াম-ছোট", 15], ["medium", "মিডিয়াম", 17], ["large", "বড়", 19]];
-  h += '<div class="mm-panel"><h2>🔤 ফন্ট সাইজ</h2><div class="mm-font-options" role="group" aria-label="ফন্ট সাইজ">' +
-    fontOpts.map(function (o) {
-      return '<button type="button" data-font="' + o[0] + '" aria-label="ফন্ট সাইজ ' + o[1] + '" aria-pressed="' +
-        (S.fontSize === o[0]) + '" class="mm-font-option' + (S.fontSize === o[0] ? " active" : "") +
-        '"><span style="font-size:' + o[2] + 'px;line-height:1.2">অ</span><span>' + o[1] + "</span></button>";
-    }).join("") + "</div></div>";
-  h += '<div class="mm-panel"><h2>🌐 ভাষা</h2><div class="mm-font-options mm-lang-options" role="group" aria-label="ভাষা / Language">' +
-    [["bn", "বাংলা"], ["en", "English"]].map(function (o) {
-      return '<button type="button" data-lang="' + o[0] + '" data-no-translate aria-label="' + o[1] + '" aria-pressed="' +
-        (S.lang === o[0]) + '" class="mm-font-option' + (S.lang === o[0] ? " active" : "") + '"><span>' + o[1] + "</span></button>";
-    }).join("") + "</div></div>";
-  h += '<div class="mm-panel"><h2>☁️ ডেটা ব্যাকআপ</h2>' +
-    '<p class="mm-note">তথ্য এই অ্যাপেই সেভ থাকবে। মাঝে মাঝে ব্যাকআপ রাখুন। অন্য ফোনে নিতে ব্যাকআপ ডাউনলোড করে সেখানে আপলোড করুন।</p>' +
-    '<span class="mm-pill">ম্যানুয়াল ব্যাকআপ চালু</span>' +
-    '<div class="mm-split" style="margin-top:.625rem">' +
-    '<button type="button" class="mm-secondary" id="backup-down">ব্যাকআপ ডাউনলোড</button>' +
-    '<button type="button" class="mm-secondary" id="backup-up">ব্যাকআপ আপলোড</button></div>' +
-    '<input type="file" id="backup-file" accept="application/json,.json" aria-label="ব্যাকআপ ফাইল" style="display:none"></div>';
-  var standaloneNow = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-    window.navigator.standalone === true;
-  h += '<div class="mm-panel"><h2>📱 অ্যাপ হিসেবে ইনস্টল</h2>' +
-    '<p class="mm-note">ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।</p>' +
-    (standaloneNow
-      ? '<span class="mm-pill">অ্যাপ হিসেবে ইনস্টল করাই আছে।</span>'
-      : '<button type="button" class="mm-primary" id="install-btn" style="width:100%">অ্যাপ ইনস্টল করুন</button>' +
-        '<p class="mm-note">Android (Chrome): উপরের ⋮ মেনু → Install app / Add to Home screen। iPhone (Safari): Share বাটন → Add to Home Screen।</p>') +
-    "</div>";
   return h;
+}
+function budgetFormulaText(per, total) {
+  var n = S.members.length;
+  if (!per && !total) return "জনপ্রতি লিখলেই মোট অটো হিসাব হইবো";
+  if (total === per * n) return bnNum(n) + " জন × " + money(per) + " = " + money(total);
+  return "মোট বাজেট সরাসরি লেখা হইছে";
+}
+function updateBudgetPreview() {
+  var perEl = document.getElementById("budget-per");
+  var totalEl = document.getElementById("budget-total");
+  if (!perEl || !totalEl) return;
+  var per = Number(perEl.value) || 0, total = Number(totalEl.value) || 0;
+  var sums = currentSums || { deposit: 0, marketTotal: 0 };
+  document.getElementById("budget-member-count").textContent = bnNum(S.members.length) + " জন";
+  document.getElementById("budget-formula").textContent = budgetFormulaText(per, total);
+  document.getElementById("budget-joma-pct").textContent =
+    total ? bnNum(budgetPct(sums.deposit, total)) + "% (" + money(sums.deposit) + ")" : "—";
+  document.getElementById("budget-spent-pct").textContent =
+    total ? bnNum(budgetPct(sums.marketTotal, total)) + "% (" + money(sums.marketTotal) + ")" : "—";
+}
+function budgetInputChanged(fieldName) {
+  var perEl = document.getElementById("budget-per");
+  var totalEl = document.getElementById("budget-total");
+  if (!perEl || !totalEl) return;
+  var n = S.members.length || 1;
+  if (fieldName === "per") {
+    var per = Number(perEl.value) || 0;
+    totalEl.value = per ? String(per * n) : "";
+  } else {
+    var total = Number(totalEl.value) || 0;
+    perEl.value = total ? String(Math.round(total / n)) : "";
+  }
+  updateBudgetPreview();
+}
+function viewSettings(d, sums) {
+  if (setSub) return setSubHtml(d, sums);
+  var fontLabels = { "extra-small": "অতি ছোট", small: "ছোট", "medium-small": "মিডিয়াম-ছোট", medium: "মিডিয়াম", large: "বড়" };
+  var budgetTotal = budgetTotalOf(budgetEntry());
+  var h = '<div class="mm-set-head"><h2>সেটিং</h2></div><div class="mm-set-group">';
+  h += setMenuRowHtml("profile", "ic-blue", SET_ICONS.profile, "প্রোফাইল", "");
+  h += setMenuRowHtml("security", "ic-green", SET_ICONS.security, "নিরাপত্তা", "");
+  h += setMenuRowHtml("language", "ic-purple", SET_ICONS.language, "ভাষা (language)",
+    S.lang === "en" ? '<span data-no-translate>English</span>' : "বাংলা");
+  h += setMenuRowHtml("font", "ic-pink",
+    '<span style="font-size:18px;line-height:1">A</span><span style="font-size:12px;line-height:1;align-self:flex-end;margin-bottom:11px">A</span>',
+    "ফন্ট সাইজ", fontLabels[S.fontSize] || "মিডিয়াম-ছোট");
+  h += setMenuRowHtml("dark", "ic-navy", SET_ICONS.dark, "ডার্ক মোড", S.theme === "dark" ? "চালু" : "বন্ধ");
+  h += '</div><div class="mm-set-group">';
+  h += setMenuRowHtml("budget", "ic-green", SET_ICONS.budget, "বাজেট",
+    budgetTotal > 0 ? money(budgetTotal) : "লেখা নাই");
+  h += setMenuRowHtml("backup", "ic-teal", SET_ICONS.backup, "ব্যাকআপ", "");
+  h += setMenuRowHtml("install", "ic-blue", SET_ICONS.install, "অ্যাপ ইনস্টল", "");
+  h += setMenuRowHtml("share", "ic-green", SET_ICONS.share, "বন্ধুকে শেয়ার করুন", "");
+  h += '<button type="button" class="mm-set-menu-row" data-support-open aria-label="Support">' +
+    '<span class="mm-set-menu-ic ic-orange">' + SET_ICONS.support + "</span>" +
+    '<span class="mm-set-menu-lbl">Support</span>' +
+    '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>";
+  h += '</div><div class="mm-set-group" style="margin-bottom:0">';
+  h += '<button type="button" class="mm-set-menu-row logout-menu" id="cloud-logout">' +
+    '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
+    '<span class="mm-set-menu-lbl">লগ আউট করুন</span>' +
+    '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>";
+  return h + "</div>";
+}
+function setSubHtml(d, sums) {
+  var h = "";
+  if (setSub === "profile") {
+    h += setSubHeadHtml("প্রোফাইল");
+    var icon = document.querySelector('link[rel="icon"]');
+    h += '<div class="mm-card mm-set-app">' +
+      '<img class="mm-set-app-logo" alt="" src="' + esc(icon ? icon.href : "") + '">' +
+      '<span class="mid"><b><span data-no-translate>' + esc(S.settings.appTitle || "মেস ম্যানেজার") + "</span></b>" +
+      "<small>মিল, খরচ ও বাজার হিসাব</small></span></div>";
+    if (cloudUser) {
+      var displayName = cloudUser.displayName || S.settings.manager || "";
+      h += '<div class="mm-card" style="overflow:hidden">' +
+        '<div class="mm-set-row"><span class="mm-avatar" data-no-translate style="background:linear-gradient(145deg,#0bc46e,#056b3c)">' +
+        esc(String(displayName || "?").trim().charAt(0) || "?") + "</span>" +
+        '<span class="mid"><b>নাম</b><small data-no-translate>' + esc(displayName) + "</small></span></div>" +
+        '<div class="mm-set-row"><span class="mm-cat-ic q-blue">' + GOOGLE_G_SVG + "</span>" +
+        '<span class="mid"><b>জিমেইল</b><small><span data-no-translate>' + esc(cloudUser.email || "") +
+        "</span> · এই জিমেইল দিয়ে অ্যাকাউন্ট খোলা হইছে</small></span>" +
+        '<span class="mm-pill">সংযুক্ত</span></div>' +
+        referralRowsHtml(false) +
+        "</div>";
+      if (cloudStatus) h += '<p style="margin:14px 0 0"><span class="mm-pill">' + esc(cloudStatus) + "</span></p>";
+      if (cloudPhotoNote) {
+        h += '<p class="mm-note">রসিদের ছবি বড় হওয়ায় ছবি এই ফোনেই থাকবে, বাকি সব হিসাব অনলাইনে সেভ হবে।</p>';
+      }
+      h += '<button type="button" class="mm-secondary" id="cloud-sync" style="width:100%;margin-top:14px">এখন সেভ করুন</button>';
+    } else {
+      h += '<div class="mm-panel" id="cloud-panel">' + cloudPanelInner() + "</div>";
+    }
+    return h;
+  }
+  if (setSub === "security") {
+    var pinSet = !!S.pin;
+    var savedQuestion = S.pinRecovery ? S.pinRecovery.question : "";
+    h += setSubHeadHtml("নিরাপত্তা");
+    h += '<div class="mm-panel"><h2>🔒 পাসওয়ার্ড (PIN) সেটিং</h2>' +
+      '<p class="mm-note">এই PIN All Clear (সব ডাটা মুছা) আর ব্যাকআপ বসানোর সময় লাগবে — PIN ছাড়া কিছুই মুছবে না। PIN মাস বদলালেও বদলায় না।</p>';
+    if (pinSet) {
+      h += '<p class="mm-note">PIN সেট করা আছে। বদলাতে চাইলে বর্তমান PIN দিয়ে নতুন PIN সেট করুন। ' +
+        (savedQuestion
+          ? 'সিকিউরিটি প্রশ্ন সেট করা আছে: <b data-no-translate>' + esc(savedQuestion) + "</b>"
+          : "সিকিউরিটি প্রশ্ন এখনো সেট করা নাই — নিচে প্রশ্ন আর উত্তর দিয়ে সেট করে রাখুন, PIN ভুলে গেলে কাজে লাগবে।") + "</p>";
+    } else {
+      h += '<p class="mm-note">আগে নিজের একটা PIN সেট করুন। সাথে সিকিউরিটি প্রশ্ন আর উত্তরও দিয়ে রাখুন — PIN ভুলে গেলে ওই উত্তর দিয়ে নতুন PIN বসাতে পারবেন।</p>';
+    }
+    h += '<form id="pin-form" style="margin-top:.5rem">';
+    if (pinSet) h += pinField("বর্তমান PIN", "pin-current");
+    h += '<div class="mm-grid">' +
+      pinField(pinSet ? "নতুন PIN (৪–৮ সংখ্যা)" : "PIN সেট করুন (৪–৮ সংখ্যা)", "pin-new") +
+      pinField("আবার একই PIN লিখুন", "pin-again") + "</div>";
+    h += field(savedQuestion ? "নতুন সিকিউরিটি প্রশ্ন (বদলাতে চাইলে)" : "সিকিউরিটি প্রশ্ন (PIN ভুলে গেলে লাগবে)",
+      '<input id="pin-question" aria-label="সিকিউরিটি প্রশ্ন" class="mm-input" placeholder="যেমন: আমার প্রিয় খাবার কী?">');
+    h += field("সিকিউরিটি প্রশ্নের উত্তর",
+      '<input id="pin-answer" aria-label="সিকিউরিটি প্রশ্নের উত্তর" class="mm-input" type="password" autocomplete="off" placeholder="উত্তরটা মনে রাখুন">');
+    h += '<p class="mm-error" id="pin-error" role="alert" style="display:none"></p>' +
+      '<button type="submit" class="mm-secondary" style="width:100%">' + (pinSet ? "PIN বদলান" : "PIN সেট করুন") + "</button></form>";
+    if (pinSet) h += '<button type="button" class="mm-secondary" id="forgot-btn" style="width:100%;margin-top:.5rem">পাসওয়ার্ড ভুলে গেছি</button>';
+    return h + "</div>";
+  }
+  if (setSub === "language") {
+    h += setSubHeadHtml("ভাষা (language)");
+    h += '<div class="mm-panel"><p class="mm-note" style="margin-top:0">অ্যাপের ভাষা বেছে নাও — বাংলা অথবা English।</p>' +
+      '<div class="mm-font-options mm-lang-options" role="group" aria-label="ভাষা / Language">' +
+      [["bn", "বাংলা"], ["en", "English"]].map(function (o) {
+        return '<button type="button" data-lang="' + o[0] + '" data-no-translate aria-label="' + o[1] + '" aria-pressed="' +
+          (S.lang === o[0]) + '" class="mm-font-option' + (S.lang === o[0] ? " active" : "") + '"><span>' + o[1] + "</span></button>";
+      }).join("") + "</div></div>";
+    return h;
+  }
+  if (setSub === "font") {
+    var fontOpts = [["extra-small", "অতি ছোট", 11], ["small", "ছোট", 13], ["medium-small", "মিডিয়াম-ছোট", 15], ["medium", "মিডিয়াম", 17], ["large", "বড়", 19]];
+    h += setSubHeadHtml("ফন্ট সাইজ");
+    h += '<div class="mm-panel"><div class="mm-font-options" role="group" aria-label="ফন্ট সাইজ">' +
+      fontOpts.map(function (o) {
+        return '<button type="button" data-font="' + o[0] + '" aria-label="ফন্ট সাইজ ' + o[1] + '" aria-pressed="' +
+          (S.fontSize === o[0]) + '" class="mm-font-option' + (S.fontSize === o[0] ? " active" : "") +
+          '"><span style="font-size:' + o[2] + 'px;line-height:1.2">অ</span><span>' + o[1] + "</span></button>";
+      }).join("") + "</div>" +
+      '<p class="mm-note">এই লেখাটা দেখে বুঝো কোন সাইজটা আরাম — পছন্দটা মনে থাকবে।</p></div>';
+    return h;
+  }
+  if (setSub === "dark") {
+    h += setSubHeadHtml("ডার্ক মোড");
+    h += '<div class="mm-card" style="overflow:hidden"><div class="mm-set-row">' +
+      '<span class="mm-cat-ic ic-navy">' + SET_ICONS.dark + "</span>" +
+      '<span class="mid"><b>ডার্ক মোড</b><small>কালো ব্যাকগ্রাউন্ড, রাতে চোখের জন্য আরাম</small></span>' +
+      '<button type="button" class="mm-switch' + (S.theme === "dark" ? " on" : "") +
+      '" id="dark-switch" role="switch" aria-checked="' + (S.theme === "dark") + '" aria-label="ডার্ক মোড"></button>' +
+      "</div></div>";
+    return h;
+  }
+  if (setSub === "budget") {
+    var entry = budgetEntry();
+    var per = entry ? Number(entry.per) || 0 : 0;
+    var total = budgetTotalOf(entry);
+    h += setSubHeadHtml("বাজেট");
+    h += '<div class="mm-panel">' +
+      '<p class="mm-note" style="margin-top:0">মাসের বাজেট আগে লিখে রাখো — প্রথম স্ক্রিনের সবুজ কার্ডে দেখাইবো বাজেটের কত পার্সেন্ট জমা উঠছে আর কত পার্সেন্ট বাজারে ব্যয় হইছে। টাকার ঘরে চাপ দিলে ক্যালকুলেটর আসবে।</p>' +
+      field("জনপ্রতি বাজেট (৳)",
+        '<input id="budget-per" aria-label="জনপ্রতি বাজেট" class="mm-input mm-amount-input" placeholder="৳" type="text" inputmode="none" readonly data-budget-field="per" value="' + (per || "") + '">') +
+      '<div class="mm-report-lines" style="margin-bottom:13px">' +
+      '<div><span>সদস্য সংখ্যা (সদস্য থেকে অটো):</span><b id="budget-member-count">' + bnNum(S.members.length) + ' জন</b></div>' +
+      '<div><span>হিসাব:</span><b id="budget-formula">' + budgetFormulaText(per, total) + "</b></div></div>" +
+      field("মোট বাজেট (৳) — চাইলে সরাসরিও লেখা যাবে",
+        '<input id="budget-total" aria-label="মোট বাজেট" class="mm-input mm-amount-input" placeholder="৳" type="text" inputmode="none" readonly data-budget-field="total" value="' + (total || "") + '">') +
+      '<div class="mm-report-lines" style="margin-bottom:16px">' +
+      '<div><span>জমা উঠছে:</span><b style="color:var(--green)" id="budget-joma-pct">' +
+      (total ? bnNum(budgetPct(sums.deposit, total)) + "% (" + money(sums.deposit) + ")" : "—") + "</b></div>" +
+      '<div><span>বাজারে ব্যয় হইছে:</span><b style="color:var(--red)" id="budget-spent-pct">' +
+      (total ? bnNum(budgetPct(sums.marketTotal, total)) + "% (" + money(sums.marketTotal) + ")" : "—") + "</b></div></div>" +
+      '<button type="button" class="mm-primary" id="budget-save" style="width:100%">বাজেট সেভ করো</button>' +
+      '<button type="button" class="mm-secondary" id="budget-remove" style="width:100%;margin-top:11px">বাজেট মুছে দাও</button>' +
+      "</div>";
+    return h;
+  }
+  if (setSub === "backup") {
+    h += setSubHeadHtml("ব্যাকআপ");
+    h += '<div class="mm-card" style="overflow:hidden">' +
+      '<div style="padding:15px 16px"><p class="mm-note" style="margin:0">তথ্য এই অ্যাপেই সেভ থাকবে, লগইন করা থাকলে অনলাইনেও সেভ হবে। চাইলে ফাইল হিসেবেও ব্যাকআপ ডাউনলোড করে রাখতে পারো, পরে আপলোড করে ফিরিয়ে আনা যাবে।</p>' +
+      '<span class="mm-pill" style="margin-top:8px">ম্যানুয়াল ব্যাকআপ চালু</span></div>' +
+      '<button type="button" class="mm-set-row" id="backup-down"><span class="mm-cat-ic q-green">' + SET_ICONS.download + "</span>" +
+      '<span class="mid"><b>ব্যাকআপ ডাউনলোড</b><small>JSON ফাইল হিসেবে সংরক্ষণ</small></span>' +
+      '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>" +
+      '<button type="button" class="mm-set-row" id="backup-up"><span class="mm-cat-ic q-green">' + SET_ICONS.upload + "</span>" +
+      '<span class="mid"><b>ব্যাকআপ আপলোড</b><small>আগের ব্যাকআপ পুনরুদ্ধার</small></span>' +
+      '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>" +
+      '<input type="file" id="backup-file" accept="application/json,.json" aria-label="ব্যাকআপ ফাইল" style="display:none">' +
+      "</div>";
+    return h;
+  }
+  if (setSub === "install") {
+    var standaloneNow = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+    h += setSubHeadHtml("অ্যাপ ইনস্টল");
+    h += '<div class="mm-card" style="overflow:hidden">' +
+      '<div class="mm-set-row"><span class="mm-cat-ic q-green">' + SET_ICONS.phone + "</span>" +
+      '<span class="mid"><b>অ্যাপ ইনস্টল</b><small>হোম স্ক্রিনে যোগ করুন — Play Store লাগবে না</small></span>' +
+      (standaloneNow ? '<span class="mm-pill">ইনস্টল করাই আছে</span>' : '<span class="mm-pill">ইনস্টল</span>') +
+      "</div>" +
+      '<div style="padding:0 16px 16px"><p class="mm-note">ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।</p>' +
+      (standaloneNow
+        ? '<span class="mm-pill">অ্যাপ হিসেবে ইনস্টল করাই আছে।</span>'
+        : '<button type="button" class="mm-primary" id="install-btn" style="width:100%">অ্যাপ ইনস্টল করুন</button>' +
+          '<p class="mm-note">Android (Chrome): উপরের ⋮ মেনু → Install app / Add to Home screen। iPhone (Safari): Share বাটন → Add to Home Screen।</p>') +
+      "</div></div>";
+    return h;
+  }
+  if (setSub === "share") {
+    h += setSubHeadHtml("বন্ধুকে শেয়ার করুন");
+    h += '<div class="mm-card" style="overflow:hidden">' + referralRowsHtml(true) + "</div>";
+    return h;
+  }
+  setSub = null;
+  return viewSettings(d, sums);
 }
 
 /* ---------- ফর্ম ও বাটন ---------- */
@@ -3513,7 +4396,9 @@ function bindView(d, sums) {
   var view = document.getElementById("view");
   view.querySelectorAll("[data-goto-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
-      tab = b.getAttribute("data-goto-tab"); render(); window.scrollTo(0, 0);
+      tab = b.getAttribute("data-goto-tab");
+      if (tab === "managerInfo") setSub = null;
+      render(); window.scrollTo(0, 0);
     });
   });
   var allClearBtn = document.getElementById("all-clear-btn");
@@ -3562,6 +4447,10 @@ function bindView(d, sums) {
         openModal("রসিদের ছবি", '<img alt="বাজারের রসিদের ছবি" src="' + esc(x.photo) + '" style="width:100%;border-radius:.75rem">');
       }
     });
+  });
+
+  view.querySelectorAll("[data-bazar-detail]").forEach(function (b) {
+    b.addEventListener("click", function () { showBazarDetail(Number(b.getAttribute("data-bazar-detail"))); });
   });
 
   var form;
@@ -4041,11 +4930,15 @@ function doneCalc() {
 function closeCalc(focusBack) {
   var root = document.getElementById("calc-root");
   if (root) root.innerHTML = "";
+  var doneInput = calc ? calc.input : null;
   if (calc && /[+−×÷]/.test(calc.input.value)) {
     var r = evaluateExpression(calc.input.value);
     calc.input.value = "value" in r ? String(r.value) : "";
   }
   calc = null;
+  if (doneInput && doneInput.getAttribute("data-budget-field")) {
+    budgetInputChanged(doneInput.getAttribute("data-budget-field"));
+  }
 }
 document.addEventListener("keydown", function (e) {
   if (!calc) return;
@@ -4188,6 +5081,44 @@ function bindSettings(view) {
       applyPrefs();
     }
   });
+  view.querySelectorAll("[data-set-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setSub = b.getAttribute("data-set-open");
+      render(); window.scrollTo(0, 0);
+    });
+  });
+  view.querySelectorAll("[data-set-back]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setSub = null;
+      render(); window.scrollTo(0, 0);
+    });
+  });
+  var darkSwitch = document.getElementById("dark-switch");
+  if (darkSwitch) darkSwitch.addEventListener("click", function () {
+    S.theme = S.theme === "dark" ? "light" : "dark";
+    save(); render();
+  });
+  if (document.getElementById("budget-per")) updateBudgetPreview();
+  var budgetSave = document.getElementById("budget-save");
+  if (budgetSave) budgetSave.addEventListener("click", function () {
+    var per = Number(document.getElementById("budget-per").value) || 0;
+    var total = Number(document.getElementById("budget-total").value) || 0;
+    if (!total || total <= 0) { notice("আগে জনপ্রতি বা মোট বাজেট লেখো।"); return; }
+    if (!S.budgets || typeof S.budgets !== "object") S.budgets = {};
+    S.budgets[month] = {
+      per: per || Math.round(total / (S.members.length || 1)),
+      total: total,
+      direct: total !== per * S.members.length
+    };
+    save(); render();
+    notice("বাজেট সেভ হইছে: " + money(total) + " — প্রথম স্ক্রিনে পার্সেন্ট দেখাইবো।");
+  });
+  var budgetRemove = document.getElementById("budget-remove");
+  if (budgetRemove) budgetRemove.addEventListener("click", function () {
+    if (S.budgets) delete S.budgets[month];
+    save(); render();
+    notice("বাজেট মুছে দেওয়া হইছে।");
+  });
 }
 function openForgot() {
   var savedQuestion = S.pinRecovery ? S.pinRecovery.question : "";
@@ -4288,6 +5219,7 @@ function openAllClear() {
     m2.querySelector("#ac-yes").addEventListener("click", function () {
       S.members = []; S.market = []; S.deposits = []; S.adjustments = [];
       S.mealEntries = []; S.extras = []; S.debts = []; S.guests = []; S.monthLocks = [];
+      S.budgets = {};
       S.autoMeals.startDate = today;
       S.autoMeals.skips = [];
       mealSelected = null;
@@ -4338,6 +5270,7 @@ function buildBackupPayload() {
       return { id: "guest-" + x.id, date: x.date, host: String(x.hostId), name: x.name, count: x.count, note: x.note };
     }),
     monthLocks: S.monthLocks.slice(),
+    budgets: JSON.parse(JSON.stringify(S.budgets || {})),
     settings: Object.assign({}, S.settings, { autoMeals: S.autoMeals })
   };
 }
@@ -4444,6 +5377,18 @@ function applyImport(d) {
     return { id: nid(), date: x.date, hostId: host, name: str(x.name, "অতিথি"), count: Math.max(1, Math.floor(num(x.count))), note: str(x.note) };
   });
   S.monthLocks = (Array.isArray(d.monthLocks) ? d.monthLocks : []).filter(function (m) { return /^\d{4}-\d{2}$/.test(m); });
+  if (d.budgets && typeof d.budgets === "object" && !Array.isArray(d.budgets)) {
+    var importedBudgets = {};
+    Object.keys(d.budgets).forEach(function (k) {
+      var b = d.budgets[k] || {};
+      if (/^\d{4}-\d{2}$/.test(k) && (num(b.total) > 0 || num(b.per) > 0)) {
+        importedBudgets[k] = { per: num(b.per), total: num(b.total), direct: b.direct === true };
+      }
+    });
+    S.budgets = importedBudgets;
+  } else if (d.budgets !== undefined) {
+    S.budgets = {};
+  }
   var s = d.settings || {};
   S.settings = {
     appTitle: str(s.appTitle, DEFAULT_SETTINGS.appTitle),
@@ -4729,6 +5674,7 @@ if (typeof EN === "object" && EN) {
   EN["ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।"] =
     "Install it on the home screen to open it with one tap; accounts work without internet too. You can also use Chrome's menu (⋮) → Install app / Add to Home screen.";
 }
+bindSupport();
 renderGate();
 initCloud();
 runAutoMeals();
