@@ -2480,6 +2480,7 @@ const EN = {
     "লিংক ১৫ মিনিটের": "Link valid for",
     "সাপোর্ট লিখতেছে": "Support is typing",
     "রসিদের ছবি দেখো": "View receipt photo",
+    "কোনো ছবি আপলোড করা নাই।": "No photo uploaded.",
     "ধার লেনদেন নেই।": "No loan transactions.",
     "অতিথির মিল নেই।": "No guest meals.",
     "বাদ দেওয়া হইছে": "skipped",
@@ -5695,20 +5696,239 @@ function notice(msg) {
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(function () { el.style.display = "none"; }, 4500);
 }
+/* ---------- ব্যাক বাটন/জেসচার: আগের স্ক্রিনে আগের জায়গাতেই ফেরা ----------
+   ছবি/রসিদ/এডিট মোডাল, সাপোর্ট চ্যাট, ক্যালকুলেটর — যেকোনো উপ-পর্দা
+   খুললেই history-তে একটা এন্ট্রি বসে, যাতে Android ব্যাক টান/বাটনে
+   অ্যাপ থেকে বের না হয়ে বা একবারে প্রথমে (উপরে) না গিয়ে, ঠিক যে
+   ট্যাব/উপ-পর্দায় যতটা স্ক্রল করে ছিলে সেখানেই ফিরে আসে। ট্যাব বা
+   সেটিং/অ্যাডমিন উপ-পর্দা বদলালেও আগের স্ক্রিনের স্ক্রল মনে থাকে। */
+var navSid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+var navSeq = 0, navReady = false, navRestoring = false, navInternal = false;
+var navHistoryOk = true, navEntries = [], navIndex = -1, navKey = "", navOverlays = [];
+try { if (history.scrollRestoration) history.scrollRestoration = "manual"; } catch (e) {}
+function navEffTab() {
+  var t = tab;
+  if (typeof isAdmin === "function" && isAdmin()) t = "admin";
+  else if (t === "admin") t = "home";
+  return t;
+}
+function navScreenFields() {
+  var t = navEffTab();
+  return { tab: t,
+    setSub: t === "managerInfo" ? setSub : null,
+    adminSub: t === "admin" ? adminSub : null };
+}
+function navKeyOf(f) { return f.tab + "|" + (f.setSub || "") + "|" + (f.adminSub || ""); }
+function navCurScroll() {
+  if (!uiScrollRestored && restoredScrollY) return restoredScrollY;
+  return Math.round(window.scrollY || 0);
+}
+function navEntry(kind, overlay, fields, scrollY, skip) {
+  var e = { mmNav: 1, sid: navSid, seq: ++navSeq, kind: kind, overlay: overlay || "",
+    tab: fields.tab, setSub: fields.setSub || null, adminSub: fields.adminSub || null,
+    key: navKeyOf(fields), scrollY: Math.max(0, Math.round(scrollY || 0)) };
+  if (skip) e.skip = 1;
+  return e;
+}
+function navPush(e) {
+  navEntries = navEntries.slice(0, navIndex + 1);
+  navEntries.push(e); navIndex = navEntries.length - 1;
+  try { history.pushState(e, ""); } catch (err) { navHistoryOk = false; }
+}
+function navReplace(e) {
+  if (navIndex < 0) { navEntries = [e]; navIndex = 0; }
+  else navEntries[navIndex] = e;
+  try { history.replaceState(e, ""); } catch (err) { navHistoryOk = false; }
+}
+function navInit() {
+  if (navReady) return;
+  navReady = true;
+  var f = navScreenFields();
+  navKey = navKeyOf(f);
+  navReplace(navEntry("screen", "", f, navCurScroll()));
+}
+function navSyncCurrentScroll() {
+  if (!navReady || navRestoring || navOverlays.length) return;
+  if (!uiScrollRestored && restoredScrollY) return;
+  var cur = navEntries[navIndex];
+  if (!cur || cur.kind !== "screen") return;
+  var y = Math.round(window.scrollY || 0);
+  if (Math.abs((cur.scrollY || 0) - y) > 2) {
+    cur.scrollY = y;
+    try { history.replaceState(cur, ""); } catch (e) { navHistoryOk = false; }
+  }
+}
+/* render()-এর শুরুতে: স্ক্রিন বদলালে আগের স্ক্রিনের স্ক্রল সেভ করে
+   নতুন এন্ট্রি বসে; পেজের ভিতরের ব্যাক বাটনে আগের স্ক্রিনে ফিরলে
+   সেটা আসল history ব্যাক হিসেবেই হয়, যাতে স্ক্রল ফিরে আসে */
+function navOnRender() {
+  if (!navReady) { navInit(); return; }
+  var f = navScreenFields(), k = navKeyOf(f);
+  if (navRestoring) { navKey = k; return; }
+  if (k === navKey) { navSyncCurrentScroll(); return; }
+  var cur = navEntries[navIndex];
+  if ((typeof isGated === "function" && isGated()) || navOverlays.length) {
+    if (cur) {
+      cur.tab = f.tab; cur.setSub = f.setSub; cur.adminSub = f.adminSub; cur.key = k;
+      if (cur.kind === "screen") cur.scrollY = navCurScroll();
+      try { history.replaceState(cur, ""); } catch (e) { navHistoryOk = false; }
+    }
+    navKey = k; return;
+  }
+  if (cur && cur.kind === "screen") {
+    cur.scrollY = navCurScroll();
+    try { history.replaceState(cur, ""); } catch (e) { navHistoryOk = false; }
+  }
+  var below = navEntries[navIndex - 1];
+  navKey = k;
+  if (navHistoryOk && below && below.kind === "screen" && !below.skip && below.key === k) {
+    try { history.back(); } catch (e) { navPush(navEntry("screen", "", f, 0)); }
+    return;
+  }
+  navPush(navEntry("screen", "", f, 0));
+}
+function navOpenOverlay(type) {
+  if (navInternal) return;
+  navInit();
+  for (var i = 0; i < navOverlays.length; i++) {
+    if (navOverlays[i].type === type) return; /* আগেই খোলা — ফেরার জায়গা আগেরটাই */
+  }
+  var cur = navEntries[navIndex];
+  var fields = cur ? { tab: cur.tab, setSub: cur.setSub, adminSub: cur.adminSub }
+    : navScreenFields();
+  var y = navOverlays.length && cur ? cur.scrollY : navCurScroll();
+  if (cur && cur.kind === "screen") {
+    cur.scrollY = y;
+    try { history.replaceState(cur, ""); } catch (e) { navHistoryOk = false; }
+  }
+  var entry = navEntry("overlay", type, fields, y);
+  navPush(entry);
+  navOverlays.push({ type: type, seq: entry.seq });
+}
+function navRestoreScrollTo(entry) {
+  var y = Math.max(0, Number(entry.scrollY) || 0);
+  window.scrollTo(0, y);
+  if (window.requestAnimationFrame) {
+    requestAnimationFrame(function () {
+      var c = navEntries[navIndex];
+      if (c && c.seq === entry.seq && c.sid === entry.sid && !navOverlays.length) {
+        window.scrollTo(0, y);
+      }
+    });
+  }
+  setTimeout(function () {
+    var c = navEntries[navIndex];
+    if (c && c.seq === entry.seq && c.sid === entry.sid && !navOverlays.length &&
+        Math.abs((window.scrollY || 0) - y) > 2) window.scrollTo(0, y);
+  }, 140);
+}
+/* উপ-পর্দা নিজে বন্ধ করলে (বন্ধ বাটন/বাইরে চাপ) এন্ট্রিটা "skip" স্ক্রিন
+   হয়ে থাকে — পরের ব্যাকে ওই একই স্ক্রিনে আটকে না থেকে তার আগেরটায় যায় */
+function navCloseOverlay(type) {
+  if (navInternal || !navReady) return;
+  var idx = -1;
+  for (var i = 0; i < navOverlays.length; i++) {
+    if (navOverlays[i].type === type) idx = i;
+  }
+  if (idx < 0) return;
+  var ov = navOverlays[idx];
+  navOverlays.splice(idx, 1);
+  var cur = navEntries[navIndex];
+  if (cur && cur.seq === ov.seq && cur.sid === navSid) {
+    var skip = navEntry("screen", "", cur, cur.scrollY, 1);
+    navReplace(skip);
+    if (!navOverlays.length) navRestoreScrollTo(skip);
+  }
+}
+function navCloseOverlaysUi(keepSeq) {
+  var keepType = "";
+  navOverlays.forEach(function (o) { if (o.seq === keepSeq) keepType = o.type; });
+  navInternal = true;
+  try {
+    if (keepType !== "calc" && typeof closeCalc === "function") closeCalc(false);
+    if (keepType !== "modal" && modalCloseFn) modalCloseFn();
+    if (keepType !== "chat" && typeof closeSupport === "function") closeSupport();
+    if (keepType !== "adminChat" && typeof closeAdminChat === "function") closeAdminChat();
+  } catch (e) {}
+  navInternal = false;
+  navOverlays = keepSeq
+    ? navOverlays.filter(function (o) { return o.seq === keepSeq; }) : [];
+}
+function navRestoreScreen(st) {
+  navRestoring = true;
+  tab = st.tab || "home";
+  setSub = st.setSub || null;
+  adminSub = st.adminSub || null;
+  try { render(); } catch (e) {}
+  navRestoring = false;
+  navKey = navKeyOf(navScreenFields());
+  navRestoreScrollTo(st);
+  saveUiState();
+}
+window.addEventListener("popstate", function (e) {
+  var st = e.state;
+  if (!st || !st.mmNav) {
+    if (navOverlays.length) {
+      var ret = navEntries[navIndex];
+      navCloseOverlaysUi(0);
+      var sk = navEntry("screen", "", ret || navScreenFields(),
+        ret ? ret.scrollY : navCurScroll(), 1);
+      navEntries = [sk]; navIndex = 0;
+      try { history.replaceState(sk, ""); } catch (err) { navHistoryOk = false; }
+      navRestoreScreen(sk);
+    }
+    return;
+  }
+  var prev = navEntries[navIndex];
+  var prevWasSkip = !!(prev && prev.skip && prev.sid === st.sid);
+  var found = -1;
+  if (st.sid === navSid) {
+    for (var i = 0; i < navEntries.length; i++) {
+      if (navEntries[i].seq === st.seq) { found = i; break; }
+    }
+  }
+  if (found >= 0) navIndex = found;
+  else { navEntries = [st]; navIndex = 0; }
+  if (st.kind === "overlay") {
+    var stillOpen = false;
+    navOverlays.forEach(function (o) {
+      if (o.seq === st.seq && st.sid === navSid) stillOpen = true;
+    });
+    if (stillOpen) { navCloseOverlaysUi(st.seq); return; }
+    /* বন্ধ হয়ে যাওয়া উপ-পর্দার এন্ট্রি — তার পিছনের স্ক্রিনটাই দেখাও */
+    navCloseOverlaysUi(0);
+    var skipE = { mmNav: 1, sid: st.sid, seq: st.seq, kind: "screen", overlay: "",
+      tab: st.tab, setSub: st.setSub || null, adminSub: st.adminSub || null,
+      key: st.key, scrollY: st.scrollY || 0, skip: 1 };
+    navEntries[navIndex] = skipE;
+    try { history.replaceState(skipE, ""); } catch (err) { navHistoryOk = false; }
+    navRestoreScreen(skipE);
+    return;
+  }
+  navCloseOverlaysUi(0);
+  if (navHistoryOk && prevWasSkip && prev.key === st.key) {
+    try { history.back(); return; } catch (err) {}
+  }
+  navRestoreScreen(st);
+});
 var modalCloseFn = null;
 function openModal(title, bodyHtml, onMount) {
+  var wasOpen = !!modalCloseFn;
   var root = document.getElementById("modal-root");
   root.innerHTML =
     '<div class="mm-modal-backdrop">' +
     '<button type="button" aria-label="বন্ধ করুন" class="mm-modal-shade"></button>' +
     '<div class="mm-modal" role="dialog" aria-label="' + esc(title) + '"><h2>' + esc(title) + "</h2>" + bodyHtml + "</div></div>";
   modalCloseFn = function () { root.innerHTML = ""; modalCloseFn = null; };
-  root.querySelector(".mm-modal-shade").addEventListener("click", modalCloseFn);
+  root.querySelector(".mm-modal-shade").addEventListener("click", closeModal);
+  if (!wasOpen) navOpenOverlay("modal");
   if (onMount) onMount(root.querySelector(".mm-modal"));
   return root.querySelector(".mm-modal");
 }
 function closeModal() {
+  var wasOpen = !!modalCloseFn;
   if (modalCloseFn) modalCloseFn();
+  if (wasOpen) navCloseOverlay("modal");
   if (typeof evaluateUpdatePrompt === "function") {
     setTimeout(evaluateUpdatePrompt, 60);
   }
@@ -5868,11 +6088,11 @@ function bazarCatMeta(cat) {
 function bazarRowHtml(x) {
   var meta = bazarCatMeta(x.category);
   /* নামের পাশে ছোট ছবি: আপলোড করা থাকলে আসল ছবিটাই, না থাকলে ছবির চিহ্ন;
-     চাপ দিলে ছবি/রসিদের বিস্তারিত খুলবে */
+     এই সাইডে শুধু ছবিই — চাপ দিলে শুধু আপলোড করা ছবিটা খুলবে, রসিদ আসবে না */
   var thumb = x.photo
     ? '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' +
       '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি"></button>'
-    : '<button type="button" class="mm-bazar-thumb" data-bazar-detail="' + x.id + '" aria-label="বিস্তারিত দেখো">' + IMAGE_ICON + "</button>";
+    : '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' + IMAGE_ICON + "</button>";
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
     '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div></div>" +
     '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
@@ -5888,12 +6108,11 @@ function receiptDateBn(dateStr) {
   return bnDigits(Number(parts[2])) + " " + (MONTH_NAMES_BN[(Number(parts[1]) || 1) - 1] || "") + " " + bnDigits(parts[0]);
 }
 function managerSig() { return (S.settings && S.settings.manager) || "Emon"; }
-/* সাদা রসিদ কার্ড — রসিদের ছবি থাকুক বা না থাকুক সব বাজারের বিস্তারিতেই থাকে;
+/* সাদা রসিদ কার্ড — এই সাইডে শুধু রসিদই, আপলোড করা ছবি এখানে আসবে না;
    ডাউনলোডের PNG-তেও হুবহু এই একই লাইনগুলোই যায় */
 function receiptCardHtml(x) {
   return '<div class="mm-receipt-paper">' +
-    "<h4>মেসের লেনদেনের রসিদ</h4>" + '<div class="ctr">বাজারের রসিদ</div>' +
-    (x.photo ? '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি" style="margin-top:12px">' : "") + "<hr>" +
+    "<h4>মেসের লেনদেনের রসিদ</h4>" + '<div class="ctr">বাজারের রসিদ</div>' + "<hr>" +
     '<div class="lr"><span>বিবরণ</span><b data-no-translate>' + esc(x.item || "—") + "</b></div>" +
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
     '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
@@ -6254,7 +6473,9 @@ function openSupport() {
   closeChatMenu();
   renderChat(true);
   var screen = document.getElementById("chatScreen");
+  var wasOpen = !!(screen && screen.classList.contains("open"));
   if (screen) screen.classList.add("open");
+  if (!wasOpen) navOpenOverlay("chat");
   renderChat(true);
   chatSubscribe();
   applyPrefs();
@@ -6263,7 +6484,9 @@ function closeSupport() {
   closeChatMenu();
   stopChatRecording(true);
   var screen = document.getElementById("chatScreen");
+  var wasOpen = !!(screen && screen.classList.contains("open"));
   if (screen) screen.classList.remove("open");
+  if (wasOpen) navCloseOverlay("chat");
   chatSubToken++;
   if (chatUnsub) { try { chatUnsub(); } catch (e) {} chatUnsub = null; }
 }
@@ -7711,7 +7934,9 @@ function openAdminThread(threadId) {
   var init = document.getElementById("adminChatInit");
   if (init) init.textContent = t ? (String(t.displayName).trim().charAt(0) || "?") : "?";
   var screen = document.getElementById("adminChatScreen");
+  var wasOpen = !!(screen && screen.classList.contains("open"));
   if (screen) screen.classList.add("open");
+  if (!wasOpen) navOpenOverlay("adminChat");
   renderAdminThread([], true);
   if (adminThreadUnsub) { try { adminThreadUnsub(); } catch (e) {} adminThreadUnsub = null; }
   waitForCloudDb().then(function (db) {
@@ -7788,7 +8013,9 @@ function renderAdminThread(msgs, loading) {
 }
 function closeAdminChat() {
   var screen = document.getElementById("adminChatScreen");
+  var wasOpen = !!(screen && screen.classList.contains("open"));
   if (screen) screen.classList.remove("open");
+  if (wasOpen) navCloseOverlay("adminChat");
   if (adminThreadUnsub) { try { adminThreadUnsub(); } catch (e) {} adminThreadUnsub = null; }
   adminOpenThreadId = "";
 }
@@ -7949,6 +8176,7 @@ function applyPrefs() {
   if (typeof setAppLanguage === "function") setAppLanguage(lang);
 }
 function render() {
+  navOnRender();
   applyPrefs();
   if (isAdmin()) tab = "admin";
   else if (tab === "admin") tab = "home";
@@ -9306,9 +9534,14 @@ function bindView(d, sums) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
       var x = S.market.find(function (r) { return r.id === Number(a.getAttribute("data-photo")); });
-      if (x && x.photo) {
+      if (!x) return;
+      /* ছবির সাইডে শুধু ছবিই — রসিদ কার্ড/বিস্তারিত এখানে আসবে না */
+      if (x.photo) {
         openModal("রসিদের ছবি", '<img alt="বাজারের রসিদের ছবি" src="' + esc(x.photo) + '" style="width:100%;border-radius:.75rem">');
+      } else {
+        openModal("রসিদের ছবি", '<p class="mm-note" style="text-align:center">কোনো ছবি আপলোড করা নাই।</p>');
       }
+      applyPrefs();
     });
   });
 
@@ -9712,7 +9945,8 @@ function evaluateExpression(expr) {
 var calc = null;
 function openCalc(input) {
   if (calc && calc.input === input) return;
-  closeCalc(false);
+  var wasOpen = !!calc;
+  closeCalc(false, true);
   calc = { input: input, expr: input.value || "", justEq: false };
   var root = document.getElementById("calc-root");
   var keys = [
@@ -9737,6 +9971,7 @@ function openCalc(input) {
   root.querySelectorAll("[data-key]").forEach(function (b) {
     b.addEventListener("click", function () { pressCalc(b.getAttribute("data-key")); });
   });
+  if (!wasOpen) navOpenOverlay("calc");
   updateCalc("");
   setTimeout(function () { input.scrollIntoView({ block: "center", behavior: "smooth" }); }, 50);
   applyPrefs();
@@ -9817,7 +10052,8 @@ function doneCalc() {
   if (calc.expr === "") { calc.input.value = ""; closeCalc(true); return; }
   if (eqCalc()) closeCalc(true);
 }
-function closeCalc(focusBack) {
+function closeCalc(focusBack, keepNav) {
+  var wasOpen = !!calc;
   var root = document.getElementById("calc-root");
   if (root) root.innerHTML = "";
   var doneInput = calc ? calc.input : null;
@@ -9829,6 +10065,7 @@ function closeCalc(focusBack) {
   if (doneInput && doneInput.getAttribute("data-budget-field")) {
     budgetInputChanged(doneInput.getAttribute("data-budget-field"));
   }
+  if (wasOpen && !keepNav) navCloseOverlay("calc");
 }
 document.addEventListener("keydown", function (e) {
   if (!calc) return;
@@ -10634,6 +10871,7 @@ window.addEventListener("scroll", function () {
   uiScrollTimer = setTimeout(function () {
     uiScrollTimer = null;
     saveUiState();
+    navSyncCurrentScroll();
   }, 400);
 }, { passive: true });
 window.addEventListener("pageshow", function (ev) {
