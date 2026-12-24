@@ -903,6 +903,128 @@ button.mm-set-row{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.mm-opt-item,.mm-budget-box,.mm-support-pill,.mm-switch,.mm-switch::after{transition:none}}
 @media print{.mm-opt-row,.mm-support-pill,.chat-screen{display:none!important}}
 
+/* ===== অ্যাডমিন মোড: পুরো অ্যাপ গাঢ় বেগুনি (ইউজার মোডে সবুজই থাকে) =====
+   শুধু অ্যাডমিন ইমেইলে লগইন করলেই html-এ mm-admin ক্লাস বসে। */
+html.mm-admin{
+  --bg:#f1eefc; --surface2:#f5f2fd; --ink:#1d1433; --muted:#6f6390;
+  --green:#6d28d9; --brand2:#7c3aed; --brand-deep:#4c1d95;
+  --line:#e3dcf5; --tab-bg:#f5f2fd; --tab-ink:#6f6390; --tab-active:#4c1d95;
+  --secondary-bg:#ede9fe; --secondary-ink:#5b21b6;
+  --input-bg:#f5f2fd; --pill-bg:#ede9fe; --pill-ink:#5b21b6;
+  --select-all-bg:#f5f2fd;
+  --shadow:0 10px 30px rgba(76,29,149,.12); --shadow-sm:0 3px 12px rgba(76,29,149,.08);
+  --calc-key:#f5f2fd; --calc-op-bg:#ede9fe; --calc-op-ink:#5b21b6;
+  --purple-bg:#ede9fe; --purple-ink:#5b21b6;
+}
+html.mm-admin[data-theme="dark"]{
+  --bg:#000000; --card:#14101f; --surface2:#1c1630; --ink:#f1edfd; --muted:#a99cc9;
+  --green:#8b5cf6; --brand2:#a78bfa; --brand-deep:#c4b5fd;
+  --line:#2a2145; --tab-bg:#1c1630; --tab-ink:#a99cc9; --tab-active:#c4b5fd;
+  --secondary-bg:#241a45; --secondary-ink:#c4b5fd;
+  --input-bg:#1c1630; --pill-bg:#241a45; --pill-ink:#c4b5fd;
+  --select-all-bg:#1c1630;
+  --shadow:0 10px 30px rgba(0,0,0,.6); --shadow-sm:0 3px 12px rgba(0,0,0,.5);
+  --receipt-bg:#120e1d; --calc-bg:#14101f; --calc-key:#1c1630;
+  --calc-op-bg:#241a45; --calc-op-ink:#c4b5fd;
+  --nav-bg:rgba(20,16,31,.96);
+  --purple-bg:#241a45; --purple-ink:#c4b5fd;
+}
+html.mm-admin body{
+  background:radial-gradient(700px 420px at 12% -5%,rgba(124,58,237,.22),transparent 60%),
+  radial-gradient(640px 420px at 95% 105%,rgba(124,58,237,.16),transparent 60%),var(--bg);
+}
+html.mm-admin[data-theme="dark"] body{background:var(--bg)}
+html.mm-admin .mm-hero{background:linear-gradient(145deg,#7c3aed,#5b21b6 55%,#3b1478);box-shadow:0 18px 36px rgba(91,33,182,.38)}
+html.mm-admin .mm-budget-box{background:rgba(255,255,255,.94)}
+html.mm-admin .mm-primary{background:linear-gradient(135deg,#7c3aed,#5b21b6);box-shadow:0 12px 26px rgba(91,33,182,.36)}
+html.mm-admin .mm-calc-done{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+html.mm-admin .mm-support-pill{background:linear-gradient(145deg,#7c3aed,#5b21b6);box-shadow:0 10px 24px rgba(91,33,182,.45)}
+html.mm-admin .mm-input:focus,html.mm-admin .mm-select:focus{box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+html.mm-admin .mm-header-logo{outline:2.5px solid #7c3aed;outline-offset:2px}
+html.mm-admin .mm-theme-btn{color:var(--brand-deep)}
+html.mm-admin .q-green{background:#ede9fe;color:#6d28d9}
+html.mm-admin .ic-green{background:#ede9fe;color:#6d28d9}
+html.mm-admin[data-theme="dark"] .q-green{background:#241a45;color:#c4b5fd}
+html.mm-admin[data-theme="dark"] .ic-green{background:#241a45}
+html.mm-admin .mm-notice{background:#2e1065}
+html.mm-admin[data-theme="dark"] .mm-notice{background:#f1edfd;color:#2e1065}
+html.mm-admin .chat-avatar{background:linear-gradient(145deg,#7c3aed,#4c1d95)}
+html.mm-admin .chat-send{background:linear-gradient(145deg,#7c3aed,#5b21b6);box-shadow:0 8px 18px rgba(91,33,182,.45)}
+html.mm-admin .chat-msg.from-user{background:#e9d5ff}
+html.mm-admin .chat-msg.from-user .chat-meta{color:#6d28d9}
+/* হেডারে অ্যাডমিন ব্যাজ */
+.mm-title-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mm-admin-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;font-weight:700;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(91,33,182,.4)}
+.mm-admin-badge[hidden]{display:none}
+.mm-admin-badge svg{width:14px;height:14px}
+/* আরো + সেটিংয়ে অ্যাডমিন অপশন ও না-পড়া ব্যাজ */
+.mm-more-item{position:relative}
+.mm-more-item.admin{border:2px solid #6d28d9;background:var(--pill-bg)}
+.mm-more-item.admin b{font-size:17px;color:var(--brand-deep)}
+.mm-unread-badge{flex:none;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;min-width:24px;height:24px;border-radius:999px;display:inline-grid;place-items:center;padding:0 7px}
+.mm-unread-badge[hidden]{display:none}
+.mm-more-item .mm-unread-badge{position:absolute;top:10px;right:10px}
+/* অ্যাডমিন প্যানেল */
+.mm-adm-head{display:flex;align-items:center;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+.mm-adm-back{flex:none;width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--ink);cursor:pointer;font:inherit}
+.mm-adm-back:active{transform:scale(.93)}
+.mm-adm-back svg{width:21px;height:21px}
+.mm-adm-head .ttl{flex:1;min-width:170px}
+.mm-adm-head h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:24px;margin:0;line-height:1.15;color:var(--brand-deep)}
+.mm-adm-head .sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:3px}
+.mm-adm-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;font-weight:700;font-size:12.5px;padding:3px 11px;border-radius:999px}
+.mm-adm-pill svg{width:14px;height:14px}
+.mm-adm-profile{flex:none;display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid #7c3aed;border-radius:999px;padding:5px 14px 5px 5px;box-shadow:var(--shadow-sm);max-width:100%}
+.mm-adm-profile .mm-avatar{width:38px;height:38px;font-size:15px;background:linear-gradient(145deg,#7c3aed,#4c1d95)}
+.mm-adm-profile .mid{min-width:0}
+.mm-adm-profile b{display:block;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-adm-profile small{display:block;color:var(--muted);font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-adm-card{padding:17px 18px}
+.mm-adm-card-head{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.mm-adm-card-head .mm-cat-ic{width:42px;height:42px;border-radius:13px}
+.mm-adm-card-head h3{flex:1;margin:0;font-size:19px;line-height:1.3}
+.mm-adm-card-head h3 small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.mm-adm-logo-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mm-adm-logo-side{flex:none;text-align:center}
+.mm-adm-logo-preview{width:104px;height:104px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#7c3aed,#3b1478);box-shadow:0 14px 28px rgba(91,33,182,.38);overflow:hidden}
+.mm-adm-logo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-adm-logo-side small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.mm-adm-logo-act{flex:1;min-width:200px}
+.mm-adm-logo-act p{margin:0 0 13px;font-size:15.5px;line-height:1.55}
+.mm-adm-upload{width:100%;display:flex;align-items:center;justify-content:center;gap:9px}
+.mm-adm-upload svg{width:21px;height:21px;flex:none}
+.mm-adm-reset{display:block;margin:11px auto 0;background:none;border:0;color:var(--brand-deep);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:6px 10px;min-height:36px}
+.mm-adm-name-wrap{position:relative}
+.mm-adm-name-wrap>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#7c3aed}
+.mm-adm-name-wrap input{width:100%;padding:13px 46px 13px 44px;border:1.5px solid var(--line);border-radius:15px;font-size:16.5px;font-weight:600;background:var(--input-bg);color:var(--ink);outline:none;min-height:54px;transition:.2s;font-family:inherit}
+.mm-adm-name-wrap input:focus{border-color:#7c3aed;background:var(--card);box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.mm-adm-name-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--card);border:0;cursor:pointer;font:inherit}
+.mm-adm-name-clear svg{width:16px;height:16px}
+.mm-adm-save-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mm-adm-save-row .mm-adm-reset{margin:0}
+.mm-adm-save{width:auto;padding:12px 26px;display:inline-flex;align-items:center;gap:8px;min-height:50px}
+.mm-adm-save svg{width:19px;height:19px}
+.mm-adm-new-pill{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--pill-bg);color:var(--brand-deep);border:1px solid rgba(124,58,237,.45);font-weight:700;font-size:13px;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.mm-adm-new-pill i{width:8px;height:8px;border-radius:50%;background:#7c3aed}
+.mm-adm-thread{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 2px;min-height:68px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer}
+.mm-adm-thread + .mm-adm-thread{border-top:1px solid var(--line)}
+.mm-adm-thread:active{background:var(--surface2)}
+.mm-adm-thread .mm-avatar{width:50px;height:50px;font-size:17px}
+.mm-adm-thread .mid{flex:1;min-width:0}
+.mm-adm-thread .mid b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-adm-thread .mid small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-adm-thread .side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.mm-adm-thread .when{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.mm-adm-inbox-foot{text-align:center;color:var(--brand-deep);font-weight:600;font-size:14px;margin:12px 0 0;padding-top:13px;border-top:1px dashed var(--line)}
+.mm-adm-only{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid rgba(124,58,237,.5);background:var(--pill-bg)}
+.mm-adm-only .mm-cat-ic{width:48px;height:48px;border-radius:50%;background:var(--card);color:#6d28d9}
+.mm-adm-only .mid{flex:1;min-width:0}
+.mm-adm-only b{display:block;font-size:17px;color:var(--brand-deep);line-height:1.3}
+.mm-adm-only small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+.chat-bar .chat-send.admin-send{display:grid}
+@media(max-width:380px){.mm-adm-logo-preview{width:88px;height:88px}.mm-adm-profile small{display:none}.mm-adm-head h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.mm-adm-back{transition:none}}
+@media print{.mm-admin-badge{display:none!important}}
 </style>
 </head>
 <body>
@@ -943,7 +1065,10 @@ button.mm-set-row{cursor:pointer}
     <div class="mm-header-brand">
       <img class="mm-header-logo" id="mm-header-logo" alt="">
       <div>
+      <div class="mm-title-row">
       <h1 id="app-title">মেস ম্যানেজার</h1>
+      <span class="mm-admin-badge" id="admin-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.8-7 9.5C8 18.8 5 15.6 5 11V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>অ্যাডমিন</span>
+      </div>
       <p id="app-tagline">বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়</p>
       </div>
     </div>
@@ -1003,6 +1128,30 @@ button.mm-set-row{cursor:pointer}
         </div>
         <input id="chatPhotoFile" type="file" accept="image/*" style="display:none">
         <input id="chatVideoFile" type="file" accept="video/*" style="display:none">
+      </div>
+    </section>
+<!-- admin support thread reply -->
+    <section class="chat-screen" id="adminChatScreen" role="dialog" aria-modal="true" aria-label="সাপোর্ট মেসেজের রিপ্লাই">
+      <header class="chat-head">
+        <button class="chat-back" id="adminChatBack" type="button" aria-label="ইনবক্সে ফিরে যাও">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <h3 id="adminChatTitle">সাপোর্ট মেসেজ</h3>
+        <div class="chat-avatar" aria-hidden="true"><span id="adminChatInit" style="font-weight:700;font-size:17px">?</span><span class="dot"></span></div>
+      </header>
+      <div class="chat-body" id="adminChatBody"></div>
+      <div class="chat-toast" id="adminChatToast" role="status"></div>
+      <div class="chat-composer">
+        <div class="chat-bar">
+          <button class="chat-attach" id="adminChatAttachBtn" type="button" aria-label="ছবি যোগ করো">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.8"/><path d="m21 15-4.8-4.8L6 20.4"/></svg>
+          </button>
+          <textarea class="chat-input" id="adminChatInput" rows="1" placeholder="রিপ্লাই লিখুন..." aria-label="রিপ্লাই লিখুন"></textarea>
+          <button class="chat-send admin-send" id="adminChatSend" type="button" aria-label="রিপ্লাই পাঠাও">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <input id="adminChatPhotoFile" type="file" accept="image/*" style="display:none">
       </div>
     </section>
 <script>
@@ -2343,6 +2492,7 @@ function initCloud() {
       }
       refreshCloudPanel();
       renderGate();
+      loadAppConfig();
       if (cloudSignInPending) {
         cloudSignInPending = false;
         cloudSignIn(false);
@@ -2374,6 +2524,7 @@ function onCloudUser(user) {
     setPersistedAuthUid("");
     gateBusy = false; gateGoogleBusy = false;
     setCloudStatus("");
+    syncAdminMode();
     showGate();
     renderGate();
     return;
@@ -2386,6 +2537,8 @@ function onCloudUser(user) {
   }
   hideGate();
   refreshCloudPanel();
+  syncAdminMode();
+  loadAppConfig();
   reconcileCloud();
   processReferral(cloudUser);
 }
@@ -2505,9 +2658,8 @@ function renderGate() {
   captureGateFields();
   var active = document.activeElement;
   var activeId = active && root.contains(active) ? active.id : "";
-  var icon = document.querySelector('link[rel="icon"]');
-  var title = (S.settings && S.settings.appTitle) || "মেস ম্যানেজার";
-  var h = '<img class="mm-gate-logo" alt="" src="' + esc(icon ? icon.href : "") + '">' +
+  var title = effectiveAppName();
+  var h = '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
     '<h1 class="mm-gate-title"><span data-no-translate>' + esc(title) + "</span></h1>" +
     '<p class="mm-gate-tagline">' + esc((S.settings && S.settings.tagline) || "") + "</p>";
   /* আগে লগইন করা আছে — সেশন যাচাই শেষ হলেই সরাসরি ভিতরে, ফর্মের দরকার নাই */
@@ -3884,6 +4036,588 @@ function bindSupport() {
   if (micBtn) micBtn.addEventListener("click", toggleChatRecording);
 }
 
+/* ---------- অ্যাডমিন প্যানেল ----------
+   শুধু ADMIN_EMAIL দিয়ে লগইন করলেই অ্যাডমিন মোড: পুরো অ্যাপের রং
+   সবুজ থেকে গাঢ় বেগুনি হয়ে যায়, হেডারে "অ্যাডমিন" ব্যাজ আসে,
+   আরো + সেটিংয়ে অ্যাডমিন প্যানেলের অপশন দেখা যায়। সাধারণ ইউজার
+   এসবের কিছুই দেখে না, তার অ্যাপ আগের সবুজই থাকে।
+   লোগো/নাম Firestore appConfig/main-এ থাকে — সব ইউজার চালুর সময়
+   পড়ে নেয় (লগইনের আগেও, তাই read সবার জন্য খোলা থাকতে হবে;
+   write শুধু অ্যাডমিন ইমেইলের)। সাপোর্ট ইনবক্স supportThreads-এর
+   সব থ্রেড collectionGroup দিয়ে পড়ে; রিপ্লাই sender:"support"।
+   অনুমতি এখনো চালু না থাকলে সব জায়গায় বাংলায় বার্তা, অ্যাপ চলবে। */
+var ADMIN_EMAIL = "emonelan706@gmail.com";
+var APP_CONFIG_KEY = "mess-manager-app-config-v1";
+var ADMIN_READ_KEY = "mess-manager-admin-read-v1";
+var appConfig = { logo: "", appName: "" };
+try {
+  var cachedCfg = JSON.parse(localStorage.getItem(APP_CONFIG_KEY) || "null");
+  if (cachedCfg && typeof cachedCfg === "object") {
+    appConfig.logo = typeof cachedCfg.logo === "string" ? cachedCfg.logo : "";
+    appConfig.appName = typeof cachedCfg.appName === "string" ? cachedCfg.appName : "";
+  }
+} catch (e) { /* ক্যাশ নষ্ট হলে বিল্ট-ইন লোগো-নামই থাকবে */ }
+var DEFAULT_LOGO = "";
+(function () {
+  var icon = document.querySelector('link[rel="icon"]');
+  if (icon) DEFAULT_LOGO = icon.href;
+})();
+function isAdmin() {
+  /* যাচাই করা ইমেইল ছাড়া অ্যাডমিন না — অন্য কেউ এই ইমেইল দাবি করে
+     অ্যাকাউন্ট খুললেও প্যানেল খুলবে না (Firestore rules-এও একই শর্ত) */
+  return !!(cloudUser && cloudUser.email && cloudUser.emailVerified &&
+    String(cloudUser.email).trim().toLowerCase() === ADMIN_EMAIL);
+}
+function effectiveAppName() {
+  return appConfig.appName || (S.settings && S.settings.appTitle) || "মেস ম্যানেজার";
+}
+function effectiveLogo() { return appConfig.logo || DEFAULT_LOGO; }
+function applyAppConfigDom() {
+  var name = effectiveAppName(), logo = effectiveLogo();
+  document.title = name;
+  var headerImg = document.getElementById("mm-header-logo");
+  if (headerImg && logo) headerImg.src = logo;
+  var splashImg = document.getElementById("mm-splash-logo");
+  if (splashImg && logo) splashImg.src = logo;
+  var gateImg = document.getElementById("mm-gate-logo");
+  if (gateImg && logo) gateImg.src = logo;
+  var fav = document.querySelector('link[rel="icon"]');
+  if (fav && logo) fav.href = logo;
+  var chatTitle = document.querySelector("#chatScreen .chat-head h3");
+  if (chatTitle) chatTitle.textContent = name + " লাইভ সাপোর্ট";
+  var prev = document.getElementById("admin-logo-preview-img");
+  if (prev && logo) prev.src = logo;
+  var nameInput = document.getElementById("admin-app-name");
+  if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
+}
+var appConfigUnsub = null;
+function loadAppConfig() {
+  if (appConfigUnsub || !cloudDb) return;
+  try {
+    appConfigUnsub = cloudDb.collection("appConfig").doc("main").onSnapshot(function (doc) {
+      var d = (doc && doc.exists && doc.data()) || {};
+      var next = {
+        logo: typeof d.logo === "string" ? d.logo : "",
+        appName: typeof d.appName === "string" ? d.appName.trim().slice(0, 40) : ""
+      };
+      if (next.logo === appConfig.logo && next.appName === appConfig.appName) return;
+      appConfig = next;
+      try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
+      applyAppConfigDom();
+      if (isGated()) renderGate();
+      else if (tab !== "admin") render();
+    }, function () {
+      /* অনুমতি/ইন্টারনেট না থাকলে বিল্ট-ইন লোগো-নামই থাকবে;
+         লগইনের পর আবার চেষ্টা হবে */
+      appConfigUnsub = null;
+    });
+  } catch (e) { appConfigUnsub = null; }
+}
+function saveAppConfig(patch, doneMsg) {
+  if (!isAdmin()) { notice("শুধু অ্যাডমিনই এটা বদলাতে পারবে।"); return; }
+  var next = { logo: appConfig.logo, appName: appConfig.appName };
+  if (patch.logo !== undefined) next.logo = patch.logo;
+  if (patch.appName !== undefined) next.appName = patch.appName;
+  waitForCloudDb().then(function (db) {
+    return db.collection("appConfig").doc("main").set({
+      logo: next.logo, appName: next.appName,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: cloudUser.email
+    }, { merge: true });
+  }).then(function () {
+    appConfig = next;
+    try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
+    applyAppConfigDom();
+    render();
+    notice(doneMsg);
+  }).catch(function (err) {
+    notice((err && err.code) === "permission-denied"
+      ? "সেভ হয়নি — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+      : "সেভ হয়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+  });
+}
+function syncAdminMode() {
+  var admin = isAdmin();
+  document.documentElement.classList.toggle("mm-admin", admin);
+  var badge = document.getElementById("admin-badge");
+  if (badge) badge.hidden = !admin;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", admin ? "#4c1d95" : "#079e57");
+  if (admin) {
+    startAdminInbox();
+  } else {
+    stopAdminInbox();
+    closeAdminChat();
+    if (tab === "admin") tab = "more";
+  }
+}
+/* ---------- সাপোর্ট ইনবক্স (অ্যাডমিন) ---------- */
+var adminThreads = [], adminInboxUnsub = null, adminInboxError = "", adminInboxLoaded = false;
+var adminReadMap = {};
+try { adminReadMap = JSON.parse(localStorage.getItem(ADMIN_READ_KEY) || "{}") || {}; }
+catch (e) { adminReadMap = {}; }
+function adminUnreadTotal() {
+  return adminThreads.reduce(function (s, t) { return s + t.unread; }, 0);
+}
+function updateAdminBadges() {
+  var n = adminUnreadTotal();
+  document.querySelectorAll("[data-admin-badge]").forEach(function (el) {
+    el.textContent = n > 0 ? bnNum(n) : "";
+    el.hidden = n <= 0;
+  });
+  var pill = document.getElementById("admin-new-pill");
+  if (pill) pill.innerHTML = n > 0 ? "<i></i>" + bnNum(n) + "টি নতুন" : "নতুন মেসেজ নাই";
+  var list = document.getElementById("admin-inbox-list");
+  if (list) list.innerHTML = adminInboxListHtml();
+}
+function adminMsgTs(d) {
+  try {
+    if (d.createdAt && d.createdAt.toMillis) return d.createdAt.toMillis();
+    if (d.createdAt == null) return Date.now(); /* সার্ভারের সময় এখনো বসে নাই */
+  } catch (e) {}
+  return 0;
+}
+function adminPreview(d) {
+  if (d.text) return String(d.text);
+  if (d.kind === "photo" || d.screenshot) return "ছবি পাঠাইছে";
+  if (d.kind === "video") return "ভিডিও পাঠাইছে";
+  if (d.kind === "voice") return "ভয়েস মেসেজ পাঠাইছে";
+  return "মেসেজ";
+}
+function groupAdminThreads(docs) {
+  var byId = {}, order = [];
+  docs.forEach(function (doc) {
+    var d = doc.data() || {};
+    var tid = d.threadId ||
+      (doc.ref.parent && doc.ref.parent.parent && doc.ref.parent.parent.id) || "";
+    if (!tid) return;
+    if (!byId[tid]) { byId[tid] = { id: tid, name: "", email: "", msgs: [] }; order.push(tid); }
+    byId[tid].msgs.push(d);
+  });
+  var threads = order.map(function (tid) {
+    var t = byId[tid];
+    t.msgs.sort(function (a, b) { return adminMsgTs(b) - adminMsgTs(a); });
+    var last = t.msgs[0] || {};
+    var lastSupportTs = 0;
+    t.msgs.forEach(function (m) {
+      if (!t.name && m.sender !== "support" && m.name) t.name = String(m.name);
+      if (!t.email && m.sender !== "support" && m.email) t.email = String(m.email);
+      if (m.sender === "support") lastSupportTs = Math.max(lastSupportTs, adminMsgTs(m));
+    });
+    var threshold = Math.max(adminReadMap[tid] || 0, lastSupportTs);
+    t.unread = t.msgs.filter(function (m) {
+      return m.sender !== "support" && adminMsgTs(m) > threshold;
+    }).length;
+    t.lastText = (last.sender === "support" ? "তুমি: " : "") + adminPreview(last);
+    t.lastTs = adminMsgTs(last);
+    t.displayName = t.name || t.email || "অতিথি";
+    return t;
+  });
+  threads.sort(function (a, b) { return b.lastTs - a.lastTs; });
+  return threads;
+}
+function startAdminInbox() {
+  if (adminInboxUnsub || !isAdmin()) return;
+  waitForCloudDb().then(function (db) {
+    if (adminInboxUnsub || !isAdmin()) return;
+    var subscribe = function (q, isFallback) {
+      adminInboxUnsub = q.onSnapshot(function (snap) {
+        var docs = [];
+        snap.forEach(function (doc) { docs.push(doc); });
+        adminThreads = groupAdminThreads(docs);
+        adminInboxError = ""; adminInboxLoaded = true;
+        updateAdminBadges();
+      }, function (err) {
+        adminInboxUnsub = null;
+        if (!isFallback && err && err.code === "failed-precondition") {
+          /* collectionGroup-এর createdAt ইনডেক্স না থাকলে সাজানো ছাড়াই পড়ো */
+          subscribe(db.collectionGroup("messages").limit(300), true);
+          return;
+        }
+        adminInboxLoaded = true;
+        adminInboxError = (err && err.code) === "permission-denied"
+          ? "সাপোর্ট মেসেজ দেখা যাচ্ছে না — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+          : "সাপোর্ট মেসেজ লোড হয়নি — ইন্টারনেট চালু করে আবার খুলুন।";
+        updateAdminBadges();
+      });
+    };
+    subscribe(db.collectionGroup("messages").orderBy("createdAt", "desc").limit(300), false);
+  }).catch(function () {
+    adminInboxLoaded = true;
+    adminInboxError = "সাপোর্ট মেসেজ লোড হয়নি — ইন্টারনেট চালু করে আবার খুলুন।";
+    updateAdminBadges();
+  });
+}
+function stopAdminInbox() {
+  if (adminInboxUnsub) { try { adminInboxUnsub(); } catch (e) {} adminInboxUnsub = null; }
+  adminThreads = []; adminInboxError = ""; adminInboxLoaded = false;
+}
+function adminWhenLabel(ts) {
+  if (!ts) return "";
+  var d = new Date(ts);
+  if (d.toDateString() === new Date().toDateString()) return chatTimeOf(ts);
+  return bnDigits(d.getDate()) + "/" + bnDigits(d.getMonth() + 1) + " " + chatTimeOf(ts);
+}
+var ADMIN_AVATAR_COLORS = ["#6d28d9", "#2f6fed", "#d97706", "#079e57", "#e5484d", "#06a6c1"];
+function adminInboxListHtml() {
+  if (adminInboxError) {
+    return '<p class="mm-note" role="alert">' + esc(adminInboxError) + "</p>" +
+      '<button type="button" class="mm-secondary" id="admin-inbox-retry">আবার চেষ্টা করুন</button>';
+  }
+  if (!adminInboxLoaded) return '<p class="mm-note">সাপোর্ট মেসেজ লোড হইতেছে…</p>';
+  if (!adminThreads.length) return emptyHtml("এখনো কোনো সাপোর্ট মেসেজ আসে নাই।");
+  return adminThreads.map(function (t, i) {
+    var initial = String(t.displayName || "?").trim().charAt(0) || "?";
+    return '<button type="button" class="mm-adm-thread" data-admin-thread="' + esc(t.id) + '">' +
+      '<span class="mm-avatar" data-no-translate style="background:' +
+      ADMIN_AVATAR_COLORS[i % ADMIN_AVATAR_COLORS.length] + '">' + esc(initial) + "</span>" +
+      '<span class="mid"><b data-no-translate>' + esc(t.displayName) + "</b>" +
+      (t.name && t.email ? '<small data-no-translate>' + esc(t.email) + "</small>" : "") +
+      "<small>" + esc(t.lastText) + "</small></span>" +
+      '<span class="side"><span class="when">' + esc(adminWhenLabel(t.lastTs)) + "</span>" +
+      (t.unread > 0 ? '<span class="mm-unread-badge">' + bnNum(t.unread) + "</span>" : "") +
+      "</span></button>";
+  }).join("");
+}
+/* ---------- অ্যাডমিন প্যানেল পর্দা ---------- */
+var ADMIN_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.8-7 9.5C8 18.8 5 15.6 5 11V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>';
+function viewAdmin() {
+  if (!isAdmin()) return viewMore();
+  var name = cloudUser.displayName || "ইমন", email = cloudUser.email || "";
+  var unread = adminUnreadTotal();
+  var h = '<div class="mm-adm-head">' +
+    '<button type="button" class="mm-adm-back" data-goto-tab="more" aria-label="পিছনে যাও">' +
+    navIcon('<path d="M19 12H5M11 6l-6 6 6 6"/>') + "</button>" +
+    '<div class="ttl"><h2>অ্যাডমিন প্যানেল</h2><div class="sub">' +
+    "<span data-no-translate>" + esc(effectiveAppName()) + " পরিচালনা</span>" +
+    '<span class="mm-adm-pill">' + ADMIN_SHIELD + "অ্যাডমিন মোড</span></div></div>" +
+    '<div class="mm-adm-profile"><span class="mm-avatar" data-no-translate>' +
+    esc(String(name).trim().charAt(0) || "ই") + "</span>" +
+    '<span class="mid"><b data-no-translate>' + esc(name) + "</b>" +
+    '<small data-no-translate>' + esc(email) + "</small></span></div></div>";
+  /* লোগো বদলাও */
+  h += '<div class="mm-panel mm-adm-card"><div class="mm-adm-card-head">' +
+    '<span class="mm-cat-ic q-purple">' +
+    navIcon('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.8"/><path d="m21 15-4.8-4.8L6 20.4"/>') +
+    "</span><h3>লোগো বদলাও<small>সবার অ্যাপে নতুন লোগো দেখাবে</small></h3></div>" +
+    '<div class="mm-adm-logo-row"><div class="mm-adm-logo-side">' +
+    '<div class="mm-adm-logo-preview"><img id="admin-logo-preview-img" alt="বর্তমান লোগো" src="' +
+    esc(effectiveLogo()) + '"></div><small>বর্তমান লোগো</small></div>' +
+    '<div class="mm-adm-logo-act"><p>নতুন ছবি দিলে লগইন পর্দা, হেডার আর স্প্ল্যাশে ওই লোগোটাই আসবে।</p>' +
+    '<button type="button" class="mm-primary mm-adm-upload" id="admin-logo-btn">' +
+    navIcon('<path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>') +
+    "নতুন লোগো দাও</button>" +
+    '<input id="admin-logo-file" type="file" accept="image/*" style="display:none">' +
+    (appConfig.logo
+      ? '<button type="button" class="mm-adm-reset" id="admin-logo-reset">আগের লোগো ফিরিয়ে আনো</button>'
+      : "") +
+    "</div></div></div>";
+  /* অ্যাপের নাম বদলাও */
+  h += '<div class="mm-panel mm-adm-card"><div class="mm-adm-card-head">' +
+    '<span class="mm-cat-ic q-purple">' +
+    navIcon('<path d="M5 20 12 4l7 16M7.6 14h8.8"/>') +
+    "</span><h3>অ্যাপের নাম বদলাও<small>সবার অ্যাপে নতুন নাম দেখাবে</small></h3></div>" +
+    '<div class="mm-adm-name-wrap">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>' +
+    '<input id="admin-app-name" type="text" maxlength="40" aria-label="অ্যাপের নাম" value="' +
+    esc(effectiveAppName()) + '">' +
+    '<button type="button" class="mm-adm-name-clear" id="admin-name-clear" aria-label="নাম মুছো">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<div class="mm-adm-save-row">' +
+    (appConfig.appName
+      ? '<button type="button" class="mm-adm-reset" id="admin-name-reset">আগের নাম ফিরিয়ে আনো</button>'
+      : "") +
+    '<button type="button" class="mm-primary mm-adm-save" id="admin-name-save">' +
+    navIcon('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + "নাম সেভ করো</button></div></div>";
+  /* সাপোর্ট মেসেজ ইনবক্স */
+  h += '<div class="mm-panel mm-adm-card"><div class="mm-adm-card-head">' +
+    '<span class="mm-cat-ic q-purple">' +
+    navIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>') +
+    "</span><h3>সাপোর্ট মেসেজ<small>ইউজারদের মেসেজ এখানে আসবে</small></h3>" +
+    '<span class="mm-adm-new-pill" id="admin-new-pill">' +
+    (unread > 0 ? "<i></i>" + bnNum(unread) + "টি নতুন" : "নতুন মেসেজ নাই") + "</span></div>" +
+    '<div id="admin-inbox-list">' + adminInboxListHtml() + "</div>" +
+    '<p class="mm-adm-inbox-foot">রিপ্লাই দিতে যেকোনো মেসেজে ট্যাপ করুন ›</p></div>';
+  /* শুধু অ্যাডমিন */
+  h += '<div class="mm-panel mm-adm-only"><span class="mm-cat-ic q-purple">' +
+    navIcon('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>') +
+    '</span><span class="mid"><b>শুধু অ্যাডমিন দেখতে পাবে</b>' +
+    "<small>সাধারণ ইউজার এই প্যানেল দেখে না। অ্যাডমিন মোডে পুরো অ্যাপ বেগুনি, ইউজার মোডে সবুজ।</small></span></div>";
+  return h;
+}
+function bindAdminView(view) {
+  updateAdminBadges();
+  var logoBtn = view.querySelector("#admin-logo-btn");
+  var logoFile = view.querySelector("#admin-logo-file");
+  if (logoBtn && logoFile) {
+    logoBtn.addEventListener("click", function () { logoFile.click(); });
+    logoFile.addEventListener("change", function () {
+      var file = logoFile.files && logoFile.files[0];
+      logoFile.value = "";
+      if (file) adminUploadLogo(file);
+    });
+  }
+  var logoReset = view.querySelector("#admin-logo-reset");
+  if (logoReset) logoReset.addEventListener("click", function () {
+    saveAppConfig({ logo: "" }, "আগের লোগো ফিরে আসছে ভাই।");
+  });
+  var nameSave = view.querySelector("#admin-name-save");
+  if (nameSave) nameSave.addEventListener("click", function () {
+    var input = view.querySelector("#admin-app-name");
+    var name = input ? input.value.trim().slice(0, 40) : "";
+    if (!name) { notice("আগে অ্যাপের নাম লিখো ভাই।"); if (input) input.focus(); return; }
+    saveAppConfig({ appName: name }, "নাম সেভ হইছে ভাই — সবার অ্যাপে বদলে যাবে।");
+  });
+  var nameClear = view.querySelector("#admin-name-clear");
+  if (nameClear) nameClear.addEventListener("click", function () {
+    var input = view.querySelector("#admin-app-name");
+    if (input) { input.value = ""; input.focus(); }
+  });
+  var nameReset = view.querySelector("#admin-name-reset");
+  if (nameReset) nameReset.addEventListener("click", function () {
+    saveAppConfig({ appName: "" }, "আগের নাম ফিরে আসছে ভাই।");
+  });
+  var list = view.querySelector("#admin-inbox-list");
+  if (list) list.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#admin-inbox-retry")) {
+      adminInboxError = ""; adminInboxLoaded = false;
+      list.innerHTML = adminInboxListHtml();
+      startAdminInbox();
+      return;
+    }
+    var btn = e.target.closest && e.target.closest("[data-admin-thread]");
+    if (btn) openAdminThread(btn.getAttribute("data-admin-thread"));
+  });
+}
+/* ছবি ছোট করে data URL বানাও (লোগো আর রিপ্লাইয়ের ছবি দুটোতেই) */
+function adminCompressImage(file, maxSide, cb, onErr) {
+  var fail = onErr || function (msg) { notice(msg); };
+  if (file.type && file.type.indexOf("image/") !== 0) { fail("ছবি বেছে নিন।"); return; }
+  var url = URL.createObjectURL(file), img = new Image();
+  img.onload = function () {
+    URL.revokeObjectURL(url);
+    var make = function (side, type, quality, white) {
+      var scale = Math.min(1, side / Math.max(img.naturalWidth || side, img.naturalHeight || side));
+      var w = Math.max(1, Math.round((img.naturalWidth || side) * scale));
+      var hh = Math.max(1, Math.round((img.naturalHeight || w) * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = hh;
+      var ctx = canvas.getContext("2d");
+      if (white) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, hh); }
+      ctx.drawImage(img, 0, 0, w, hh);
+      return canvas.toDataURL(type, quality);
+    };
+    var dataUrl = make(maxSide, "image/png", undefined, false);
+    if (dataUrl.length > 380000) dataUrl = make(maxSide, "image/jpeg", 0.85, true);
+    if (dataUrl.length > 700000) dataUrl = make(Math.min(320, maxSide), "image/jpeg", 0.75, true);
+    if (dataUrl.length >= 900000) { fail("ছবিটা অনেক বড় — আরেকটু ছোট ছবি দাও।"); return; }
+    cb(dataUrl);
+  };
+  img.onerror = function () {
+    URL.revokeObjectURL(url);
+    fail("ছবিটা পড়া যায়নি, আবার চেষ্টা করুন।");
+  };
+  img.src = url;
+}
+function adminUploadLogo(file) {
+  adminCompressImage(file, 512, function (dataUrl) {
+    saveAppConfig({ logo: dataUrl }, "লোগো সেভ হইছে ভাই — সবার অ্যাপে বদলে যাবে।");
+  });
+}
+/* ---------- অ্যাডমিনের রিপ্লাই চ্যাট ---------- */
+var adminOpenThreadId = "", adminThreadUnsub = null, adminThreadError = "";
+var adminToastTimer = null;
+function adminToast(msg) {
+  var t = document.getElementById("adminChatToast");
+  if (!t) { notice(msg); return; }
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(adminToastTimer);
+  adminToastTimer = setTimeout(function () { t.classList.remove("show"); }, 3400);
+}
+function openAdminThread(threadId) {
+  if (!isAdmin() || !threadId) return;
+  adminOpenThreadId = threadId;
+  adminThreadError = "";
+  adminReadMap[threadId] = Date.now();
+  try { localStorage.setItem(ADMIN_READ_KEY, JSON.stringify(adminReadMap)); } catch (e) {}
+  var t = adminThreads.find(function (x) { return x.id === threadId; });
+  if (t) t.unread = 0;
+  updateAdminBadges();
+  var title = document.getElementById("adminChatTitle");
+  if (title) title.textContent = t ? t.displayName : "সাপোর্ট মেসেজ";
+  var init = document.getElementById("adminChatInit");
+  if (init) init.textContent = t ? (String(t.displayName).trim().charAt(0) || "?") : "?";
+  var screen = document.getElementById("adminChatScreen");
+  if (screen) screen.classList.add("open");
+  renderAdminThread([], true);
+  if (adminThreadUnsub) { try { adminThreadUnsub(); } catch (e) {} adminThreadUnsub = null; }
+  waitForCloudDb().then(function (db) {
+    if (adminOpenThreadId !== threadId) return;
+    adminThreadUnsub = db.collection("supportThreads").doc(threadId).collection("messages")
+      .orderBy("createdAt", "asc").limit(200)
+      .onSnapshot(function (snap) {
+        var msgs = [];
+        snap.forEach(function (doc) { msgs.push(doc.data() || {}); });
+        adminThreadError = "";
+        renderAdminThread(msgs, false);
+        /* খোলা থাকা অবস্থায় নতুন মেসেজ এলে পড়া ধরা হবে */
+        adminReadMap[threadId] = Date.now();
+        try { localStorage.setItem(ADMIN_READ_KEY, JSON.stringify(adminReadMap)); } catch (e) {}
+      }, function (err) {
+        adminThreadUnsub = null;
+        adminThreadError = (err && err.code) === "permission-denied"
+          ? "মেসেজ দেখা যাচ্ছে না — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+          : "মেসেজ দেখা যাচ্ছে না — ইন্টারনেট চালু করে আবার খুলুন।";
+        renderAdminThread([], false);
+      });
+  }).catch(function () {
+    adminThreadError = "মেসেজ দেখা যাচ্ছে না — ইন্টারনেট চালু করে আবার খুলুন।";
+    renderAdminThread([], false);
+  });
+}
+function renderAdminThread(msgs, loading) {
+  var body = document.getElementById("adminChatBody");
+  if (!body) return;
+  var stick = loading || (body.scrollHeight - body.scrollTop - body.clientHeight < 160);
+  body.innerHTML = "";
+  var day = document.createElement("div");
+  day.className = "chat-day"; day.textContent = "সাপোর্ট চ্যাট";
+  body.appendChild(day);
+  if (loading) {
+    var load = document.createElement("div");
+    load.className = "chat-sys"; load.textContent = "মেসেজ লোড হইতেছে…";
+    body.appendChild(load);
+  }
+  if (adminThreadError) {
+    var sys = document.createElement("div");
+    sys.className = "chat-sys"; sys.textContent = adminThreadError;
+    body.appendChild(sys);
+  }
+  msgs.forEach(function (d) {
+    var mine = d.sender === "support";
+    var imgSrc = typeof d.screenshot === "string" ? d.screenshot : "";
+    var bubble = document.createElement("div");
+    bubble.className = "chat-msg " + (mine ? "from-user" : "from-support") +
+      ((imgSrc || d.media) ? " media" : "");
+    if (imgSrc) {
+      var img = document.createElement("img");
+      img.src = imgSrc; img.alt = "পাঠানো ছবি";
+      bubble.appendChild(img);
+    }
+    if (d.kind === "video" && d.media) {
+      var vid = document.createElement("video");
+      vid.src = d.media; vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+      bubble.appendChild(vid);
+    }
+    if (d.kind === "voice" && d.media) {
+      var aud = document.createElement("audio");
+      aud.src = d.media; aud.controls = true; aud.preload = "metadata";
+      bubble.appendChild(aud);
+    }
+    if (d.text) bubble.appendChild(document.createTextNode(String(d.text)));
+    var meta = document.createElement("span");
+    meta.className = "chat-meta";
+    meta.textContent = chatTimeOf(adminMsgTs(d)) + (mine ? " ✓✓" : "");
+    bubble.appendChild(meta);
+    body.appendChild(bubble);
+  });
+  if (stick) body.scrollTop = body.scrollHeight;
+}
+function closeAdminChat() {
+  var screen = document.getElementById("adminChatScreen");
+  if (screen) screen.classList.remove("open");
+  if (adminThreadUnsub) { try { adminThreadUnsub(); } catch (e) {} adminThreadUnsub = null; }
+  adminOpenThreadId = "";
+}
+function adminSendReply(payload) {
+  if (!isAdmin() || !adminOpenThreadId) return;
+  var threadId = adminOpenThreadId;
+  waitForCloudDb().then(function (db) {
+    return db.collection("supportThreads").doc(threadId).collection("messages").add({
+      text: payload.text || "",
+      screenshot: payload.screenshot || "",
+      kind: payload.kind,
+      media: payload.media || "",
+      sender: "support",
+      threadId: threadId,
+      uid: cloudUser ? cloudUser.uid : "",
+      email: cloudUser ? (cloudUser.email || "") : "",
+      name: "সাপোর্ট",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }).catch(function (err) {
+    adminToast((err && err.code) === "permission-denied"
+      ? "রিপ্লাই পাঠানো যায়নি — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+      : "রিপ্লাই পাঠানো যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+  });
+}
+function bindAdmin() {
+  var back = document.getElementById("adminChatBack");
+  if (back) back.addEventListener("click", closeAdminChat);
+  var input = document.getElementById("adminChatInput");
+  var send = function () {
+    if (!input) return;
+    var text = input.value.trim();
+    if (!text) return;
+    if (text.length >= 5000) { adminToast("মেসেজটা অনেক বড়, ছোট করে পাঠান"); return; }
+    input.value = "";
+    input.style.height = "auto";
+    adminSendReply({ kind: "text", text: text, screenshot: "", media: "" });
+    input.focus();
+  };
+  if (input) {
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+    });
+    input.addEventListener("input", function () {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 112) + "px";
+    });
+  }
+  var sendBtn = document.getElementById("adminChatSend");
+  if (sendBtn) sendBtn.addEventListener("click", send);
+  var attachBtn = document.getElementById("adminChatAttachBtn");
+  var photoFile = document.getElementById("adminChatPhotoFile");
+  if (attachBtn && photoFile) {
+    attachBtn.addEventListener("click", function () { photoFile.click(); });
+    photoFile.addEventListener("change", function () {
+      var file = photoFile.files && photoFile.files[0];
+      photoFile.value = "";
+      if (file) {
+        adminCompressImage(file, 1080, function (dataUrl) {
+          adminSendReply({ kind: "photo", text: "", screenshot: dataUrl, media: "" });
+        }, adminToast);
+      }
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#verify-email-btn")) {
+      if (cloudUser && cloudUser.sendEmailVerification) {
+        cloudUser.sendEmailVerification().then(function () {
+          notice("যাচাই মেইল পাঠানো হইছে — ইনবক্সে লিংকে চাপ দিয়ে আবার লগইন করুন।");
+        }).catch(function () {
+          notice("যাচাই মেইল পাঠানো যায়নি — একটু পরে আবার চেষ্টা করুন।");
+        });
+      }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var screen = document.getElementById("adminChatScreen");
+    if (e.key === "Escape" && screen && screen.classList.contains("open")) closeAdminChat();
+  });
+  if (typeof EN === "object" && EN) {
+    EN["অ্যাডমিন"] = "Admin";
+    EN["অ্যাডমিন প্যানেল"] = "Admin panel";
+    EN["অ্যাডমিন মোড"] = "Admin mode";
+    EN["লোগো, নাম ও সাপোর্ট মেসেজ"] = "Logo, name & support messages";
+    EN["লোগো বদলাও"] = "Change logo";
+    EN["অ্যাপের নাম বদলাও"] = "Change app name";
+    EN["সাপোর্ট মেসেজ"] = "Support messages";
+    EN["শুধু অ্যাডমিন দেখতে পাবে"] = "Only the admin can see this";
+  }
+}
+
 /* ---------- মূল পর্দা ---------- */
 function applyPrefs() {
   document.documentElement.dataset.theme = S.theme;
@@ -3897,7 +4631,7 @@ function render() {
   var sums = computeSums(d);
   currentSums = sums;
   var s = S.settings;
-  document.getElementById("app-title").innerHTML = "<span data-no-translate>" + esc(s.appTitle || "মেস ম্যানেজার") + "</span>";
+  document.getElementById("app-title").innerHTML = "<span data-no-translate>" + esc(effectiveAppName()) + "</span>";
   document.getElementById("app-tagline").textContent = s.tagline || "";
   document.getElementById("app-tagline").toggleAttribute("data-no-translate", !!(s.tagline && s.tagline !== DEFAULT_SETTINGS.tagline));
   var themeBtn = document.getElementById("theme-btn");
@@ -3964,11 +4698,13 @@ function render() {
   if (budgetBox) budgetBox.addEventListener("click", function () {
     tab = "managerInfo"; setSub = "budget"; render(); window.scrollTo(0, 0);
   });
+  if (tab === "admin" && !isAdmin()) tab = "more";
   var view = document.getElementById("view");
   var views = {
     home: viewHome, market: viewMarket, deposit: viewDeposit, meals: viewMeals,
     extras: viewExtras, dues: viewDues, calendar: viewCalendar, reports: viewReports,
-    people: viewPeople, manager: viewManager, managerInfo: viewSettings, more: viewMore
+    people: viewPeople, manager: viewManager, managerInfo: viewSettings, more: viewMore,
+    admin: viewAdmin
   };
   view.innerHTML = views[tab](d, sums);
   bindView(d, sums);
@@ -4009,6 +4745,14 @@ function viewMore() {
   var h = '<h2 class="mm-page-title">আরো অপশন</h2>' +
     '<p class="mm-page-sub">আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।</p>' +
     '<div class="mm-more-grid">' +
+    (isAdmin()
+      ? '<button type="button" class="mm-card mm-more-item admin" data-goto-tab="admin">' +
+        '<span class="mm-cat-ic q-purple">' + navIcon('<path d="M12 3l7 3v5c0 4.6-3 7.8-7 9.5C8 18.8 5 15.6 5 11V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>') + "</span>" +
+        "<span><b>অ্যাডমিন প্যানেল</b><small>লোগো, নাম ও সাপোর্ট মেসেজ</small></span>" +
+        '<span class="mm-unread-badge" data-admin-badge' +
+        (adminUnreadTotal() > 0 ? ">" + bnNum(adminUnreadTotal()) : " hidden>") +
+        "</span></button>"
+      : "") +
     '<button type="button" class="mm-card mm-more-item support" data-support-open aria-label="Support">' +
     '<span class="mm-cat-ic q-green">' + navIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>') + "</span>" +
     "<span><b>Support</b><small>সমস্যা হলে মেসেজ পাঠাও</small></span></button>";
@@ -4495,6 +5239,14 @@ function viewSettings(d, sums) {
     '<span class="mm-set-menu-ic ic-orange">' + SET_ICONS.support + "</span>" +
     '<span class="mm-set-menu-lbl">Support</span>' +
     '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>";
+  if (isAdmin()) {
+    h += '<button type="button" class="mm-set-menu-row" data-goto-tab="admin">' +
+      '<span class="mm-set-menu-ic ic-purple">' + SET_ICONS.security + "</span>" +
+      '<span class="mm-set-menu-lbl">অ্যাডমিন প্যানেল</span>' +
+      '<span class="mm-unread-badge" data-admin-badge' +
+      (adminUnreadTotal() > 0 ? ">" + bnNum(adminUnreadTotal()) : " hidden>") + "</span>" +
+      '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>";
+  }
   h += '</div><div class="mm-set-group" style="margin-bottom:0">';
   h += '<button type="button" class="mm-set-menu-row logout-menu" id="cloud-logout">' +
     '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
@@ -4506,10 +5258,9 @@ function setSubHtml(d, sums) {
   var h = "";
   if (setSub === "profile") {
     h += setSubHeadHtml("প্রোফাইল");
-    var icon = document.querySelector('link[rel="icon"]');
     h += '<div class="mm-card mm-set-app">' +
-      '<img class="mm-set-app-logo" alt="" src="' + esc(icon ? icon.href : "") + '">' +
-      '<span class="mid"><b><span data-no-translate>' + esc(S.settings.appTitle || "মেস ম্যানেজার") + "</span></b>" +
+      '<img class="mm-set-app-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
+      '<span class="mid"><b><span data-no-translate>' + esc(effectiveAppName()) + "</span></b>" +
       "<small>মিল, খরচ ও বাজার হিসাব</small></span></div>";
     if (cloudUser) {
       var displayName = cloudUser.displayName || S.settings.manager || "";
@@ -4521,6 +5272,10 @@ function setSubHtml(d, sums) {
         '<span class="mid"><b>জিমেইল</b><small><span data-no-translate>' + esc(cloudUser.email || "") +
         "</span> · এই জিমেইল দিয়ে অ্যাকাউন্ট খোলা হইছে</small></span>" +
         '<span class="mm-pill">সংযুক্ত</span></div>' +
+        (cloudUser.emailVerified ? "" :
+          '<div class="mm-set-row"><span class="mm-cat-ic q-amber">' + SET_ICONS.security + "</span>" +
+          '<span class="mid"><b>ইমেইল যাচাই করা নাই</b><small>যাচাই করলে অ্যাকাউন্ট নিরাপদ থাকবে</small></span>' +
+          '<button type="button" class="mm-secondary" id="verify-email-btn">যাচাই মেইল পাঠাও</button></div>') +
         referralRowsHtml(false) +
         "</div>";
       if (cloudStatus) h += '<p style="margin:14px 0 0"><span class="mm-pill">' + esc(cloudStatus) + "</span></p>";
@@ -4687,6 +5442,7 @@ function bindView(d, sums) {
   });
   var allClearBtn = document.getElementById("all-clear-btn");
   if (allClearBtn) allClearBtn.addEventListener("click", openAllClear);
+  if (tab === "admin") bindAdminView(view);
   view.querySelectorAll(".mm-amount-input").forEach(function (input) {
     input.addEventListener("click", function () { openCalc(input); });
     input.addEventListener("focus", function () { openCalc(input); });
@@ -5959,6 +6715,8 @@ if (typeof EN === "object" && EN) {
     "Install it on the home screen to open it with one tap; accounts work without internet too. You can also use Chrome's menu (⋮) → Install app / Add to Home screen.";
 }
 bindSupport();
+bindAdmin();
+applyAppConfigDom();
 renderGate();
 initCloud();
 runAutoMeals();
