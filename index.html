@@ -435,18 +435,18 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 
 /* অ্যাপ খোলার স্প্ল্যাশ: সবুজ পর্দার মাঝখানে বড় লোগো একা ধীরে ফেড/স্কেল হয়ে আসে (~০.৯ সেকেন্ড), পুরোপুরি দেখা অবস্থায় ব্রাউজারে ~১ সেকেন্ড আর হোম স্ক্রিনের অ্যাপে (standalone) ~২ সেকেন্ড ধরে থাকে, তারপর আস্তে মিলিয়ে মূল পর্দা ভেসে ওঠে। প্রতিবার খুললেই দেখায়। */
 :root {
-  --mm-splash-out-delay: 1.9s;
-  --mm-app-in-delay: 2s;
+  --mm-splash-out-delay: 1.86s;
+  --mm-app-in-delay: 1.96s;
 }
 @media (display-mode: standalone) {
   :root {
-    --mm-splash-out-delay: 2.9s;
-    --mm-app-in-delay: 3s;
+    --mm-splash-out-delay: 2.86s;
+    --mm-app-in-delay: 2.96s;
   }
 }
 html.mm-standalone {
-  --mm-splash-out-delay: 2.9s;
-  --mm-app-in-delay: 3s;
+  --mm-splash-out-delay: 2.86s;
+  --mm-app-in-delay: 2.96s;
 }
 .mm-splash {
   position: fixed; inset: 0; z-index: 200;
@@ -473,9 +473,9 @@ html.mm-standalone {
   to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mm-splash { animation-duration: 0.2s; animation-delay: 0.25s; }
+  .mm-splash { animation-duration: 0.2s; animation-delay: 0.21s; }
   .mm-splash-logo { animation-duration: 0.2s; animation-delay: 0s; }
-  .mm-header, .mm-main { animation-duration: 0.2s; animation-delay: 0.2s; }
+  .mm-header, .mm-main { animation-duration: 0.2s; animation-delay: 0.16s; }
 }
 @media print { .mm-splash { display: none; } }
 /* ব্যাকগ্রাউন্ড থেকে ফিরলে (পেজ আবার লোড হলেও) স্প্ল্যাশ আবার আসবে না —
@@ -825,6 +825,41 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-stat-grid{grid-template-columns:1fr 1fr}
 @media(min-width:700px){.mm-stat-grid{grid-template-columns:1fr 1fr}}
 .mm-meal-rate-line{margin-top:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--shadow-sm);text-align:center;font-size:13.5px;color:var(--muted)}
+/* হোমের ব্যালেন্স কার্ড ডেমোর মাপে ছোট+সরু: প্রস্থ ৩২px কম, টাকার লেখা
+   ৪২→২৬px, বাজেট বক্স ও পার্সেন্ট বার একই অনুপাতে ছোট; মোট জমা/ব্যয়ও
+   একই প্রস্থে অনুপাতে ছোট। অন্য পেজের কার্ড আগের মতোই। */
+#kpis .mm-hero{width:calc(100% - 32px);margin:0 auto;border-radius:22px;padding:14px 16px;box-shadow:0 14px 28px rgba(7,158,87,.30)}
+#kpis .mm-hero-top{gap:10px}
+#kpis .mm-hero-lbl{font-size:12.5px;line-height:1.3}
+#kpis .mm-hero-big{font-size:26px;line-height:1.12;margin:1px 0 2px}
+#kpis .mm-hero-bar{height:5.5px;margin:9px 0 4px}
+#kpis .mm-hero-note{font-size:12px;line-height:1.35}
+#kpis .mm-budget-box{flex-basis:73px;margin:-7px -7px 0 0;padding:3px;border-radius:9px;line-height:1.22;letter-spacing:-.4px;box-shadow:0 5px 12px rgba(0,60,35,.20)}
+#kpis .mm-budget-box .bb-total,#kpis .mm-budget-box .bb-baki,#kpis .mm-budget-box .bb-uthche,#kpis .mm-budget-box .bb-pct{font-size:7.9px}
+#kpis .mm-budget-box .bb-uthche{margin-top:2px;padding-top:2px}
+#kpis .mm-stat-grid{width:calc(100% - 32px);margin:12px auto 0;gap:10px}
+#kpis .mm-kpi{padding:11px 13px}
+#kpis .mm-kpi small{font-size:12.5px}
+#kpis .mm-kpi strong{font-size:20px;line-height:1.25;margin-top:2px}
+#kpis .mm-kpi .mm-kpi-sub{font-size:12px}
+@media(max-width:380px){
+#kpis .mm-hero{width:calc(100% - 24px);padding:13px 14px}
+#kpis .mm-hero-top{gap:8px}
+#kpis .mm-hero-big{font-size:24px}
+#kpis .mm-budget-box{flex-basis:71px;padding:3px;margin:-6px -6px 0 0}
+#kpis .mm-budget-box .bb-total,#kpis .mm-budget-box .bb-baki,#kpis .mm-budget-box .bb-uthche,#kpis .mm-budget-box .bb-pct{font-size:7.6px}
+#kpis .mm-stat-grid{width:calc(100% - 24px);gap:8px}
+#kpis .mm-kpi{padding:10px 12px}
+#kpis .mm-kpi strong{font-size:19px}
+}
+/* বাজার: কে কিনেছে + কোন খাত — একাধিক সিলেক্টের চিপ (ডেমোর মতো) */
+.mm-multi-hint{color:var(--muted);font-weight:500;font-size:.8125rem}
+.mm-multi-chips{display:flex;gap:7px;flex-wrap:wrap}
+.mm-multi-chips button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font:inherit;font-weight:600;font-size:.90625rem;color:var(--muted);min-height:40px;transition:.18s;background:var(--card);cursor:pointer}
+.mm-multi-chips button.on{background:var(--accent,#079e57);border-color:var(--accent,#079e57);color:#fff}
+.mm-multi-chips button.on::before{content:"✓ "}
+html[data-theme="binance"] .mm-multi-chips button.on{color:#181a20}
+.mm-multi-chips button:active{transform:scale(.96)}
 .mm-meal-rate-line b{color:var(--green);font-size:14.5px}
 .mm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mm-sec-head h2{margin:0}
@@ -1793,15 +1828,19 @@ html[data-theme="binance"] .mm-verify-main,html[data-theme="binance"] .mm-verify
     /* আগের স্ক্রিন সারাংশ না হলে সারাংশের ব্লক প্রথম থেকেই লুকানো থাকবে */
     if (uiRaw && uiRaw.tab && uiRaw.tab !== "home")
       document.documentElement.classList.add("mm-not-home");
-    recentReturn = !!(uiRaw && uiRaw.at && Date.now() - uiRaw.at < 30 * 60 * 1000);
+    var authUid0 = localStorage.getItem("mil-hisaab-file-v1-auth-uid") || "";
+    var accts0 = JSON.parse(localStorage.getItem("mil-hisaab-file-v1-accounts-v1") || "[]");
+    var verified0 = !!(authUid0 && Array.isArray(accts0) && accts0.some(function (a) {
+      return a && a.uid === authUid0 && a.verified;
+    }));
+    /* ব্যাকগ্রাউন্ড থেকে ফিরলে (লগইন করা সেশন থাকলে ২৪ ঘণ্টা পর্যন্ত)
+       স্প্ল্যাশ/লগইন পর্দা আবার নয় — আগের স্ক্রিনটাই সরাসরি */
+    recentReturn = !!(uiRaw && uiRaw.at &&
+      Date.now() - uiRaw.at < 24 * 60 * 60 * 1000 &&
+      (Date.now() - uiRaw.at < 30 * 60 * 1000 || verified0));
     if (recentReturn) {
       document.documentElement.classList.add("mm-no-splash");
-      var authUid = localStorage.getItem("mil-hisaab-file-v1-auth-uid") || "";
-      var accts = JSON.parse(localStorage.getItem("mil-hisaab-file-v1-accounts-v1") || "[]");
-      var verified = Array.isArray(accts) && accts.some(function (a) {
-        return a && a.uid === authUid && a.verified;
-      });
-      if (authUid && verified) document.documentElement.classList.remove("mm-gated");
+      if (verified0) document.documentElement.classList.remove("mm-gated");
     }
   } catch (e) { /* সেভ করা অবস্থা না পড়া গেলে আগের মতোই স্প্ল্যাশ+গেট */ }
   var removeSplash = function () {
@@ -1809,7 +1848,7 @@ html[data-theme="binance"] .mm-verify-main,html[data-theme="binance"] .mm-verify
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
   };
   if (recentReturn) removeSplash();
-  else setTimeout(removeSplash, standalone ? 3600 : 2600);
+  else setTimeout(removeSplash, standalone ? 3560 : 2560);
   window.addEventListener("pageshow", function (ev) {
     if (ev.persisted) { /* ব্যাকগ্রাউন্ড/ক্যাশ থেকে ফিরেছে — স্প্ল্যাশ নয় */
       document.documentElement.classList.add("mm-no-splash");
@@ -3559,7 +3598,10 @@ var setSub = null; /* সেটিংয়ের খোলা উপ-পর্�
    আগের স্ক্রিনটাই ফিরে আসবে। ২৪ ঘণ্টার বেশি পুরোনো হলে হোম থেকে শুরু। */
 var UI_STATE_KEY = LS_KEY + "-ui-state-v1";
 var restoredUi = null, restoredAdminSub = null, restoredScrollY = 0;
-var uiScrollRestored = false;
+var uiScrollRestored = false, uiScrollUserMoved = false;
+/* খোলা ফর্মের খসড়া + খোলা এডিট: ব্যাকগ্রাউন্ড থেকে ফিরে পেজ আবার লোড
+   হলেও লেখা/সিলেক্ট করা অবস্থাটাই ফিরে আসবে (পাসওয়ার্ড/PIN/ছবি নয়) */
+var uiDraft = null, uiEdit = null, uiDraftRestored = false;
 try {
   var uiSaved = JSON.parse(localStorage.getItem(UI_STATE_KEY) || "null");
   if (uiSaved && uiSaved.at && Date.now() - uiSaved.at < 24 * 60 * 60 * 1000) {
@@ -3584,6 +3626,12 @@ try {
       if (recentUi || uiSaved.month !== atMonth) month = uiSaved.month;
     }
     restoredScrollY = Math.max(0, Number(uiSaved.scrollY) || 0);
+    if (uiSaved.draft && typeof uiSaved.draft === "object") uiDraft = uiSaved.draft;
+    if (uiSaved.edit && typeof uiSaved.edit === "object" &&
+        ["market","deposit","adjustment","meal","extra","debt","guest"].indexOf(uiSaved.edit.kind) >= 0 &&
+        Number(uiSaved.edit.id) > 0) {
+      uiEdit = { kind: uiSaved.edit.kind, id: Number(uiSaved.edit.id) };
+    }
   }
 } catch (e) { restoredUi = null; }
 function saveUiState() {
@@ -3591,15 +3639,98 @@ function saveUiState() {
     localStorage.setItem(UI_STATE_KEY, JSON.stringify({
       tab: tab, setSub: setSub,
       adminSub: (typeof adminSub !== "undefined" ? adminSub : restoredAdminSub),
-      month: month, scrollY: Math.round(window.scrollY || 0),
+      month: month,
+      scrollY: (typeof navCurScroll === "function"
+        ? navCurScroll() : Math.round(window.scrollY || 0)),
+      draft: uiDraft, edit: uiEdit,
       at: Date.now()
     }));
   } catch (e) { /* জায়গা না থাকলে শুধু এই সেশনে চলবে */ }
 }
 function restoreUiScroll() {
-  if (uiScrollRestored || !restoredScrollY) return;
+  if (!restoredScrollY || uiScrollUserMoved) return;
   uiScrollRestored = true;
   window.scrollTo(0, restoredScrollY);
+}
+["touchstart", "wheel"].forEach(function (ev) {
+  window.addEventListener(ev, function () { uiScrollUserMoved = true; },
+    { passive: true, once: true });
+});
+/* ফর্মের খসড়া ধরা: শুধু ইউজারের লেখা/সিলেক্টের সময় (রেন্ডারের সময় নয়,
+   নাইলে ফাঁকা ফর্ম আগের খসড়া মুছে দিত) */
+function captureUiDraft() {
+  var fields = {}, chips = {}, has = false;
+  var scopes = [document.getElementById("view"), document.getElementById("modal-root")];
+  scopes.forEach(function (scope) {
+    if (!scope) return;
+    scope.querySelectorAll("input, select, textarea").forEach(function (el) {
+      var name = el.getAttribute("name") || el.id;
+      if (!name) return;
+      var type = (el.getAttribute("type") || "").toLowerCase();
+      if (type === "password" || type === "file" || type === "hidden") return;
+      if (/pin|pass|code|otp/i.test(name) || el.classList.contains("pin-input")) return;
+      var form = el.closest ? el.closest("form") : null;
+      var key = (form && form.id ? form.id : "view") + ":" + name +
+        (type === "checkbox" || type === "radio" ? ":" + el.value : "");
+      var val = (type === "checkbox" || type === "radio") ? !!el.checked : String(el.value || "");
+      if (typeof val === "string" && val.length > 600) return;
+      fields[key] = val;
+      if (val) has = true;
+    });
+    scope.querySelectorAll("[data-multi]").forEach(function (wrap) {
+      var sel = Array.prototype.map.call(
+        wrap.querySelectorAll("[data-multi-chip].on"),
+        function (b) { return b.getAttribute("data-multi-chip"); });
+      chips[wrap.getAttribute("data-multi")] = sel;
+      if (sel.length) has = true;
+    });
+  });
+  uiDraft = has ? { tab: tab, setSub: setSub, fields: fields, chips: chips } : null;
+}
+function restoreUiDraft() {
+  if (uiDraftRestored) return;
+  uiDraftRestored = true;
+  /* খোলা এডিট ছিল: লগইন গেট না থাকলে সেই এডিটটাই আবার খুলবে */
+  if (uiEdit && !document.documentElement.classList.contains("mm-gated") &&
+      typeof openEdit === "function") {
+    var editToOpen = uiEdit;
+    try { openEdit(editToOpen.kind, editToOpen.id); } catch (e) {}
+  }
+  if (!uiDraft || uiDraft.tab !== tab) return;
+  var scopes = [document.getElementById("view"), document.getElementById("modal-root")];
+  scopes.forEach(function (scope) {
+    if (!scope) return;
+    scope.querySelectorAll("input, select, textarea").forEach(function (el) {
+      var name = el.getAttribute("name") || el.id;
+      if (!name) return;
+      var type = (el.getAttribute("type") || "").toLowerCase();
+      if (type === "password" || type === "file" || type === "hidden") return;
+      var form = el.closest ? el.closest("form") : null;
+      var key = (form && form.id ? form.id : "view") + ":" + name +
+        (type === "checkbox" || type === "radio" ? ":" + el.value : "");
+      if (!uiDraft.fields || !(key in uiDraft.fields)) return;
+      if (type === "checkbox" || type === "radio") el.checked = !!uiDraft.fields[key];
+      else el.value = uiDraft.fields[key];
+    });
+    scope.querySelectorAll("[data-multi]").forEach(function (wrap) {
+      var sel = uiDraft.chips && uiDraft.chips[wrap.getAttribute("data-multi")];
+      if (!Array.isArray(sel)) return;
+      wrap.querySelectorAll("[data-multi-chip]").forEach(function (b) {
+        var on = sel.indexOf(b.getAttribute("data-multi-chip")) >= 0;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      var allBtn = wrap.querySelector("[data-multi-all]");
+      var btns = wrap.querySelectorAll("[data-multi-chip]");
+      var allOn = btns.length > 0 && Array.prototype.every.call(btns, function (b) {
+        return b.classList.contains("on");
+      });
+      if (allBtn) {
+        allBtn.classList.toggle("on", allOn);
+        allBtn.setAttribute("aria-pressed", String(allOn));
+      }
+    });
+  });
 }
 /* "More Information" সারি অ্যাপে রাখা হবে না (ইউজারের নির্দেশ)।
    পুরোনো APK-র ভিতর থেকে ওই সারি ঢুকিয়ে দিলেও এখান থেকে সরিয়ে
@@ -3727,6 +3858,14 @@ function normalizeState(parsed) {
   ["members", "market", "deposits", "adjustments", "mealEntries", "extras",
    "debts", "guests", "monthLocks"].forEach(function (k) {
     if (!Array.isArray(st[k])) st[k] = [];
+  });
+  st.market = st.market.map(function (x) {
+    if (!x || typeof x !== "object") return x;
+    var ids = buyerIdsOf(x), cats = categoriesOf(x);
+    return Object.assign({}, x, {
+      buyerId: ids.length ? ids[0] : (x.buyerId || null), buyerIds: ids,
+      category: cats.join(", "), categories: cats
+    });
   });
   if (st.theme === "dark") st.theme = "black";
   if (st.theme === "light" || !st.theme) st.theme = "white";
@@ -6243,6 +6382,44 @@ function nameOf(id) {
   var m = S.members.find(function (x) { return x.id === id; });
   return m ? m.name : "অজানা সদস্য";
 }
+/* বাজার একাধিক ব্যক্তি/খাত: একটাই এন্ট্রি, একটাই টাকা — ভাগ হয় না।
+   পুরোনো একক এন্ট্রি (buyerId/category) হুবহু চলবে; নতুনে buyerIds/
+   categories অ্যারে থাকে, buyerId = প্রথমজন আর category = জোড়া লেখা,
+   যাতে পুরোনো অ্যাপ/ক্লাউড সিঙ্কেও হিসাব ঠিক থাকে। */
+function splitMulti(v) {
+  return String(v || "").split(",").map(function (x) { return x.trim(); })
+    .filter(function (x) { return !!x; });
+}
+function buyerIdsOf(x) {
+  var ids = [];
+  if (x && Array.isArray(x.buyerIds)) {
+    x.buyerIds.forEach(function (id) {
+      id = Number(id);
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+  }
+  if (!ids.length && x && Number(x.buyerId)) ids = [Number(x.buyerId)];
+  return ids;
+}
+function buyerNamesOf(x) {
+  var ids = buyerIdsOf(x);
+  return ids.length ? ids.map(nameOf).join(", ") : "অজানা সদস্য";
+}
+function categoriesOf(x) {
+  var cats = [];
+  if (x && Array.isArray(x.categories)) {
+    x.categories.forEach(function (c) {
+      c = String(c || "").trim();
+      if (c && cats.indexOf(c) < 0) cats.push(c);
+    });
+  }
+  if (!cats.length) cats = splitMulti(x && x.category);
+  return cats.length ? cats : ["অন্যান্য"];
+}
+function categoryTextOf(x) { return categoriesOf(x).join(", "); }
+function categorySpansHtml(x) {
+  return categoriesOf(x).map(function (c) { return esc(c); }).join(", ");
+}
 function inMonth(rows) { return rows.filter(function (x) { return String(x.date || "").slice(0, 7) === month; }); }
 function byDateDesc(rows) {
   return rows.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || (b.id - a.id); });
@@ -6551,6 +6728,7 @@ function openModal(title, bodyHtml, onMount) {
 }
 function closeModal() {
   var wasOpen = !!modalCloseFn;
+  if (uiEdit) { uiEdit = null; saveUiState(); }
   if (modalCloseFn) modalCloseFn();
   if (wasOpen) navCloseOverlay("modal");
   if (typeof evaluateUpdatePrompt === "function") {
@@ -6578,6 +6756,89 @@ function memberSelect(name, ariaLabel, opts) {
       (opts.value === m.id ? " selected" : "") + ">" + esc(m.name) + "</option>";
   });
   return h + "</select>";
+}
+/* একাধিক সিলেক্টের চিপ: চাপ দিলে অন/অফ, "সবাই"/"সব খাত" চাপলে একসাথে সব
+   (সব অন থাকলে আবার চাপলে সব অফ) — ডেমোর হুবহু আচরণ */
+function multiFieldHtml(label, group, items, selected, allLabel, noTranslate) {
+  var sel = selected.map(String);
+  var allOn = items.length > 0 && items.every(function (it) {
+    return sel.indexOf(String(it.value)) >= 0;
+  });
+  var h = '<div class="mm-field mm-wide"><label class="mm-label">' + esc(label) +
+    ' <span class="mm-multi-hint">(একাধিক সিলেক্ট করা যাবে)</span></label>' +
+    '<div class="mm-multi-chips" data-multi="' + group + '" role="group" aria-label="' + esc(label) + '">' +
+    '<button type="button" data-multi-all="1" aria-pressed="' + allOn + '"' +
+    (allOn ? ' class="on"' : "") + ">" + esc(allLabel) + "</button>";
+  items.forEach(function (it) {
+    var on = sel.indexOf(String(it.value)) >= 0;
+    h += '<button type="button" data-multi-chip="' + esc(it.value) + '" aria-pressed="' + on + '"' +
+      (on ? ' class="on"' : "") + (noTranslate ? " data-no-translate" : "") + ">" +
+      esc(it.label) + "</button>";
+  });
+  return h + "</div></div>";
+}
+function buyerChipsHtml(selectedIds) {
+  var items = S.members.map(function (m) { return { value: m.id, label: m.name }; });
+  (selectedIds || []).forEach(function (id) {
+    if (!items.some(function (it) { return Number(it.value) === Number(id); })) {
+      items.unshift({ value: id, label: nameOf(id) });
+    }
+  });
+  if (!items.length) {
+    return '<div class="mm-field mm-wide"><label class="mm-label">কে কিনেছে?</label>' +
+      emptyHtml("আগে সদস্য যোগ করুন।") + "</div>";
+  }
+  return multiFieldHtml("কে কিনেছে?", "buyer", items, selectedIds || [], "সবাই", true);
+}
+function categoryChipsHtml(selectedCats) {
+  var items = MARKET_CATEGORIES.map(function (c) { return { value: c, label: c }; });
+  (selectedCats || []).forEach(function (c) {
+    if (MARKET_CATEGORIES.indexOf(c) < 0) items.unshift({ value: c, label: c });
+  });
+  return multiFieldHtml("কোন খাত?", "category", items, selectedCats || [], "সব খাত", false);
+}
+function bindMultiChips(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-multi]").forEach(function (wrap) {
+    if (wrap.getAttribute("data-multi-bound")) return;
+    wrap.setAttribute("data-multi-bound", "1");
+    var refresh = function () {
+      var btns = wrap.querySelectorAll("[data-multi-chip]");
+      var allBtn = wrap.querySelector("[data-multi-all]");
+      var allOn = btns.length > 0 && Array.prototype.every.call(btns, function (b) {
+        return b.classList.contains("on");
+      });
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.classList.contains("on")));
+      });
+      if (allBtn) {
+        allBtn.classList.toggle("on", allOn);
+        allBtn.setAttribute("aria-pressed", String(allOn));
+      }
+    };
+    wrap.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("button") : null;
+      if (!btn || !wrap.contains(btn)) return;
+      if (btn.getAttribute("data-multi-all")) {
+        var btns = wrap.querySelectorAll("[data-multi-chip]");
+        var allOn = btns.length > 0 && Array.prototype.every.call(btns, function (b) {
+          return b.classList.contains("on");
+        });
+        btns.forEach(function (b) { b.classList.toggle("on", !allOn); });
+      } else {
+        btn.classList.toggle("on");
+      }
+      refresh();
+    });
+    refresh();
+  });
+}
+function multiSelected(root, group) {
+  if (!root) return [];
+  var wrap = root.querySelector('[data-multi="' + group + '"]');
+  if (!wrap) return [];
+  return Array.prototype.map.call(wrap.querySelectorAll("[data-multi-chip].on"),
+    function (b) { return b.getAttribute("data-multi-chip"); });
 }
 function amountInput(name, ariaLabel, value) {
   return '<input name="' + name + '" aria-label="' + esc(ariaLabel) +
@@ -6710,7 +6971,7 @@ function bazarCatMeta(cat) {
   return map[cat] || [cart, "q-green"];
 }
 function bazarRowHtml(x) {
-  var meta = bazarCatMeta(x.category);
+  var meta = bazarCatMeta(categoriesOf(x)[0]);
   /* নামের পাশে ছোট ছবি: আপলোড করা থাকলে আসল ছবিটাই, না থাকলে ছবির চিহ্ন;
      এই সাইডে শুধু ছবিই — চাপ দিলে শুধু আপলোড করা ছবিটা খুলবে, রসিদ আসবে না */
   var thumb = x.photo
@@ -6718,7 +6979,9 @@ function bazarRowHtml(x) {
       '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি"></button>'
     : '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' + IMAGE_ICON + "</button>";
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
-    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div></div>" +
+    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div>" +
+    '<div class="mm-sub"><span data-no-translate>' + esc(buyerNamesOf(x)) + "</span> • " +
+    categorySpansHtml(x) + "</div></div>" +
     '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
     '<span class="mm-bazar-actions">' +
     '<button type="button" class="mm-receipt-btn" aria-label="বিস্তারিত দেখো" data-bazar-detail="' + x.id + '">' + RECEIPT_ICON + "</button>" +
@@ -6739,7 +7002,8 @@ function receiptCardHtml(x) {
     "<h4>মেসের লেনদেনের রসিদ</h4>" + '<div class="ctr">বাজারের রসিদ</div>' + "<hr>" +
     '<div class="lr"><span>বিবরণ</span><b data-no-translate>' + esc(x.item || "—") + "</b></div>" +
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
-    '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
+    '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(buyerNamesOf(x)) + "</b></div>" +
+    '<div class="lr"><span>খাত</span><b>' + categorySpansHtml(x) + "</b></div>" +
     '<div class="lr"><span>তারিখ</span><span>' + esc(receiptDateBn(x.date)) + "</span></div><hr>" +
     '<div class="ctr sig"><b data-no-translate>' + esc(managerSig()) + '</b><span class="sig-line"></span><span class="sig-label">ম্যানেজারের স্বাক্ষর</span></div></div>';
 }
@@ -6747,8 +7011,8 @@ function showBazarDetail(id) {
   var x = S.market.find(function (r) { return r.id === id; });
   if (!x) return;
   var body = '<div class="mm-report-lines">' +
-    '<div><span>খাত</span><b>' + esc(x.category || "অন্যান্য") + "</b></div>" +
-    '<div><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
+    '<div><span>খাত</span><b>' + categorySpansHtml(x) + "</b></div>" +
+    '<div><span>কে কিনেছে</span><b data-no-translate>' + esc(buyerNamesOf(x)) + "</b></div>" +
     '<div><span>কখন</span><b>' + esc(receiptDateBn(x.date)) + "</b></div>" +
     (x.note ? '<div><span>বিবরণ</span><b data-no-translate>' + esc(x.note) + "</b></div>" : "") +
     '<div><span>টাকা</span><b style="color:var(--red)">−' + money(x.amount) + "</b></div></div>" +
@@ -6760,7 +7024,8 @@ function showBazarDetail(id) {
   var m = openModal("বিস্তারিত", body);
   m.querySelector("#bazar-receipt-dl").addEventListener("click", function () { downloadBazarReceiptPng(x); });
   m.querySelector("#bazar-receipt-pdf").addEventListener("click", function () {
-    receipt("বাজারের রসিদ", x.date, x.id, nameOf(x.buyerId), x.item, x.amount);
+    receipt("বাজারের রসিদ", x.date, x.id, buyerNamesOf(x),
+      x.item + " — খাত: " + categoryTextOf(x), x.amount);
   });
   m.querySelector("#bazar-detail-close").addEventListener("click", closeModal);
   applyPrefs();
@@ -6770,7 +7035,8 @@ function downloadBazarReceiptPng(x) {
   var rows = [
     ["বিবরণ", x.item],
     ["পরিমাণ", money(x.amount)],
-    ["কে কিনেছে", nameOf(x.buyerId)],
+    ["কে কিনেছে", buyerNamesOf(x)],
+    ["খাত", categoryTextOf(x)],
     ["তারিখ", receiptDateBn(x.date)]
   ];
   function draw() {
@@ -9131,6 +9397,7 @@ function render() {
   bindView(d, sums);
   applyPrefs();
   stripMoreInfoRow();
+  if (uiDraft && uiDraft.tab !== tab) uiDraft = null;
   saveUiState();
 }
 function pdfPanelHtml() {
@@ -9190,7 +9457,7 @@ function expenseChartHtml(d, sums) {
   }
   var grouped = {};
   d.market.forEach(function (x) {
-    var k = x.category || "অন্যান্য";
+    var k = categoryTextOf(x);
     grouped[k] = (grouped[k] || 0) + x.amount;
   });
   var rows = Object.keys(grouped).map(function (k) { return [k, grouped[k]]; })
@@ -9255,10 +9522,9 @@ function viewHome(d, sums) {
 function viewMarket(d) {
   var h = '<div class="mm-panel"><h2>🛒 নতুন বাজার/খরচ যোগ করুন</h2><form id="market-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += field("কে কিনেছে?", memberSelect("buyer", "কে কিনেছে?", { required: true }));
   h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" placeholder="যেমন: চাল, ডাল, ডিম" required>');
-  h += field("কোন খাত?", '<select name="category" aria-label="কোন খাত?" class="mm-select" required>' +
-    MARKET_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") + "</select>");
+  h += buyerChipsHtml(S.members.length ? [S.members[0].id] : []);
+  h += categoryChipsHtml([MARKET_CATEGORIES[0]]);
   h += field("টাকার পরিমাণ",
     '<div class="mm-amount-photo">' + amountInput("amount", "টাকার পরিমাণ") +
     '<button type="button" class="mm-photo-btn" id="market-photo-btn" aria-label="বাজারের রসিদের ছবি যোগ করুন">' +
@@ -10342,6 +10608,7 @@ function receipt(title, date, id, who, detail, amount) {
 }
 function bindView(d, sums) {
   var view = document.getElementById("view");
+  bindMultiChips(view);
   view.querySelectorAll("[data-goto-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
       tab = b.getAttribute("data-goto-tab");
@@ -10383,7 +10650,8 @@ function bindView(d, sums) {
       var kind = parts[0], id = Number(parts[1]);
       if (kind === "market") {
         var x = S.market.find(function (r) { return r.id === id; });
-        if (x) receipt("বাজারের রসিদ", x.date, x.id, nameOf(x.buyerId), x.item, x.amount);
+        if (x) receipt("বাজারের রসিদ", x.date, x.id, buyerNamesOf(x),
+          x.item + " — খাত: " + categoryTextOf(x), x.amount);
       } else if (kind === "deposit") {
         var y = S.deposits.find(function (r) { return r.id === id; });
         if (y) receipt("টাকা জমার রসিদ", y.date, y.id, nameOf(y.memberId), "জমা", y.amount);
@@ -10450,12 +10718,18 @@ function bindView(d, sums) {
     var amount = validAmount(f.amount);
     if (!String(f.item || "").trim()) { notice("কী কিনেছে লিখুন"); return; }
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
+    var buyerIds = multiSelected(e.target, "buyer").map(Number)
+      .filter(function (id) { return !!id; });
+    if (!buyerIds.length) { notice("অন্তত একজন ব্যক্তি সিলেক্ট করো"); return; }
+    var cats = multiSelected(e.target, "category");
+    if (!cats.length) { notice("অন্তত একটা খাত সিলেক্ট করো"); return; }
     var fileInput = e.target.querySelector('[name="photo"]');
     var file = fileInput && fileInput.files && fileInput.files[0];
     var add = function (photo) {
       S.market.push({
-        id: nid(), date: f.date, buyerId: Number(f.buyer), item: String(f.item).trim(),
-        category: String(f.category || "অন্যান্য"), amount: amount,
+        id: nid(), date: f.date, buyerId: buyerIds[0], buyerIds: buyerIds,
+        item: String(f.item).trim(),
+        category: cats.join(", "), categories: cats, amount: amount,
         note: String(f.note || "").trim(), photo: photo || ""
       });
       save(); render();
@@ -10642,7 +10916,10 @@ function bindView(d, sums) {
         S.adjustments = S.adjustments.filter(function (x) { return x.memberId !== id; });
         S.debts = S.debts.filter(function (x) { return x.memberId !== id; });
         S.guests = S.guests.filter(function (x) { return x.hostId !== id; });
-        S.market = S.market.filter(function (x) { return x.buyerId !== id; });
+        S.market = S.market.map(function (x) {
+          var ids = buyerIdsOf(x).filter(function (bid) { return bid !== id; });
+          return Object.assign({}, x, { buyerIds: ids, buyerId: ids.length ? ids[0] : null });
+        }).filter(function (x) { return x.buyerIds.length > 0; });
         S.extras = S.extras.filter(function (x) { return x.payerId !== id; });
         mealSelected = null;
         save(); render();
@@ -10724,7 +11001,11 @@ function openEdit(kind, id) {
     meal: "মিল এডিট", extra: "বাসা ভাড়া ও অন্যান্য এডিট", debt: "ধার এডিট", guest: "অতিথির মিল এডিট"
   };
   var h = '<form id="edit-form">';
-  if (kind === "market") h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" value="' + esc(row.item) + '">');
+  if (kind === "market") {
+    h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" value="' + esc(row.item) + '">');
+    h += buyerChipsHtml(buyerIdsOf(row));
+    h += categoryChipsHtml(categoriesOf(row));
+  }
   if (kind === "extra") h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
   if (kind === "guest") {
     h += field("অতিথির নাম", '<input name="guestName" aria-label="অতিথির নাম" class="mm-input" value="' + esc(row.name) + '">');
@@ -10748,6 +11029,9 @@ function openEdit(kind, id) {
     '<button type="button" class="mm-secondary" id="edit-cancel">বাতিল</button>' +
     '<button type="submit" class="mm-primary">সেভ করুন</button></div></form>';
   var m = openModal(titles[kind], h);
+  bindMultiChips(m);
+  uiEdit = { kind: kind, id: id };
+  saveUiState();
   m.querySelectorAll(".mm-amount-input").forEach(function (input) {
     input.addEventListener("click", function () { openCalc(input); });
     input.addEventListener("focus", function () { openCalc(input); });
@@ -10769,8 +11053,22 @@ function openEdit(kind, id) {
       var amt = validAmount(f.amount);
       if (!amt) { fail("সঠিক টাকার পরিমাণ দিন।"); return; }
       if (kind === "market" && !String(f.item || "").trim()) { fail("কী কিনেছে লিখুন"); return; }
+      var editBuyerIds = null, editCats = null;
+      if (kind === "market") {
+        editBuyerIds = multiSelected(e.target, "buyer").map(Number)
+          .filter(function (bid) { return !!bid; });
+        if (!editBuyerIds.length) { fail("অন্তত একজন ব্যক্তি সিলেক্ট করো"); return; }
+        editCats = multiSelected(e.target, "category");
+        if (!editCats.length) { fail("অন্তত একটা খাত সিলেক্ট করো"); return; }
+      }
       row.amount = amt;
-      if (kind === "market") row.item = String(f.item).trim();
+      if (kind === "market") {
+        row.item = String(f.item).trim();
+        row.buyerIds = editBuyerIds;
+        row.buyerId = editBuyerIds[0];
+        row.categories = editCats;
+        row.category = editCats.join(", ");
+      }
       if (kind === "extra") row.category = String(f.category || "").trim() || row.category;
       if (kind === "adjustment") row.type = f.adjType === "minus" ? "minus" : "plus";
     }
@@ -11260,7 +11558,11 @@ function buildBackupPayload() {
   return {
     people: S.members.map(function (m) { return { id: String(m.id), name: m.name }; }),
     market: S.market.map(function (x) {
-      return { id: String(x.id), date: x.date, buyer: x.buyerId ? String(x.buyerId) : "", item: x.item, category: x.category, amount: x.amount, note: x.note, photo: x.photo || "" };
+      return { id: String(x.id), date: x.date,
+        buyer: buyerIdsOf(x).length ? String(buyerIdsOf(x)[0]) : "",
+        buyers: buyerIdsOf(x).map(String),
+        item: x.item, category: categoryTextOf(x), categories: categoriesOf(x),
+        amount: x.amount, note: x.note, photo: x.photo || "" };
     }),
     deposits: S.deposits.map(function (x) { return { id: String(x.id), date: x.date, person: String(x.memberId), amount: x.amount }; }),
     adjustments: S.adjustments.map(function (x) {
@@ -11354,7 +11656,22 @@ function applyImport(d) {
     if (!validDateStr(x.date) || num(x.amount) <= 0) return null;
     var photo = str(x.photo);
     if (!/^data:image\/(png|jpe?g|gif|webp|bmp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo) || photo.length > 2000000) photo = "";
-    return { id: nid(), date: x.date, buyerId: memberOf(x.buyer), item: str(x.item, "বাজার"), category: str(x.category, "অন্যান্য"), amount: num(x.amount), note: str(x.note), photo: photo };
+    var buyerIds = [];
+    (Array.isArray(x.buyers) && x.buyers.length ? x.buyers : [x.buyer]).forEach(function (b) {
+      var mid = memberOf(b);
+      if (mid && buyerIds.indexOf(mid) < 0) buyerIds.push(mid);
+    });
+    var cats = [];
+    (Array.isArray(x.categories) && x.categories.length
+      ? x.categories : splitMulti(str(x.category, "অন্যান্য"))).forEach(function (c) {
+      c = str(c).trim();
+      if (c && cats.indexOf(c) < 0) cats.push(c);
+    });
+    if (!cats.length) cats = ["অন্যান্য"];
+    return { id: nid(), date: x.date, buyerId: buyerIds.length ? buyerIds[0] : null,
+      buyerIds: buyerIds, item: str(x.item, "বাজার"),
+      category: cats.join(", "), categories: cats,
+      amount: num(x.amount), note: str(x.note), photo: photo };
   });
   S.deposits = rows(d.deposits, function (x) {
     var mid = memberOf(x.person);
@@ -11514,11 +11831,12 @@ function makeReportPdf(d, sums, btn) {
     },
     {
       title: "৩. সম্পূর্ণ বাজার / খরচের তালিকা",
-      heads: ["তারিখ", "কে কিনেছে", "কী কিনেছে", "বিস্তারিত", "টাকা"],
+      heads: ["তারিখ", "কে কিনেছে", "কী কিনেছে", "খাত", "বিস্তারিত", "টাকা"],
+      widths: [1, 1.3, 1.3, 1.2, 1, 0.9],
       rows: byDate(d.market).filter(function (x) { return x.amount !== 0; }).map(function (x) {
-        return [x.date, nameOf(x.buyerId), x.item, x.note || "-", money(x.amount)];
+        return [x.date, buyerNamesOf(x), x.item, categoryTextOf(x), x.note || "-", money(x.amount)];
       }),
-      total: ["মোট বাজার", "", "", "", money(sums.marketTotal)]
+      total: ["মোট বাজার", "", "", "", "", money(sums.marketTotal)]
     },
     {
       title: "৪. টাকা জমার তালিকা",
@@ -11664,6 +11982,12 @@ if (typeof EN === "object" && EN) {
   EN["আরো অপশন"] = "More options";
   EN["আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।"] = "All sections from your original file, organized here — tap what you need.";
   EN["মিলের হিসাবে হাতে আছে"] = "Meal balance in hand";
+  EN["সবাই"] = "Everyone";
+  EN["সব খাত"] = "All categories";
+  EN["(একাধিক সিলেক্ট করা যাবে)"] = "(you can select more than one)";
+  EN["অন্তত একজন ব্যক্তি সিলেক্ট করো"] = "Select at least one person";
+  EN["অন্তত একটা খাত সিলেক্ট করো"] = "Select at least one category";
+  EN["খাত"] = "Category";
   EN["এই মাসের জমার"] = "of this month's deposit";
   EN["বাজারে খরচ হয়েছে"] = "spent on market";
   EN["এখনো জমা হয়নি"] = "No deposit yet";
@@ -11715,6 +12039,7 @@ if (typeof EN === "object" && EN) {
 document.addEventListener("visibilitychange", function () {
   if (document.visibilityState === "hidden") {
     try { persistStateCache(); } catch (e) {}
+    captureUiDraft();
     saveUiState();
     if (cloudUser && !isAdmin() && cloudInitialDone &&
         !needsEmailVerification(cloudUser)) {
@@ -11722,11 +12047,16 @@ document.addEventListener("visibilitychange", function () {
       uploadCloud(false);
     }
   } else {
+    /* ব্যাকগ্রাউন্ড থেকে ফিরেছে: স্প্ল্যাশ নয়, রিসেট নয় — যেখানে ছিলে সেখানেই */
+    document.documentElement.classList.add("mm-no-splash");
+    var splashEl = document.getElementById("mm-splash");
+    if (splashEl && splashEl.parentNode) splashEl.parentNode.removeChild(splashEl);
     saveUiState();
   }
 });
 window.addEventListener("pagehide", function () {
   try { persistStateCache(); } catch (e) {}
+  captureUiDraft();
   saveUiState();
 });
 var uiScrollTimer = null;
@@ -11754,7 +12084,28 @@ renderGate();
 initCloud();
 runAutoMeals();
 render();
+restoreUiDraft();
 setTimeout(restoreUiScroll, 80);
+setTimeout(restoreUiScroll, 700);
+setTimeout(restoreUiScroll, 1800);
+/* লিখতে/সিলেক্ট করতেই খসড়া সেভ; সাবমিট হইলে খসড়া শেষ */
+["input", "change"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest("#view, #modal-root")) return;
+    captureUiDraft();
+    saveUiState();
+  }, true);
+});
+document.addEventListener("click", function (e) {
+  if (e.target && e.target.closest && e.target.closest("[data-multi]")) {
+    setTimeout(function () { captureUiDraft(); saveUiState(); }, 0);
+  }
+}, true);
+document.addEventListener("submit", function () {
+  uiDraft = null;
+  saveUiState();
+}, true);
 evaluateUpdatePrompt();
 checkForceUpdate();
 })();
