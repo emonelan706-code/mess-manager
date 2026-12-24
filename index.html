@@ -203,7 +203,7 @@ body {
 .mm-monthbar input { max-width: 175px; }
 
 .mm-input, .mm-select {
-  width: 100%; padding: 0.6875rem; border: 1px solid var(--line);
+  width: 100%; max-width: 100%; padding: 0.6875rem; border: 1px solid var(--line);
   border-radius: 0.625rem; background: var(--input-bg); color: var(--ink);
   min-width: 0; font: inherit; box-sizing: border-box;
 }
@@ -225,9 +225,11 @@ body {
 }
 .mm-panel h2 { font-size: 1.0625rem; margin: 0 0 0.75rem; }
 
-.mm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5625rem; }
+/* minmax(0,1fr) + min-width:0: লম্বা লেখা (জোড়া নাম) কলামকে
+   বড় করে কার্ডের বাইরে ঠেলতে পারবে না, ঘর বর্ডারের ভেতরেই থাকবে */
+.mm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5625rem; }
 .mm-label { font-size: 0.75rem; color: var(--muted); display: block; margin: 0 0 0.3125rem; }
-.mm-field { margin-bottom: 0.625rem; }
+.mm-field { margin-bottom: 0.625rem; min-width: 0; }
 .mm-wide { grid-column: 1 / -1; }
 
 .mm-primary {
@@ -856,8 +858,9 @@ html[data-font-size="extra-small"]{font-size:11.5px}
    লিস্টটাই হুবহু (একই সারি, একই লেখা, ডানদিকে একই গোল চিহ্ন);
    শুধু একাধিক গোল একসাথে ভরা যায়, লিস্ট খোলাই থাকে, বাইরে
    চাপ দিলে বন্ধ */
-.mm-multi-field-btn{width:100%;display:flex;align-items:center;gap:8px;padding:.8125rem .9375rem;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:1.0667rem;font-weight:500;background:var(--input-bg);min-height:52px;text-align:left;color:var(--ink);cursor:pointer}
+.mm-multi-field-btn{width:100%;max-width:100%;min-width:0;overflow:hidden;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:.8125rem .9375rem;border:1.5px solid var(--line);border-radius:15px;font:inherit;font-size:1.0667rem;font-weight:500;background:var(--input-bg);min-height:52px;text-align:left;color:var(--ink);cursor:pointer}
 .mm-multi-field-btn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-multi-field-btn small{font-size:.82em;font-weight:600}
 .mm-multi-field-btn span.empty{color:var(--muted)}
 .mm-multi-field-btn svg{flex:none;width:18px;height:18px;color:var(--muted)}
 /* লিস্ট পপআপ: দুই পাশেই মার্জিনে আটকানো (left+right), তাই কোনো
@@ -6794,12 +6797,68 @@ function multiOrderedSel(group, selected) {
     .filter(function (it) { return sel.indexOf(it.value) >= 0; })
     .map(function (it) { return it.value; });
 }
-function multiFieldText(group, selected) {
+function multiLabels(group, selected) {
   var items = multiItemsOf(group, selected);
   return multiOrderedSel(group, selected).map(function (v) {
     var it = items.find(function (x) { return x.value === v; });
     return it ? it.label : v;
-  }).join(", ");
+  });
+}
+function multiFieldText(group, selected) {
+  return multiLabels(group, selected).join(", ");
+}
+/* নামের প্রথম অক্ষর (কার/মাত্রাসহ): রাতুল→রা, মুহিব→মু, আক্তার→আ */
+function initialOf(label) {
+  var s = String(label || "").trim();
+  if (!s) return "";
+  try {
+    if (window.Intl && Intl.Segmenter) {
+      var seg = new Intl.Segmenter("bn", { granularity: "grapheme" });
+      var first = seg.segment(s)[Symbol.iterator]().next();
+      if (first && first.value) return first.value.segment;
+    }
+  } catch (e) {}
+  var m = s.match(/^[\s\S][\u0981-\u0983\u09be-\u09c4\u09c7-\u09c8\u09cb-\u09cd\u09d7\u09e2-\u09e3]*/);
+  return m ? m[0] : s.charAt(0);
+}
+var multiMeasureCtx = null;
+/* ঘর বর্ডারের ভেতরেই থাকবে: পুরো জোড়া নাম না আঁটলে শেষের
+   নামগুলো একে একে ছোট প্রথম অক্ষরে (রা. আ. ত.) বদলে যায়।
+   শুধু এই ঘরের দেখানো লেখা — এন্ট্রি/বিস্তারিত/রসিদে পুরো নামই থাকে। */
+function fitMultiFieldBtn(btn) {
+  if (!btn) return;
+  var group = btn.getAttribute("data-multi-open");
+  var sel = [];
+  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
+  var labels = multiLabels(group, sel);
+  var span = btn.querySelector("span");
+  if (!span || !labels.length) return;
+  btn.title = labels.join(", ");
+  var avail = span.clientWidth;
+  if (!avail) return; /* এখনো লেআউট হয়নি — bind-এর rAF আবার ডাকবে */
+  if (!multiMeasureCtx) {
+    try { multiMeasureCtx = document.createElement("canvas").getContext("2d"); } catch (e) {}
+  }
+  var full = labels.join(", ");
+  if (!multiMeasureCtx || labels.length < 2) { span.textContent = full; return; }
+  var cs = window.getComputedStyle(span);
+  multiMeasureCtx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+  var measure = function (t) { return multiMeasureCtx.measureText(t).width; };
+  if (measure(full) <= avail) { span.textContent = full; return; }
+  for (var k = labels.length - 1; k >= 0; k--) {
+    var head = labels.slice(0, k).join(", ");
+    var tail = labels.slice(k).map(function (l) { return initialOf(l) + "."; }).join(" ");
+    var cand = head ? head + ", " + tail : tail;
+    /* ছোট অক্ষর আসলে আরো সরু, তাই পুরো মাপে মাপলেও আঁটবেই */
+    if (measure(cand) <= avail || k === 0) {
+      span.innerHTML = (head ? esc(head) + ", " : "") +
+        "<small>" + esc(tail) + "</small>";
+      return;
+    }
+  }
+}
+function fitAllMultiFields() {
+  document.querySelectorAll(".mm-multi-field-btn").forEach(fitMultiFieldBtn);
 }
 function multiFieldHtml(label, group, selected, noTranslate) {
   var sel = multiOrderedSel(group, selected || []);
@@ -6807,6 +6866,7 @@ function multiFieldHtml(label, group, selected, noTranslate) {
   return '<div class="mm-field"><label class="mm-label">' + esc(label) + "</label>" +
     '<button type="button" class="mm-multi-field-btn" data-multi-open="' + group + '"' +
     ' data-multi-selected="' + esc(JSON.stringify(sel)) + '"' +
+    (txt ? ' title="' + esc(txt) + '"' : "") +
     ' aria-label="' + esc(label) + '" aria-haspopup="listbox" aria-expanded="false">' +
     '<span class="' + (txt ? "" : "empty") + '"' +
     (noTranslate && txt ? " data-no-translate" : "") + ">" +
@@ -6838,6 +6898,7 @@ function refreshMultiFieldBtn(btn) {
     if (group === "buyer" && txt) span.setAttribute("data-no-translate", "");
     else span.removeAttribute("data-no-translate");
   }
+  if (txt) fitMultiFieldBtn(btn); else btn.removeAttribute("title");
   if (typeof applyPrefs === "function") applyPrefs();
 }
 function closePick() {
@@ -6901,10 +6962,26 @@ function openPick(btn) {
 function bindMultiFields(root) {
   if (!root) return;
   root.querySelectorAll("[data-multi-open]").forEach(function (btn) {
-    if (btn.getAttribute("data-multi-bound")) return;
-    btn.setAttribute("data-multi-bound", "1");
-    btn.addEventListener("click", function () { openPick(btn); });
+    if (!btn.getAttribute("data-multi-bound")) {
+      btn.setAttribute("data-multi-bound", "1");
+      btn.addEventListener("click", function () { openPick(btn); });
+    }
+    fitMultiFieldBtn(btn);
   });
+  /* লেআউট/ফন্ট বসার পর আবার মেপে ছোট অক্ষর ঠিক করা */
+  if (window.requestAnimationFrame) {
+    requestAnimationFrame(function () {
+      root.querySelectorAll("[data-multi-open]").forEach(fitMultiFieldBtn);
+    });
+  }
+  if (!window.__mmMultiFitResize) {
+    window.__mmMultiFitResize = true;
+    var t = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(t);
+      t = setTimeout(fitAllMultiFields, 120);
+    });
+  }
 }
 function multiSelected(root, group) {
   if (!root) return [];
