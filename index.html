@@ -795,7 +795,7 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-guest-line{font-size:12px;line-height:1.4;min-height:17px;color:var(--muted)}
 .mm-amt-col{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .mm-amt-col small{font-size:12.5px;font-weight:700;color:var(--muted)}
-/* বাজার সারি: নামের পাশে ছোট ছবি/ছবির চিহ্ন, ডানে এডিটের পাশে শুধু PDF */
+/* বাজার সারি: নামের পাশে ছোট ছবি/ছবির চিহ্ন, ডানে এডিটের পাশে আগের রসিদ-আইকন বাটন (বিস্তারিত খোলে, ভেতরে PDF ডাউনলোড) */
 .mm-bazar-row{display:flex;align-items:center;gap:13px;padding:.875rem 0;border-bottom:1px solid var(--line)}
 .mm-bazar-row:last-child{border-bottom:0}
 .mm-bazar-row .mid{flex:1;min-width:0}
@@ -804,7 +804,8 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-bazar-thumb{flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--muted);padding:0;cursor:pointer;overflow:hidden}
 .mm-bazar-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .mm-bazar-thumb svg{width:17px;height:17px}
-.mm-bazar-actions .mm-pdf-btn{padding:.5rem .7rem;min-height:38px}
+.mm-bazar-actions .mm-receipt-btn{flex:none;width:44px;min-height:44px;padding:.5rem;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.mm-bazar-actions .mm-receipt-btn svg{width:20px;height:20px}
 .mm-bazar-actions{display:flex;gap:6px;align-items:center}
 .mm-report-lines div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:1rem}
 .mm-report-lines div+div{border-top:1px dashed var(--line)}
@@ -5850,6 +5851,7 @@ function optRowHtml() {
 
 /* ---------- বাজার সারি, বিস্তারিত ও সাদা রসিদ কার্ড ---------- */
 var IMAGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.7"/><path d="m21 15.5-4.6-4.6L6 21"/></svg>';
+var RECEIPT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9 8h6M9 12h6"/></svg>';
 function bazarCatMeta(cat) {
   var cart = '<circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>';
   var map = {
@@ -5875,7 +5877,7 @@ function bazarRowHtml(x) {
     '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div></div>" +
     '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
     '<span class="mm-bazar-actions">' +
-    '<button type="button" class="mm-secondary mm-pdf-btn" aria-label="PDF ডাউনলোড" data-pdf="market:' + x.id + '">PDF</button>' +
+    '<button type="button" class="mm-receipt-btn" aria-label="বিস্তারিত দেখো" data-bazar-detail="' + x.id + '">' + RECEIPT_ICON + "</button>" +
     '<button type="button" class="mm-secondary" aria-label="এডিট" data-edit="market:' + x.id + '">এডিট</button>' +
     '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
     "</span></div></div>";
