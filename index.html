@@ -1027,8 +1027,8 @@ html.mm-admin .chat-msg.from-user .chat-meta{color:#6d28d9}
 @media print{.mm-admin-badge{display:none!important}}
 /* ===== অ্যাডমিন-অনলি হোম (অনুমোদিত ডেমো): হিসাবের কিছুই নাই =====
    অ্যাডমিন আইডিতে হেডার/নিচের মেনু/অপশন সারি/মাস/সারাংশ কার্ড সব লুকানো,
-   শুধু বেগুনি অ্যাডমিন পেজ — আসল অ্যাপেরই ডিজাইন, শুধু বেগুনি রঙ।
-   হিসাবের জন্য আলাদা ইউজার আইডি; সাধারণ ইউজারের অ্যাপ সবুজই থাকে। */
+   শুধু অ্যাডমিন পেজ — নিজের আলাদা থিমে (White/Black/Blue/Binance),
+   ব্যাজ সবসময় বেগুনি। হিসাবের জন্য আলাদা ইউজার আইডি। */
 html.mm-admin .mm-header,html.mm-admin .mm-tabs,html.mm-admin #optrow,
 html.mm-admin .mm-monthbar,html.mm-admin #kpis{display:none!important}
 html.mm-admin body{background:var(--bg);color:var(--ink)}
@@ -1228,12 +1228,133 @@ html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
 .mm-verify-feats div{color:var(--muted);font-size:12.5px;line-height:1.5}
 .mm-verify-feats div+div{border-left:1px solid var(--line)}
 .mm-verify-feats svg{width:24px;height:24px;color:var(--accent);display:block;margin:0 auto 7px}
-/* অ্যাডমিন মোড সব থিমেই বেগুনি */
-html.mm-admin[data-theme]{--bg:#f1eefc;--card:#ffffff;--surface2:#f5f2fd;--ink:#1d1433;--muted:#6f6390;--green:#6d28d9;--brand2:#7c3aed;--brand-deep:#4c1d95;--line:#e3dcf5;--accent:#7c3aed;--accent2:#5b21b6;--accent-soft:#ede9fe;--tab-bg:#f5f2fd;--tab-ink:#6f6390;--tab-active:#4c1d95;--secondary-bg:#ede9fe;--secondary-ink:#5b21b6;--input-bg:#f5f2fd;--pill-bg:#ede9fe;--pill-ink:#5b21b6;--select-all-bg:#f5f2fd;--nav-bg:rgba(255,255,255,.94);--purple-bg:#ede9fe;--purple-ink:#5b21b6}
+/* ===== অ্যাডমিনের আলাদা থিম: White / Black / Blue / Binance =====
+   ইউজারের থিম আগের মতোই; অ্যাডমিনের পছন্দ আলাদা সেভ থাকে।
+   Binance থিম কালো পেছনে সোনালি রং। সব থিমেই অ্যাডমিন ব্যাজ বেগুনি,
+   যাতে অ্যাডমিন আর ইউজার এক দেখায় আলাদা বোঝা যায়। */
+html[data-theme="binance"]{color-scheme:dark;--bg:#0b0e11;--card:#1e2329;--surface2:#2b3139;--ink:#eaecef;--muted:#9aa7b4;--green:#0ecb81;--brand2:#f0b90b;--brand-deep:#f0b90b;--red:#f6465d;--line:#2b3139;--blue:#f0b90b;--accent:#f0b90b;--accent2:#d9a400;--accent-soft:#3a2f08;--tab-bg:#2b3139;--tab-ink:#9aa7b4;--tab-active:#f0b90b;--secondary-bg:#2b3139;--secondary-ink:#f8d12f;--danger-bg:#3a1620;--input-bg:#161a1e;--pill-bg:#3a2f08;--pill-ink:#f8d12f;--select-all-bg:#2b3139;--shadow:0 10px 30px rgba(0,0,0,.65);--shadow-sm:0 2px 10px rgba(0,0,0,.5);--receipt-bg:#161a1e;--calc-bg:#1e2329;--calc-key:#2b3139;--calc-op-bg:#3a2f08;--calc-op-ink:#f8d12f;--nav-bg:rgba(30,35,41,.96);--purple-bg:#3a2f08;--purple-ink:#f8d12f}
+html[data-theme="binance"] .mm-gate{background:#0b0e11}
+html[data-theme="binance"] .mm-hero{background:linear-gradient(145deg,#1e2329,#161a1e 60%,#0b0e11);border:1px solid #2b3139;color:#eaecef;box-shadow:var(--shadow)}
+html[data-theme="binance"] .mm-hero-big{color:#f0b90b}
+html[data-theme="binance"] .mm-hero-bar{background:rgba(240,185,11,.18)}
+html[data-theme="binance"] .mm-hero-bar i{background:#f0b90b}
+html[data-theme="binance"] .mm-primary,html[data-theme="binance"] .mm-calc-done{color:#1e2329;box-shadow:0 12px 26px rgba(240,185,11,.28)}
+html[data-theme="binance"] .mm-support-pill{background:#f0b90b;color:#1e2329}
+html[data-theme="binance"] .mm-theme-btn.on{color:#1e2329}
+html[data-theme="binance"] .mm-gate-lang{background:rgba(30,35,41,.96)}
+html[data-theme="binance"] .mm-gate-lang button{color:#9aa7b4}
+html[data-theme="binance"] .mm-gate-lang button.on{color:#1e2329}
+.mm-theme-opt .sw-binance{background:linear-gradient(135deg,#0b0e11 0 52%,#f0b90b 52% 100%)}
+html.mm-admin[data-theme="white"]{--bg:#f5f3fb;--card:#ffffff;--surface2:#f1edfd;--ink:#1d1433;--muted:#6f6390;--green:#6d28d9;--brand2:#7c3aed;--brand-deep:#4c1d95;--line:#e3dcf5;--accent:#7c3aed;--accent2:#5b21b6;--accent-soft:#ede9fe;--tab-bg:#f1edfd;--tab-ink:#6f6390;--tab-active:#4c1d95;--secondary-bg:#ede9fe;--secondary-ink:#5b21b6;--input-bg:#f5f2fd;--pill-bg:#ede9fe;--pill-ink:#5b21b6;--select-all-bg:#f1edfd;--nav-bg:rgba(255,255,255,.94);--purple-bg:#ede9fe;--purple-ink:#5b21b6}
+html.mm-admin[data-theme="blue"]{--purple-bg:#ede9fe;--purple-ink:#6d4bd8}
 html.mm-admin[data-theme="black"]{--bg:#000000;--card:#14101f;--surface2:#1c1630;--ink:#f1edfd;--muted:#a99cc9;--green:#8b5cf6;--brand2:#a78bfa;--brand-deep:#c4b5fd;--line:#2a2145;--accent:#8b5cf6;--accent2:#7c3aed;--accent-soft:#241a45;--tab-bg:#1c1630;--tab-ink:#a99cc9;--tab-active:#c4b5fd;--secondary-bg:#241a45;--secondary-ink:#c4b5fd;--input-bg:#1c1630;--pill-bg:#241a45;--pill-ink:#c4b5fd;--select-all-bg:#1c1630;--nav-bg:rgba(20,16,31,.96);--purple-bg:#241a45;--purple-ink:#b49aff;--receipt-bg:#120e1d;--calc-bg:#14101f;--calc-key:#1c1630;--calc-op-bg:#241a45;--calc-op-ink:#c4b5fd}
-html.mm-admin[data-theme] .mm-hero{background:linear-gradient(145deg,#7c3aed,#5b21b6 60%,#3b1478);color:#fff;border:0}
+html.mm-admin[data-theme] .mm-hero{background:linear-gradient(145deg,var(--accent),var(--accent2) 60%,var(--accent2));color:#fff;border:0}
+html.mm-admin[data-theme="binance"] .mm-hero{background:linear-gradient(145deg,#1e2329,#161a1e 60%,#0b0e11);color:#eaecef;border:1px solid #2b3139}
 html.mm-admin[data-theme] .mm-hero-lbl,html.mm-admin[data-theme] .mm-hero-note{color:rgba(255,255,255,.85)}
+html.mm-admin[data-theme="binance"] .mm-hero-lbl,html.mm-admin[data-theme="binance"] .mm-hero-note{color:#9aa7b4}
 html.mm-admin[data-theme] .mm-hero-big{color:#fff}
+html.mm-admin[data-theme="binance"] .mm-hero-big{color:#f0b90b}
+html.mm-admin .adm-badge,html.mm-admin .mm-admin-badge{background:linear-gradient(135deg,#7c3aed,#4c1d95);border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:0 6px 16px rgba(91,33,182,.4)}
+html.mm-admin .adm-logo,html.mm-admin .adm-logo-preview,html.mm-admin .mm-adm-logo-preview,html.mm-admin .adm-logo-mini{background:linear-gradient(145deg,var(--accent),var(--accent2))}
+html.mm-admin .adm-save-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px rgba(0,0,0,.28)}
+html.mm-admin[data-theme="binance"] .adm-save-btn{color:#1e2329}
+html.mm-admin .adm-bell-badge,html.mm-admin .adm-unread{background:var(--accent);color:#fff}
+html.mm-admin[data-theme="binance"] .adm-bell-badge,html.mm-admin[data-theme="binance"] .adm-unread{color:#1e2329}
+html.mm-admin .mm-notice{background:var(--accent2);color:#fff}
+html.mm-admin[data-theme="binance"] .mm-notice{background:#f0b90b;color:#1e2329}
+html.mm-admin[data-theme="black"] .q-green,html.mm-admin[data-theme="binance"] .q-green{background:#0d2b1d;color:#5eeaa5}
+html.mm-admin[data-theme="black"] .q-red,html.mm-admin[data-theme="binance"] .q-red{background:#33181a;color:#ff8a8e}
+html.mm-admin[data-theme="black"] .q-amber,html.mm-admin[data-theme="binance"] .q-amber{background:#33250e;color:#f5b04c}
+html.mm-admin[data-theme="black"] .q-blue,html.mm-admin[data-theme="binance"] .q-blue{background:#16233d;color:#7aa7ff}
+html.mm-admin[data-theme="black"] .q-purple{background:#241a45;color:#c4b5fd}
+html.mm-admin[data-theme="binance"] .q-purple{background:#3a2f08;color:#f8d12f}
+html.mm-admin[data-theme="black"] .ic-blue,html.mm-admin[data-theme="binance"] .ic-blue{background:#16283f}
+html.mm-admin[data-theme="black"] .ic-green,html.mm-admin[data-theme="binance"] .ic-green{background:#0d2b1d}
+html.mm-admin[data-theme="black"] .ic-purple{background:#241a45}
+html.mm-admin[data-theme="binance"] .ic-purple{background:#3a2f08}
+html.mm-admin[data-theme="black"] .ic-pink,html.mm-admin[data-theme="binance"] .ic-pink{background:#3a1626}
+html.mm-admin[data-theme="black"] .ic-navy,html.mm-admin[data-theme="binance"] .ic-navy{background:#1c2242;color:#aebaf5}
+html.mm-admin[data-theme="black"] .ic-teal,html.mm-admin[data-theme="binance"] .ic-teal{background:#0c2b29}
+html.mm-admin[data-theme="black"] .ic-orange,html.mm-admin[data-theme="binance"] .ic-orange{background:#38230d}
+html.mm-admin[data-theme="black"] .ic-red,html.mm-admin[data-theme="binance"] .ic-red{background:#38171a}
+html.mm-admin #adminChatScreen{background:var(--bg);color:var(--ink)}
+html.mm-admin #adminChatScreen .chat-head{background:var(--card);color:var(--ink)}
+html.mm-admin #adminChatScreen .chat-back{color:var(--ink)}
+html.mm-admin #adminChatScreen .chat-avatar{background:linear-gradient(145deg,var(--accent),var(--accent2))}
+html.mm-admin #adminChatScreen .chat-body{background-color:var(--bg)}
+html.mm-admin #adminChatScreen .chat-msg.from-support{background:var(--card);color:var(--ink)}
+html.mm-admin #adminChatScreen .chat-msg.from-user{background:var(--accent-soft);color:var(--ink)}
+html.mm-admin #adminChatScreen .chat-msg.from-user .chat-meta{color:var(--accent)}
+html.mm-admin #adminChatScreen .chat-send.admin-send{background:linear-gradient(145deg,var(--accent),var(--accent2))}
+html.mm-admin[data-theme="binance"] #adminChatScreen .chat-send.admin-send{color:#1e2329}
+/* অ্যাডমিন হোমের উপরের কোণায় গিয়ার + বেল */
+.adm-head-actions{flex:none;display:flex;align-items:center;gap:9px}
+.adm-gear{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:inherit;padding:0;box-shadow:var(--shadow-sm)}
+.adm-gear:active{transform:scale(.93)}
+.adm-gear svg{width:24px;height:24px}
+@media(max-width:430px){.adm-head{gap:9px}.adm-logo{width:50px;height:50px;border-radius:15px}.adm-bell,.adm-gear{width:44px;height:44px}.adm-head-actions{gap:7px}.adm-name{font-size:20px}.adm-sub{font-size:11.5px}}
+/* অ্যাডমিন সেটিংয়ের প্রোফাইল কার্ড */
+.adm-profile-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);font:inherit;color:var(--ink);cursor:pointer}
+.adm-profile-card:active{background:var(--surface2)}
+.adm-profile-card .mm-avatar{width:54px;height:54px;font-size:20px;background:linear-gradient(145deg,#7c3aed,#4c1d95)}
+.adm-profile-card .mid{flex:1;min-width:0}
+.adm-profile-card .mid b{display:block;font-size:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-profile-card .mid small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;word-break:break-all}
+.adm-profile-card .adm-badge{margin-top:5px}
+/* ===== অ্যাপ আপডেট: ব্যানার, ডায়ালগ, বাধ্যতামূলক পর্দা ===== */
+.mm-update-banner{display:flex;align-items:center;gap:11px;padding:13px 12px 13px 15px;border-radius:18px;background:linear-gradient(135deg,var(--accent-soft),var(--card));border:1.5px solid var(--accent);color:var(--ink);box-shadow:var(--shadow-sm);margin:0 0 16px}
+.mm-update-banner .uic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff}
+html[data-theme="binance"] .mm-update-banner .uic{color:#1e2329}
+.mm-update-banner .uic svg{width:21px;height:21px}
+.mm-update-banner .mid{flex:1;min-width:0}
+.mm-update-banner .mid b{display:block;font-size:15.5px;line-height:1.35}
+.mm-update-banner .mid small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.mm-update-banner .go{flex:none;background:var(--accent);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+html[data-theme="binance"] .mm-update-banner .go{color:#1e2329}
+.mm-update-banner .x{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.mm-update-banner .x svg{width:16px;height:16px}
+.mm-update-overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;padding-bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(5,10,8,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mm-update-card{width:min(430px,100%);max-height:92dvh;overflow-y:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:26px 22px;text-align:center}
+.mm-update-logo{width:76px;height:76px;border-radius:22px;object-fit:cover;box-shadow:var(--shadow-sm);margin:0 auto 14px;display:block}
+.mm-update-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--accent-soft);color:var(--accent)}
+.mm-update-ic svg{width:31px;height:31px}
+.mm-update-card h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:26px;line-height:1.3;margin:0 0 8px}
+.mm-update-card p{color:var(--muted);font-size:15.5px;line-height:1.65;margin:0 auto 16px;max-width:340px}
+.mm-update-vers{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px;flex-wrap:wrap}
+.mm-update-ver{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:9px 14px;min-width:104px}
+.mm-update-ver small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.mm-update-ver b{display:block;font-size:18px;line-height:1.3}
+.mm-update-arrow{color:var(--accent);font-weight:800;font-size:20px}
+.mm-update-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.mm-update-later{min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mm-update-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:16.5px;font-weight:800;text-decoration:none;box-shadow:0 14px 28px rgba(0,0,0,.25);padding:12px 16px}
+html[data-theme="binance"] .mm-update-go{color:#1e2329}
+.mm-update-go svg{width:20px;height:20px;flex:none}
+.mm-update-overlay.forced{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.mm-update-overlay.forced .mm-update-card{box-shadow:var(--shadow)}
+.mm-update-overlay.forced .mm-update-actions{grid-template-columns:1fr}
+/* অ্যাডমিনের আপডেট পাঠানো + ইউজারের আপডেট সেটিং */
+.adm-update-input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:15px;font-size:16px;line-height:1.45;background:var(--surface2);color:var(--ink);outline:none;min-height:52px;font-family:inherit;box-sizing:border-box}
+.adm-update-input:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
+.adm-update-input::placeholder{color:var(--muted)}
+.mm-update-status{display:flex;align-items:center;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);margin:0 0 14px}
+.mm-update-status .uic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.mm-update-status .uic svg{width:24px;height:24px}
+.mm-update-status .mid{flex:1;min-width:0}
+.mm-update-status .mid b{display:block;font-size:16.5px;line-height:1.35}
+.mm-update-status .mid small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;word-break:break-word}
+.mm-update-lines{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:6px 16px;margin:0 0 14px}
+.mm-update-lines>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.mm-update-lines>div:last-child{border-bottom:0}
+.mm-update-lines span{color:var(--muted);font-size:14.5px}
+.mm-update-lines b{font-size:16px;white-space:nowrap}
+@media(max-width:380px){.mm-update-actions{grid-template-columns:1fr}.mm-update-banner{flex-wrap:wrap}.mm-update-banner .go{margin-left:49px}}
+@media(prefers-reduced-motion:reduce){.adm-gear{transition:none}}
+html.mm-admin[data-theme="white"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(124,58,237,.16),transparent 60%),var(--bg)}
+html.mm-admin[data-theme="blue"] body{background:radial-gradient(700px 420px at 12% -5%,rgba(11,107,255,.20),transparent 60%),var(--bg)}
+html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{background:var(--bg)}
+.adm-profile-card + .mm-set-group{margin-bottom:18px}
+@media print{.mm-update-overlay,.mm-update-banner{display:none!important}}
 </style>
 </head>
 <body>
@@ -1298,6 +1419,7 @@ html.mm-admin[data-theme] .mm-hero-big{color:#fff}
   <div id="view"></div>
 </main>
 <div id="modal-root"></div>
+<div id="update-root"></div>
 <div id="calc-root"></div>
 <div class="mm-notice" id="notice" role="status" style="display:none"></div>
 <!-- live support chat -->
@@ -2847,6 +2969,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
+var APP_VERSION = "1.1"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -4169,7 +4292,12 @@ function openModal(title, bodyHtml, onMount) {
   if (onMount) onMount(root.querySelector(".mm-modal"));
   return root.querySelector(".mm-modal");
 }
-function closeModal() { if (modalCloseFn) modalCloseFn(); }
+function closeModal() {
+  if (modalCloseFn) modalCloseFn();
+  if (typeof evaluateUpdatePrompt === "function") {
+    setTimeout(evaluateUpdatePrompt, 60);
+  }
+}
 function confirmModal(message, fn) {
   var m = openModal("নিশ্চিত করুন",
     '<p style="margin:0 0 1rem">' + esc(message) + "</p>" +
@@ -4871,11 +4999,12 @@ function bindSupport() {
 }
 
 /* ---------- অ্যাডমিন-অনলি পেজ ----------
-   শুধু ADMIN_EMAIL (যাচাই করা) দিয়ে লগইন করলেই সোজা বেগুনি অ্যাডমিন
+   শুধু ADMIN_EMAIL (যাচাই করা) দিয়ে লগইন করলেই সোজা অ্যাডমিন
    হোম: হিসাবের হোম/মেনু/সারাংশ কিছুই নাই, শুধু অ্যাডমিনের কাজ —
-   মোট ব্যবহারকারী, সাপোর্ট মেসেজ, নোটিশ, লোগো, নাম, ইউজার লিস্ট।
-   হিসাবের জন্য আলাদা ইউজার আইডি; সাধারণ ইউজারের অ্যাপ আগের সবুজই
-   থাকে, সে অ্যাডমিনের কিছুই দেখে না।
+   মোট ব্যবহারকারী, সাপোর্ট মেসেজ, নোটিশ, লোগো, নাম, আপডেট, ইউজার লিস্ট।
+   উপরের কোণার গিয়ারে অ্যাডমিনের নিজের সেটিং (প্রোফাইল/ভাষা/ফন্ট/থিম,
+   লগ আউট সবার শেষে); ওইগুলা হোমে আবার নাই। হিসাবের জন্য আলাদা
+   ইউজার আইডি; সাধারণ ইউজার অ্যাডমিনের কিছুই দেখে না।
    লোগো/নাম/নোটিশ Firestore appConfig/main-এ থাকে — সব ইউজার চালুর
    সময় পড়ে নেয় (লগইনের আগেও, তাই read সবার জন্য খোলা থাকতে হবে;
    write শুধু অ্যাডমিন ইমেইলের)। প্রত্যেক লগইন করা ইউজার নিজের
@@ -4887,9 +5016,242 @@ function bindSupport() {
 var ADMIN_EMAIL = "emonelan706@gmail.com";
 var APP_CONFIG_KEY = "mess-manager-app-config-v1";
 var ADMIN_READ_KEY = "mess-manager-admin-read-v1";
+var ADMIN_PREFS_KEY = "mess-manager-admin-prefs-v1";
+var UPDATE_STATE_KEY = "mess-manager-update-state-v1";
 var NOTICE_DISMISSED_KEY = "mess-manager-notice-dismissed-v1";
 var USER_SEEN_KEY = "mess-manager-user-seen-v1";
-var appConfig = { logo: "", appName: "", noticeText: "", noticeAt: 0 };
+/* অ্যাডমিনের নিজের থিম/ফন্ট/ভাষা — ইউজারের পছন্দ থেকে পুরো আলাদা সেভ।
+   ডিফল্ট Binance (কালো-সোনালি), যাতে অ্যাডমিন পেজ এক দেখায় আলাদা বোঝা যায়। */
+var ADMIN_THEME_NAMES = { white: "White", black: "Black", blue: "Blue", binance: "Binance" };
+var FONT_LABELS = { "extra-small": "অতি ছোট", small: "ছোট", "medium-small": "মিডিয়াম-ছোট", medium: "মিডিয়াম", large: "বড়" };
+var adminPrefs = { theme: "binance", fontSize: "medium-small", lang: "bn" };
+try {
+  var cachedAdminPrefs = JSON.parse(localStorage.getItem(ADMIN_PREFS_KEY) || "null");
+  if (cachedAdminPrefs && typeof cachedAdminPrefs === "object") {
+    adminPrefs.theme = cachedAdminPrefs.theme;
+    adminPrefs.fontSize = cachedAdminPrefs.fontSize;
+    adminPrefs.lang = cachedAdminPrefs.lang;
+  }
+} catch (e) { /* নষ্ট হলে ডিফল্ট Binance থিমই থাকবে */ }
+function normAdminPrefs() {
+  if (!ADMIN_THEME_NAMES[adminPrefs.theme]) adminPrefs.theme = "binance";
+  if (!FONT_LABELS[adminPrefs.fontSize]) adminPrefs.fontSize = "medium-small";
+  adminPrefs.lang = adminPrefs.lang === "en" ? "en" : "bn";
+  return adminPrefs;
+}
+normAdminPrefs();
+function saveAdminPrefs() {
+  normAdminPrefs();
+  try { localStorage.setItem(ADMIN_PREFS_KEY, JSON.stringify(adminPrefs)); } catch (e) {}
+}
+function effectiveTheme() { return isAdmin() ? normAdminPrefs().theme : normTheme(); }
+function effectiveFontSize() { return isAdmin() ? normAdminPrefs().fontSize : S.fontSize; }
+function effectiveLang() { return isAdmin() ? normAdminPrefs().lang : (S.lang === "en" ? "en" : "bn"); }
+/* ---------- অ্যাপ আপডেট ----------
+   অ্যাডমিন appConfig/main-এর update {version, url, mandatoryAfterSkips}
+   বসালে ইউজার অ্যাপ খুললেই (আর লাইভ বদলালেই) চেক হয়। প্রথম নতুন
+   ভার্সনে ডায়ালগে পরে/আপডেট করো — পরে চাপলে ওই ভার্সনটা এই ফোনে
+   মনে থাকে। তারপর আরও নতুন ভার্সন এলে আপডেট ছাড়া অ্যাপ চলবে না,
+   পুরো পর্দা আটকে শুধু আপডেট বাটন থাকবে। এটা ফোনের পুশ
+   নোটিফিকেশন না — অ্যাপ খুললে ভিতরে ব্যানার/ডায়ালগ আসে। */
+function cleanVersion(v) {
+  var t = String(v == null ? "" : v).trim().replace(/^v/i, "");
+  return /^\d+(\.\d+){0,3}$/.test(t) ? t : "";
+}
+function versionParts(v) {
+  var t = cleanVersion(v);
+  return t ? t.split(".").map(function (x) { return Number(x) || 0; }) : null;
+}
+function compareVersion(a, b) {
+  var pa = versionParts(a), pb = versionParts(b);
+  if (!pa || !pb) return 0;
+  var n = Math.max(pa.length, pb.length);
+  for (var i = 0; i < n; i++) {
+    var d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+function validUpdateUrl(u) {
+  var t = String(u || "").trim();
+  if (!/^https?:\/\/[^\s]+$/i.test(t) || t.length > 500) return "";
+  try {
+    var parsed = new URL(t);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+  } catch (e) { return ""; }
+  return t;
+}
+function normalizeUpdateConfig(raw) {
+  var u = (raw && typeof raw === "object") ? raw : {};
+  var version = cleanVersion(u.version);
+  var url = validUpdateUrl(u.url);
+  var skips = Number(u.mandatoryAfterSkips);
+  if (!isFinite(skips)) skips = 1;
+  skips = Math.max(0, Math.min(5, Math.floor(skips)));
+  return {
+    version: version && url ? version : "",
+    url: version && url ? url : "",
+    mandatoryAfterSkips: skips,
+    updatedAt: tsMillis(u.updatedAt)
+  };
+}
+var updateState = { skipped: [], prompted: [], bannerDismissed: "" };
+try {
+  var cachedUpdateState = JSON.parse(localStorage.getItem(UPDATE_STATE_KEY) || "null");
+  if (cachedUpdateState && typeof cachedUpdateState === "object") {
+    updateState.skipped = Array.isArray(cachedUpdateState.skipped)
+      ? cachedUpdateState.skipped.map(cleanVersion).filter(Boolean) : [];
+    updateState.prompted = Array.isArray(cachedUpdateState.prompted)
+      ? cachedUpdateState.prompted.map(cleanVersion).filter(Boolean) : [];
+    updateState.bannerDismissed = cleanVersion(cachedUpdateState.bannerDismissed);
+  }
+} catch (e) { /* নষ্ট হলে নতুন করে মনে রাখা শুরু হবে */ }
+function saveUpdateState() {
+  try { localStorage.setItem(UPDATE_STATE_KEY, JSON.stringify(updateState)); } catch (e) {}
+}
+function pruneUpdateState() {
+  /* যে ভার্সনে পৌঁছে গেছো, তার আগের পরে-করা ভার্সন আর গুনবে না —
+     নাইলে আপডেট করার পরের নতুন ভার্সনও ভুল করে আটকে দিতো। */
+  var before = updateState.skipped.length + updateState.prompted.length;
+  updateState.skipped = updateState.skipped.filter(function (v) {
+    return compareVersion(v, APP_VERSION) > 0;
+  });
+  updateState.prompted = updateState.prompted.filter(function (v) {
+    return compareVersion(v, APP_VERSION) > 0;
+  });
+  if (updateState.bannerDismissed &&
+      compareVersion(updateState.bannerDismissed, APP_VERSION) <= 0) {
+    updateState.bannerDismissed = "";
+  }
+  if (updateState.skipped.length + updateState.prompted.length !== before) saveUpdateState();
+}
+function latestUpdate() {
+  return normalizeUpdateConfig(appConfig && appConfig.update);
+}
+function updateStatus() {
+  pruneUpdateState();
+  var up = latestUpdate();
+  var available = !!(up.version && up.url && compareVersion(up.version, APP_VERSION) > 0);
+  var skippedBefore = available ? updateState.skipped.filter(function (v) {
+    return compareVersion(v, APP_VERSION) > 0 && compareVersion(v, up.version) < 0;
+  }).length : 0;
+  return {
+    version: up.version, url: up.url, available: available,
+    mandatoryAfterSkips: up.mandatoryAfterSkips,
+    skippedBefore: skippedBefore,
+    forced: available && skippedBefore >= up.mandatoryAfterSkips,
+    skippedThis: available && updateState.skipped.indexOf(up.version) >= 0,
+    promptedThis: available && updateState.prompted.indexOf(up.version) >= 0
+  };
+}
+function markUpdatePrompted(version) {
+  var v = cleanVersion(version);
+  if (v && updateState.prompted.indexOf(v) < 0) {
+    updateState.prompted.push(v);
+    saveUpdateState();
+  }
+}
+function markUpdateSkipped(version) {
+  var v = cleanVersion(version);
+  if (!v) return;
+  if (updateState.skipped.indexOf(v) < 0) updateState.skipped.push(v);
+  markUpdatePrompted(v);
+  saveUpdateState();
+}
+var UPDATE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19.5h16"/></svg>';
+function updateBannerHtml() {
+  if (isAdmin()) return "";
+  var st = updateStatus();
+  if (!st.available || st.forced) return "";
+  if (updateState.bannerDismissed === st.version) return "";
+  return '<div class="mm-update-banner" role="status">' +
+    '<span class="uic">' + UPDATE_ICON + "</span>" +
+    '<span class="mid"><b>নতুন আপডেট এসেছে</b>' +
+    "<small><span data-no-translate>v" + esc(st.version) + "</span> · এখন আছো " +
+    '<span data-no-translate>v' + esc(APP_VERSION) + "</span></small></span>" +
+    '<a class="go" id="update-banner-go" href="' + esc(st.url) +
+    '" target="_blank" rel="noopener noreferrer">আপডেট করো</a>' +
+    '<button type="button" class="x" id="update-banner-dismiss" aria-label="আপডেটের ব্যানার বন্ধ করো">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+}
+var updateOverlaySig = "";
+function closeUpdateOverlay() {
+  var root = document.getElementById("update-root");
+  if (root) root.innerHTML = "";
+  updateOverlaySig = "";
+}
+function showUpdateOverlay(st) {
+  var sig = (st.forced ? "forced:" : "optional:") + st.version + ":" + st.url;
+  if (updateOverlaySig === sig && document.getElementById("update-overlay")) return;
+  var root = document.getElementById("update-root");
+  if (!root) return;
+  updateOverlaySig = sig;
+  root.innerHTML =
+    '<div class="mm-update-overlay' + (st.forced ? " forced" : "") +
+    '" id="update-overlay" role="' + (st.forced ? "alertdialog" : "dialog") +
+    '" aria-modal="true" aria-label="নতুন আপডেট এসেছে">' +
+    '<div class="mm-update-card">' +
+    (st.forced
+      ? '<img class="mm-update-logo" alt="" src="' + esc(effectiveLogo()) + '">'
+      : '<span class="mm-update-ic">' + UPDATE_ICON + "</span>") +
+    "<h2>" + (st.forced ? "আপডেট ছাড়া চলবে না" : "নতুন আপডেট এসেছে") + "</h2>" +
+    "<p>" + (st.forced
+      ? "আগের আপডেটটা পরে করা হইছিল। এখন নতুন ভার্সন এসেছে — আপডেট করে নিলেই অ্যাপ আবার চলবে।"
+      : "নতুন ভার্সন এসেছে। এখনই আপডেট করে নাও, নাইলে পরে করলেও হবে।") + "</p>" +
+    '<div class="mm-update-vers">' +
+    '<span class="mm-update-ver"><small>এখন আছো</small><b data-no-translate>v' +
+    esc(APP_VERSION) + "</b></span>" +
+    '<span class="mm-update-arrow" aria-hidden="true">→</span>' +
+    '<span class="mm-update-ver"><small>নতুন ভার্সন</small><b data-no-translate>v' +
+    esc(st.version) + "</b></span></div>" +
+    '<div class="mm-update-actions">' +
+    (st.forced ? "" : '<button type="button" class="mm-update-later" id="update-later">পরে</button>') +
+    '<a class="mm-update-go" id="update-go" href="' + esc(st.url) +
+    '" target="_blank" rel="noopener noreferrer">' + UPDATE_ICON + "আপডেট করো</a>" +
+    "</div></div></div>";
+  var later = document.getElementById("update-later");
+  if (later) later.addEventListener("click", function () {
+    markUpdateSkipped(st.version);
+    closeUpdateOverlay();
+    render();
+  });
+  var go = document.getElementById("update-go");
+  if (go) go.addEventListener("click", function () {
+    markUpdatePrompted(st.version);
+    if (!st.forced) {
+      closeUpdateOverlay();
+      render();
+    }
+    /* বাধ্যতামূলক হলে পর্দা থাকবেই — নতুন APK বসিয়ে খুললেই সরে যাবে */
+  });
+  if (!st.forced) {
+    var overlay = document.getElementById("update-overlay");
+    if (overlay) overlay.addEventListener("click", function (e) {
+      if (e.target !== overlay) return;
+      markUpdateSkipped(st.version);
+      closeUpdateOverlay();
+      render();
+    });
+  }
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function evaluateUpdatePrompt() {
+  if (isAdmin()) { closeUpdateOverlay(); return updateStatus(); }
+  var st = updateStatus();
+  if (!st.available) { closeUpdateOverlay(); return st; }
+  if (st.forced) { showUpdateOverlay(st); return st; }
+  if (st.skippedThis || st.promptedThis) { closeUpdateOverlay(); return st; }
+  /* অন্য ডায়ালগ/চ্যাট খোলা থাকলে মাঝখানে ঢুকবে না — বন্ধ হলেই আসবে,
+     ততক্ষণ হোমের ব্যানার আর সেটিংয়ের অ্যাপ আপডেটে দেখা যাবে। */
+  var modalRoot = document.getElementById("modal-root");
+  var chatOpen = document.querySelector(".chat-screen.open");
+  if ((modalRoot && modalRoot.innerHTML.trim()) || chatOpen) return st;
+  showUpdateOverlay(st);
+  return st;
+}
+var appConfig = { logo: "", appName: "", noticeText: "", noticeAt: 0,
+  update: { version: "", url: "", mandatoryAfterSkips: 1, updatedAt: 0 } };
+var appConfigLoaded = false;
 try {
   var cachedCfg = JSON.parse(localStorage.getItem(APP_CONFIG_KEY) || "null");
   if (cachedCfg && typeof cachedCfg === "object") {
@@ -4897,6 +5259,8 @@ try {
     appConfig.appName = typeof cachedCfg.appName === "string" ? cachedCfg.appName : "";
     appConfig.noticeText = typeof cachedCfg.noticeText === "string" ? cachedCfg.noticeText : "";
     appConfig.noticeAt = Number(cachedCfg.noticeAt) || 0;
+    appConfig.update = normalizeUpdateConfig(cachedCfg.update);
+    appConfigLoaded = true;
   }
 } catch (e) { /* ক্যাশ নষ্ট হলে বিল্ট-ইন লোগো-নামই থাকবে */ }
 var DEFAULT_LOGO = "";
@@ -4934,7 +5298,7 @@ function applyAppConfigDom() {
   var headName = document.getElementById("admin-head-name");
   if (headName) headName.textContent = name;
   var ver = document.getElementById("admin-ver");
-  if (ver) ver.textContent = name + " · অ্যাডমিন প্যানেল";
+  if (ver) ver.textContent = name + " · অ্যাডমিন প্যানেল · v" + APP_VERSION;
   var nameInput = document.getElementById("admin-app-name");
   if (nameInput && document.activeElement !== nameInput) nameInput.value = name;
   var noticeInput = document.getElementById("admin-notice-text");
@@ -4946,6 +5310,24 @@ function applyAppConfigDom() {
   if (rowThumb && logo) rowThumb.src = logo;
   var curName = document.getElementById("adm-current-name");
   if (curName) curName.textContent = name;
+  var upd = latestUpdate();
+  var updRowVal = document.getElementById("admin-update-row-val");
+  if (updRowVal) updRowVal.textContent = upd.version ? "v" + upd.version : "পাঠানো নাই";
+  var updVersionInput = document.getElementById("admin-update-version");
+  if (updVersionInput && document.activeElement !== updVersionInput) {
+    updVersionInput.value = upd.version;
+  }
+  var updUrlInput = document.getElementById("admin-update-url");
+  if (updUrlInput && document.activeElement !== updUrlInput) {
+    updUrlInput.value = upd.url;
+  }
+  var updStatus = document.getElementById("admin-update-status");
+  if (updStatus) {
+    updStatus.innerHTML = upd.version
+      ? "<b>আপডেট পাঠানো আছে</b><small><span data-no-translate>v" + esc(upd.version) +
+        "</span> · ইউজার অ্যাপ খুললেই ব্যানার/ডায়ালগ দেখবো</small>"
+      : "<b>এখনো আপডেট পাঠানো হয়নি</b><small>নতুন ভার্সন আর APK লিংক বসিয়ে পাঠাও</small>";
+  }
   ["admin-notice-row-status", "admin-notice-status"].forEach(function (id) {
     var st = document.getElementById(id);
     if (st) {
@@ -4955,25 +5337,42 @@ function applyAppConfigDom() {
   });
 }
 var appConfigUnsub = null;
+function parseAppConfigDoc(d) {
+  d = (d && typeof d === "object") ? d : {};
+  var nt = (d.notice && typeof d.notice === "object") ? d.notice : {};
+  return {
+    logo: typeof d.logo === "string" ? d.logo : "",
+    appName: typeof d.appName === "string" ? d.appName.trim().slice(0, 40) : "",
+    noticeText: typeof nt.text === "string" ? nt.text.trim().slice(0, 160) : "",
+    noticeAt: tsMillis(nt.updatedAt),
+    update: normalizeUpdateConfig(d.update)
+  };
+}
+function applyLoadedAppConfig(next) {
+  var curUpd = latestUpdate(), nextUpd = normalizeUpdateConfig(next.update);
+  var changed = next.logo !== appConfig.logo || next.appName !== appConfig.appName ||
+    next.noticeText !== appConfig.noticeText || next.noticeAt !== appConfig.noticeAt ||
+    nextUpd.version !== curUpd.version || nextUpd.url !== curUpd.url ||
+    nextUpd.mandatoryAfterSkips !== curUpd.mandatoryAfterSkips;
+  appConfigLoaded = true;
+  if (!changed) {
+    applyAppConfigDom();
+    evaluateUpdatePrompt();
+    return false;
+  }
+  appConfig = next;
+  try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
+  applyAppConfigDom();
+  if (isGated()) renderGate();
+  else if (tab !== "admin") render();
+  evaluateUpdatePrompt();
+  return true;
+}
 function loadAppConfig() {
   if (appConfigUnsub || !cloudDb) return;
   try {
     appConfigUnsub = cloudDb.collection("appConfig").doc("main").onSnapshot(function (doc) {
-      var d = (doc && doc.exists && doc.data()) || {};
-      var nt = (d.notice && typeof d.notice === "object") ? d.notice : {};
-      var next = {
-        logo: typeof d.logo === "string" ? d.logo : "",
-        appName: typeof d.appName === "string" ? d.appName.trim().slice(0, 40) : "",
-        noticeText: typeof nt.text === "string" ? nt.text.trim().slice(0, 160) : "",
-        noticeAt: tsMillis(nt.updatedAt)
-      };
-      if (next.logo === appConfig.logo && next.appName === appConfig.appName &&
-          next.noticeText === appConfig.noticeText && next.noticeAt === appConfig.noticeAt) return;
-      appConfig = next;
-      try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
-      applyAppConfigDom();
-      if (isGated()) renderGate();
-      else if (tab !== "admin") render();
+      applyLoadedAppConfig(parseAppConfigDoc((doc && doc.exists && doc.data()) || {}));
     }, function () {
       /* অনুমতি/ইন্টারনেট না থাকলে বিল্ট-ইন লোগো-নামই থাকবে;
          লগইনের পর আবার চেষ্টা হবে */
@@ -4981,10 +5380,21 @@ function loadAppConfig() {
     });
   } catch (e) { appConfigUnsub = null; }
 }
+/* সেটিং থেকে হাতে চেক: সার্ভার থেকে সরাসরি পড়ে আনে */
+function checkForAppUpdate() {
+  return waitForCloudDb().then(function (db) {
+    return db.collection("appConfig").doc("main").get();
+  }).then(function (doc) {
+    applyLoadedAppConfig(parseAppConfigDoc((doc && doc.exists && doc.data()) || {}));
+    if (!isAdmin() && !isGated()) render();
+    return updateStatus();
+  });
+}
 function saveAppConfig(patch, doneMsg) {
   if (!isAdmin()) { notice("শুধু অ্যাডমিনই এটা বদলাতে পারবে।"); return; }
   var next = { logo: appConfig.logo, appName: appConfig.appName,
-    noticeText: appConfig.noticeText, noticeAt: appConfig.noticeAt };
+    noticeText: appConfig.noticeText, noticeAt: appConfig.noticeAt,
+    update: latestUpdate() };
   var docPatch = {};
   if (patch.logo !== undefined) { next.logo = patch.logo; docPatch.logo = patch.logo; }
   if (patch.appName !== undefined) { next.appName = patch.appName; docPatch.appName = patch.appName; }
@@ -4993,19 +5403,33 @@ function saveAppConfig(patch, doneMsg) {
     next.noticeAt = Date.now();
     docPatch.notice = { text: next.noticeText, updatedAt: next.noticeAt };
   }
+  if (patch.update !== undefined) {
+    /* Firestore rules-এ appConfig-এর অনুমোদিত ফিল্ডে "update" যোগ করা
+       না থাকলে এই সেভ permission-denied হবে — তখন নিচে আলাদা বার্তা। */
+    next.update = normalizeUpdateConfig(patch.update);
+    docPatch.update = next.update.version
+      ? { version: next.update.version, url: next.update.url,
+          mandatoryAfterSkips: next.update.mandatoryAfterSkips,
+          updatedAt: Date.now() }
+      : null;
+  }
   waitForCloudDb().then(function (db) {
     docPatch.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
     docPatch.updatedBy = cloudUser.email;
     return db.collection("appConfig").doc("main").set(docPatch, { merge: true });
   }).then(function () {
     appConfig = next;
+    appConfigLoaded = true;
     try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); } catch (e) {}
     applyAppConfigDom();
     render();
+    evaluateUpdatePrompt();
     notice(doneMsg);
   }).catch(function (err) {
     notice((err && err.code) === "permission-denied"
-      ? "সেভ হয়নি — সার্ভারের অনুমতি এখনো চালু হয়নি।"
+      ? (patch.update !== undefined
+        ? "আপডেট পাঠানো হয়নি — সার্ভারের অনুমতিতে update ফিল্ডটা এখনো চালু হয়নি।"
+        : "সেভ হয়নি — সার্ভারের অনুমতি এখনো চালু হয়নি।")
       : "সেভ হয়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
   });
 }
@@ -5014,8 +5438,6 @@ function syncAdminMode() {
   document.documentElement.classList.toggle("mm-admin", admin);
   var badge = document.getElementById("admin-badge");
   if (badge) badge.hidden = !admin;
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", admin ? "#6d4bd8" : "#079e57");
   if (admin) {
     /* অ্যাডমিন আইডিতে শুধু অ্যাডমিন পেজ — হিসাবের কোনো পর্দা না */
     tab = "admin";
@@ -5028,6 +5450,9 @@ function syncAdminMode() {
     adminSub = null;
     if (tab === "admin") tab = "home";
   }
+  /* অ্যাডমিনের থিম/ফন্ট/ভাষা আলাদা — ঢুকলে ওইটা, বের হলে ইউজারেরটা */
+  if (typeof applyPrefs === "function") applyPrefs();
+  evaluateUpdatePrompt();
 }
 /* ---------- সাপোর্ট ইনবক্স (অ্যাডমিন) ---------- */
 var adminThreads = [], adminInboxUnsub = null, adminInboxError = "", adminInboxLoaded = false;
@@ -5348,17 +5773,53 @@ function syncAdminNoticeUi() {
 
 /* ---------- অ্যাডমিন প্যানেল পর্দা (ডেমোর মতো গুছানো) ---------- */
 var ADMIN_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.8-7 9.5C8 18.8 5 15.6 5 11V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>';
-var adminSub = null; /* null | support | notice | logo | name | users */
+var adminSub = null; /* null | support | notice | logo | name | users | update | settings | admProfile | admLanguage | admFont | admTheme */
 function admRowHtml(open, iconCls, iconPaths, label, extraHtml) {
   return '<button type="button" class="mm-set-menu-row" data-adm-open="' + open + '">' +
     '<span class="mm-set-menu-ic ' + iconCls + '">' + navIcon(iconPaths) + "</span>" +
     '<span class="mm-set-menu-lbl">' + label + "</span>" + (extraHtml || "") +
     '<span class="mm-set-menu-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>';
 }
-function admSubHeadHtml(title) {
-  return '<div class="mm-set-sub-head"><button type="button" class="mm-set-back" data-adm-back aria-label="ফিরে যাও">' +
+function admRowSvgHtml(open, iconCls, iconSvg, label, val) {
+  return '<button type="button" class="mm-set-menu-row" data-adm-open="' + open + '">' +
+    '<span class="mm-set-menu-ic ' + iconCls + '">' + iconSvg + "</span>" +
+    '<span class="mm-set-menu-lbl">' + label + "</span>" +
+    (val ? '<span class="mm-set-menu-val">' + val + "</span>" : "") +
+    '<span class="mm-set-menu-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>';
+}
+function admSubHeadHtml(title, backTo) {
+  return '<div class="mm-set-sub-head"><button type="button" class="mm-set-back" data-adm-back-to="' +
+    esc(backTo || "") + '" aria-label="ফিরে যাও">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>' +
     "<h2>" + title + "</h2></div>";
+}
+function adminProfileName() {
+  return (cloudUser && cloudUser.displayName) || "Emon";
+}
+function adminSettingsHtml() {
+  normAdminPrefs();
+  var h = admSubHeadHtml("সেটিং");
+  h += '<button type="button" class="adm-profile-card" data-adm-open="admProfile">' +
+    '<span class="mm-avatar" data-no-translate>' +
+    esc(String(adminProfileName()).trim().charAt(0) || "E") + "</span>" +
+    '<span class="mid"><b data-no-translate>' + esc(adminProfileName()) + "</b>" +
+    "<small data-no-translate>" + esc(ADMIN_EMAIL) + "</small>" +
+    '<span class="adm-badge">' + ADMIN_SHIELD + "অ্যাডমিন</span></span>" +
+    '<span class="mm-set-menu-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>';
+  h += '<div class="mm-set-group">';
+  h += admRowSvgHtml("admLanguage", "ic-purple", SET_ICONS.language, "ভাষা",
+    adminPrefs.lang === "en" ? '<span data-no-translate>English</span>' : "বাংলা");
+  h += admRowSvgHtml("admFont", "ic-pink",
+    '<span style="font-size:18px;line-height:1">A</span><span style="font-size:12px;line-height:1;align-self:flex-end;margin-bottom:11px">A</span>',
+    "ফন্ট সাইজ", FONT_LABELS[adminPrefs.fontSize]);
+  h += admRowSvgHtml("admTheme", "ic-navy", SET_ICONS.dark, "থিম",
+    '<span data-no-translate>' + ADMIN_THEME_NAMES[adminPrefs.theme] + "</span>");
+  h += '</div><div class="mm-set-group" style="margin-bottom:0">';
+  h += '<button type="button" class="mm-set-menu-row logout-menu" id="admin-logout">' +
+    '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
+    '<span class="mm-set-menu-lbl">লগ আউট করুন</span>' +
+    '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button></div>";
+  return h;
 }
 function viewAdmin() {
   if (!isAdmin()) return viewMore();
@@ -5429,6 +5890,95 @@ function viewAdmin() {
       '<div class="adm-list-card"><div id="admin-users-list">' + adminUsersListHtml() + "</div></div>" +
       '<p class="adm-stats-note">আগের ইউজাররা এই গণনা চালুর পর প্রথম লগইন থেকে তালিকায় আসবে।</p>';
   }
+  if (adminSub === "settings") return adminSettingsHtml();
+  if (adminSub === "admProfile") {
+    return admSubHeadHtml("প্রোফাইল", "settings") +
+      '<div class="mm-card mm-set-app">' +
+      '<img class="mm-set-app-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
+      '<span class="mid"><b><span data-no-translate>' + esc(effectiveAppName()) + "</span></b>" +
+      "<small>অ্যাডমিন প্যানেল · <span data-no-translate>v" + esc(APP_VERSION) + "</span></small></span>" +
+      '<span class="adm-badge">' + ADMIN_SHIELD + "অ্যাডমিন</span></div>" +
+      '<div class="mm-card" style="overflow:hidden">' +
+      '<div class="mm-set-row"><span class="mm-avatar" data-no-translate style="background:linear-gradient(145deg,#7c3aed,#4c1d95)">' +
+      esc(String(adminProfileName()).trim().charAt(0) || "E") + "</span>" +
+      '<span class="mid"><b>নাম</b><small data-no-translate>' + esc(adminProfileName()) + "</small></span></div>" +
+      '<div class="mm-set-row"><span class="mm-cat-ic q-blue">' + GOOGLE_G_SVG + "</span>" +
+      '<span class="mid"><b>জিমেইল</b><small><span data-no-translate>' + esc(ADMIN_EMAIL) +
+      "</span> · এই জিমেইলই অ্যাডমিন</small></span>" +
+      '<span class="mm-pill">অ্যাডমিন</span></div></div>';
+  }
+  if (adminSub === "admLanguage") {
+    normAdminPrefs();
+    return admSubHeadHtml("ভাষা", "settings") +
+      '<div class="mm-panel"><p class="mm-note" style="margin-top:0">অ্যাডমিন প্যানেলের ভাষা বেছে নাও।</p>' +
+      '<div class="mm-font-options mm-lang-options" role="group" aria-label="ভাষা / Language">' +
+      [["bn", "বাংলা"], ["en", "English"]].map(function (o) {
+        return '<button type="button" data-adm-lang="' + o[0] + '" data-no-translate aria-label="' + o[1] +
+          '" aria-pressed="' + (adminPrefs.lang === o[0]) + '" class="mm-font-option' +
+          (adminPrefs.lang === o[0] ? " active" : "") + '"><span>' + o[1] + "</span></button>";
+      }).join("") + "</div></div>";
+  }
+  if (adminSub === "admFont") {
+    normAdminPrefs();
+    var admFontOpts = [["extra-small", "অতি ছোট", 11], ["small", "ছোট", 13],
+      ["medium-small", "মিডিয়াম-ছোট", 15], ["medium", "মিডিয়াম", 17], ["large", "বড়", 19]];
+    return admSubHeadHtml("ফন্ট সাইজ", "settings") +
+      '<div class="mm-panel"><div class="mm-font-options" role="group" aria-label="ফন্ট সাইজ">' +
+      admFontOpts.map(function (o) {
+        return '<button type="button" data-adm-font="' + o[0] + '" aria-label="ফন্ট সাইজ ' + o[1] +
+          '" aria-pressed="' + (adminPrefs.fontSize === o[0]) + '" class="mm-font-option' +
+          (adminPrefs.fontSize === o[0] ? " active" : "") +
+          '"><span style="font-size:' + o[2] + 'px;line-height:1.2">অ</span><span>' + o[1] + "</span></button>";
+      }).join("") + "</div>" +
+      '<p class="mm-note">এই লেখাটা দেখে বুঝো কোন সাইজটা আরাম — পছন্দটা মনে থাকবে।</p></div>';
+  }
+  if (adminSub === "admTheme") {
+    normAdminPrefs();
+    return admSubHeadHtml("থিম", "settings") +
+      '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম">' +
+      ["white", "black", "blue", "binance"].map(function (t) {
+        var on = adminPrefs.theme === t;
+        return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
+          '" data-adm-theme="' + t + '" role="radio" aria-checked="' + on +
+          '" aria-label="' + ADMIN_THEME_NAMES[t] + '"><span class="sw sw-' + t + '"></span>' +
+          '<b data-no-translate>' + ADMIN_THEME_NAMES[t] + '</b>' +
+          '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
+      }).join("") + "</div>";
+  }
+  if (adminSub === "update") {
+    var upd = latestUpdate();
+    return admSubHeadHtml("আপডেট পাঠানো") +
+      '<p class="adm-sub-psub">নতুন ভার্সন আর APK ডাউনলোড লিংক বসিয়ে পাঠালে ইউজার অ্যাপ খুললেই আপডেটের ব্যানার আর ডায়ালগ দেখবো। প্রথমবার পরে করা যাবে, তারপর আরও নতুন ভার্সন এলে আপডেট ছাড়া অ্যাপ চলবে না।</p>' +
+      '<div class="mm-update-status"><span class="uic">' + UPDATE_ICON + "</span>" +
+      '<span class="mid" id="admin-update-status">' +
+      (upd.version
+        ? "<b>আপডেট পাঠানো আছে</b><small><span data-no-translate>v" + esc(upd.version) +
+          "</span> · ইউজার অ্যাপ খুললেই ব্যানার/ডায়ালগ দেখবো</small>"
+        : "<b>এখনো আপডেট পাঠানো হয়নি</b><small>নতুন ভার্সন আর APK লিংক বসিয়ে পাঠাও</small>") +
+      "</span></div>" +
+      '<div class="mm-update-lines">' +
+      "<div><span>এই অ্যাপের ভার্সন</span><b data-no-translate>v" + esc(APP_VERSION) + "</b></div>" +
+      "<div><span>পাঠানো ভার্সন</span><b data-no-translate>" +
+      (upd.version ? "v" + esc(upd.version) : "—") + "</b></div></div>" +
+      '<div class="adm-card">' +
+      '<label class="adm-field-lbl" for="admin-update-version">নতুন ভার্সন</label>' +
+      '<input class="adm-update-input" id="admin-update-version" type="text" inputmode="decimal" ' +
+      'autocomplete="off" spellcheck="false" placeholder="যেমন: 1.2" value="' + esc(upd.version) + '">' +
+      '<label class="adm-field-lbl" for="admin-update-url" style="margin-top:14px">APK ডাউনলোড লিংক</label>' +
+      '<input class="adm-update-input" id="admin-update-url" type="url" inputmode="url" ' +
+      'autocomplete="off" spellcheck="false" placeholder="https://…/mess-manager.apk" value="' +
+      esc(upd.url) + '">' +
+      '<p class="adm-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5M12 8h.01"/></svg>' +
+      "APK-এর ভিতরের ভার্সন আর এখানে লেখা ভার্সন একই রাখো। লিংকে চাপ দিলে Chrome থেকে ডাউনলোড শুরু হবে এমন লিংক দাও।</p>" +
+      '<div class="adm-notice-actions">' +
+      (upd.version
+        ? '<button type="button" class="adm-notice-remove" id="admin-update-remove">আপডেট সরাও</button>' : "") +
+      '<button type="button" class="adm-save-btn" id="admin-update-save">' +
+      navIcon('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>') + "আপডেট পাঠাও</button>" +
+      "</div>" +
+      '<button type="button" class="mm-secondary" id="admin-update-check" style="width:100%;margin-top:10px">এখন চেক করো</button>' +
+      "</div>";
+  }
   /* অ্যাডমিন হোম */
   var stats = adminUserStats();
   var h = '<div class="adm-head">' +
@@ -5437,10 +5987,14 @@ function viewAdmin() {
     '<h2 class="adm-name" id="admin-head-name" data-no-translate>' + esc(effectiveAppName()) + "</h2>" +
     '<span class="adm-badge">' + ADMIN_SHIELD + "অ্যাডমিন</span></div>" +
     '<div class="adm-sub">অ্যাডমিন প্যানেল · সহজ হিসাব, নিশ্চিন্ত মেস</div></div>' +
+    '<div class="adm-head-actions">' +
     '<button type="button" class="adm-bell" id="admin-bell" aria-label="সাপোর্ট মেসেজের নোটিফিকেশন">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
     '<span class="adm-bell-badge" id="admin-bell-badge"' + (unread > 0 ? ">" + bnNum(unread) : " hidden>") +
-    "</span></button></div>";
+    "</span></button>" +
+    '<button type="button" class="adm-gear" id="admin-gear" aria-label="সেটিং">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>' +
+    "</button></div></div>";
   h += '<div class="adm-sec">পরিসংখ্যান</div>' +
     '<div class="adm-stats-strip">' +
     '<div class="adm-strip-stat"><b id="admin-stat-total">' + adminStatText(stats.total) + "</b><small>মোট ব্যবহারকারী</small><em>জন</em></div>" +
@@ -5461,7 +6015,7 @@ function viewAdmin() {
       '<span class="adm-notice-status' + (appConfig.noticeText ? "" : " off") + '" id="admin-notice-row-status"><i></i>' +
       (appConfig.noticeText ? "চলমান" : "নোটিশ নাই") + "</span>") +
     "</div>";
-  h += '<div class="adm-sec">অ্যাপ সেটিং</div><div class="mm-set-group">' +
+  h += '<div class="adm-sec">অ্যাপ পরিচালনা</div><div class="mm-set-group">' +
     admRowHtml("logo", "ic-blue",
       '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.7"/><path d="m21 15.5-4.6-4.6L6 21"/>',
       "লোগো বদলাও",
@@ -5470,6 +6024,11 @@ function viewAdmin() {
       '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
       "অ্যাপের নাম",
       '<span class="mm-set-menu-val" id="adm-current-name" data-no-translate>' + esc(effectiveAppName()) + "</span>") +
+    admRowHtml("update", "ic-green",
+      '<path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19.5h16"/>',
+      "আপডেট পাঠানো",
+      '<span class="mm-set-menu-val" id="admin-update-row-val">' +
+      (latestUpdate().version ? "v" + esc(latestUpdate().version) : "পাঠানো নাই") + "</span>") +
     "</div>";
   h += '<div class="adm-sec">ইউজার</div><div class="mm-set-group">' +
     admRowHtml("users", "ic-teal",
@@ -5478,13 +6037,10 @@ function viewAdmin() {
       '<span class="mm-set-menu-val" id="admin-users-val">' +
       (adminUsersLoaded && !adminUsersError ? bnNum(stats.total) + " জন" : "—") + "</span>") +
     "</div>";
-  h += '<p class="adm-ver" id="admin-ver"><span data-no-translate>' + esc(effectiveAppName()) + "</span> · অ্যাডমিন প্যানেল</p>" +
-    '<div class="mm-set-group" style="margin-bottom:0">' +
-    '<button type="button" class="mm-set-menu-row logout-menu" id="admin-logout">' +
-    '<span class="mm-set-menu-ic ic-red">' +
-    navIcon('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h11"/>') +
-    '</span><span class="mm-set-menu-lbl">লগ আউট করুন</span>' +
-    '<span class="mm-set-menu-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button></div>';
+  /* প্রোফাইল/ভাষা/ফন্ট/থিম/লগ আউট শুধু উপরের গিয়ার সেটিংয়েই —
+     হোমে ওইগুলা আবার রাখা হয় নাই। */
+  h += '<p class="adm-ver" id="admin-ver"><span data-no-translate>' + esc(effectiveAppName()) +
+    "</span> · অ্যাডমিন প্যানেল · <span data-no-translate>v" + esc(APP_VERSION) + "</span></p>";
   return h;
 }
 function bindAdminView(view) {
@@ -5497,11 +6053,71 @@ function bindAdminView(view) {
       render(); window.scrollTo(0, 0);
     });
   });
-  view.querySelectorAll("[data-adm-back]").forEach(function (b) {
+  view.querySelectorAll("[data-adm-back-to]").forEach(function (b) {
     b.addEventListener("click", function () {
-      adminSub = null;
+      adminSub = b.getAttribute("data-adm-back-to") || null;
       render(); window.scrollTo(0, 0);
     });
+  });
+  var gear = view.querySelector("#admin-gear");
+  if (gear) gear.addEventListener("click", function () {
+    adminSub = "settings";
+    render(); window.scrollTo(0, 0);
+  });
+  view.querySelectorAll("[data-adm-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      adminPrefs.lang = b.getAttribute("data-adm-lang") === "en" ? "en" : "bn";
+      saveAdminPrefs(); render();
+    });
+  });
+  view.querySelectorAll("[data-adm-font]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      adminPrefs.fontSize = b.getAttribute("data-adm-font");
+      saveAdminPrefs(); render();
+    });
+  });
+  view.querySelectorAll("[data-adm-theme]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      adminPrefs.theme = b.getAttribute("data-adm-theme");
+      saveAdminPrefs(); render();
+    });
+  });
+  var updateSave = view.querySelector("#admin-update-save");
+  if (updateSave) updateSave.addEventListener("click", function () {
+    var versionInput = view.querySelector("#admin-update-version");
+    var urlInput = view.querySelector("#admin-update-url");
+    var version = cleanVersion(versionInput ? versionInput.value : "");
+    var url = validUpdateUrl(urlInput ? urlInput.value : "");
+    if (!version) {
+      notice("আগে নতুন ভার্সনটা ঠিক করে লিখো ভাই — যেমন 1.2");
+      if (versionInput) versionInput.focus();
+      return;
+    }
+    if (!url) {
+      notice("APK ডাউনলোড লিংকটা ঠিক করে দাও ভাই — https:// দিয়ে শুরু হতে হবে।");
+      if (urlInput) urlInput.focus();
+      return;
+    }
+    saveAppConfig(
+      { update: { version: version, url: url, mandatoryAfterSkips: 1 } },
+      compareVersion(version, APP_VERSION) > 0
+        ? "আপডেট পাঠানো হইছে ভাই — ইউজার অ্যাপ খুললেই দেখবো।"
+        : "আপডেট সেভ হইছে ভাই, কিন্তু ভার্সনটা বর্তমান v" + APP_VERSION +
+          "-এর চেয়ে বড় না — ইউজারদের আপডেট দেখাইবো না।");
+  });
+  var updateRemove = view.querySelector("#admin-update-remove");
+  if (updateRemove) updateRemove.addEventListener("click", function () {
+    saveAppConfig({ update: null }, "আপডেট সরানো হইছে ভাই — ইউজারদের আর আপডেট দেখাইবো না।");
+  });
+  var updateCheck = view.querySelector("#admin-update-check");
+  if (updateCheck) updateCheck.addEventListener("click", function () {
+    updateCheck.disabled = true;
+    checkForAppUpdate().then(function () {
+      notice("চেক হইছে ভাই — সার্ভারে যা আছে তাই দেখাইতেছে।");
+      render();
+    }).catch(function () {
+      notice("চেক হয়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো ভাই।");
+    }).then(function () { updateCheck.disabled = false; });
   });
   var bell = view.querySelector("#admin-bell");
   if (bell) bell.addEventListener("click", function () {
@@ -5831,6 +6447,27 @@ function bindAdmin() {
     EN["নোটিশ নাই"] = "No notice";
     EN["আজ জয়েন"] = "Joined today";
     EN["এখন সক্রিয়"] = "Active now";
+    EN["অ্যাপ পরিচালনা"] = "App management";
+    EN["থিম"] = "Theme";
+    EN["অ্যাডমিন প্যানেলের ভাষা বেছে নাও।"] = "Choose the admin panel language.";
+    EN["এই জিমেইলই অ্যাডমিন"] = "This Gmail is the admin";
+    EN["আপডেট পাঠানো"] = "Send update";
+    EN["পাঠানো নাই"] = "Not sent";
+    EN["নতুন ভার্সন আর APK ডাউনলোড লিংক বসিয়ে পাঠালে ইউজার অ্যাপ খুললেই আপডেটের ব্যানার আর ডায়ালগ দেখবো। প্রথমবার পরে করা যাবে, তারপর আরও নতুন ভার্সন এলে আপডেট ছাড়া অ্যাপ চলবে না।"] =
+      "Send a new version and APK download link and users will see an update banner and dialog when they open the app. The first one can be postponed; after that, a newer version will require updating before the app runs.";
+    EN["আপডেট পাঠানো আছে"] = "Update sent";
+    EN["ইউজার অ্যাপ খুললেই ব্যানার/ডায়ালগ দেখবো"] = "Users will see a banner/dialog when they open the app";
+    EN["এখনো আপডেট পাঠানো হয়নি"] = "No update sent yet";
+    EN["নতুন ভার্সন আর APK লিংক বসিয়ে পাঠাও"] = "Enter a new version and APK link, then send";
+    EN["এই অ্যাপের ভার্সন"] = "This app version";
+    EN["পাঠানো ভার্সন"] = "Sent version";
+    EN["নতুন ভার্সন"] = "New version";
+    EN["APK ডাউনলোড লিংক"] = "APK download link";
+    EN["APK-এর ভিতরের ভার্সন আর এখানে লেখা ভার্সন একই রাখো। লিংকে চাপ দিলে Chrome থেকে ডাউনলোড শুরু হবে এমন লিংক দাও।"] =
+      "Keep the version inside the APK and the version written here the same. Use a link that starts downloading in Chrome when tapped.";
+    EN["আপডেট সরাও"] = "Remove update";
+    EN["আপডেট পাঠাও"] = "Send update";
+    EN["এখন চেক করো"] = "Check now";
   }
 }
 
@@ -5843,17 +6480,22 @@ function normTheme() {
 }
 function applyPrefs() {
   normTheme();
-  document.documentElement.dataset.theme = S.theme;
-  document.documentElement.dataset.fontSize = S.fontSize;
-  document.documentElement.style.colorScheme = S.theme === "black" ? "dark" : "light";
+  var admin = isAdmin();
+  var theme = effectiveTheme(), fontSize = effectiveFontSize(), lang = effectiveLang();
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.fontSize = fontSize;
+  document.documentElement.style.colorScheme =
+    theme === "black" || theme === "binance" ? "dark" : "light";
   var tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.setAttribute("content",
-    document.documentElement.classList.contains("mm-admin") ? "#5b21b6" :
-    S.theme === "black" ? "#000000" : S.theme === "blue" ? "#0b6bff" : "#1877f2");
+    theme === "binance" ? "#0b0e11" :
+    theme === "black" ? "#000000" :
+    theme === "blue" ? "#0b6bff" :
+    admin ? "#5b21b6" : "#1877f2");
   document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
-    b.classList.toggle("on", b.getAttribute("data-gate-lang") === (S.lang === "en" ? "en" : "bn"));
+    b.classList.toggle("on", b.getAttribute("data-gate-lang") === lang);
   });
-  if (typeof setAppLanguage === "function") setAppLanguage(S.lang === "en" ? "en" : "bn");
+  if (typeof setAppLanguage === "function") setAppLanguage(lang);
 }
 function render() {
   applyPrefs();
@@ -5911,6 +6553,7 @@ function render() {
       : "এখনো জমা হয়নি";
   }
   document.getElementById("kpis").innerHTML =
+    (tab === "home" && !isAdmin() ? updateBannerHtml() : "") +
     '<div class="mm-hero"><div class="mm-hero-top"><div class="mm-hero-main">' +
     '<div class="mm-hero-lbl">মিলের হিসাবে হাতে আছে</div>' +
     '<div class="mm-hero-big">' + money(mealBalance) + "</div></div>" +
@@ -5922,6 +6565,16 @@ function render() {
     '<div class="mm-card mm-kpi"><small style="color:var(--red);font-weight:650">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
     "</div>" +
     '<div class="mm-meal-rate-line"><span>মিল রেট</span> <b>' + money(sums.rate) + "</b></div>";
+  var updateBannerDismiss = document.getElementById("update-banner-dismiss");
+  if (updateBannerDismiss) updateBannerDismiss.addEventListener("click", function () {
+    updateState.bannerDismissed = updateStatus().version;
+    saveUpdateState();
+    render();
+  });
+  var updateBannerGo = document.getElementById("update-banner-go");
+  if (updateBannerGo) updateBannerGo.addEventListener("click", function () {
+    markUpdatePrompted(updateStatus().version);
+  });
   var budgetBox = document.getElementById("budget-box");
   if (budgetBox) budgetBox.addEventListener("click", function () {
     tab = "managerInfo"; setSub = "budget"; render(); window.scrollTo(0, 0);
@@ -6455,6 +7108,11 @@ function viewSettings(d, sums) {
     budgetTotal > 0 ? money(budgetTotal) : "লেখা নাই");
   h += setMenuRowHtml("backup", "ic-teal", SET_ICONS.backup, "ব্যাকআপ", "");
   h += setMenuRowHtml("install", "ic-blue", SET_ICONS.install, "অ্যাপ ইনস্টল", "");
+  var updSt = updateStatus();
+  h += setMenuRowHtml("update", "ic-green", SET_ICONS.download, "অ্যাপ আপডেট",
+    updSt.available
+      ? "নতুন <span data-no-translate>v" + esc(updSt.version) + "</span>"
+      : '<span data-no-translate>v' + esc(APP_VERSION) + "</span>");
   h += setMenuRowHtml("share", "ic-green", SET_ICONS.share, "বন্ধুকে শেয়ার করুন", "");
   h += '<button type="button" class="mm-set-menu-row" data-support-open aria-label="Support">' +
     '<span class="mm-set-menu-ic ic-orange">' + SET_ICONS.support + "</span>" +
@@ -6617,6 +7275,30 @@ function setSubHtml(d, sums) {
         : '<button type="button" class="mm-primary" id="install-btn" style="width:100%">অ্যাপ ইনস্টল করুন</button>' +
           '<p class="mm-note">Android (Chrome): উপরের ⋮ মেনু → Install app / Add to Home screen। iPhone (Safari): Share বাটন → Add to Home Screen।</p>') +
       "</div></div>";
+    return h;
+  }
+  if (setSub === "update") {
+    var ust = updateStatus();
+    var latestKnown = ust.version || (appConfigLoaded ? APP_VERSION : "");
+    h += setSubHeadHtml("অ্যাপ আপডেট");
+    h += '<div class="mm-update-status"><span class="uic">' + UPDATE_ICON + "</span>" +
+      '<span class="mid">' +
+      (ust.available
+        ? "<b>নতুন আপডেট এসেছে</b><small>আপডেট করলেই নতুন ভার্সন চলবে। প্রথমবার পরে করা যায়, তারপর আরও নতুন ভার্সন এলে আপডেট ছাড়া অ্যাপ চলবে না।</small>"
+        : appConfigLoaded
+          ? "<b>তুমি সর্বশেষ ভার্সনেই আছো</b><small>নতুন আপডেট এলে অ্যাপ খুললেই এখানে আর হোমে দেখা যাবে।</small>"
+          : "<b>আপডেট চেক করা হয়নি</b><small>ইন্টারনেট চালু করে এখন চেক করো চাপ দাও।</small>") +
+      "</span></div>";
+    h += '<div class="mm-update-lines">' +
+      "<div><span>এখনকার ভার্সন</span><b data-no-translate>v" + esc(APP_VERSION) + "</b></div>" +
+      "<div><span>সর্বশেষ ভার্সন</span><b data-no-translate>" +
+      (latestKnown ? "v" + esc(latestKnown) : "—") + "</b></div></div>";
+    if (ust.available) {
+      h += '<a class="mm-update-go" id="settings-update-go" href="' + esc(ust.url) +
+        '" target="_blank" rel="noopener noreferrer" style="width:100%">' +
+        UPDATE_ICON + "আপডেট করো</a>";
+    }
+    h += '<button type="button" class="mm-secondary" id="settings-update-check" style="width:100%;margin-top:10px">এখন চেক করো</button>';
     return h;
   }
   if (setSub === "share") {
@@ -7360,6 +8042,22 @@ function bindSettings(view) {
       save(); render();
     });
   });
+  var settingsUpdateCheck = document.getElementById("settings-update-check");
+  if (settingsUpdateCheck) settingsUpdateCheck.addEventListener("click", function () {
+    settingsUpdateCheck.disabled = true;
+    checkForAppUpdate().then(function (st) {
+      notice(st.available
+        ? "নতুন আপডেট এসেছে — v" + st.version
+        : "তুমি সর্বশেষ ভার্সনেই আছো।");
+      render();
+    }).catch(function () {
+      notice("আপডেট চেক হয়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।");
+    }).then(function () { settingsUpdateCheck.disabled = false; });
+  });
+  var settingsUpdateGo = document.getElementById("settings-update-go");
+  if (settingsUpdateGo) settingsUpdateGo.addEventListener("click", function () {
+    markUpdatePrompted(updateStatus().version);
+  });
   if (document.getElementById("budget-per")) updateBudgetPreview();
   var budgetSave = document.getElementById("budget-save");
   if (budgetSave) budgetSave.addEventListener("click", function () {
@@ -7938,6 +8636,28 @@ if (typeof EN === "object" && EN) {
   EN["PIN দিয়ে সব ডাটা মুছুন"] = "Delete all data with PIN";
   EN["📱 অ্যাপ হিসেবে ইনস্টল"] = "📱 Install as App";
   EN["অ্যাপ ইনস্টল করুন"] = "Install app";
+  EN["অ্যাপ আপডেট"] = "App update";
+  EN["নতুন আপডেট এসেছে"] = "A new update is available";
+  EN["আপডেট ছাড়া চলবে না"] = "Update required";
+  EN["আপডেট করো"] = "Update";
+  EN["পরে"] = "Later";
+  EN["এখন আছো"] = "Current";
+  EN["নতুন ভার্সন"] = "New version";
+  EN["আগের আপডেটটা পরে করা হইছিল। এখন নতুন ভার্সন এসেছে — আপডেট করে নিলেই অ্যাপ আবার চলবে।"] =
+    "The previous update was postponed. A new version is here — update and the app will run again.";
+  EN["নতুন ভার্সন এসেছে। এখনই আপডেট করে নাও, নাইলে পরে করলেও হবে।"] =
+    "A new version is here. Update now, or do it later.";
+  EN["আপডেট করলেই নতুন ভার্সন চলবে। প্রথমবার পরে করা যায়, তারপর আরও নতুন ভার্সন এলে আপডেট ছাড়া অ্যাপ চলবে না।"] =
+    "Update to run the new version. The first update can be postponed; after that, a newer version will require updating before the app runs.";
+  EN["তুমি সর্বশেষ ভার্সনেই আছো"] = "You are on the latest version";
+  EN["নতুন আপডেট এলে অ্যাপ খুললেই এখানে আর হোমে দেখা যাবে।"] =
+    "When a new update arrives, it will show here and on Home when you open the app.";
+  EN["আপডেট চেক করা হয়নি"] = "Update not checked yet";
+  EN["ইন্টারনেট চালু করে এখন চেক করো চাপ দাও।"] = "Turn on the internet and tap Check now.";
+  EN["এখনকার ভার্সন"] = "Current version";
+  EN["সর্বশেষ ভার্সন"] = "Latest version";
+  EN["এখন চেক করো"] = "Check now";
+  EN["নতুন"] = "New";
   EN["ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।"] =
     "Install it on the home screen to open it with one tap; accounts work without internet too. You can also use Chrome's menu (⋮) → Install app / Add to Home screen.";
 }
@@ -7948,6 +8668,7 @@ renderGate();
 initCloud();
 runAutoMeals();
 render();
+evaluateUpdatePrompt();
 })();
 
 </script>
