@@ -1312,14 +1312,12 @@ html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
 .mm-verify-feats div{color:var(--muted);font-size:12.5px;line-height:1.5}
 .mm-verify-feats div+div{border-left:1px solid var(--line)}
 .mm-verify-feats svg{width:24px;height:24px;color:var(--accent);display:block;margin:0 auto 7px}
-/* ৬ সংখ্যার কোড বসানোর বক্স + Approve-এর অপেক্ষা */
+/* ৬ সংখ্যার কোড বসানোর বক্স */
 .mm-otp-hint{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto 12px;max-width:340px}
 .mm-otp-row{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
 .mm-otp-box{width:46px;height:56px;text-align:center;font-size:24px;font-weight:700;font-family:inherit;color:var(--ink);background:var(--surface2);border:2px solid var(--line);border-radius:14px;outline:none;padding:0}
 .mm-otp-box:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
 .mm-otp-box.filled{border-color:var(--accent)}
-.mm-approve-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 2px;padding:11px 16px;border:1.5px dashed var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;max-width:360px}
-.mm-approve-wait .mm-gate-spinner{flex:none}
 @media(max-width:380px){.mm-otp-box{width:42px;height:52px;font-size:22px}.mm-otp-row{gap:6px}}
 /* পাসওয়ার্ড ভুলে গেছি: আগে কোড, তারপর নতুন পাসওয়ার্ড (অনুমোদিত ডেমো) */
 .mm-reset{text-align:center}
@@ -1503,6 +1501,74 @@ html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{
  .mm-header .mm-monthbar input{min-width:118px;font-size:13px;min-height:36px}
  .mm-theme-btn{width:40px;height:40px}
 }
+
+/* ---------- আকাশী থিম (অনুমোদিত ডেমো): সাদা + হালকা আকাশী + উজ্জ্বল নীল + নেভি ---------- */
+html[data-theme="sky"]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--surface2:#eef6ff;--ink:#0b2a5b;--muted:#5b7aa6;--green:#079e57;--brand2:#2d9bff;--brand-deep:#075fd0;--red:#e5484d;--line:#d7e8fb;--blue:#0b7bff;--accent:#0b7bff;--accent2:#075fd0;--accent-soft:#e3f1ff;--tab-bg:#eef6ff;--tab-ink:#5b7aa6;--tab-active:#0b7bff;--secondary-bg:#e3f1ff;--secondary-ink:#075fd0;--danger-bg:#fdecec;--input-bg:#eef6ff;--pill-bg:#e3f1ff;--pill-ink:#075fd0;--select-all-bg:#eef6ff;--shadow:0 12px 32px rgba(11,123,255,.14);--shadow-sm:0 3px 14px rgba(11,123,255,.09);--receipt-bg:#ffffff;--calc-bg:#ffffff;--calc-key:#eef6ff;--calc-op-bg:#e3f1ff;--calc-op-ink:#075fd0;--nav-bg:rgba(255,255,255,.96);--purple-bg:#e3f1ff;--purple-ink:#075fd0}
+html[data-theme="sky"] body{background:radial-gradient(460px 320px at 108% -4%,#d9ecff 0%,rgba(217,236,255,.55) 46%,transparent 68%),radial-gradient(380px 280px at -18% 108%,rgba(227,241,255,.8),transparent 65%),#ffffff;background-attachment:fixed}
+html[data-theme="sky"] .mm-panel,html[data-theme="sky"] .mm-card,html[data-theme="sky"] .mm-set-menu-row{background:#ffffff;border:1px solid #d7e8fb;box-shadow:0 8px 24px rgba(11,123,255,.08)}
+html[data-theme="sky"] .mm-opt-item{background:#eef6ff;border-color:#d7e8fb}
+html[data-theme="sky"] .mm-opt-item .mm-cat-ic{background:#ffffff;color:#0b7bff;box-shadow:0 2px 8px rgba(11,123,255,.12)}
+html[data-theme="sky"] .mm-cat-ic,html[data-theme="sky"] .mm-set-menu-ic{background:#e3f1ff;color:#0b7bff}
+html[data-theme="sky"] .mm-set-menu-row.logout-menu .mm-set-menu-ic{background:#fdecec;color:#e5484d}
+html[data-theme="sky"] .q-red{background:var(--danger-bg);color:var(--red)}
+html[data-theme="sky"] .mm-hero,html.mm-admin[data-theme="sky"] .mm-hero{background:radial-gradient(300px 200px at 108% -10%,#bfe0ff,transparent 65%),linear-gradient(145deg,#eef6ff,#ffffff 58%,#e3f1ff);color:#0b2a5b;border:1px solid #cfe6fd;box-shadow:0 12px 30px rgba(11,123,255,.12)}
+html[data-theme="sky"] .mm-hero::after{border-color:rgba(11,123,255,.16)}
+html[data-theme="sky"] .mm-hero-lbl,html[data-theme="sky"] .mm-hero-note,html.mm-admin[data-theme="sky"] .mm-hero-lbl,html.mm-admin[data-theme="sky"] .mm-hero-note{color:#5b7aa6;opacity:1}
+html[data-theme="sky"] .mm-hero-big,html.mm-admin[data-theme="sky"] .mm-hero-big{color:#0b7bff;text-shadow:none}
+html[data-theme="sky"] .mm-hero-bar{background:#d3e8fd;box-shadow:none}
+html[data-theme="sky"] .mm-hero-bar i{background:linear-gradient(90deg,#2d9bff,#0b7bff);box-shadow:none}
+html[data-theme="sky"] .mm-tabs{background:rgba(255,255,255,.97);border:1px solid #d7e8fb;box-shadow:0 14px 34px rgba(11,80,180,.16)}
+html[data-theme="sky"] .mm-tabs button.active{background:#e3f1ff;color:#0b7bff}
+html[data-theme="sky"] .mm-primary,html.mm-admin[data-theme="sky"] .mm-primary{background:linear-gradient(135deg,#2d9bff,#0b7bff);color:#ffffff;box-shadow:0 12px 26px rgba(11,123,255,.32)}
+html[data-theme="sky"] .mm-theme-opt.on{border-color:#0b7bff;background:#e3f1ff}
+html[data-theme="sky"] .mm-theme-opt.on .tick{background:#0b7bff;border-color:#0b7bff;color:#ffffff}
+html[data-theme="sky"] .mm-gate{background:radial-gradient(460px 320px at 108% -4%,#d9ecff 0%,rgba(217,236,255,.55) 46%,transparent 68%),radial-gradient(380px 280px at -18% 108%,rgba(227,241,255,.8),transparent 65%),#ffffff}
+html[data-theme="sky"] .mm-gate-card{background:#ffffff;color:#0b2a5b;border:1px solid #d7e8fb;box-shadow:0 18px 44px rgba(11,80,180,.16)}
+html[data-theme="sky"] .mm-support-pill{background:#0b7bff;color:#ffffff;box-shadow:0 10px 24px rgba(11,123,255,.34)}
+html[data-theme="sky"] .mm-gate-lang{background:rgba(255,255,255,.96);box-shadow:0 6px 18px rgba(11,80,180,.16)}
+html[data-theme="sky"] .mm-gate-lang button{color:#5b7aa6}
+html[data-theme="sky"] .mm-gate-lang button.on{background:#0b7bff;color:#ffffff}
+html.mm-admin[data-theme="sky"] .adm-badge,html.mm-admin[data-theme="sky"] .mm-admin-badge{background:linear-gradient(135deg,#2d9bff,#0b7bff);border:1px solid #7cc0ff;color:#ffffff;box-shadow:0 6px 16px rgba(11,123,255,.30)}
+html.mm-admin[data-theme="sky"] .adm-logo,html.mm-admin[data-theme="sky"] .adm-logo-preview,html.mm-admin[data-theme="sky"] .mm-adm-logo-preview,html.mm-admin[data-theme="sky"] .adm-logo-mini{background:linear-gradient(145deg,#2d9bff,#0b7bff 55%,#075fd0);border:1px solid rgba(45,155,255,.55);box-shadow:0 12px 28px rgba(11,123,255,.30)}
+html.mm-admin[data-theme="sky"] .adm-save-btn{background:linear-gradient(135deg,#2d9bff,#0b7bff);color:#ffffff;box-shadow:0 12px 26px rgba(11,123,255,.32)}
+html.mm-admin[data-theme="sky"] .adm-bell-badge,html.mm-admin[data-theme="sky"] .adm-unread{background:#0b7bff;color:#ffffff}
+
+/* ---------- যাচাই (OTP) স্ক্রিন: অনুমোদিত ছবি/ডেমোর মতো সাদা + আকাশী নীল ---------- */
+.mm-gate.mm-gate-otp{background:#ffffff;justify-content:flex-start;padding:0}
+.mm-gate.mm-gate-otp .mm-gate-lang,.mm-gate.mm-gate-otp .mm-gate-support{display:none}
+.mm-gate.mm-gate-otp .mm-gate-card{flex:1 0 auto;width:100%;max-width:430px;min-height:100%;background:#ffffff;color:#0b2a5b;border:0;border-radius:0;box-shadow:none;padding:0;position:relative;overflow:hidden}
+.mm-otp-screen{position:relative;background:#ffffff;color:#0b2a5b;min-height:100%}
+.otp-blob{position:absolute;top:-120px;right:-110px;width:330px;height:290px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 38% 38%,#e3f1ff,#cfe6fd 58%,rgba(207,230,253,0) 78%);pointer-events:none}
+.otp-inner{position:relative;padding:64px 28px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+.otp-art{position:relative;width:158px;height:158px;margin:0 auto}
+.otp-circle{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,#eef6ff,#d9ecff 78%)}
+.otp-env{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);filter:drop-shadow(0 14px 22px rgba(11,123,255,.28))}
+.otp-shield{position:absolute;right:16px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#ffffff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(11,80,180,.18)}
+.otp-spark{position:absolute;color:#2d9bff;line-height:0}
+.otp-title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:37px;line-height:1.28;font-weight:800;color:#0b2a5b;margin:26px 0 0}
+.otp-title .otp-u{position:relative;display:inline-block}
+.otp-title .otp-u svg{position:absolute;left:1%;bottom:-7px;width:58%;height:9px;overflow:visible}
+.otp-sub{color:#5b7aa6;font-size:16.5px;line-height:1.55;margin:20px 0 0}
+.mm-otp-screen .otp-row{display:flex;gap:10px;justify-content:center;margin:26px 0 0}
+.mm-otp-screen .otp-row input{flex:1;min-width:0;max-width:56px;height:66px;text-align:center;font-size:28px;font-weight:700;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;color:#0b2a5b;background:#ffffff;border:1.5px solid #c9def7;border-radius:17px;outline:none;transition:.18s;padding:0;caret-color:#0b7bff}
+.mm-otp-screen .otp-row input:focus{border-color:#0b7bff;box-shadow:0 0 0 4px rgba(11,123,255,.14)}
+.mm-otp-screen .otp-row input.filled{border-color:#7cc0ff;background:#f4f9ff}
+.mm-otp-screen .otp-error{display:none;color:#d92d20;font-size:14.5px;font-weight:600;line-height:1.5;margin:14px 0 0}
+.mm-otp-screen .otp-info{display:none;color:#075fd0;font-size:14.5px;font-weight:600;line-height:1.5;margin:14px 0 0}
+.mm-otp-screen .otp-error.show,.mm-otp-screen .otp-info.show{display:block}
+.otp-main-btn{width:100%;margin-top:28px;padding:16px 20px;border-radius:999px;border:0;color:#ffffff;font-family:inherit;font-size:19px;font-weight:700;min-height:62px;background:linear-gradient(135deg,#1e8cff,#0b7bff);box-shadow:0 16px 32px rgba(11,123,255,.34);display:flex;align-items:center;justify-content:center;gap:11px;transition:.2s;cursor:pointer}
+.otp-main-btn:active{transform:scale(.98)}
+.otp-main-btn:disabled{opacity:.75;cursor:default}
+.otp-main-btn .spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:mm-gate-spin .7s linear infinite;display:none}
+.otp-main-btn.loading .spin{display:block}
+.otp-resend{margin:24px 0 0;font-size:16.5px;color:#7d93b5}
+.otp-resend button{color:#0b7bff;font-weight:700;font-size:16.5px;padding:6px 3px;min-height:40px;background:none;border:0;cursor:pointer;font-family:inherit}
+.otp-resend button:disabled{color:#0b7bff;opacity:.45;cursor:default}
+.otp-back{margin-top:16px;display:inline-flex;align-items:center;gap:9px;background:#ffffff;border:1.5px solid #bcd9fa;border-radius:999px;padding:13px 30px;font-size:16.5px;font-weight:700;color:#0b2a5b;min-height:54px;box-shadow:0 6px 18px rgba(11,80,180,.08);transition:.2s;cursor:pointer;font-family:inherit}
+.otp-back .otp-back-arr{color:#0b7bff;font-weight:800;font-size:19px;line-height:1}
+.otp-back:active{transform:scale(.97);background:#f4f9ff}
+@media(max-width:380px){.otp-inner{padding-left:22px;padding-right:22px;padding-top:48px}.otp-title{font-size:33px}.mm-otp-screen .otp-row{gap:8px}.mm-otp-screen .otp-row input{height:60px;font-size:25px;border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.otp-main-btn .spin{animation:none}.otp-main-btn,.otp-back,.mm-otp-screen .otp-row input{transition:none}}
 </style>
 </head>
 <body>
@@ -2228,10 +2294,25 @@ const EN = {
     "বাজার, জমা, মিল, বাসা ভাড়া ও অন্যান্য আর ধার-বাকির হিসাব চিরদিনের জন্য মুছে যাবে। সব ডাটা মুছতে আগে আপনার PIN দিন। ভুল PIN দিলে কিছুই মুছবে না।": "Market, deposit, meals, rent & others and loan accounts will be deleted forever. Enter your PIN first to delete all data. A wrong PIN deletes nothing.",
     "একাধিক ফোনে অনলাইন ব্যাকআপ চালু আছে। চাইলে ফাইল হিসেবেও ব্যাকআপ ডাউনলোড করে রাখতে পারো, পরে আপলোড করে ফিরিয়ে আনা যাবে।": "Online backup across phones is on. You can also download a backup file and upload it later to restore.",
     "📊 মাসিক ভিত্তিক রিপোর্ট — সারাংশ পেজ থেকে মাস বদলে ওই মাসের রিপোর্ট দেখুন। আগের মাসের তথ্যও এভাবে দেখা যাবে।": "📊 Monthly report — change the month from the Summary page to see that month's report. Previous months can be viewed the same way.",
-    "তোমার ইমেইলে Mess Manager নামে যাচাই মেইল পাঠানো হয়েছে। মেইলের ৬ সংখ্যার কোডটা নিচে বসাও, অথবা Approve বাটনে চাপ দিলেই এখানে অটো লগইন হয়ে যাবে।": "A verification email from Mess Manager has been sent to you. Enter the 6-digit code from the email below, or tap the Approve button and you will be logged in here automatically.",
+    "তোমার ইমেইলে Mess Manager নামে যাচাই মেইল পাঠানো হয়েছে। মেইলের ৬ সংখ্যার কোডটা নিচে বসালেই ঢুকতে পারবে।": "A verification email from Mess Manager has been sent to you. Enter the 6-digit code from the email below to enter.",
     "মেইলের ৬ সংখ্যার কোডটা এখানে বসাও": "Enter the 6-digit code from the email here",
     "কোড যাচাই করে ঢুকো": "Verify Code & Enter",
-    "Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই অটো ঢুকে যাবে": "Waiting for Approve — tap it in the email and you will enter automatically",
+    "তোমার ইমেইলে কোড": "A code has been sent",
+    "পাঠানো হয়েছে": "to your email",
+    "যাচাই হইতেছে…": "Verifying…",
+    "৬ সংখ্যার যাচাই কোড": "6-digit verification code",
+    "কোডের ১ম সংখ্যা": "1st digit of the code",
+    "কোডের ২য় সংখ্যা": "2nd digit of the code",
+    "কোডের ৩য় সংখ্যা": "3rd digit of the code",
+    "কোডের ৪র্থ সংখ্যা": "4th digit of the code",
+    "কোডের ৫ম সংখ্যা": "5th digit of the code",
+    "কোডের ৬ষ্ঠ সংখ্যা": "6th digit of the code",
+    "নতুন কোড পাঠানো হইছে।": "A new code has been sent.",
+    "আকাশী": "Sky",
+    "৬ সংখ্যার": "6-digit",
+    "কোড বসাও": "enter the code",
+    "কোড গোপন": "Keep the code",
+    "রাখো": "secret",
     "পুরা ৬ সংখ্যার কোড বসাও।": "Enter the full 6-digit code.",
     "কোড যাচাই করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not verify the code — turn on the internet and try again.",
     "কোড ঠিক আছে — ঢুকতেছো…": "Code is correct — entering…",
@@ -2240,10 +2321,10 @@ const EN = {
     "পাসওয়ার্ড বদলানো হইছে ✓ এখন নতুন পাসওয়ার্ড দিয়ে লগইন করো।": "Password changed ✓ Now log in with your new password.",
     "কোড পাঠানো হইছে — ইমেইল চেক করো। লগইন স্ক্রিনের ‘পাসওয়ার্ড ভুলে গেছি’ থেকে কোডটা বসিয়ে নতুন পাসওয়ার্ড সেট করো।": "Code sent — check your email. From ‘Forgot password’ on the login screen, enter the code and set a new password.",
     "যাচাই কোড পাঠাও": "Send Verification Code",
-    "যাচাই কোডের মেইল পাঠানো হইছে — মেইলের কোডটা বসাও, অথবা Approve বাটনে চাপ দাও।": "Verification code email sent — enter the code from the email, or tap the Approve button.",
+    "যাচাই কোডের মেইল পাঠানো হইছে — মেইলের কোডটা বসাও।": "Verification code email sent — enter the code from the email.",
     "ইমেইল যাচাই করা নাই": "Email not verified",
     "যাচাই করলে অ্যাকাউন্ট নিরাপদ থাকবে": "Verifying keeps your account safe",
-    "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে (বা মেইলে Approve চাপ দিতে হবে), তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।": "Enter your email and a 6-digit code will be sent from Mess Manager. Enter the code first (or tap Approve in the email), then you can set a new password.",
+    "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে, তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।": "Enter your email and a 6-digit code will be sent from Mess Manager. Enter the code first, then you can set a new password.",
     "মেইলে যাওয়া ৬ সংখ্যার কোডটা এখানে বসাও। কোড ঠিক হইলেই নতুন পাসওয়ার্ড বসাইতে পারবে — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।": "Enter the 6-digit code from the email here. Only after the code checks out can you set a new password — the password cannot be changed without the code.",
     "কোড যাচাই হইছে ✓ এখন কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দাও।": "Code verified ✓ Now enter a new password of at least 6 characters.",
     "এখন নতুন পাসওয়ার্ড দিয়ে লগইন করো।": "Now log in with your new password.",
@@ -2253,7 +2334,6 @@ const EN = {
     "ধাপ ৪ / ৪": "Step 4 / 4",
     "কোড পাঠাও": "Send Code",
     "পাঠানো হইতেছে…": "Sending…",
-    "Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই নতুন পাসওয়ার্ড বসাইতে পারবে": "Waiting for Approve — tap it in the email to set your new password",
     "কোড গেছে:": "Code sent to:",
     "আগে কোডটা বসাও": "Enter the code first",
     "কোড যাচাই করো": "Verify Code",
@@ -2264,18 +2344,16 @@ const EN = {
     "নতুন পাসওয়ার্ড সেট করো": "Set New Password",
     "সেট করা হইতেছে…": "Setting…",
     "এখন লগইন করো": "Log In Now",
-    "মেইলটা আসবে Mess Manager নামে — ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। কোড বসালেও হবে, Approve চাপ দিলেও হবে।": "The email will come from Mess Manager — in English, with a 6-digit code and an Approve button. Enter the code, or tap Approve.",
+    "মেইলটা আসবে Mess Manager নামে — ইংলিশে, শুধু ৬ সংখ্যার কোডসহ। কোডটা এখানে বসালেই হবে।": "The email will come from Mess Manager — in English, with only the 6-digit code. Just enter the code here.",
     "নতুন কোড পাঠানো হইছে — ইমেইল চেক করো।": "A new code was sent — check your email.",
     "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।": "Could not send the code — try again in a bit.",
     "এখন আবার কোড পাঠাতে পারবে": "You can resend the code now",
-    "এখনো যাচাই হয়নি — মেইলের কোডটা বসাও, অথবা Approve বাটনে চাপ দাও।": "Not verified yet — enter the code from the email, or tap the Approve button.",
-    "কোড মিলে নাই — আবার দেখে বসাও, অথবা মেইলের Approve বাটনে চাপ দাও।": "The code did not match — check and try again, or tap the Approve button in the email.",
+    "কোড মিলে নাই — মেইলের কোডটা আবার দেখে বসাও।": "The code did not match — check the code in the email and try again.",
     "ইন্টারনেট সংযোগ লাগবে — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Internet connection needed — turn on the internet and try again.",
     "লগইন লোড হইতেছে… একটু পরে আবার চেষ্টা করো।": "Login is loading… try again in a moment.",
     "কোড পাঠানো হইছে — ইমেইল চেক করে কোডটা বসাও।": "Code sent — check your email and enter the code.",
     "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।": "Could not send the code — try again in a bit.",
     "ভুল কোড হইছে — ইমেইলের কোডটা আবার দেখে বসাও।": "Wrong code — check the code in the email and try again.",
-    "Approve হইছে — কোড যাচাই শেষ ✓ এখন নতুন পাসওয়ার্ড বসাও।": "Approved — verification done ✓ Now set your new password.",
     "কোড যাচাই হইছে ✓ এখন নতুন পাসওয়ার্ড বসাও।": "Code verified ✓ Now set your new password.",
     "আগে কোড যাচাই করো — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।": "Verify the code first — the password cannot be changed without it.",
     "পাসওয়ার্ড বদলানো যায়নি — আবার কোড যাচাই করে চেষ্টা করো।": "Could not change the password — verify the code again and retry.",
@@ -4066,7 +4144,6 @@ function onCloudUser(user) {
   cloudUser = user || null;
   if (!cloudUser) {
     tab = "home"; setSub = null; adminSub = null;
-    stopVerifyPoll();
     cloudInitialDone = false;
     cloudPending = false;
     myReferralCode = ""; referralCount = null; referralDoneUid = "";
@@ -4112,7 +4189,6 @@ function onCloudUser(user) {
     return;
   }
   stopVerifyTimer();
-  stopVerifyPoll();
   if (isAdmin()) {
     /* অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ — হিসাব আগের ইউজার
        অ্যাকাউন্টের cache-এই থাকবে, এখানে বদলাবে না */
@@ -4237,6 +4313,8 @@ function showGate() {
 }
 function hideGate() {
   document.documentElement.classList.remove("mm-gated");
+  var gateEl = document.getElementById("mm-gate");
+  if (gateEl) gateEl.classList.remove("mm-gate-otp");
   gateError = ""; gateInfo = "";
   gateFields.pass = ""; gateFields.pass2 = "";
 }
@@ -4269,37 +4347,34 @@ function gatePassField(label, id, autocomplete) {
    পাসওয়ার্ড রিসেট লিংকও না)। */
 var verifyCooldownUntil = 0;
 var verifyTimerId = null;
-var verifyBusy = false;
-/* ===== ৬ সংখ্যার কোড + Approve: Gmail (Apps Script) দিয়ে লাইভ =====
+/* ===== শুধু ৬ সংখ্যার কোড (OTP): Gmail (Apps Script) দিয়ে লাইভ =====
+   এপ্রুভাল অপশন নাই — যাচাই মানেই মেইলের কোডটা অ্যাপে বসানো।
    সব স্বয়ংক্রিয় মেইল এই endpoint থেকেই যাবে — প্রেরক হবে
    messmanager735@gmail.com (ওই অ্যাকাউন্টে নতুন Apps Script বসলে
    শুধু নিচের endpoint URL-টা বদলাতে হবে, বাকি সব একই থাকবে)।
-   মেইল যায় Mess Manager নামে ইংলিশে, কোড + Approve বাটনসহ।
+   মেইলে শুধু কোড থাকবে — কোনো বাটন/লিংক না (বাটন-লিংকওয়ালা
+   যাচাই মেইল Gmail-এ স্প্যাম/ফিশিং মনে হয়)। Apps Script-এর
+   মেইলটা সরল plain-text রাখলে ইনবক্সে যাওয়ার সম্ভাবনা বাড়ে।
    Apps Script-এ CORS এড়াতে সব fetch-এ Content-Type: text/plain,
    body-তে JSON string। উত্তর JSON-এ {ok:true/false, requestId?}।
    - সাইনআপ যাচাই: {action:"send", email, uid} -> {ok, requestId}
                    {action:"verify", email, uid, code} -> {ok}
-                   Approve চাপা হইলে {action:"reset-status", email,
-                   requestId} -> {ok:true} (requestId না থাকলে শুধু
-                   email দিলে ওই ইমেইলের সর্বশেষ অনুরোধ দেখে)
-     কোড/Approve ঠিক হইলে এই ফোনে uid-টা code-verified হিসেবে সেভ
-     থাকে — Firebase emailVerified false থাকলেও ভিতরে ঢোকা যায়।
+     কোড ঠিক হইলে এই ফোনে uid-টা code-verified হিসেবে সেভ থাকে —
+     Firebase emailVerified false থাকলেও ভিতরে ঢোকা যায়।
    - ফরগেট: {action:"reset-send", email} -> {ok, requestId}
-             {action:"reset-verify", email, code} -> {ok}
-             {action:"reset-status", email, requestId} -> {ok}
-             কোড/Approve যাচাইয়ের পর নতুন পাসওয়ার্ডের ধাপ আসে;
-             সেভ চাপলে {action:"reset-complete", email, resetToken,
-             requestId, newPassword} endpoint-এ যায় — endpoint-ই
+             {action:"reset-verify", email, code} -> {ok, resetToken}
+             কোড যাচাইয়ের পর নতুন পাসওয়ার্ডের ধাপ আসে; সেভ চাপলে
+             {action:"reset-complete", email, resetToken, requestId,
+             code, newPassword} endpoint-এ যায় — endpoint-ই
              পাসওয়ার্ড বদলে {ok:true} ফেরত দেয়। Firebase থেকে
              রিসেট লিংকের মেইল পাঠানো হয় না। */
 var CODE_VERIFY_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbyq8fx6Q4M9ecuaUCvAbkATDHMx8W9qOUrmVZQI13c3oCFByytwlw0jHCEDLVA7L6qNGQ/exec";
-var verifyPollId = null;
 var verifyCodeValue = "";
 var verifyCodeBusy = false;
 var verifyCodeSentFor = "";
 var verifyRequestId = "";
-/* কোড/Approve যাচাই হওয়া uid এই ফোনে মনে থাকে */
+/* কোড যাচাই হওয়া uid এই ফোনে মনে থাকে */
 var CODE_VERIFIED_KEY = LS_KEY + "-code-verified-uids";
 var VERIFY_REQUEST_KEY = LS_KEY + "-verify-request";
 function codeVerifiedMap() {
@@ -4330,18 +4405,6 @@ function markCodeVerified(user) {
   try { localStorage.removeItem(VERIFY_REQUEST_KEY); } catch (e) {}
   verifyRequestId = "";
 }
-function storedVerifyRequestId(user) {
-  if (verifyRequestId) return verifyRequestId;
-  try {
-    var rec = JSON.parse(localStorage.getItem(VERIFY_REQUEST_KEY) || "null");
-    if (rec && rec.requestId && user && rec.uid === user.uid &&
-        Date.now() - (rec.at || 0) < 30 * 60 * 1000) {
-      verifyRequestId = rec.requestId;
-      return verifyRequestId;
-    }
-  } catch (e) {}
-  return "";
-}
 function saveVerifyRequestId(user, requestId) {
   verifyRequestId = requestId || "";
   try {
@@ -4361,48 +4424,14 @@ function codeEndpointPost(body) {
     body: JSON.stringify(body)
   }).then(function (r) { return r.json().catch(function () { return {}; }); });
 }
-function codeApproved(res) {
-  return !!(res && res.ok && res.approved !== false);
-}
 function enterAfterCodeVerified(user) {
   var u = user || (cloudAuth && cloudAuth.currentUser) || cloudUser;
   if (!u) return;
   markCodeVerified(u);
-  stopVerifyPoll(); stopVerifyTimer();
+  stopVerifyTimer();
   gateError = ""; gateInfo = "";
   verifyCodeValue = ""; verifyCodeSentFor = "";
   onCloudUser(u);
-}
-function stopVerifyPoll() {
-  if (verifyPollId) { clearInterval(verifyPollId); verifyPollId = null; }
-}
-function startVerifyPoll() {
-  if (verifyPollId || !cloudUser) return;
-  verifyPollId = setInterval(function () {
-    if (!cloudUser || !needsEmailVerification(cloudUser)) { stopVerifyPoll(); return; }
-    var user = cloudUser;
-    /* মেইলে Approve চাপা হইছে কিনা — requestId থাকলে সেটা দিয়ে,
-       না থাকলে ইমেইলের সর্বশেষ অনুরোধ দিয়ে দেখো */
-    var body = { action: "reset-status", email: user.email || "" };
-    var rid = storedVerifyRequestId(user);
-    if (rid) body.requestId = rid;
-    codeEndpointPost(body).then(function (res) {
-      if (cloudUser && cloudUser.uid === user.uid && codeApproved(res)) {
-        enterAfterCodeVerified(user);
-      }
-    }).catch(function () { /* ইন্টারনেট না থাকলে পরের বার আবার দেখবে */ });
-    /* আগেই যাচাই করা থাকলে (emailVerified) সরাসরি ঢুকতে পারবে */
-    if (user.reload) {
-      user.reload().then(function () {
-        var u = (cloudAuth && cloudAuth.currentUser) || user;
-        if (u && u.emailVerified && cloudUser && cloudUser.uid === u.uid) {
-          stopVerifyPoll(); stopVerifyTimer();
-          gateError = ""; gateInfo = "";
-          onCloudUser(u);
-        }
-      }).catch(function () {});
-    }
-  }, 4000);
 }
 function codeEndpointCall(action, code) {
   if (!cloudUser) return Promise.resolve(null);
@@ -4445,7 +4474,7 @@ function verifyCodeSubmit() {
       enterAfterCodeVerified(cloudUser);
       return;
     }
-    gateError = "কোড মিলে নাই — আবার দেখে বসাও, অথবা মেইলের Approve বাটনে চাপ দাও।";
+    gateError = "কোড মিলে নাই — মেইলের কোডটা আবার দেখে বসাও।";
     renderGate();
   }).catch(function () {
     verifyCodeBusy = false;
@@ -4522,20 +4551,14 @@ function verifySecondsLeft() {
 }
 function paintVerifyTimer() {
   var btn = document.getElementById("verify-resend");
-  var tm = document.getElementById("verify-timer");
-  if (!btn || !tm) { stopVerifyTimer(); return; }
+  if (!btn) { stopVerifyTimer(); return; }
   var left = verifySecondsLeft();
   if (left <= 0) {
     btn.disabled = false;
-    tm.textContent = "এখন আবার কোড পাঠাতে পারবে";
     stopVerifyTimer();
   } else {
     btn.disabled = true;
-    var mm = String(Math.floor(left / 60)).padStart(2, "0");
-    var ss = String(left % 60).padStart(2, "0");
-    tm.innerHTML = "আবার পাঠাতে পারবে <b>" + bnNum(mm) + ":" + bnNum(ss) + "</b> পরে";
   }
-  if (typeof applyPrefs === "function") applyPrefs();
 }
 function stopVerifyTimer() {
   if (verifyTimerId) { clearInterval(verifyTimerId); verifyTimerId = null; }
@@ -4545,51 +4568,18 @@ function startVerifyTimer() {
   paintVerifyTimer();
   if (verifySecondsLeft() > 0) verifyTimerId = setInterval(paintVerifyTimer, 1000);
 }
-function verifyCheck() {
-  if (verifyBusy || !cloudUser) return;
-  verifyBusy = true; gateError = ""; gateInfo = "";
-  renderGate();
-  var user = cloudUser;
-  var body = { action: "reset-status", email: user.email || "" };
-  var rid = storedVerifyRequestId(user);
-  if (rid) body.requestId = rid;
-  var statusP = codeEndpointPost(body).catch(function () { return null; });
-  var reloadP = user.reload
-    ? user.reload().then(function () {
-        return (cloudAuth && cloudAuth.currentUser) || user;
-      }).catch(function () { return null; })
-    : Promise.resolve(null);
-  Promise.all([statusP, reloadP]).then(function (out) {
-    verifyBusy = false;
-    if (!cloudUser || cloudUser.uid !== user.uid) return;
-    if (codeApproved(out[0])) { enterAfterCodeVerified(user); return; }
-    if (out[1] && out[1].emailVerified) {
-      stopVerifyPoll(); stopVerifyTimer();
-      gateInfo = "";
-      onCloudUser(out[1]);
-      return;
-    }
-    if (!out[0] && !out[1]) {
-      gateError = "চেক করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।";
-    } else {
-      gateError = "এখনো যাচাই হয়নি — মেইলের কোডটা বসাও, অথবা Approve বাটনে চাপ দাও।";
-    }
-    renderGate();
-  });
-}
 function verifyResend() {
   if (!cloudUser || verifySecondsLeft() > 0) return;
   gateError = ""; gateInfo = "";
   renderGate();
   requestVerifyCode(true).then(function (ok) {
-    if (ok) gateInfo = "নতুন কোড পাঠানো হইছে — ইমেইল চেক করো।";
+    if (ok) gateInfo = "নতুন কোড পাঠানো হইছে।";
     else gateError = "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
     renderGate();
   });
 }
 function verifyBackToLogin(mode) {
   stopVerifyTimer();
-  stopVerifyPoll();
   verifyCodeValue = ""; verifyCodeSentFor = "";
   gateError = ""; gateInfo = "";
   gateMode = mode === "signup" ? "signup" : "login";
@@ -4616,65 +4606,58 @@ function verifyBackToLogin(mode) {
   cloudSignOut({ toGate: true, gateMode: gateMode });
 }
 function renderVerifyGate(root) {
-  var email = (cloudUser && cloudUser.email) || gateFields.email || "";
   var left = verifySecondsLeft();
-  var h = '<div class="mm-verify">' +
-    '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
-    '<h1 class="mm-gate-title"><span data-no-translate>' + esc(effectiveAppName()) + "</span></h1>" +
-    '<div class="mm-verify-art" aria-hidden="true">' +
-    '<svg class="mm-verify-env" width="180" height="130" viewBox="0 0 190 138" fill="none">' +
-    '<defs><linearGradient id="mmEnvBody" x1="0" y1="0" x2="190" y2="138" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#e7f3ff"/><stop offset="1" stop-color="#bcd9fb"/></linearGradient>' +
-    '<linearGradient id="mmEnvSide" x1="0" y1="138" x2="95" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#1877f2"/><stop offset="1" stop-color="#42a5f5"/></linearGradient></defs>' +
-    '<rect x="6" y="10" width="178" height="118" rx="16" fill="url(#mmEnvBody)"/>' +
-    '<path d="M6 122V26l84 58-84 38Z" fill="url(#mmEnvSide)" opacity=".92"/>' +
-    '<path d="M184 122V26l-84 58 84 38Z" fill="#d6e7ff"/>' +
-    '<path d="M10 14h170L95 82 10 14Z" fill="#ffffff"/>' +
-    '<path d="M10 14h170L95 82 10 14Z" fill="none" stroke="#c3d9f7" stroke-width="2" stroke-linejoin="round"/></svg>' +
-    '<span class="mm-verify-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>' +
-    "<h2>তোমার ইমেইলে <em>যাচাই</em><br>মেইল পাঠানো হয়েছে</h2>" +
-    '<p class="v-sub">তোমার ইমেইলে Mess Manager নামে যাচাই মেইল পাঠানো হয়েছে। মেইলের ৬ সংখ্যার কোডটা নিচে বসাও, অথবা Approve বাটনে চাপ দিলেই এখানে অটো লগইন হয়ে যাবে।</p>';
-  if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
-  if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
-  h += '<div class="mm-verify-email"><span class="ve-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>' +
-    '<span class="ve-txt" data-no-translate>' + esc(email) + "</span>" +
-    '<button type="button" id="verify-edit" aria-label="ইমেইল বদলাও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div>' +
-    '<p class="mm-otp-hint">মেইলের ৬ সংখ্যার কোডটা এখানে বসাও</p>' +
-    '<div class="mm-otp-row" role="group" aria-label="৬ সংখ্যার যাচাই কোড">' +
-    [0,1,2,3,4,5].map(function (i) {
+  var gate = document.getElementById("mm-gate");
+  if (gate) gate.classList.add("mm-gate-otp");
+  var ordinals = ["১ম", "২য়", "৩য়", "৪র্থ", "৫ম", "৬ষ্ঠ"];
+  var h = '<div class="mm-otp-screen" role="group" aria-label="ইমেইল যাচাই">' +
+    '<div class="otp-blob" aria-hidden="true"></div>' +
+    '<div class="otp-inner">' +
+    '<div class="otp-art" aria-hidden="true">' +
+    '<span class="otp-circle"></span>' +
+    '<svg class="otp-env" width="92" height="70" viewBox="0 0 92 70" fill="none">' +
+    '<rect x="3" y="5" width="86" height="60" rx="11" fill="#0b7bff"/>' +
+    '<path d="M7 12l39 30 39-30" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M10 61l27-24M82 61L55 37" stroke="#7cc0ff" stroke-width="4" stroke-linecap="round"/></svg>' +
+    '<span class="otp-shield">' +
+    '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2.2 4.4 5v6.1c0 4.9 3.2 9.1 7.6 10.7 4.4-1.6 7.6-5.8 7.6-10.7V5L12 2.2Z" fill="#0b7bff"/>' +
+    '<path d="m8.8 11.6 2.2 2.2 4.3-4.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<span class="otp-spark" style="top:26px;right:2px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 2v5M10 13v5M2 10h5M13 10h5"/></svg></span>' +
+    '<span class="otp-spark" style="bottom:34px;left:0"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 2v5M10 13v5M2 10h5M13 10h5"/></svg></span>' +
+    '<span class="otp-spark" style="top:14px;left:18px"><svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg></span>' +
+    "</div>" +
+    '<h2 class="otp-title"><span class="otp-u">তোমার ইমেইলে কোড' +
+    '<svg viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6.5C38 2.5 82 2.5 117 5.5" fill="none" stroke="#2d9bff" stroke-width="4" stroke-linecap="round"/></svg></span><br>পাঠানো হয়েছে</h2>' +
+    '<p class="otp-sub">মেইলের ৬ সংখ্যার কোডটা এখানে বসাও</p>' +
+    '<div class="otp-row" role="group" aria-label="৬ সংখ্যার যাচাই কোড">' +
+    [0, 1, 2, 3, 4, 5].map(function (i) {
       return '<input class="mm-otp-box" id="otp-' + i + '" type="text" inputmode="numeric" ' +
         'autocomplete="' + (i === 0 ? "one-time-code" : "off") + '" maxlength="6" ' +
-        'aria-label="কোডের ' + (i + 1) + ' নম্বর সংখ্যা" value="' + esc(verifyCodeValue[i] || "") + '">';
-    }).join("") + "</div>" +
-    '<button type="button" class="mm-verify-main" id="verify-code-btn"' + (verifyCodeBusy ? " disabled" : "") + ">" +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>' +
-    "<span>" + (verifyCodeBusy ? "যাচাই হইতেছে…" : "কোড যাচাই করে ঢুকো") + "</span>" +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
-    '<div class="mm-approve-wait" role="status"><span class="mm-gate-spinner" aria-hidden="true"></span>' +
-    "<span>Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই অটো ঢুকে যাবে</span></div>" +
-    '<button type="button" class="mm-verify-back" id="verify-check"' + (verifyBusy ? " disabled" : "") + ">" +
-    (verifyBusy ? "যাচাই হইতেছে…" : "ইমেইল চেক করো") + "</button>" +
-    '<p class="mm-verify-resend">ইমেইল আসেনি? <button type="button" id="verify-resend"' +
+        'aria-label="কোডের ' + ordinals[i] + ' সংখ্যা" value="' + esc(verifyCodeValue[i] || "") + '">';
+    }).join("") + "</div>";
+  if (gateError) h += '<p class="otp-error show" role="alert">' + esc(gateError) + "</p>";
+  if (gateInfo) h += '<p class="otp-info show" role="status">' + esc(gateInfo) + "</p>";
+  h += '<button type="button" class="otp-main-btn' + (verifyCodeBusy ? " loading" : "") +
+    '" id="verify-code-btn"' + (verifyCodeBusy ? " disabled" : "") + ">" +
+    '<span class="spin" aria-hidden="true"></span>' +
+    "<span>" + (verifyCodeBusy ? "যাচাই হইতেছে…" : "কোড যাচাই করে ঢুকো") + "</span></button>" +
+    '<p class="otp-resend">ইমেইল আসেনি? <button type="button" id="verify-resend"' +
     (left > 0 ? " disabled" : "") + ">আবার পাঠাও</button></p>" +
-    '<p class="mm-verify-timer" id="verify-timer"></p>' +
-    '<button type="button" class="mm-verify-back" id="verify-back">লগইনে ফিরো</button>' +
-    '<button type="button" class="mm-verify-logout" id="verify-logout">লগ আউট করুন</button>' +
-    '<div class="mm-verify-feats">' +
-    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>নিরাপদ<br>যাচাইকরণ</div>' +
-    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Approve চাপ দিলেই<br>অটো লগইন</div>' +
-    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2-8Z"/></svg>স্প্যাম ফোল্ডারও<br>চেক করো</div>' +
+    '<button type="button" class="otp-back" id="verify-back">' +
+    '<span class="otp-back-arr" aria-hidden="true">&lt;</span> লগইনে ফিরো</button>' +
     "</div></div>";
   root.innerHTML = h;
   bindOtpBoxes();
   document.getElementById("verify-code-btn").addEventListener("click", verifyCodeSubmit);
-  document.getElementById("verify-check").addEventListener("click", verifyCheck);
   requestVerifyCode(false);
-  startVerifyPoll();
   document.getElementById("verify-resend").addEventListener("click", verifyResend);
   document.getElementById("verify-back").addEventListener("click", function () { verifyBackToLogin("login"); });
-  document.getElementById("verify-logout").addEventListener("click", function () { verifyBackToLogin("login"); });
-  document.getElementById("verify-edit").addEventListener("click", function () { verifyBackToLogin("signup"); });
   applyPrefs();
   startVerifyTimer();
+  if (!verifyCodeValue && !verifyCodeBusy) {
+    var firstBox = document.getElementById("otp-0");
+    if (firstBox) setTimeout(function () { firstBox.focus(); }, 60);
+  }
 }
 function renderGate() {
   var root = document.getElementById("mm-gate-inner");
@@ -4683,6 +4666,8 @@ function renderGate() {
   var active = document.activeElement;
   var activeId = active && root.contains(active) ? active.id : "";
   if (needsEmailVerification(cloudUser)) { renderVerifyGate(root); return; }
+  var gateEl = document.getElementById("mm-gate");
+  if (gateEl) gateEl.classList.remove("mm-gate-otp");
   if (gateMode === "forgot") { renderResetGate(root); return; }
   var title = effectiveAppName();
   var h = '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
@@ -4892,19 +4877,18 @@ function gateEmailSubmit(ev) {
   });
 }
 /* ---------- পাসওয়ার্ড ভুলে গেছি: আগে কোড, তারপর নতুন পাসওয়ার্ড ----------
-   ধাপ ১ ইমেইল -> ধাপ ২ কোড বক্স + Approve-এর অপেক্ষা (কোড endpoint
-   থেকে Mess Manager নামে কোড যায়) -> ধাপ ৩ নতুন পাসওয়ার্ড
-   (কোড/Approve যাচাই ছাড়া আসবেই না) -> ধাপ ৪ শেষ। ধাপ ৩-এ সেভ
+   ধাপ ১ ইমেইল -> ধাপ ২ কোড বক্স (কোড endpoint থেকে Mess Manager
+   নামে শুধু কোড যায়) -> ধাপ ৩ নতুন পাসওয়ার্ড (কোড যাচাই ছাড়া
+   আসবেই না) -> ধাপ ৪ শেষ। ধাপ ৩-এ সেভ
    চাপলে endpoint-এর reset-complete-ই পাসওয়ার্ড বদলে দেয় —
    Firebase থেকে কোনো রিসেট লিংকের মেইল যায় না। */
 var resetStage = 1, resetEmail = "", resetCodeValue = "";
 var resetBusy = false, resetToken = "", resetRequestId = "";
-var resetVerified = false; /* কোড/Approve যাচাই হইছে কিনা */
-var resetCooldownUntil = 0, resetTimerId = null, resetPollId = null;
+var resetVerified = false; /* কোড যাচাই হইছে কিনা */
+var resetCooldownUntil = 0, resetTimerId = null;
 var resetPassValue = "", resetPass2Value = "";
 function stopResetTimers() {
   if (resetTimerId) { clearInterval(resetTimerId); resetTimerId = null; }
-  if (resetPollId) { clearInterval(resetPollId); resetPollId = null; }
 }
 function gateForgotPassword() {
   captureGateFields();
@@ -4965,7 +4949,6 @@ function resetSendCode(isResend) {
         ? "নতুন কোড পাঠানো হইছে — ইমেইল চেক করো।"
         : "কোড পাঠানো হইছে — ইমেইল চেক করে কোডটা বসাও।";
       renderGate();
-      startResetPoll();
     } else {
       gateError = "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
       renderGate();
@@ -4978,29 +4961,13 @@ function resetSendCode(isResend) {
 }
 function resetGotoPassword(info) {
   stopResetTimers();
-  resetCodeValue = "";
+  /* কোডটা রেখে দাও — reset-complete-এ endpoint আবার মিলিয়ে দেখবে */
   resetStage = 3;
   gateError = "";
   gateInfo = info;
   renderGate();
   var el = document.getElementById("reset-pass");
   if (el) el.focus();
-}
-function startResetPoll() {
-  if (resetPollId) return;
-  resetPollId = setInterval(function () {
-    if (gateMode !== "forgot" || resetStage !== 2) { stopResetTimers(); return; }
-    /* requestId থাকলে সেটা দিয়ে, না থাকলে ইমেইলের সর্বশেষ অনুরোধ */
-    var extra = resetRequestId ? { requestId: resetRequestId } : null;
-    resetEndpointCall("reset-status", extra)
-      .then(function (res) {
-        if (codeApproved(res)) {
-          resetToken = res.resetToken || "";
-          resetVerified = true;
-          resetGotoPassword("Approve হইছে — কোড যাচাই শেষ ✓ এখন নতুন পাসওয়ার্ড বসাও।");
-        }
-      }).catch(function () { /* ইন্টারনেট না থাকলে পরের বার আবার দেখবে */ });
-  }, 4000);
 }
 function resetVerifyCode() {
   if (resetBusy) return;
@@ -5057,11 +5024,12 @@ function resetSavePassword() {
   resetEndpointCall("reset-complete", {
     resetToken: resetToken,
     requestId: resetRequestId,
+    code: resetCodeValue.replace(/[^0-9]/g, ""),
     newPassword: resetPassValue
   }).then(function (res) {
     resetBusy = false;
     if (res && res.ok) {
-      resetToken = ""; resetVerified = false;
+      resetToken = ""; resetVerified = false; resetCodeValue = "";
       resetPassValue = ""; resetPass2Value = "";
       resetStage = 4;
       gateInfo = "";
@@ -5105,7 +5073,7 @@ function startResetTimer() {
 }
 function renderResetGate(root) {
   var subs = {
-    1: "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে (বা মেইলে Approve চাপ দিতে হবে), তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।",
+    1: "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে, তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।",
     2: "মেইলে যাওয়া ৬ সংখ্যার কোডটা এখানে বসাও। কোড ঠিক হইলেই নতুন পাসওয়ার্ড বসাইতে পারবে — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।",
     3: "কোড যাচাই হইছে ✓ এখন কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দাও।",
     4: "পাসওয়ার্ড বদলানো হইছে ✓ এখন নতুন পাসওয়ার্ড দিয়ে লগইন করো।"
@@ -5127,7 +5095,7 @@ function renderResetGate(root) {
       '<input id="reset-email" class="mm-input" type="email" autocomplete="email" inputmode="email" ' +
       'autocapitalize="none" spellcheck="false" aria-label="ইমেইল" placeholder="আপনার ইমেইল লিখুন" value="' +
       esc(resetEmail || gateFields.email) + '"></div>';
-    h += '<p class="mm-reset-mailnote">মেইলটা আসবে Mess Manager নামে — ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। কোড বসালেও হবে, Approve চাপ দিলেও হবে।</p>';
+    h += '<p class="mm-reset-mailnote">মেইলটা আসবে Mess Manager নামে — ইংলিশে, শুধু ৬ সংখ্যার কোডসহ। কোডটা এখানে বসালেই হবে।</p>';
     h += '<button type="submit" class="mm-primary" id="reset-send"' +
       (resetBusy ? " disabled" : "") + ">" +
       (resetBusy ? "পাঠানো হইতেছে…" : "কোড পাঠাও") + "</button>";
@@ -5148,8 +5116,6 @@ function renderResetGate(root) {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>' +
       "<span>" + (resetBusy ? "যাচাই হইতেছে…" : "কোড যাচাই করো") + "</span>" +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
-      '<div class="mm-approve-wait" role="status"><span class="mm-gate-spinner" aria-hidden="true"></span>' +
-      "<span>Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই নতুন পাসওয়ার্ড বসাইতে পারবে</span></div>" +
       '<p class="mm-verify-resend">ইমেইল আসেনি? <button type="button" id="reset-resend"' +
       (resetSecondsLeft() > 0 ? " disabled" : "") + ">আবার পাঠাও</button></p>" +
       '<p class="mm-verify-timer" id="reset-timer"></p>';
@@ -5189,7 +5155,6 @@ function renderResetGate(root) {
       if (resetSecondsLeft() <= 0) resetSendCode(true);
     });
     startResetTimer();
-    startResetPoll();
   }
   var passForm = document.getElementById("reset-pass-form");
   if (passForm) passForm.addEventListener("submit", function (ev) {
@@ -6695,7 +6660,7 @@ var NOTICE_DISMISSED_KEY = "mess-manager-notice-dismissed-v1";
 var USER_SEEN_KEY = "mess-manager-user-seen-v1";
 /* অ্যাডমিনের নিজের থিম/ফন্ট/ভাষা — ইউজারের পছন্দ থেকে পুরো আলাদা সেভ।
    ডিফল্ট Binance (কালো-সোনালি), যাতে অ্যাডমিন পেজ এক দেখায় আলাদা বোঝা যায়। */
-var ADMIN_THEME_NAMES = { white: "White", black: "Black", blue: "Blue", binance: "Binance", green: "Green" };
+var ADMIN_THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল", green: "সবুজ", sky: "আকাশী", binance: "Binance" };
 var FONT_LABELS = { "extra-small": "অতি ছোট", small: "ছোট", "medium-small": "মিডিয়াম-ছোট", medium: "মিডিয়াম", large: "বড়" };
 var adminPrefs = { theme: "binance", fontSize: "medium-small", lang: "bn" };
 try {
@@ -7491,7 +7456,7 @@ function adminSettingsHtml() {
     '<span style="font-size:18px;line-height:1">A</span><span style="font-size:12px;line-height:1;align-self:flex-end;margin-bottom:11px">A</span>',
     "ফন্ট সাইজ", FONT_LABELS[adminPrefs.fontSize]);
   h += admRowSvgHtml("admTheme", "ic-navy", SET_ICONS.dark, "থিম",
-    '<span data-no-translate>' + ADMIN_THEME_NAMES[adminPrefs.theme] + "</span>");
+    ADMIN_THEME_NAMES[adminPrefs.theme]);
   h += '</div><div class="mm-set-group" style="margin-bottom:9px">';
   h += admRowSvgHtml("accounts", "ic-purple", SET_ICONS.accounts, "অ্যাকাউন্ট সুইচ",
     '<span data-no-translate>' + esc(currentAccountName()) + "</span>");
@@ -7621,12 +7586,12 @@ function viewAdmin() {
     normAdminPrefs();
     return admSubHeadHtml("থিম", "settings") +
       '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম">' +
-      ["white", "black", "blue", "binance", "green"].map(function (t) {
+      ["white", "black", "blue", "green", "sky", "binance"].map(function (t) {
         var on = adminPrefs.theme === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-adm-theme="' + t + '" role="radio" aria-checked="' + on +
           '" aria-label="' + ADMIN_THEME_NAMES[t] + '">' +
-          '<b data-no-translate>' + ADMIN_THEME_NAMES[t] + '</b>' +
+          '<b>' + ADMIN_THEME_NAMES[t] + '</b>' +
           '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
       }).join("") + "</div>";
   }
@@ -8103,7 +8068,7 @@ function bindAdmin() {
         codeEndpointPost({ action: "send", email: cloudUser.email, uid: cloudUser.uid })
           .then(function (res) {
             notice(res && res.ok
-              ? "যাচাই কোডের মেইল পাঠানো হইছে — মেইলের কোডটা বসাও, অথবা Approve বাটনে চাপ দাও।"
+              ? "যাচাই কোডের মেইল পাঠানো হইছে — মেইলের কোডটা বসাও।"
               : "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।");
           }).catch(function () {
             notice("কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।");
@@ -8166,10 +8131,10 @@ function bindAdmin() {
 }
 
 /* ---------- মূল পর্দা ---------- */
-var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল", green: "সবুজ" };
+var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল", green: "সবুজ", sky: "আকাশী" };
 function normTheme() {
   if (S.theme === "dark") S.theme = "black";
-  if (["white", "black", "blue", "green"].indexOf(S.theme) < 0) S.theme = "white";
+  if (["white", "black", "blue", "green", "sky"].indexOf(S.theme) < 0) S.theme = "white";
   return S.theme;
 }
 function applyPrefs() {
@@ -8186,6 +8151,7 @@ function applyPrefs() {
     theme === "black" ? "#000000" :
     theme === "blue" ? "#0b6bff" :
     theme === "green" ? "#079e57" :
+    theme === "sky" ? "#0b7bff" :
     admin ? "#5b21b6" : "#1877f2");
   document.querySelectorAll("[data-gate-lang]").forEach(function (b) {
     b.classList.toggle("on", b.getAttribute("data-gate-lang") === lang);
@@ -9377,7 +9343,7 @@ function setSubHtml(d, sums) {
   if (setSub === "dark") {
     h += setSubHeadHtml("থিম / কালার");
     h += '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম / কালার">' +
-      ["white", "black", "blue", "green"].map(function (t) {
+      ["white", "black", "blue", "green", "sky"].map(function (t) {
         var on = normTheme() === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-theme-choice="' + t + '" role="radio" aria-checked="' + on +
