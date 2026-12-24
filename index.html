@@ -8290,6 +8290,7 @@ function viewAdmin() {
       '<input class="adm-update-input" id="admin-update-url" type="url" inputmode="url" ' +
       'autocomplete="off" spellcheck="false" placeholder="https://…/mess-manager.apk" value="' +
       esc(upd.url) + '">' +
+      '<p style="margin:7px 2px 0;color:var(--muted);font-size:13px;line-height:1.5">লিংক না দিলে নিজে নিজে বসে যাবে।</p>' +
       '<p class="adm-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5M12 8h.01"/></svg>' +
       "APK-এর ভিতরের ভার্সন আর এখানে লেখা ভার্সন একই রাখো। লিংকে চাপ দিলে Chrome থেকে ডাউনলোড শুরু হবে এমন লিংক দাও।</p>" +
       '<div class="adm-notice-actions">' +
@@ -8410,12 +8411,22 @@ function bindAdminView(view) {
     var versionInput = view.querySelector("#admin-update-version");
     var urlInput = view.querySelector("#admin-update-url");
     var version = cleanVersion(versionInput ? versionInput.value : "");
-    var url = validUpdateUrl(urlInput ? urlInput.value : "");
+    var rawUrl = urlInput ? String(urlInput.value || "").trim() : "";
+    /* লিংক ফাঁকা থাকলে ভার্সন থেকে GitHub লিংক নিজে নিজে বসবে
+       (2.5 বা v2.5 — দুইভাবেই চলবে); আগের ভার্সনের স্ট্যান্ডার্ড
+       লিংক বসানো থাকলেও নতুন ভার্সনের লিংক বসে যাবে। নিজে
+       অন্য লিংক লিখলে ওইটাই যাবে। */
+    var staleStd = rawUrl.match(
+      /^https:\/\/github\.com\/emonelan706-code\/mess-manager\/releases\/download\/v([^/]+)\/mess-manager\.apk$/i);
+    var url = (!rawUrl || (staleStd && cleanVersion(staleStd[1]) !== version))
+      ? (version ? forceUpdateApkUrl(version) : "")
+      : validUpdateUrl(rawUrl);
     if (!version) {
       notice("আগে নতুন ভার্সনটা ঠিক করে লিখো ভাই — যেমন 1.2");
       if (versionInput) versionInput.focus();
       return;
     }
+    if (url && urlInput && url !== rawUrl) urlInput.value = url;
     if (!url) {
       notice("APK ডাউনলোড লিংকটা ঠিক করে দাও ভাই — https:// দিয়ে শুরু হতে হবে।");
       if (urlInput) urlInput.focus();
@@ -8804,6 +8815,8 @@ function bindAdmin() {
     EN["পাঠানো ভার্সন"] = "Sent version";
     EN["নতুন ভার্সন"] = "New version";
     EN["APK ডাউনলোড লিংক"] = "APK download link";
+    EN["লিংক না দিলে নিজে নিজে বসে যাবে।"] =
+      "If you leave the link empty, it will be filled in automatically.";
     EN["APK-এর ভিতরের ভার্সন আর এখানে লেখা ভার্সন একই রাখো। লিংকে চাপ দিলে Chrome থেকে ডাউনলোড শুরু হবে এমন লিংক দাও।"] =
       "Keep the version inside the APK and the version written here the same. Use a link that starts downloading in Chrome when tapped.";
     EN["আপডেট সরাও"] = "Remove update";
