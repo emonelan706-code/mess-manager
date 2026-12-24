@@ -1228,6 +1228,15 @@ html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
 .mm-verify-feats div{color:var(--muted);font-size:12.5px;line-height:1.5}
 .mm-verify-feats div+div{border-left:1px solid var(--line)}
 .mm-verify-feats svg{width:24px;height:24px;color:var(--accent);display:block;margin:0 auto 7px}
+/* ৬ সংখ্যার কোড বসানোর বক্স + Approve-এর অপেক্ষা */
+.mm-otp-hint{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto 12px;max-width:340px}
+.mm-otp-row{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.mm-otp-box{width:46px;height:56px;text-align:center;font-size:24px;font-weight:700;font-family:inherit;color:var(--ink);background:var(--surface2);border:2px solid var(--line);border-radius:14px;outline:none;padding:0}
+.mm-otp-box:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
+.mm-otp-box.filled{border-color:var(--accent)}
+.mm-approve-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 2px;padding:11px 16px;border:1.5px dashed var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;max-width:360px}
+.mm-approve-wait .mm-gate-spinner{flex:none}
+@media(max-width:380px){.mm-otp-box{width:42px;height:52px;font-size:22px}.mm-otp-row{gap:6px}}
 /* ===== অ্যাডমিনের আলাদা থিম: White / Black / Blue / Binance =====
    ইউজারের থিম আগের মতোই; অ্যাডমিনের পছন্দ আলাদা সেভ থাকে।
    Binance থিম কালো পেছনে সোনালি রং। সব থিমেই অ্যাডমিন ব্যাজ বেগুনি,
@@ -1355,6 +1364,37 @@ html.mm-admin[data-theme="blue"] body{background:radial-gradient(700px 420px at 
 html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{background:var(--bg)}
 .adm-profile-card + .mm-set-group{margin-bottom:18px}
 @media print{.mm-update-overlay,.mm-update-banner{display:none!important}}
+/* ---------- অনুমোদিত ডেমোর হেডার + নিচের মেনু ফিক্স ----------
+   প্রোফাইল আইকন + আসসালামু আলাইকুম + নাম পুরা এক সারিতে, মাসের
+   চিপ তার নিচের আলাদা সারিতে, অ্যাপের নাম বাংলা-নিরাপদ লাইন-হাইটে
+   (কাটবে না), আর নিচের মেনু ফোন/শেলের safe-area-র উপরে তোলা। */
+.mm-header{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.mm-profile-row{display:flex;align-items:center;gap:12px}
+.mm-profile-avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;color:#fff;font-weight:700;font-size:18px;background:linear-gradient(145deg,#0bc46e,#056b3c);box-shadow:0 6px 16px rgba(4,60,36,.25)}
+.mm-profile-dot{position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid var(--bg)}
+.mm-profile-who{flex:1 1 auto;min-width:132px;overflow:visible}
+.mm-profile-who small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;white-space:nowrap;overflow:visible}
+.mm-profile-who b{display:block;font-size:18px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-header .mm-monthbar{width:fit-content;max-width:calc(100% - 56px);margin:9px 0 2px 56px;padding:6px 8px 6px 14px;border-radius:999px;gap:8px;justify-content:flex-start}
+.mm-header .mm-monthbar svg{flex:none;width:16px;height:16px;color:var(--green)}
+.mm-header .mm-monthbar b{flex:none;font-size:13.5px;white-space:nowrap}
+.mm-header .mm-monthbar input{flex:1 1 auto;min-width:128px;max-width:160px;min-height:38px;padding:7px 10px}
+.mm-header-top{margin-top:12px;overflow:visible}
+.mm-header h1{line-height:1.5;padding-top:2px;overflow:visible}
+.mm-header p{line-height:1.55;margin-top:2px}
+.mm-tabs{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+.mm-tabs button{min-height:56px;padding:8px 0 7px;font-size:13.5px;line-height:1.4}
+.mm-main{padding-bottom:calc(9.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+.mm-notice{bottom:calc(7.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+@media(max-width:430px){
+ .mm-header{padding-left:14px;padding-right:14px}
+ .mm-profile-row{gap:8px}
+ .mm-profile-avatar{width:42px;height:42px}
+ .mm-profile-who b{font-size:17.5px}
+ .mm-header .mm-monthbar{margin-left:50px;max-width:calc(100% - 50px);padding:5px 7px 5px 12px}
+ .mm-header .mm-monthbar input{min-width:118px;font-size:13px;min-height:36px}
+ .mm-theme-btn{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
@@ -1392,6 +1432,18 @@ html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{
 })();
 </script>
 <header class="mm-header">
+  <div class="mm-profile-row">
+    <div class="mm-profile-avatar" aria-hidden="true"><span id="profile-initial" data-no-translate>ই</span><span class="mm-profile-dot"></span></div>
+    <div class="mm-profile-who"><small>আসসালামু আলাইকুম</small><b id="profile-name" data-no-translate>ম্যানেজার</b></div>
+    <div class="mm-controls">
+      <button type="button" class="mm-theme-btn" id="theme-btn" aria-label="ডার্ক থিম চালু করুন" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="mm-monthbar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <b>হিসাবের মাস</b>
+    <input type="month" id="month-input" aria-label="হিসাবের মাস" class="mm-input">
+  </div>
   <div class="mm-header-top">
     <div class="mm-header-brand">
       <img class="mm-header-logo" id="mm-header-logo" alt="">
@@ -1403,18 +1455,11 @@ html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{
       <p id="app-tagline">বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়</p>
       </div>
     </div>
-    <div class="mm-controls">
-      <button type="button" class="mm-theme-btn" id="theme-btn" aria-label="ডার্ক থিম চালু করুন" aria-pressed="false"></button>
-    </div>
   </div>
 </header>
 <main class="mm-main">
   <nav class="mm-tabs" id="tabs" aria-label="মূল মেনু"></nav>
   <div id="optrow"></div>
-  <div class="mm-monthbar">
-    <b>হিসাবের মাস</b>
-    <input type="month" id="month-input" aria-label="হিসাবের মাস" class="mm-input">
-  </div>
   <div class="mm-cards" id="kpis"></div>
   <div id="view"></div>
 </main>
@@ -2023,6 +2068,16 @@ const EN = {
     "একাধিক ফোনে অনলাইন ব্যাকআপ চালু আছে। চাইলে ফাইল হিসেবেও ব্যাকআপ ডাউনলোড করে রাখতে পারো, পরে আপলোড করে ফিরিয়ে আনা যাবে।": "Online backup across phones is on. You can also download a backup file and upload it later to restore.",
     "📊 মাসিক ভিত্তিক রিপোর্ট — উপরের মাস নির্বাচন করে ওই মাসের রিপোর্ট দেখুন। আগের মাসের তথ্যও নির্বাচন করে দেখা যাবে।": "📊 Monthly report — select a month above to see that month's report. Previous months can be viewed too.",
     "তোমার অ্যাকাউন্ট সুরক্ষিত রাখতে আমরা তোমার ইমেইলে একটি যাচাই লিংক পাঠিয়েছি। লিংকে চাপ দিলেই অ্যাকাউন্ট চালু হবে।": "To keep your account safe, we sent a verification link to your email. Tap the link to activate your account.",
+    "তোমার ইমেইলে যাচাই মেইল পাঠানো হয়েছে। মেইলের Approve / যাচাই লিংকে চাপ দিলেই এখানে অটো লগইন হয়ে যাবে। কোড পেলে নিচে ৬ সংখ্যার কোড বসাও।": "A verification email has been sent to you. Tap the Approve / verification link in the email and you will be logged in here automatically. If you got a code, enter the 6-digit code below.",
+    "মেইলে ৬ সংখ্যার কোড পেলে এখানে বসাও": "If you got a 6-digit code in the email, enter it here",
+    "কোড যাচাই করে ঢুকো": "Verify Code & Enter",
+    "Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই অটো ঢুকে যাবে": "Waiting for Approve — tap it in the email and you will enter automatically",
+    "পুরা ৬ সংখ্যার কোড বসাও।": "Enter the full 6-digit code.",
+    "কোড সিস্টেম এখনো চালু হয়নি — মেইলের Approve / যাচাই লিংকে চাপ দাও, অটো লগইন হয়ে যাবে।": "The code system is not active yet — tap the Approve / verification link in the email and you will be logged in automatically.",
+    "কোড মিলে নাই — আবার দেখে বসাও, অথবা মেইলের Approve লিংকে চাপ দাও।": "The code did not match — check and try again, or tap the Approve link in the email.",
+    "কোড যাচাই করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not verify the code — turn on the internet and try again.",
+    "কোড ঠিক আছে — ঢুকতেছো…": "Code is correct — entering…",
+    "এখনো যাচাই হয়নি — ইমেইলের Approve / যাচাই লিংকে চাপ দাও, অটো লগইন হয়ে যাবে।": "Not verified yet — tap the Approve / verification link in the email and you will be logged in automatically.",
     "অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ থাকবে — বাজার-মিলের হিসাব থাকবে না। হিসাবের জন্য সাধারণ আইডি দিয়ে ঢুকো।": "The admin ID only has admin work — no market/meal accounts. Use a normal ID for accounts.",
     "PIN সেট করা আছে। বদলাতে বর্তমান PIN দিয়ে নতুন PIN বসান। হিসাব মুছতে (All Clear) এই PIN লাগবে।": "A PIN is set. To change it, enter the current PIN and set a new one. This PIN is needed to clear accounts (All Clear).",
     "ডিসেম্বর মাসের সব বাজার খরচ — কোনো বাজারে চাপ দিলে এডিট করা যাবে, রসিদের ছবিও দেখা যাবে।": "All market expenses for December — tap any item to edit it and see its receipt photo.",
@@ -2969,7 +3024,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "1.1"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "1.3"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -3314,6 +3369,7 @@ function onCloudUser(user) {
   var prevUid = cloudUser ? cloudUser.uid : null;
   cloudUser = user || null;
   if (!cloudUser) {
+    stopVerifyPoll();
     cloudInitialDone = false;
     cloudPending = false;
     myReferralCode = ""; referralCount = null; referralDoneUid = "";
@@ -3342,6 +3398,7 @@ function onCloudUser(user) {
     return;
   }
   stopVerifyTimer();
+  stopVerifyPoll();
   hideGate();
   refreshCloudPanel();
   syncAdminMode();
@@ -3475,6 +3532,152 @@ function gatePassField(label, id, autocomplete) {
 var verifyCooldownUntil = 0;
 var verifyTimerId = null;
 var verifyBusy = false;
+/* ===== ৬ সংখ্যার কোড + Approve (অনুমোদিত ডেমো থেকে মেইনে) =====
+   CODE_VERIFY_ENDPOINT: কোড পাঠানো/যাচাইয়ের সার্ভার ঠিকানা।
+   সার্ভার চালু হলে এখানে ঠিকানাটা বসালেই কোড কাজ করবে —
+   সার্ভার Mess Manager নামে কোড + Approve বাটনের মেইল পাঠাবে,
+   অ্যাপ POST {action:"send"|"verify", email, uid, code, idToken} পাঠাবে।
+   খালি থাকলে কোড যাচাই হবে না (ভুয়া সফল দেখানো হবে না) —
+   তখন মেইলের Approve / যাচাই লিংকেই অটো লগইন হবে (নিচের polling)। */
+var CODE_VERIFY_ENDPOINT = "";
+var verifyPollId = null;
+var verifyCodeValue = "";
+var verifyCodeBusy = false;
+var verifyCodeSentFor = "";
+function stopVerifyPoll() {
+  if (verifyPollId) { clearInterval(verifyPollId); verifyPollId = null; }
+}
+function startVerifyPoll() {
+  if (verifyPollId || !cloudUser) return;
+  verifyPollId = setInterval(function () {
+    if (!cloudUser || !needsEmailVerification(cloudUser)) { stopVerifyPoll(); return; }
+    cloudUser.reload().then(function () {
+      var u = (cloudAuth && cloudAuth.currentUser) || cloudUser;
+      if (u && u.emailVerified) {
+        stopVerifyPoll(); stopVerifyTimer();
+        gateError = ""; gateInfo = "";
+        onCloudUser(u); /* Approve চাপা হইছে — অটো ভিতরে ঢুকো */
+      }
+    }).catch(function () { /* ইন্টারনেট না থাকলে পরের বার আবার দেখবে */ });
+  }, 4000);
+}
+function codeEndpointCall(action, code) {
+  if (!CODE_VERIFY_ENDPOINT || !cloudUser) return Promise.resolve(null);
+  var body = { action: action, email: cloudUser.email || "", uid: cloudUser.uid };
+  if (code) body.code = code;
+  var send = function (idToken) {
+    if (idToken) body.idToken = idToken;
+    return fetch(CODE_VERIFY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().catch(function () { return {}; }); });
+  };
+  if (cloudUser.getIdToken) {
+    return cloudUser.getIdToken().then(send).catch(function () { return send(""); });
+  }
+  return send("");
+}
+function requestVerifyCode(force) {
+  if (!CODE_VERIFY_ENDPOINT || !cloudUser) return;
+  if (!force && verifyCodeSentFor === cloudUser.uid) return;
+  verifyCodeSentFor = cloudUser.uid;
+  codeEndpointCall("send").catch(function () { /* লিংক তো আছেই */ });
+}
+function verifyCodeSubmit() {
+  if (verifyCodeBusy || !cloudUser) return;
+  var code = verifyCodeValue.replace(/[^0-9]/g, "");
+  gateError = ""; gateInfo = "";
+  if (code.length !== 6) {
+    gateError = "পুরা ৬ সংখ্যার কোড বসাও।";
+    renderGate();
+    return;
+  }
+  if (!CODE_VERIFY_ENDPOINT) {
+    gateError = "কোড সিস্টেম এখনো চালু হয়নি — মেইলের Approve / যাচাই লিংকে চাপ দাও, অটো লগইন হয়ে যাবে।";
+    renderGate();
+    return;
+  }
+  verifyCodeBusy = true;
+  renderGate();
+  codeEndpointCall("verify", code).then(function (res) {
+    verifyCodeBusy = false;
+    if (res && res.ok) {
+      gateInfo = "কোড ঠিক আছে — ঢুকতেছো…";
+      renderGate();
+      return cloudUser.reload().then(function () {
+        var u = (cloudAuth && cloudAuth.currentUser) || cloudUser;
+        if (u && u.emailVerified) {
+          stopVerifyPoll(); stopVerifyTimer();
+          gateInfo = "";
+          onCloudUser(u);
+        }
+        /* সার্ভার যাচাই সেট করতে একটু সময় নিলে polling-ই ঢুকিয়ে দেবে */
+      });
+    }
+    gateError = "কোড মিলে নাই — আবার দেখে বসাও, অথবা মেইলের Approve লিংকে চাপ দাও।";
+    renderGate();
+  }).catch(function () {
+    verifyCodeBusy = false;
+    gateError = "কোড যাচাই করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।";
+    renderGate();
+  });
+}
+function bindOtpBoxes() {
+  var boxes = document.querySelectorAll(".mm-otp-box");
+  if (!boxes.length) return;
+  var sync = function () {
+    verifyCodeValue = "";
+    Array.prototype.forEach.call(boxes, function (b) {
+      verifyCodeValue += b.value;
+      b.classList.toggle("filled", !!b.value);
+    });
+  };
+  Array.prototype.forEach.call(boxes, function (box, i) {
+    box.addEventListener("input", function () {
+      var digits = box.value.replace(/[০-৯]/g, function (d) {
+        return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+      }).replace(/[^0-9]/g, "");
+      if (digits.length > 1) { /* একসাথে পুরা কোড বসালে সব বক্সে ছড়িয়ে দাও */
+        var all = (verifyCodeValue.slice(0, i) + digits).slice(0, 6);
+        Array.prototype.forEach.call(boxes, function (b, j) { b.value = all[j] || ""; });
+        sync();
+        var next = boxes[Math.min(all.length, 5)];
+        if (next) next.focus();
+        if (all.length === 6) verifyCodeSubmit();
+        return;
+      }
+      box.value = digits;
+      sync();
+      if (digits && i < 5) boxes[i + 1].focus();
+      if (verifyCodeValue.length === 6) verifyCodeSubmit();
+    });
+    box.addEventListener("keydown", function (ev) {
+      if (ev.key === "Backspace" && !box.value && i > 0) {
+        boxes[i - 1].value = "";
+        sync();
+        boxes[i - 1].focus();
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        verifyCodeSubmit();
+      }
+    });
+    box.addEventListener("paste", function (ev) {
+      var txt = (ev.clipboardData && ev.clipboardData.getData("text")) || "";
+      var digits = txt.replace(/[০-৯]/g, function (d) {
+        return String("০১২৩৪৫৬৭৮৯".indexOf(d));
+      }).replace(/[^0-9]/g, "").slice(0, 6);
+      if (!digits) return;
+      ev.preventDefault();
+      Array.prototype.forEach.call(boxes, function (b, j) { b.value = digits[j] || ""; });
+      sync();
+      var next = boxes[Math.min(digits.length, 5)];
+      if (next) next.focus();
+      if (digits.length === 6) verifyCodeSubmit();
+    });
+  });
+  sync();
+}
 function needsEmailVerification(user) {
   return !!(user && user.email && !user.emailVerified);
 }
@@ -3524,7 +3727,7 @@ function verifyCheck() {
       gateInfo = "";
       onCloudUser(u);
     } else {
-      gateError = "এখনো যাচাই হয়নি — ইমেইলের লিংকে চাপ দিয়ে আবার চেক করো।";
+      gateError = "এখনো যাচাই হয়নি — ইমেইলের Approve / যাচাই লিংকে চাপ দাও, অটো লগইন হয়ে যাবে।";
       renderGate();
     }
   }).catch(function () {
@@ -3536,6 +3739,7 @@ function verifyCheck() {
 function verifyResend() {
   if (!cloudUser || verifySecondsLeft() > 0) return;
   gateError = ""; gateInfo = "";
+  requestVerifyCode(true);
   sendVerificationEmail(cloudUser).then(function (ok) {
     if (ok) gateInfo = "যাচাই লিংক আবার পাঠানো হইছে — ইমেইল চেক করো।";
     else gateError = "যাচাই লিংক পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
@@ -3545,6 +3749,8 @@ function verifyResend() {
 }
 function verifyBackToLogin(mode) {
   stopVerifyTimer();
+  stopVerifyPoll();
+  verifyCodeValue = ""; verifyCodeSentFor = "";
   gateError = ""; gateInfo = "";
   gateMode = mode === "signup" ? "signup" : "login";
   if (cloudUser && cloudUser.email) gateFields.email = cloudUser.email;
@@ -3566,17 +3772,28 @@ function renderVerifyGate(root) {
     '<path d="M10 14h170L95 82 10 14Z" fill="#ffffff"/>' +
     '<path d="M10 14h170L95 82 10 14Z" fill="none" stroke="#c3d9f7" stroke-width="2" stroke-linejoin="round"/></svg>' +
     '<span class="mm-verify-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>' +
-    "<h2>তোমার ইমেইলে <em>যাচাই</em><br>লিংক পাঠানো হয়েছে</h2>" +
-    '<p class="v-sub">তোমার অ্যাকাউন্ট সুরক্ষিত রাখতে আমরা তোমার ইমেইলে একটি যাচাই লিংক পাঠিয়েছি। লিংকে চাপ দিলেই অ্যাকাউন্ট চালু হবে।</p>';
+    "<h2>তোমার ইমেইলে <em>যাচাই</em><br>মেইল পাঠানো হয়েছে</h2>" +
+    '<p class="v-sub">তোমার ইমেইলে যাচাই মেইল পাঠানো হয়েছে। মেইলের Approve / যাচাই লিংকে চাপ দিলেই এখানে অটো লগইন হয়ে যাবে। কোড পেলে নিচে ৬ সংখ্যার কোড বসাও।</p>';
   if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
   if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
   h += '<div class="mm-verify-email"><span class="ve-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>' +
     '<span class="ve-txt" data-no-translate>' + esc(email) + "</span>" +
     '<button type="button" id="verify-edit" aria-label="ইমেইল বদলাও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div>' +
-    '<button type="button" class="mm-verify-main" id="verify-check"' + (verifyBusy ? " disabled" : "") + ">" +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>' +
-    "<span>" + (verifyBusy ? "যাচাই হইতেছে…" : "ইমেইল চেক করো") + "</span>" +
+    '<p class="mm-otp-hint">মেইলে ৬ সংখ্যার কোড পেলে এখানে বসাও</p>' +
+    '<div class="mm-otp-row" role="group" aria-label="৬ সংখ্যার যাচাই কোড">' +
+    [0,1,2,3,4,5].map(function (i) {
+      return '<input class="mm-otp-box" id="otp-' + i + '" type="text" inputmode="numeric" ' +
+        'autocomplete="' + (i === 0 ? "one-time-code" : "off") + '" maxlength="6" ' +
+        'aria-label="কোডের ' + (i + 1) + ' নম্বর সংখ্যা" value="' + esc(verifyCodeValue[i] || "") + '">';
+    }).join("") + "</div>" +
+    '<button type="button" class="mm-verify-main" id="verify-code-btn"' + (verifyCodeBusy ? " disabled" : "") + ">" +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>' +
+    "<span>" + (verifyCodeBusy ? "যাচাই হইতেছে…" : "কোড যাচাই করে ঢুকো") + "</span>" +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
+    '<div class="mm-approve-wait" role="status"><span class="mm-gate-spinner" aria-hidden="true"></span>' +
+    "<span>Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই অটো ঢুকে যাবে</span></div>" +
+    '<button type="button" class="mm-verify-back" id="verify-check"' + (verifyBusy ? " disabled" : "") + ">" +
+    (verifyBusy ? "যাচাই হইতেছে…" : "ইমেইল চেক করো") + "</button>" +
     '<p class="mm-verify-resend">ইমেইল আসেনি? <button type="button" id="verify-resend"' +
     (left > 0 ? " disabled" : "") + ">আবার পাঠাও</button></p>" +
     '<p class="mm-verify-timer" id="verify-timer"></p>' +
@@ -3584,11 +3801,15 @@ function renderVerifyGate(root) {
     '<button type="button" class="mm-verify-logout" id="verify-logout">লগ আউট করুন</button>' +
     '<div class="mm-verify-feats">' +
     '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>নিরাপদ<br>যাচাইকরণ</div>' +
-    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>লিংকে চাপ দিলেই<br>অ্যাকাউন্ট চালু</div>' +
+    '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Approve চাপ দিলেই<br>অটো লগইন</div>' +
     '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2-8Z"/></svg>স্প্যাম ফোল্ডারও<br>চেক করো</div>' +
     "</div></div>";
   root.innerHTML = h;
+  bindOtpBoxes();
+  document.getElementById("verify-code-btn").addEventListener("click", verifyCodeSubmit);
   document.getElementById("verify-check").addEventListener("click", verifyCheck);
+  requestVerifyCode(false);
+  startVerifyPoll();
   document.getElementById("verify-resend").addEventListener("click", verifyResend);
   document.getElementById("verify-back").addEventListener("click", function () { verifyBackToLogin("login"); });
   document.getElementById("verify-logout").addEventListener("click", function () { verifyBackToLogin("login"); });
@@ -6506,6 +6727,15 @@ function render() {
   document.getElementById("app-title").innerHTML = "<span data-no-translate>" + esc(effectiveAppName()) + "</span>";
   document.getElementById("app-tagline").textContent = s.tagline || "";
   document.getElementById("app-tagline").toggleAttribute("data-no-translate", !!(s.tagline && s.tagline !== DEFAULT_SETTINGS.tagline));
+  /* হেডারের প্রোফাইল সারি: লগইন করা ইউজারের আসল নাম (না থাকলে ম্যানেজারের নাম) */
+  var profileName = String((cloudUser && cloudUser.displayName) || s.manager ||
+    (cloudUser && cloudUser.email ? String(cloudUser.email).split("@")[0] : "") || "").trim().slice(0, 80);
+  var profileNameEl = document.getElementById("profile-name");
+  if (profileNameEl) profileNameEl.textContent =
+    profileName || (effectiveLang() === "en" ? "Manager" : "ম্যানেজার");
+  var profileInitialEl = document.getElementById("profile-initial");
+  if (profileInitialEl) profileInitialEl.textContent =
+    (profileName.charAt(0) || "ম").toUpperCase();
   var themeBtn = document.getElementById("theme-btn");
   themeBtn.setAttribute("aria-label", "সেটিং");
   themeBtn.removeAttribute("aria-pressed");
