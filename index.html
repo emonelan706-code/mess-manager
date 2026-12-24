@@ -441,6 +441,10 @@ html.mm-standalone {
   .mm-header, .mm-main { animation-duration: 0.2s; animation-delay: 0.2s; }
 }
 @media print { .mm-splash { display: none; } }
+/* ব্যাকগ্রাউন্ড থেকে ফিরলে (পেজ আবার লোড হলেও) স্প্ল্যাশ আবার আসবে না —
+   আগের স্ক্রিনটাই সরাসরি দেখা যাবে, প্রথম থেকে শুরু মনে হবে না। */
+html.mm-no-splash .mm-splash { display: none; }
+html.mm-no-splash .mm-header, html.mm-no-splash .mm-main { animation: none; }
 /* লগইন গেট: লগইন ছাড়া ভিতরে ঢোকা যাবে না। স্প্ল্যাশের (z 200) নিচে,
    নোটিশের (z 60) নিচে থাকে; গেট থাকলে অ্যাপের হেডার/মূল অংশ দেখাই যাবে না। */
 html.mm-gated .mm-header, html.mm-gated .mm-main { display: none !important; }
@@ -1468,13 +1472,40 @@ html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{
   if (icon && gateImg) gateImg.src = icon.href;
   var headerImg = document.getElementById("mm-header-logo");
   if (icon && headerImg) headerImg.src = icon.href;
-  /* হোম স্ক্রিনের অ্যাপে (standalone) লোগো পুরোপুরি ~২ সেকেন্ড, ব্রাউজারে ~১ সেকেন্ড ধরে থাকে */
+  /* হোম স্ক্রিনের অ্যাপে (standalone) লোগো পুরোপুরি ~২ সেকেন্ড, ব্রাউজারে ~১ সেকেন্ড ধরে থাকে।
+     কিন্তু ব্যাকগ্রাউন্ড থেকে ফেরার সময় পেজ আবার লোড হলে স্প্ল্যাশ/লগইন
+     যাচাইয়ের পর্দা আবার দেখানো যাবে না: শেষবার দেখার ৩০ মিনিটের মধ্যে
+     ফিরলে স্প্ল্যাশ বাদ, আর যাচাই করা অ্যাকাউন্টে লগইন করা থাকলে গেটও
+     আগেই সরিয়ে আগের স্ক্রিনটাই সরাসরি দেখানো হয় (সেশন যাচাই পেছনে চলবে;
+     সেশন সত্যিই শেষ হয়ে থাকলে গেট আবার আসবে)। */
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (standalone) document.documentElement.classList.add("mm-standalone");
-  setTimeout(function () {
+  var recentReturn = false;
+  try {
+    var uiRaw = JSON.parse(localStorage.getItem("mil-hisaab-file-v1-ui-state-v1") || "null");
+    recentReturn = !!(uiRaw && uiRaw.at && Date.now() - uiRaw.at < 30 * 60 * 1000);
+    if (recentReturn) {
+      document.documentElement.classList.add("mm-no-splash");
+      var authUid = localStorage.getItem("mil-hisaab-file-v1-auth-uid") || "";
+      var accts = JSON.parse(localStorage.getItem("mil-hisaab-file-v1-accounts-v1") || "[]");
+      var verified = Array.isArray(accts) && accts.some(function (a) {
+        return a && a.uid === authUid && a.verified;
+      });
+      if (authUid && verified) document.documentElement.classList.remove("mm-gated");
+    }
+  } catch (e) { /* সেভ করা অবস্থা না পড়া গেলে আগের মতোই স্প্ল্যাশ+গেট */ }
+  var removeSplash = function () {
     var splash = document.getElementById("mm-splash");
     if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-  }, standalone ? 3600 : 2600);
+  };
+  if (recentReturn) removeSplash();
+  else setTimeout(removeSplash, standalone ? 3600 : 2600);
+  window.addEventListener("pageshow", function (ev) {
+    if (ev.persisted) { /* ব্যাকগ্রাউন্ড/ক্যাশ থেকে ফিরেছে — স্প্ল্যাশ নয় */
+      document.documentElement.classList.add("mm-no-splash");
+      removeSplash();
+    }
+  });
 })();
 </script>
 <header class="mm-header">
@@ -1947,6 +1978,8 @@ const EN = {
     "সিকিউরিটি প্রশ্ন আর উত্তর দুইটাই লিখুন, নাইলে দুইটাই খালি রাখুন।": "Write both the security question and answer, or leave both empty.",
     "PIN সেভ হয়নি। বর্তমান PIN ঠিক আছে কিনা দেখুন।": "PIN was not saved. Check the current PIN.",
     "পাসওয়ার্ড ভুলে গেছি": "Forgot password",
+    "রিসেট লিংক পাঠানো হইছে — ইমেইল চেক করো, লিংকে চাপ দিয়ে নতুন পাসওয়ার্ড বসাও।": "Reset link sent — check your email and tap the link to set a new password.",
+    "আগে উপরে সঠিক ইমেইল ঠিকানা লিখুন, তারপর পাসওয়ার্ড ভুলে গেছি চাপ দিন।": "Write the correct email above first, then tap Forgot password.",
     "🔑 পাসওয়ার্ড ভুলে গেছি": "🔑 Forgot Password",
     "সিকিউরিটি প্রশ্নের সঠিক উত্তর দিলে নতুন PIN বসাতে পারবেন। উত্তর ভুল হলে PIN বদলাবে না।": "Give the correct answer to the security question to set a new PIN. A wrong answer will not change the PIN.",
     "উত্তর": "Answer",
@@ -3126,7 +3159,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "1.5"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "1.6"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -3150,6 +3183,81 @@ var today = todayISO();
 var month = today.slice(0, 7);
 var tab = "home";
 var setSub = null; /* সেটিংয়ের খোলা উপ-পর্দা (null = তালিকা) */
+/* ---------- ব্যাকগ্রাউন্ড থেকে ফিরলে আগের স্ক্রিনই থাকবে ----------
+   কোন ট্যাব/উপ-পর্দা/মাসে ছিলে আর কতটা স্ক্রল করা ছিল, সেটা এই ফোনেই
+   সেভ থাকে। অ্যাপ হঠাৎ বন্ধ হয়ে বা ব্যাকগ্রাউন্ড থেকে ফিরে পেজ আবার
+   লোড হলেও প্রথম থেকে (হোম/স্প্ল্যাশ/লগইন যাচাই) শুরু হবে না —
+   আগের স্ক্রিনটাই ফিরে আসবে। ২৪ ঘণ্টার বেশি পুরোনো হলে হোম থেকে শুরু। */
+var UI_STATE_KEY = LS_KEY + "-ui-state-v1";
+var restoredUi = null, restoredAdminSub = null, restoredScrollY = 0;
+var uiScrollRestored = false;
+try {
+  var uiSaved = JSON.parse(localStorage.getItem(UI_STATE_KEY) || "null");
+  if (uiSaved && uiSaved.at && Date.now() - uiSaved.at < 24 * 60 * 60 * 1000) {
+    restoredUi = uiSaved;
+    var validTabs = ["home","market","deposit","meals","extras","dues",
+      "calendar","reports","people","manager","managerInfo","more","admin"];
+    if (validTabs.indexOf(uiSaved.tab) >= 0) tab = uiSaved.tab;
+    var validSubs = ["profile","accounts","security","language","font","dark",
+      "budget","backup","install","update","share"];
+    if (validSubs.indexOf(uiSaved.setSub) >= 0) setSub = uiSaved.setSub;
+    var validAdminSubs = ["support","notice","logo","name","users","update",
+      "settings","accounts","admProfile","admLanguage","admFont","admTheme"];
+    if (validAdminSubs.indexOf(uiSaved.adminSub) >= 0) {
+      restoredAdminSub = uiSaved.adminSub;
+    }
+    if (/^\d{4}-\d{2}$/.test(uiSaved.month || "")) {
+      var atDate = new Date(uiSaved.at);
+      var atMonth = atDate.getFullYear() + "-" +
+        String(atDate.getMonth() + 1).padStart(2, "0");
+      var recentUi = Date.now() - uiSaved.at < 30 * 60 * 1000;
+      /* নিজে বেছে রাখা অন্য মাস থাকবে; শুধু মাস বদলে গেলে নতুন মাসই আসবে */
+      if (recentUi || uiSaved.month !== atMonth) month = uiSaved.month;
+    }
+    restoredScrollY = Math.max(0, Number(uiSaved.scrollY) || 0);
+  }
+} catch (e) { restoredUi = null; }
+function saveUiState() {
+  try {
+    localStorage.setItem(UI_STATE_KEY, JSON.stringify({
+      tab: tab, setSub: setSub,
+      adminSub: (typeof adminSub !== "undefined" ? adminSub : restoredAdminSub),
+      month: month, scrollY: Math.round(window.scrollY || 0),
+      at: Date.now()
+    }));
+  } catch (e) { /* জায়গা না থাকলে শুধু এই সেশনে চলবে */ }
+}
+function restoreUiScroll() {
+  if (uiScrollRestored || !restoredScrollY) return;
+  uiScrollRestored = true;
+  window.scrollTo(0, restoredScrollY);
+}
+/* "More Information" সারি অ্যাপে রাখা হবে না (ইউজারের নির্দেশ)।
+   পুরোনো APK-র ভিতর থেকে ওই সারি ঢুকিয়ে দিলেও এখান থেকে সরিয়ে
+   দেওয়া হয় — অ্যাকাউন্ট সুইচের ঠিক নিচে সরাসরি লগ আউট থাকবে। */
+function stripMoreInfoRow() {
+  var rows = document.querySelectorAll(".mm-set-menu-row, button");
+  Array.prototype.forEach.call(rows, function (row) {
+    var label = row.querySelector(".mm-set-menu-lbl");
+    var text = label ? label.textContent.trim() : "";
+    if (text === "More Information" && row.parentNode) {
+      var group = row.parentNode;
+      group.removeChild(row);
+      if (group.classList && group.classList.contains("mm-set-group") &&
+          !group.children.length && group.parentNode) {
+        group.parentNode.removeChild(group);
+      }
+    }
+  });
+}
+if (window.MutationObserver) {
+  var stripQueued = false;
+  new MutationObserver(function () {
+    if (stripQueued) return;
+    stripQueued = true;
+    setTimeout(function () { stripQueued = false; stripMoreInfoRow(); }, 60);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+}
 var currentSums = null;
 
 function defaultState() {
@@ -3670,6 +3778,12 @@ function ensureAccountApp(appName) {
   }
   var auth = app.auth();
   auth.languageCode = "en"; /* যাচাই/রিসেট মেইল ইংলিশে যাবে (অনুমোদিত) */
+  /* সেশন এই ফোনেই স্থায়ীভাবে থাকবে — ব্যাকগ্রাউন্ড থেকে ফিরলে বা অ্যাপ
+     আবার খুললে আবার লগইন চাইবে না */
+  if (firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+      .catch(function () { /* না পারলে ডিফল্ট সেশনেই চলবে */ });
+  }
   var inst = { app: app, auth: auth, db: app.firestore(), user: null, resolved: false };
   accountApps[appName] = inst;
   auth.onAuthStateChanged(function (user) { onAccountAuth(appName, user); });
@@ -3796,9 +3910,15 @@ function setupAccountApps() {
   names.forEach(function (name) { ensureAccountApp(name); });
   var inst = accountApps[activeAppName] || accountApps["[DEFAULT]"];
   if (inst) { cloudAuth = inst.auth; cloudDb = inst.db; }
-  if (accountApps["[DEFAULT]"]) {
-    accountApps["[DEFAULT]"].auth.getRedirectResult().catch(cloudAuthError);
-  }
+  /* redirect লগইন (APK/WebView-তে পুরো পেজে Google) শেষে ফিরে এলে
+     ফলাফলটা ধরো — যে slot-এই লগইন হোক না কেন */
+  names.forEach(function (name) {
+    if (accountApps[name]) {
+      accountApps[name].auth.getRedirectResult().catch(function (e) {
+        if (name === activeAppName || name === "[DEFAULT]") cloudAuthError(e);
+      });
+    }
+  });
   if (pendingAddAppName && pendingAddAppName !== "[DEFAULT]" &&
       accountApps[pendingAddAppName]) {
     var pendingName = pendingAddAppName;
@@ -3858,6 +3978,7 @@ function onCloudUser(user) {
   var prevUid = cloudUser ? cloudUser.uid : null;
   cloudUser = user || null;
   if (!cloudUser) {
+    tab = "home"; setSub = null; adminSub = null;
     stopVerifyPoll();
     cloudInitialDone = false;
     cloudPending = false;
@@ -3881,9 +4002,18 @@ function onCloudUser(user) {
     myReferralCode = ""; referralCount = null; referralNote = "";
     referralDoneUid = ""; referralBusyUid = "";
     cloudStatus = "";
-    setSub = null;
-    adminSub = null;
-    tab = isAdmin() ? "admin" : "home";
+    if (prevUid) {
+      /* সত্যিকারের অ্যাকাউন্ট সুইচ — নতুন অ্যাকাউন্ট হোম/অ্যাডমিন থেকে শুরু */
+      setSub = null;
+      adminSub = null;
+      tab = isAdmin() ? "admin" : "home";
+      uiScrollRestored = true;
+    } else {
+      /* পেজ লোডের পর প্রথম সেশন যাচাই (ব্যাকগ্রাউন্ড থেকে ফেরা/আবার খোলা) —
+         আগের স্ক্রিনটাই থাকবে, হোমে ফেরত পাঠানো হবে না */
+      if (isAdmin()) tab = "admin";
+      else if (tab === "admin") { tab = "home"; adminSub = null; }
+    }
   }
   if (needsEmailVerification(cloudUser)) {
     /* যাচাই হয়নি — গেটেই যাচাই স্ক্রিন, হিসাব/রেফারেল/অ্যাডমিন চলবে না */
@@ -3910,11 +4040,13 @@ function onCloudUser(user) {
   registerUserPresence();
   if (isAdmin()) {
     render();
+    setTimeout(restoreUiScroll, 60);
     return;
   }
   reconcileCloud();
   processReferral(cloudUser);
   render();
+  setTimeout(restoreUiScroll, 60);
 }
 function cloudAuthError(e) {
   var code = (e && e.code) || "";
@@ -3938,6 +4070,18 @@ function isStandaloneApp() {
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
     window.navigator.standalone === true;
 }
+/* APK / অ্যাপের ভিতরের WebView: Google লগইনের popup আলাদা ছোট জানালায়
+   খোলে, ওখানে কিবোর্ড ওঠে না (ইমেইল লেখা যায় না)। তাই WebView-তে
+   popup নয় — পুরো পেজেই (redirect) Google স্ক্রিন আসবে, কিবোর্ড উঠবে,
+   লগইন শেষে অ্যাপেই ফিরে আসবে। */
+function isInAppWebView() {
+  var ua = String(navigator.userAgent || "");
+  return /;\s*wv\)/i.test(ua) || /\bMessManager\b/i.test(ua) ||
+    /FBAN|FBAV|Instagram|Line\//i.test(ua);
+}
+function googleUseRedirect(useRedirect) {
+  return !!(useRedirect || isStandaloneApp() || isInAppWebView());
+}
 function cloudSignIn(useRedirect) {
   /* রেফারেল কোড থাকলে সেভ করে রাখো — redirect-এ পেজ বদলালেও থাকবে।
      কোড খালি/ভুল হলেও লগইন আটকাবে না। */
@@ -3957,7 +4101,7 @@ function cloudSignIn(useRedirect) {
   setCloudStatus("Google লগইন খুলতেছে…");
   /* ইনস্টল করা অ্যাপে popup আলাদা ব্রাউজার ট্যাবে খুলে ফিরে আসে না —
      ওখানে সরাসরি redirect-এ Google স্ক্রিন আসবে, লগইন শেষে অ্যাপেই ফিরবে। */
-  if (useRedirect || isStandaloneApp()) {
+  if (googleUseRedirect(useRedirect)) {
     cloudAuth.signInWithRedirect(provider).catch(cloudAuthError);
     return;
   }
@@ -3967,8 +4111,11 @@ function cloudSignIn(useRedirect) {
     var instant = Date.now() - cloudSignInStartedAt < 2500;
     if (code === "auth/popup-blocked" ||
         code === "auth/web-storage-unsupported" ||
+        code === "auth/disallowed-useragent" ||
+        code === "auth/operation-not-supported-in-this-environment" ||
         ((code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") && instant)) {
-      /* popup চোখে পড়ার আগেই বন্ধ/আটকে গেছে — redirect দিয়ে আবার খোলো */
+      /* popup আটকে/বন্ধ হয়ে গেছে বা এই পরিবেশে popup চলবে না —
+         পুরো পেজে redirect দিয়ে আবার খোলো (কিবোর্ডসহ) */
       return cloudAuth.signInWithRedirect(provider);
     }
     cloudAuthError(e);
@@ -5127,6 +5274,7 @@ function cloudSignOut(opts) {
       appConfigUnsub = null;
     }
     gateBusy = false; gateGoogleBusy = false;
+    tab = "home"; setSub = null; adminSub = null; saveUiState();
     gateMode = opts.gateMode === "signup" ? "signup" : "login";
     syncAdminMode();
     showGate();
@@ -6952,7 +7100,7 @@ function syncAdminNoticeUi() {
 
 /* ---------- অ্যাডমিন প্যানেল পর্দা (ডেমোর মতো গুছানো) ---------- */
 var ADMIN_SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 7.8-7 9.5C8 18.8 5 15.6 5 11V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>';
-var adminSub = null; /* null | support | notice | logo | name | users | update | settings | admProfile | admLanguage | admFont | admTheme */
+var adminSub = restoredAdminSub; /* null | support | notice | logo | name | users | update | settings | admProfile | admLanguage | admFont | admTheme */
 function admRowHtml(open, iconCls, iconPaths, label, extraHtml) {
   return '<button type="button" class="mm-set-menu-row" data-adm-open="' + open + '">' +
     '<span class="mm-set-menu-ic ' + iconCls + '">' + navIcon(iconPaths) + "</span>" +
@@ -7787,6 +7935,8 @@ function render() {
   view.innerHTML = views[tab](d, sums);
   bindView(d, sums);
   applyPrefs();
+  stripMoreInfoRow();
+  saveUiState();
 }
 function pdfPanelHtml() {
   return '<div class="mm-panel"><h2>📄 মাসিক PDF রিপোর্ট</h2>' +
@@ -8411,7 +8561,7 @@ function showAddError(msg) {
 }
 function setAddBusy(busy) {
   addAcctBusy = busy;
-  ["add-google", "add-google-alt", "add-submit", "add-cancel"].forEach(function (id) {
+  ["add-google", "add-google-alt", "add-submit", "add-cancel", "add-forgot"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.disabled = busy;
   });
@@ -8447,7 +8597,8 @@ function renderAddAccountModal() {
         "</span> অ্যাকাউন্টে আবার লগইন করলেই সুইচ হবে।"
       : "এই ফোনে আরেকটা অ্যাকাউন্ট যোগ হবে। নতুন অ্যাকাউন্টের হিসাব আলাদা থাকবে — আগের অ্যাকাউন্টের হিসাব মিশবে না।") +
     "</p>";
-  h += '<p class="mm-add-acct-error" id="add-error" role="alert" style="display:none"></p>';
+  h += '<p class="mm-add-acct-error" id="add-error" role="alert" style="display:none"></p>' +
+    '<p class="mm-gate-info" id="add-info" role="status" style="display:none"></p>';
   h += '<button type="button" class="mm-gate-google" id="add-google">' +
     GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>" +
     '<button type="button" class="mm-secondary" id="add-google-alt" style="width:100%;margin-top:.5rem">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>';
@@ -8480,6 +8631,9 @@ function renderAddAccountModal() {
       '<input id="add-ref-code" class="mm-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
       esc(addAcctFields.ref) + '">' +
       '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
+  }
+  if (target || addAcctMode === "login") {
+    h += '<button type="button" class="mm-gate-link" id="add-forgot">পাসওয়ার্ড ভুলে গেছি</button>';
   }
   h += '<div class="mm-split" style="margin-top:.75rem">' +
     '<button type="button" class="mm-secondary" id="add-cancel">বাতিল</button>' +
@@ -8521,7 +8675,54 @@ function renderAddAccountModal() {
     });
   });
   m.querySelector("#add-form").addEventListener("submit", addAccountEmailSubmit);
+  var addForgot = m.querySelector("#add-forgot");
+  if (addForgot) addForgot.addEventListener("click", addAccountForgot);
   applyPrefs();
+}
+/* নতুন অ্যাকাউন্ট যোগ / আবার লগইনের পর্দাতেও পাসওয়ার্ড ভুলে গেলে
+   রিসেট লিংক পাঠানো যাবে — ইমেইল বসিয়ে চাপ দিলেই মেইলে লিংক যাবে */
+function addAccountForgot() {
+  if (addAcctBusy) return;
+  captureAddFields();
+  showAddError("");
+  var info = document.getElementById("add-info");
+  if (info) { info.textContent = ""; info.style.display = "none"; }
+  var email = addAcctFields.email.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAddError("আগে উপরে সঠিক ইমেইল ঠিকানা লিখুন, তারপর পাসওয়ার্ড ভুলে গেছি চাপ দিন।");
+    var emailEl = document.getElementById("add-email");
+    if (emailEl) emailEl.focus();
+    return;
+  }
+  var got = ensureAddInst();
+  if (!got.inst) {
+    showAddError("ইন্টারনেট সংযোগ লাগবে — ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+    return;
+  }
+  setAddBusy(true);
+  got.inst.auth.sendPasswordResetEmail(email).then(function () {
+    setAddBusy(false);
+    var el = document.getElementById("add-info");
+    if (el) {
+      el.textContent = "রিসেট লিংক পাঠানো হইছে — ইমেইল চেক করো, লিংকে চাপ দিয়ে নতুন পাসওয়ার্ড বসাও।";
+      el.style.display = "block";
+    }
+    applyPrefs();
+  }).catch(function (e) {
+    setAddBusy(false);
+    var code = (e && e.code) || "";
+    if (code === "auth/user-not-found" || code === "auth/invalid-credential") {
+      /* অ্যাকাউন্ট আছে কিনা ফাঁস না করে একই বার্তা */
+      var el2 = document.getElementById("add-info");
+      if (el2) {
+        el2.textContent = "রিসেট লিংক পাঠানো হইছে — ইমেইল চেক করো, লিংকে চাপ দিয়ে নতুন পাসওয়ার্ড বসাও।";
+        el2.style.display = "block";
+      }
+      applyPrefs();
+      return;
+    }
+    showAddError(authErrorBn(e));
+  });
 }
 function openAddAccountModal(targetEntry) {
   if (!cloudSdkReady || !window.firebase) {
@@ -8618,7 +8819,7 @@ function addAccountGoogle(useRedirect) {
     return got.inst.auth.signInWithRedirect(provider);
   };
   setAddBusy(true);
-  if (useRedirect || isStandaloneApp()) {
+  if (googleUseRedirect(useRedirect)) {
     startRedirect().catch(function (e) {
       clearPendingAdd();
       setAddBusy(false);
@@ -8636,6 +8837,8 @@ function addAccountGoogle(useRedirect) {
     var instant = Date.now() - started < 2500;
     if (code === "auth/popup-blocked" ||
         code === "auth/web-storage-unsupported" ||
+        code === "auth/disallowed-useragent" ||
+        code === "auth/operation-not-supported-in-this-environment" ||
         ((code === "auth/popup-closed-by-user" ||
           code === "auth/cancelled-popup-request") && instant)) {
       startRedirect().catch(function (e2) {
@@ -10204,10 +10407,10 @@ window.addEventListener("appinstalled", function () {
 if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener("load", function () {
     /* GitHub Pages-এ sw.js index.html-এর পাশেই থাকে (পুরো অ্যাপের আওতা);
-       অন্য জায়গায় data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
+       অন্য জায়গায় data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjUiOyAvKiB2MS42OiBHb29nbGUgcmVkaXJlY3QsIOCmq+CmsOCml+Cnh+Cmnywg4Ka44KeN4KaV4KeN4Kaw4Ka/4KaoIOCmuOCnh+CmrSAqLwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
     var onGithub = /\.github\.io$/i.test(window.location.hostname);
-    var first = onGithub ? "sw.js" : "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK";
-    var second = onGithub ? "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK" : "sw.js";
+    var first = onGithub ? "sw.js" : "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjUiOyAvKiB2MS42OiBHb29nbGUgcmVkaXJlY3QsIOCmq+CmsOCml+Cnh+Cmnywg4Ka44KeN4KaV4KeN4Kaw4Ka/4KaoIOCmuOCnh+CmrSAqLwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=";
+    var second = onGithub ? "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjUiOyAvKiB2MS42OiBHb29nbGUgcmVkaXJlY3QsIOCmq+CmsOCml+Cnh+Cmnywg4Ka44KeN4KaV4KeN4Kaw4Ka/4KaoIOCmuOCnh+CmrSAqLwp2YXIgSU5fQVNTRVRTID0gL1wvYXNzZXRzXC9zd1wuanMkLy50ZXN0KHNlbGYubG9jYXRpb24ucGF0aG5hbWUpOwp2YXIgUk9PVCA9IElOX0FTU0VUUyA/ICIuLi8iIDogIi4vIjsKdmFyIEFTU0VUUyA9IElOX0FTU0VUUyA/ICIuLyIgOiAiYXNzZXRzLyI7CnZhciBGSUxFUyA9IFsKICBST09UICsgImluZGV4Lmh0bWwiLAogIFJPT1QgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJtYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgQVNTRVRTICsgImljb24tMTkyLnBuZyIsCiAgQVNTRVRTICsgImljb24tNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgQVNTRVRTICsgImljb24tMTgwLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoRklMRVMubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gY2FjaGUuYWRkKHVybCkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiDgpo/gppXgpp/gpr4g4Kar4Ka+4KaH4KayIOCmqOCmviDgpqrgp4fgprLgp4fgppMg4Kas4Ka+4KaV4Ka/4KaX4KeB4Kay4KeLIOCmpeCmvuCmleCmrOCnhyAqLyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICAvKiDgpqrgp4fgppwg4KaW4KeL4Kay4Ka+4KawIOCmuOCmruCmr+CmvCAobmF2aWdhdGUpIOCmhuCml+CnhyDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4oCUIOCmqOCmpOCngeCmqCDgpobgpqrgpqHgp4fgpp8g4Ka44KaZ4KeN4KaX4KeHIOCmuOCmmeCnjeCml+CnhyDgpobgprjgpqzgp4c7CiAgICAg4KaH4Kao4KeN4Kaf4Ka+4Kaw4Kao4KeH4KafIOCmqOCmviDgpqXgpr7gppXgprLgp4cg4KaV4KeN4Kav4Ka+4Ka24KeH4KawIOCmleCmquCmv+ClpCA/cmVmPUNPREUg4Kay4Ka/4KaC4KaV4KeH4KaTIOCmj+CmleCmhyDgpqrgp4fgppwg4KaW4KeB4Kay4Kas4KeH4KWkICovCiAgaWYgKGV2ZW50LnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgICAgICAgY2FjaGUucHV0KG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCBjb3B5KTsKICAgICAgICAgIH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzcG9uc2U7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKG5ldyBVUkwoUk9PVCArICJpbmRleC5odG1sIiwgc2VsZi5sb2NhdGlvbi5ocmVmKS5ocmVmLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlc3BvbnNlKSB7CiAgICAgICAgaWYgKHJlc3BvbnNlICYmIHJlc3BvbnNlLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlc3BvbnNlLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=" : "sw.js";
     navigator.serviceWorker.register(first).catch(function () {
       return navigator.serviceWorker.register(second);
     }).catch(function () {
@@ -10267,6 +10470,42 @@ if (typeof EN === "object" && EN) {
   EN["ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।"] =
     "Install it on the home screen to open it with one tap; accounts work without internet too. You can also use Chrome's menu (⋮) → Install app / Add to Home screen.";
 }
+/* ব্যাকগ্রাউন্ডে যাওয়ার আগেই স্ক্রিন + হিসাব সেভ; ফিরে এলে কিছুই
+   রিসেট হবে না — আগের স্ক্রিনটাই থাকবে */
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden") {
+    try { persistStateCache(); } catch (e) {}
+    saveUiState();
+    if (cloudUser && !isAdmin() && cloudInitialDone &&
+        !needsEmailVerification(cloudUser)) {
+      clearTimeout(cloudTimer);
+      uploadCloud(false);
+    }
+  } else {
+    saveUiState();
+  }
+});
+window.addEventListener("pagehide", function () {
+  try { persistStateCache(); } catch (e) {}
+  saveUiState();
+});
+var uiScrollTimer = null;
+window.addEventListener("scroll", function () {
+  if (uiScrollTimer) return;
+  uiScrollTimer = setTimeout(function () {
+    uiScrollTimer = null;
+    saveUiState();
+  }, 400);
+}, { passive: true });
+window.addEventListener("pageshow", function (ev) {
+  if (ev.persisted) {
+    /* ক্যাশ থেকে ফিরেছে — স্প্ল্যাশ/গেট নয়, আগের স্ক্রিনই থাকবে */
+    document.documentElement.classList.add("mm-no-splash");
+    var splash = document.getElementById("mm-splash");
+    if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    stripMoreInfoRow();
+  }
+});
 bindSupport();
 bindAdmin();
 applyAppConfigDom();
@@ -10274,6 +10513,7 @@ renderGate();
 initCloud();
 runAutoMeals();
 render();
+setTimeout(restoreUiScroll, 80);
 evaluateUpdatePrompt();
 })();
 
