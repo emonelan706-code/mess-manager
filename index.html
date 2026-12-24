@@ -795,13 +795,16 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-guest-line{font-size:12px;line-height:1.4;min-height:17px;color:var(--muted)}
 .mm-amt-col{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .mm-amt-col small{font-size:12.5px;font-weight:700;color:var(--muted)}
-/* বাজার সারি: বিস্তারিত লুকানো, পাশে ছোট রসিদ আইকন */
+/* বাজার সারি: নামের পাশে ছোট ছবি/ছবির চিহ্ন, ডানে এডিটের পাশে শুধু PDF */
 .mm-bazar-row{display:flex;align-items:center;gap:13px;padding:.875rem 0;border-bottom:1px solid var(--line)}
 .mm-bazar-row:last-child{border-bottom:0}
 .mm-bazar-row .mid{flex:1;min-width:0}
-.mm-bazar-row .mid b{display:block;font-size:1rem;line-height:1.3;word-break:break-word}
-.mm-receipt-thumb{flex:none;width:44px;height:52px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--muted);padding:0;cursor:pointer}
-.mm-receipt-thumb svg{width:20px;height:20px}
+.mm-bazar-name{display:flex;align-items:center;gap:8px;min-width:0}
+.mm-bazar-name b{font-size:1rem;line-height:1.3;word-break:break-word;min-width:0}
+.mm-bazar-thumb{flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--muted);padding:0;cursor:pointer;overflow:hidden}
+.mm-bazar-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-bazar-thumb svg{width:17px;height:17px}
+.mm-bazar-actions .mm-pdf-btn{padding:.5rem .7rem;min-height:38px}
 .mm-bazar-actions{display:flex;gap:6px;align-items:center}
 .mm-report-lines div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:1rem}
 .mm-report-lines div+div{border-top:1px dashed var(--line)}
@@ -1469,9 +1472,12 @@ html.mm-admin[data-theme="black"] body,html.mm-admin[data-theme="binance"] body{
 .mm-header-top{margin-top:12px;overflow:visible}
 .mm-header h1{line-height:1.5;padding-top:2px;overflow:visible}
 .mm-header p{line-height:1.55;margin-top:2px}
-.mm-tabs{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+.mm-tabs{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)));background:var(--card)}
 .mm-tabs button{min-height:56px;padding:8px 0 7px;font-size:13.5px;line-height:1.4}
-.mm-main{padding-bottom:calc(9.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+/* নিচে বাড়তি জায়গা: খরচের চার্টের সারি আর Support বাটনসহ সব কনটেন্ট
+   স্ক্রল করে ভাসমান মেনুর পুরা উপরে উঠবে, কিছুই মেনুর নিচে আটকাবে না */
+.mm-main{padding-bottom:calc(13rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
+.mm-chart-support{margin-bottom:10px}
 .mm-notice{bottom:calc(7.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,28px)))}
 @media(max-width:430px){
  .mm-header{padding-left:14px;padding-right:14px}
@@ -3217,7 +3223,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.2"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.3"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -5843,7 +5849,7 @@ function optRowHtml() {
 }
 
 /* ---------- বাজার সারি, বিস্তারিত ও সাদা রসিদ কার্ড ---------- */
-var RECEIPT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21Z"/><path d="M9 8h6M9 12h6"/></svg>';
+var IMAGE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.6" cy="8.6" r="1.7"/><path d="m21 15.5-4.6-4.6L6 21"/></svg>';
 function bazarCatMeta(cat) {
   var cart = '<circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>';
   var map = {
@@ -5859,11 +5865,17 @@ function bazarCatMeta(cat) {
 }
 function bazarRowHtml(x) {
   var meta = bazarCatMeta(x.category);
+  /* নামের পাশে ছোট ছবি: আপলোড করা থাকলে আসল ছবিটাই, না থাকলে ছবির চিহ্ন;
+     চাপ দিলে ছবি/রসিদের বিস্তারিত খুলবে */
+  var thumb = x.photo
+    ? '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' +
+      '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি"></button>'
+    : '<button type="button" class="mm-bazar-thumb" data-bazar-detail="' + x.id + '" aria-label="বিস্তারিত দেখো">' + IMAGE_ICON + "</button>";
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
-    '<div class="mid"><b data-no-translate>' + esc(x.item) + "</b></div>" +
-    '<button type="button" class="mm-receipt-thumb" data-bazar-detail="' + x.id + '" aria-label="বিস্তারিত দেখো">' + RECEIPT_ICON + "</button>" +
+    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div></div>" +
     '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
     '<span class="mm-bazar-actions">' +
+    '<button type="button" class="mm-secondary mm-pdf-btn" aria-label="PDF ডাউনলোড" data-pdf="market:' + x.id + '">PDF</button>' +
     '<button type="button" class="mm-secondary" aria-label="এডিট" data-edit="market:' + x.id + '">এডিট</button>' +
     '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
     "</span></div></div>";
