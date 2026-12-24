@@ -328,6 +328,34 @@ body {
 
 /* টাকার পরিমাণে চাপ দিলে খোলা ক্যালকুলেটর */
 .mm-amount-input { cursor: pointer; font-weight: 650; }
+/* বাজার ফর্ম: টাকার ঘরের ডানদিকে ছোট রসিদ-ছবির আইকন + প্রিভিউ */
+.mm-amount-photo { position: relative; }
+.mm-amount-photo .mm-amount-input { padding-right: 3.1rem; }
+.mm-photo-btn {
+  position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+  width: 2.35rem; height: 2.35rem; border: 0; border-radius: 0.7rem;
+  background: transparent; color: var(--muted); display: grid; place-items: center;
+  cursor: pointer; padding: 0;
+}
+.mm-photo-btn svg { width: 1.45rem; height: 1.45rem; }
+.mm-photo-btn:active { background: var(--accent-soft); color: var(--accent); }
+.mm-photo-btn.has-photo { color: var(--green); }
+.mm-photo-btn.has-photo::after {
+  content: ""; position: absolute; top: 0.28rem; right: 0.28rem;
+  width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent);
+}
+.mm-photo-preview { display: flex; align-items: center; gap: 0.55rem; margin-top: 0.5rem; }
+.mm-photo-thumb {
+  flex: none; width: 3.4rem; height: 3.4rem; border-radius: 0.7rem; overflow: hidden;
+  border: 1.5px solid var(--line); padding: 0; cursor: pointer; background: var(--surface2);
+}
+.mm-photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mm-photo-name { flex: 1; min-width: 0; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.mm-photo-remove {
+  flex: none; width: 1.7rem; height: 1.7rem; border: 0; border-radius: 50%;
+  background: var(--danger-bg); color: var(--red); font-size: 1rem; line-height: 1;
+  cursor: pointer; padding: 0;
+}
 .mm-calc-backdrop {
   position: fixed; inset: 0; z-index: 70; background: transparent; border: 0; padding: 0;
 }
@@ -781,6 +809,9 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-receipt-paper{background:#fff;color:#222;border-radius:6px;padding:22px 20px;box-shadow:0 8px 26px rgba(0,0,0,.25);font-size:14.5px;line-height:1.7;margin:16px 0}
 .mm-receipt-paper h4{margin:0;text-align:center;font-size:19px}
 .mm-receipt-paper .ctr{text-align:center;color:#666}
+.mm-receipt-paper .sig{margin-top:6px}
+.mm-receipt-paper .sig b{color:#222;font-size:16px;font-style:italic}
+.mm-receipt-paper .sig-line{display:block;width:180px;max-width:70%;margin:2px auto 4px;border-top:1.5px solid #888}
 .mm-receipt-paper hr{border:none;border-top:1.5px dashed #bbb;margin:12px 0}
 .mm-receipt-paper .lr{display:flex;justify-content:space-between;gap:16px}
 .mm-receipt-paper .lr b{text-align:right}
@@ -1768,6 +1799,9 @@ const EN = {
     "দোকান/মন্তব্য": "Shop/comment",
     "বাজারের রসিদের ছবি (ঐচ্ছিক)": "Market receipt photo (optional)",
     "বাজারের রসিদের ছবি": "Market receipt photo",
+    "বাজারের রসিদের ছবি যোগ করুন": "Add market receipt photo",
+    "রসিদের ছবি বদলান": "Change receipt photo",
+    "রসিদের ছবি মুছুন": "Remove receipt photo",
     "বাজার যোগ করুন": "Add market",
     "বাজারের তালিকা": "Market List",
     "কিনেছে:": "Bought by:",
@@ -3076,11 +3110,7 @@ async function downloadReportPdf(report, filename) {
     y += 8;
     ctx().fillStyle = "#182235";
     ctx().font = `700 11px ${FONT}`;
-    ctx().fillText("ম্যানেজারের সিগনেচার (Manager's Signature)", sigX + sigW / 2, y);
-    y += 16;
-    ctx().fillStyle = MUTED;
-    ctx().font = `400 10px ${FONT}`;
-    ctx().fillText(report.managerName ? `(${report.managerName})` : "", sigX + sigW / 2, y);
+    ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, y);
     y += 26;
     ensure(44);
     ctx().strokeStyle = BORDER;
@@ -3158,13 +3188,23 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
         y += rowH;
     }
     y += 44;
-    ctx.textAlign = "right";
+    // ম্যানেজারের স্বাক্ষর — দাগের উপরে নাম, দাগের নিচে "ম্যানেজারের স্বাক্ষর"
+    const sigW = 180;
+    const sigX = W - M - 18 - sigW;
+    ctx.textAlign = "center";
     ctx.fillStyle = "#172033";
-    ctx.font = `700 14px ${FONT}`;
-    ctx.fillText(`Manager: ${manager}`, W - M - 18, y);
-    y += 34;
+    ctx.font = `italic 700 16px ${FONT}`;
+    ctx.fillText(manager, sigX + sigW / 2, y);
+    y += 26;
+    ctx.strokeStyle = "#526273";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(sigX, y);
+    ctx.lineTo(sigX + sigW, y);
+    ctx.stroke();
+    y += 8;
     ctx.font = `400 13px ${FONT}`;
-    ctx.fillText("ম্যানেজারের স্বাক্ষর", W - M - 18, y);
+    ctx.fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, y);
     ctx.textAlign = "left";
     ctx.fillStyle = MUTED;
     ctx.font = `400 11px ${FONT}`;
@@ -3176,7 +3216,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.0"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.1"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -5843,7 +5883,7 @@ function receiptCardHtml(x) {
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
     '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
     '<div class="lr"><span>তারিখ</span><span>' + esc(receiptDateBn(x.date)) + "</span></div><hr>" +
-    '<div class="ctr">ম্যানেজারের স্বাক্ষর<br><b data-no-translate>' + esc(managerSig()) + "</b></div></div>";
+    '<div class="ctr sig"><b data-no-translate>' + esc(managerSig()) + '</b><span class="sig-line"></span>ম্যানেজারের স্বাক্ষর</div></div>';
 }
 function showBazarDetail(id) {
   var x = S.market.find(function (r) { return r.id === id; });
@@ -5892,7 +5932,7 @@ function downloadBazarReceiptPng(x) {
     var rowLines = rows.map(function (r) { return wrap(r[1], inner - 250); });
     var rowH = rowLines.map(function (l) { return Math.max(62, l.length * 44 + 20); });
     var rowsH = rowH.reduce(function (a, h) { return a + h; }, 0);
-    var H = pad + 196 + rowsH + 150 + pad;
+    var H = pad + 196 + rowsH + 180 + pad;
     cv.width = W; cv.height = H;
     ctx.fillStyle = "#e9f2ec"; ctx.fillRect(0, 0, W, H);
     function rr(rx, ry, w, h, r) {
@@ -5933,10 +5973,14 @@ function downloadBazarReceiptPng(x) {
       }
     });
     y += 14; dashed(y);
-    ctx.textAlign = "center"; ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
-    ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 58);
-    ctx.font = '700 38px "Baloo Da 2","Hind Siliguri",sans-serif'; ctx.fillStyle = "#14211a";
-    ctx.fillText(managerSig(), cx, y + 112);
+    /* ম্যানেজারের স্বাক্ষর — দাগের উপরে নাম, দাগের নিচে "ম্যানেজারের স্বাক্ষর" */
+    ctx.textAlign = "center";
+    ctx.font = 'italic 700 38px "Baloo Da 2","Hind Siliguri",sans-serif'; ctx.fillStyle = "#14211a";
+    ctx.fillText(managerSig(), cx, y + 34);
+    ctx.save(); ctx.strokeStyle = "#526273"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(cx - 160, y + 88); ctx.lineTo(cx + 160, y + 88); ctx.stroke(); ctx.restore();
+    ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
+    ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 102);
     var name = "রসিদ-" + String(x.item).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".png";
     function done() { notice("রসিদ ডাউনলোড হইছে।"); }
     if (cv.toBlob) {
@@ -8122,9 +8166,17 @@ function viewMarket(d) {
   h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" placeholder="যেমন: চাল, ডাল, ডিম" required>');
   h += field("কোন খাত?", '<select name="category" aria-label="কোন খাত?" class="mm-select" required>' +
     MARKET_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") + "</select>");
-  h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
+  h += field("টাকার পরিমাণ",
+    '<div class="mm-amount-photo">' + amountInput("amount", "টাকার পরিমাণ") +
+    '<button type="button" class="mm-photo-btn" id="market-photo-btn" aria-label="বাজারের রসিদের ছবি যোগ করুন">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="1.6"/><path d="m21 17-4.5-4.5L9 20"/><path d="M18 2.5v4M16 4.5h4"/></svg></button>' +
+    '<input name="photo" aria-label="বাজারের রসিদের ছবি" type="file" accept="image/*" style="display:none"></div>' +
+    '<div class="mm-photo-preview" id="market-photo-preview" style="display:none">' +
+    '<button type="button" class="mm-photo-thumb" id="market-photo-thumb" aria-label="রসিদের ছবি বদলান">' +
+    '<img id="market-photo-img" alt="রসিদের ছবি"></button>' +
+    '<span class="mm-photo-name">রসিদের ছবি যোগ হইছে</span>' +
+    '<button type="button" class="mm-photo-remove" id="market-photo-remove" aria-label="রসিদের ছবি মুছুন">×</button></div>');
   h += field("বিস্তারিত (ঐচ্ছিক)", '<input name="note" aria-label="বিস্তারিত" class="mm-input" placeholder="দোকান/মন্তব্য">', true);
-  h += field("বাজারের রসিদের ছবি (ঐচ্ছিক)", '<input name="photo" aria-label="বাজারের রসিদের ছবি" type="file" accept="image/*" class="mm-input">', true);
   h += '</div><button type="submit" class="mm-primary">বাজার যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>বাজারের তালিকা</h2>';
   if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
@@ -9246,6 +9298,33 @@ function bindView(d, sums) {
   view.querySelectorAll("[data-bazar-detail]").forEach(function (b) {
     b.addEventListener("click", function () { showBazarDetail(Number(b.getAttribute("data-bazar-detail"))); });
   });
+
+  /* বাজার ফর্মের রসিদ-ছবি: আইকনে চাপ দিলে ছবি বাছাই, দিলে প্রিভিউ দেখা যায় */
+  var photoBtn = document.getElementById("market-photo-btn");
+  if (photoBtn) {
+    var photoInput = document.querySelector('#market-form [name="photo"]');
+    var photoPreview = document.getElementById("market-photo-preview");
+    var photoImg = document.getElementById("market-photo-img");
+    var clearPhoto = function () {
+      photoInput.value = "";
+      photoPreview.style.display = "none";
+      photoBtn.classList.remove("has-photo");
+      if (photoImg.src) { URL.revokeObjectURL(photoImg.src); photoImg.removeAttribute("src"); }
+    };
+    var openPhotoPicker = function () { photoInput.click(); };
+    photoBtn.addEventListener("click", openPhotoPicker);
+    document.getElementById("market-photo-thumb").addEventListener("click", openPhotoPicker);
+    document.getElementById("market-photo-remove").addEventListener("click", clearPhoto);
+    photoInput.addEventListener("change", function () {
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      if (file.size > 1200000) { clearPhoto(); notice("ছবিটি ১.২MB-এর নিচে রাখুন।"); return; }
+      if (photoImg.src) URL.revokeObjectURL(photoImg.src);
+      photoImg.src = URL.createObjectURL(file);
+      photoPreview.style.display = "flex";
+      photoBtn.classList.add("has-photo");
+    });
+  }
 
   var form;
   form = document.getElementById("market-form");
