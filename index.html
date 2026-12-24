@@ -814,6 +814,34 @@ button.mm-set-row{cursor:pointer}
 .mm-set-row .mid{flex:1;min-width:0}
 .mm-set-row .mid b{display:block;font-size:16.5px;line-height:1.3}
 .mm-set-row .mid small{color:var(--muted);font-size:13.5px;display:block;line-height:1.45;word-break:break-word}
+/* অ্যাকাউন্ট সুইচ (ডেমোর সাজ, আসল অ্যাকাউন্ট) */
+.mm-acct-head{display:flex;align-items:center;gap:10px;margin:24px 2px 6px}
+.mm-acct-head h3{margin:0;font-size:18px}
+.mm-acct-card{overflow:hidden}
+.mm-acct-row{display:flex;align-items:center;gap:13px;padding:14px 16px;width:100%;text-align:left;min-height:72px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;transition:background .15s}
+.mm-acct-row+.mm-acct-row{border-top:1px solid var(--line)}
+.mm-acct-row:active{background:var(--surface2)}
+.mm-acct-row .mm-avatar{width:48px;height:48px;font-size:17px;position:relative;overflow:visible}
+.mm-acct-row .mm-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mm-acct-row .mm-avatar .dot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2.5px solid var(--card)}
+.mm-acct-row .mid{flex:1;min-width:0}
+.mm-acct-row .mid b{display:block;font-size:16.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-acct-row .mid small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block;overflow-wrap:anywhere}
+.mm-acct-row.on{background:var(--pill-bg)}
+.mm-acct-now{flex:none;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;white-space:nowrap}
+html.mm-admin .mm-acct-now{background:#6d28d9}
+.mm-acct-switch-btn{flex:none;background:var(--surface2);border:1.5px solid var(--line);color:var(--brand-deep);font-weight:700;font-size:13.5px;padding:8px 15px;border-radius:999px;white-space:nowrap}
+.mm-acct-badge{display:inline-flex;vertical-align:2px;margin-left:7px;font-size:11.5px;font-weight:700;line-height:1;padding:3px 8px;border-radius:999px;white-space:nowrap;background:#e9e2fd;color:#6d28d9;border:1px solid rgba(124,58,237,.4)}
+.mm-acct-badge.warn{background:#fff4d6;color:#8a5a00;border-color:rgba(245,158,11,.5)}
+.mm-acct-add{width:100%;margin-top:14px;padding:15px;border-radius:18px;border:2px dashed rgba(7,158,87,.5);background:var(--pill-bg);color:var(--brand-deep);font-weight:700;font-size:16.5px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;font-family:inherit;cursor:pointer}
+html.mm-admin .mm-acct-add{border-color:rgba(124,58,237,.5);color:#6d28d9}
+.mm-acct-add svg{width:21px;height:21px;flex:none}
+.mm-acct-add:active{transform:scale(.98)}
+.mm-gate-accts{margin:0 0 .875rem;text-align:left}
+.mm-gate-accts h3{margin:0 0 .5rem;font-size:.9375rem;text-align:center}
+.mm-gate-acct-row{border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.mm-gate-acct-row+.mm-gate-acct-row{margin-top:8px;border-top:1px solid var(--line)}
+.mm-add-acct-error{background:var(--danger-bg);color:var(--red);border-radius:.625rem;padding:.625rem .75rem;font-size:.8125rem;line-height:1.5;margin:0 0 .75rem}
 .mm-set-app{display:flex;align-items:center;gap:15px;padding:17px 18px;margin:0 0 16px}
 .mm-set-app-logo{flex:none;width:58px;height:58px;border-radius:17px;box-shadow:0 10px 22px rgba(7,158,87,.35)}
 .mm-set-app .mid{flex:1;min-width:0}
@@ -1237,6 +1265,24 @@ html[data-theme] .mm-gate-modes button.active{color:var(--accent)}
 .mm-approve-wait{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 2px;padding:11px 16px;border:1.5px dashed var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;max-width:360px}
 .mm-approve-wait .mm-gate-spinner{flex:none}
 @media(max-width:380px){.mm-otp-box{width:42px;height:52px;font-size:22px}.mm-otp-row{gap:6px}}
+/* পাসওয়ার্ড ভুলে গেছি: আগে কোড, তারপর নতুন পাসওয়ার্ড (অনুমোদিত ডেমো) */
+.mm-reset{text-align:center}
+.mm-reset-title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:27px;line-height:1.35;margin:10px 0 6px}
+.mm-reset-sub{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 auto 14px;max-width:350px}
+.mm-reset-prog{display:flex;align-items:center;gap:10px;margin:0 0 16px;text-align:left}
+.mm-reset-prog .bar{flex:1;height:8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.mm-reset-prog .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s ease}
+@media(prefers-reduced-motion:reduce){.mm-reset-prog .bar i{transition:none}}
+.mm-reset-prog span{flex:none;color:var(--muted);font-size:13px;font-weight:700}
+.mm-reset form,.mm-reset .mm-field{text-align:left}
+.mm-reset-sent{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:14px}
+.mm-reset-sent b{color:var(--ink);word-break:break-all}
+.mm-reset-mailnote{border:1.5px dashed var(--line);background:var(--surface2);border-radius:16px;padding:12px 14px;margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:left}
+.mm-reset-mailnote b{color:var(--ink)}
+.mm-reset-done-ic{width:72px;height:72px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#0bc46e,#056b3c);box-shadow:0 16px 32px rgba(4,60,36,.30)}
+.mm-reset-done-ic svg{width:34px;height:34px}
+.mm-reset .mm-primary{width:100%}
+.mm-reset .mm-secondary{width:100%;margin-top:.6rem}
 /* ===== অ্যাডমিনের আলাদা থিম: White / Black / Blue / Binance =====
    ইউজারের থিম আগের মতোই; অ্যাডমিনের পছন্দ আলাদা সেভ থাকে।
    Binance থিম কালো পেছনে সোনালি রং। সব থিমেই অ্যাডমিন ব্যাজ বেগুনি,
@@ -1572,6 +1618,27 @@ const EN = {
     "অ্যাপ ইনস্টল": "Install App",
     "বন্ধুকে শেয়ার করুন": "Share with Friends",
     "লগ আউট করুন": "Log Out",
+    "অ্যাকাউন্ট সুইচ": "Switch account",
+    "এই ফোনের অ্যাকাউন্ট": "Accounts on this phone",
+    "এক ফোনে একাধিক অ্যাকাউন্ট রাখা যাবে — যেকোনোটায় চাপ দিলেই সাথে সাথে সুইচ হবে, লগ আউট লাগবে না। প্রতিটা অ্যাকাউন্টের হিসাব আলাদা, একটার হিসাব আরেকটায় মিশবে না।": "Keep multiple accounts on one phone — tap any account to switch instantly, no logout needed. Each account's accounts stay separate and never mix.",
+    "নতুন অ্যাকাউন্ট যোগ করো": "Add a new account",
+    "এখন আছো ✓": "Current ✓",
+    "সুইচ করো": "Switch",
+    "আবার লগইন": "Log in again",
+    "আবার লগইন করো": "Log in again",
+    "আবার লগইন লাগবে": "Login needed again",
+    "যাচাই বাকি": "Verification pending",
+    "লগইন করে সুইচ করো": "Log in and switch",
+    "যোগ করে সুইচ করো": "Add and switch",
+    "লগইন করে যোগ করো": "Log in and add",
+    "এই ফোনে আরেকটা অ্যাকাউন্ট যোগ হবে। নতুন অ্যাকাউন্টের হিসাব আলাদা থাকবে — আগের অ্যাকাউন্টের হিসাব মিশবে না।": "Another account will be added on this phone. The new account's records stay separate — they will not mix with the current account.",
+    "অ্যাকাউন্ট সুইচ হইছে — এখন": "Account switched — now",
+    "নতুন অ্যাকাউন্ট যোগ হইছে — এখন": "New account added — now",
+    "এখন এই অ্যাকাউন্টেই আছো ভাই": "You are already on this account",
+    "লগআউট হইছে। এখন": "Logged out. Now",
+    "আগের অ্যাকাউন্টে ফিরে আসছো।": "Back to your previous account.",
+    "এই অ্যাকাউন্ট এই ফোনে আগেই আছে — ওইটাতেই সুইচ হইতেছে।": "This account is already on this phone — switching to it.",
+    "ইন্টারনেট চালু করে আবার চেষ্টা করুন — অ্যাকাউন্ট সুইচে লগইন যাচাই লাগবে।": "Turn on the internet and try again — switching accounts needs login verification.",
     "অতি ছোট": "Extra Small",
     "ছোট": "Small",
     "মিডিয়াম-ছোট": "Medium-Small",
@@ -2078,6 +2145,41 @@ const EN = {
     "কোড যাচাই করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।": "Could not verify the code — turn on the internet and try again.",
     "কোড ঠিক আছে — ঢুকতেছো…": "Code is correct — entering…",
     "এখনো যাচাই হয়নি — ইমেইলের Approve / যাচাই লিংকে চাপ দাও, অটো লগইন হয়ে যাবে।": "Not verified yet — tap the Approve / verification link in the email and you will be logged in automatically.",
+    "পাসওয়ার্ড ভুলে গেছো?": "Forgot your password?",
+    "পাসওয়ার্ড বদলানো হইছে": "Password changed",
+    "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে (বা মেইলে Approve চাপ দিতে হবে), তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।": "Enter your email and a 6-digit code will be sent from Mess Manager. Enter the code first (or tap Approve in the email), then you can set a new password.",
+    "মেইলে যাওয়া ৬ সংখ্যার কোডটা এখানে বসাও। কোড ঠিক হইলেই নতুন পাসওয়ার্ড বসাইতে পারবে — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।": "Enter the 6-digit code from the email here. Only after the code checks out can you set a new password — the password cannot be changed without the code.",
+    "কোড যাচাই হইছে ✓ এখন কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দাও।": "Code verified ✓ Now enter a new password of at least 6 characters.",
+    "এখন নতুন পাসওয়ার্ড দিয়ে লগইন করো।": "Now log in with your new password.",
+    "ধাপ ১ / ৪": "Step 1 / 4",
+    "ধাপ ২ / ৪": "Step 2 / 4",
+    "ধাপ ৩ / ৪": "Step 3 / 4",
+    "ধাপ ৪ / ৪": "Step 4 / 4",
+    "কোড পাঠাও": "Send Code",
+    "পাঠানো হইতেছে…": "Sending…",
+    "মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও": "Email me a password reset link",
+    "কোড মেইল সিস্টেম এখনো চালু হয়নি — চালু হইলে মেইলটা আসবে Mess Manager নামে, ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। এখন নিচের বাটনে মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও।": "The code email system is not active yet — once it is, the email will come from Mess Manager, in English, with a 6-digit code and an Approve button. For now, use the button below to get a password reset link by email.",
+    "মেইলটা আসবে Mess Manager (noreply@messmanager.app) নামে — ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। কোড বসালেও হবে, Approve চাপ দিলেও হবে।": "The email will come from Mess Manager (noreply@messmanager.app) — in English, with a 6-digit code and an Approve button. Enter the code, or tap Approve.",
+    "Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই নতুন পাসওয়ার্ড বসাইতে পারবে": "Waiting for Approve — tap it in the email to set your new password",
+    "কোড গেছে:": "Code sent to:",
+    "আগে কোডটা বসাও": "Enter the code first",
+    "কোড যাচাই করো": "Verify Code",
+    "ইমেইল আসেনি?": "Didn't get the email?",
+    "এখন আবার কোড পাঠাতে পারবে": "You can resend the code now",
+    "নতুন পাসওয়ার্ড": "New password",
+    "আবার নতুন পাসওয়ার্ড": "New password again",
+    "নতুন পাসওয়ার্ড সেট করো": "Set New Password",
+    "সেট করা হইতেছে…": "Setting…",
+    "এখন লগইন করো": "Log In Now",
+    "কোড মেইল সিস্টেম এখনো চালু হয়নি — নিচের বাটনে মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও।": "The code email system is not active yet — use the button below to get a password reset link by email.",
+    "কোড পাঠানো হইছে — ইমেইল চেক করে কোডটা বসাও।": "Code sent — check your email and enter the code.",
+    "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।": "Could not send the code — try again in a bit.",
+    "ভুল কোড হইছে — ইমেইলের কোডটা আবার দেখে বসাও।": "Wrong code — check the code in the email and try again.",
+    "Approve হইছে — কোড যাচাই শেষ ✓ এখন নতুন পাসওয়ার্ড বসাও।": "Approved — verification done ✓ Now set your new password.",
+    "কোড যাচাই হইছে ✓ এখন নতুন পাসওয়ার্ড বসাও।": "Code verified ✓ Now set your new password.",
+    "আগে কোড যাচাই করো — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।": "Verify the code first — the password cannot be changed without it.",
+    "পাসওয়ার্ড বদলানো যায়নি — আবার কোড যাচাই করে চেষ্টা করো।": "Could not change the password — verify the code again and retry.",
+    "নতুন কোড পাঠানো হইছে — ইমেইল চেক করো।": "A new code was sent — check your email.",
     "অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ থাকবে — বাজার-মিলের হিসাব থাকবে না। হিসাবের জন্য সাধারণ আইডি দিয়ে ঢুকো।": "The admin ID only has admin work — no market/meal accounts. Use a normal ID for accounts.",
     "PIN সেট করা আছে। বদলাতে বর্তমান PIN দিয়ে নতুন PIN বসান। হিসাব মুছতে (All Clear) এই PIN লাগবে।": "A PIN is set. To change it, enter the current PIN and set a new one. This PIN is needed to clear accounts (All Clear).",
     "ডিসেম্বর মাসের সব বাজার খরচ — কোনো বাজারে চাপ দিলে এডিট করা যাবে, রসিদের ছবিও দেখা যাবে।": "All market expenses for December — tap any item to edit it and see its receipt photo.",
@@ -3024,7 +3126,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "1.3"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "1.5"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -3062,29 +3164,169 @@ function defaultState() {
     theme: "", fontSize: "medium-small", lang: "bn", nextId: 1
   };
 }
-var S = defaultState();
+/* ---------- এক ফোনে একাধিক অ্যাকাউন্ট ----------
+   প্রতিটা অ্যাকাউন্ট এই ফোনেই লগইন থাকবে (নিজের Firebase app slot-এ),
+   সেটিংয়ে লগআউটের উপরে "অ্যাকাউন্ট সুইচ" থেকে এক চাপেই বদলানো যাবে।
+   প্রতিটা অ্যাকাউন্টের হিসাব আলাদা: ফোনে আলাদা cache (LS_KEY-acct-uid)
+   আর অনলাইনে নিজের messData/{uid} — একটার হিসাব আরেকটায় মিশবে না।
+   অ্যাডমিন অ্যাকাউন্টও তালিকায় থাকবে; অ্যাডমিনে গেলে শুধু অ্যাডমিন
+   প্যানেল, হিসাবের জন্য আলাদা ইউজার অ্যাকাউন্টে সুইচ। */
+var ADMIN_EMAIL = "emonelan706@gmail.com";
+var ACCOUNTS_KEY = LS_KEY + "-accounts-v1";
+var PENDING_ADD_KEY = LS_KEY + "-add-account-pending";
+var rememberedAccounts = [];
 try {
-  var raw = localStorage.getItem(LS_KEY);
-  if (raw) {
-    var parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object") {
-      S = Object.assign(defaultState(), parsed);
-      S.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings || {});
-      if (!S.budgets || typeof S.budgets !== "object" || Array.isArray(S.budgets)) S.budgets = {};
-      S.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [] }, parsed.autoMeals || {});
-    }
+  var savedAccts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+  if (Array.isArray(savedAccts)) {
+    rememberedAccounts = savedAccts.filter(function (a) {
+      return a && typeof a.uid === "string" && a.uid &&
+        typeof a.appName === "string" && a.appName;
+    }).map(function (a) {
+      return { uid: a.uid, name: String(a.name || ""), email: String(a.email || ""),
+        photo: String(a.photo || ""), provider: String(a.provider || ""),
+        appName: a.appName, verified: a.verified !== false,
+        members: typeof a.members === "number" ? a.members : null,
+        lastUsed: Number(a.lastUsed) || 0 };
+    });
   }
-} catch (e) { /* নষ্ট হলে নতুন করে শুরু */ }
-if (S.theme === "dark") S.theme = "black";
-if (S.theme === "light" || !S.theme) S.theme = "white";
-if (["white", "black", "blue"].indexOf(S.theme) < 0) S.theme = "white";
+} catch (e) { rememberedAccounts = []; }
+function saveRememberedAccounts() {
+  try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(rememberedAccounts)); }
+  catch (e) { /* জায়গা না থাকলে এই সেশনেই থাকবে */ }
+}
+function accountEntry(uid) {
+  if (!uid) return null;
+  for (var i = 0; i < rememberedAccounts.length; i++) {
+    if (rememberedAccounts[i].uid === uid) return rememberedAccounts[i];
+  }
+  return null;
+}
+function isAdminEmail(email) {
+  return String(email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
+function accountDisplayName(userOrEntry) {
+  var u = userOrEntry || {};
+  return String(u.displayName || u.name || "").trim() ||
+    String(u.email || "").split("@")[0] || "ব্যবহারকারী";
+}
+function rememberAccount(user, appName) {
+  if (!user || !user.uid) return null;
+  var entry = accountEntry(user.uid);
+  var provider = "";
+  try {
+    provider = (user.providerData && user.providerData[0] &&
+      user.providerData[0].providerId) || "";
+  } catch (e) {}
+  if (!entry) {
+    entry = { uid: user.uid, name: "", email: "", photo: "", provider: "",
+      appName: appName || "[DEFAULT]", verified: true, members: null, lastUsed: 0 };
+    rememberedAccounts.push(entry);
+  }
+  entry.name = String(user.displayName || entry.name || "");
+  entry.email = String(user.email || entry.email || "");
+  entry.photo = String(user.photoURL || entry.photo || "");
+  if (provider) entry.provider = provider;
+  if (appName) entry.appName = appName;
+  entry.verified = !user.email || !!user.emailVerified;
+  entry.lastUsed = Date.now();
+  saveRememberedAccounts();
+  return entry;
+}
+function forgetAccount(uid) {
+  rememberedAccounts = rememberedAccounts.filter(function (a) { return a.uid !== uid; });
+  saveRememberedAccounts();
+}
+function normalizeState(parsed) {
+  var st = Object.assign(defaultState(), parsed || {});
+  st.settings = Object.assign({}, DEFAULT_SETTINGS, (parsed && parsed.settings) || {});
+  if (!st.budgets || typeof st.budgets !== "object" || Array.isArray(st.budgets)) st.budgets = {};
+  st.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [] },
+    (parsed && parsed.autoMeals) || {});
+  ["members", "market", "deposits", "adjustments", "mealEntries", "extras",
+   "debts", "guests", "monthLocks"].forEach(function (k) {
+    if (!Array.isArray(st[k])) st[k] = [];
+  });
+  if (st.theme === "dark") st.theme = "black";
+  if (st.theme === "light" || !st.theme) st.theme = "white";
+  if (["white", "black", "blue"].indexOf(st.theme) < 0) st.theme = "white";
+  if (typeof st.nextId !== "number" || !(st.nextId > 0)) st.nextId = 1;
+  return st;
+}
+function accountStateKey(uid) { return LS_KEY + "-acct-" + uid; }
+function readStateCache(uid) {
+  if (!uid) return null;
+  try {
+    var rawCache = localStorage.getItem(accountStateKey(uid));
+    if (!rawCache) return null;
+    var parsedCache = JSON.parse(rawCache);
+    return parsedCache && typeof parsedCache === "object" ? normalizeState(parsedCache) : null;
+  } catch (e) { return null; }
+}
+/* এই ফোনের আগের (এক অ্যাকাউন্টের) হিসাব কার — শেষ লগইন/সিঙ্কের uid ধরে */
+var stateOwnerUid = "";
+try {
+  stateOwnerUid = localStorage.getItem(LS_KEY + "-auth-uid") || "";
+  if (!stateOwnerUid) {
+    var legacyMeta = JSON.parse(localStorage.getItem(LS_KEY + "-cloud") || "null");
+    if (legacyMeta && legacyMeta.uid) stateOwnerUid = String(legacyMeta.uid);
+  }
+} catch (e) { stateOwnerUid = ""; }
+var S = readStateCache(stateOwnerUid) || defaultState();
+if (!readStateCache(stateOwnerUid)) {
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") S = normalizeState(parsed);
+    }
+  } catch (e) { /* নষ্ট হলে নতুন করে শুরু */ }
+}
+function persistStateCache() {
+  var str = JSON.stringify(S);
+  if (stateOwnerUid) localStorage.setItem(accountStateKey(stateOwnerUid), str);
+  localStorage.setItem(LS_KEY, str);
+  var entry = accountEntry(stateOwnerUid);
+  if (entry && entry.members !== S.members.length) {
+    entry.members = S.members.length;
+    saveRememberedAccounts();
+  }
+}
 function save() {
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(S));
+    persistStateCache();
     scheduleCloudSync();
     return true;
   }
   catch (e) { notice("সেভ করা যায়নি — ফোনে জায়গা কম থাকতে পারে। ব্যাকআপ ডাউনলোড করে রাখুন।"); return false; }
+}
+/* সুইচ/লগইনে ওই অ্যাকাউন্টের নিজের হিসাব বসাও — আগেরটা তার cache-এ সেভ */
+function loadAccountState(user) {
+  if (!user || !user.uid || stateOwnerUid === user.uid) return;
+  var prevEntry = accountEntry(stateOwnerUid);
+  var targetCache = readStateCache(user.uid);
+  var adoptLegacy = !targetCache &&
+    (!stateOwnerUid || (prevEntry && isAdminEmail(prevEntry.email))) &&
+    !localDataEmpty();
+  if (adoptLegacy) {
+    /* লগইনের আগের/অ্যাডমিনের নিচে থাকা হিসাব প্রথম ইউজার অ্যাকাউন্টেরই */
+    stateOwnerUid = user.uid;
+    try { persistStateCache(); } catch (e) {}
+    mealSelected = null;
+    return;
+  }
+  try { persistStateCache(); } catch (e) {}
+  if (targetCache) {
+    S = targetCache;
+  } else {
+    var prefs = { theme: S.theme, fontSize: S.fontSize, lang: S.lang };
+    S = defaultState();
+    S.theme = prefs.theme; S.fontSize = prefs.fontSize; S.lang = prefs.lang;
+    var nm = accountDisplayName(user);
+    if (nm && nm !== "ব্যবহারকারী") S.settings.manager = nm;
+  }
+  stateOwnerUid = user.uid;
+  mealSelected = null;
+  try { persistStateCache(); } catch (e) {}
 }
 function nid() { return S.nextId++; }
 
@@ -3101,6 +3343,47 @@ var cloudPending = false, cloudApplying = false, cloudHold = false;
 var cloudConflictOpen = false, cloudPhotoNote = false, cloudTimer = null;
 var cloudStatus = "";
 var cloudSignInPending = false, cloudSignInStartedAt = 0;
+/* একাধিক অ্যাকাউন্ট: প্রতিটা নিজের Firebase app slot-এ লগইন থাকবে */
+var accountApps = {}; /* appName -> {app, auth, db, user, resolved} */
+var activeAppName = "[DEFAULT]";
+var confirmingAppNames = {}; /* যোগ/আবার-লগইনের slot — নিশ্চিত না হলে তালিকায় উঠবে না */
+var suppressAutoSwitch = false, loggingOutAppName = "";
+var addReturnUid = "";
+var pendingAddAppName = "", pendingAddReturnUid = "", pendingAddTargetUid = "";
+try {
+  var pendingRaw = localStorage.getItem(PENDING_ADD_KEY) || "";
+  if (pendingRaw) {
+    try {
+      var pendingObj = JSON.parse(pendingRaw);
+      pendingAddAppName = String(pendingObj.appName || "");
+      pendingAddReturnUid = String(pendingObj.returnUid || "");
+      pendingAddTargetUid = String(pendingObj.targetUid || "");
+    } catch (e2) { pendingAddAppName = pendingRaw; }
+  }
+} catch (e) {}
+function clearPendingAdd() {
+  pendingAddAppName = ""; pendingAddReturnUid = ""; pendingAddTargetUid = "";
+  try { localStorage.removeItem(PENDING_ADD_KEY); } catch (e) {}
+}
+function setPendingAdd(appName, returnUid, targetUid) {
+  pendingAddAppName = appName || "";
+  pendingAddReturnUid = returnUid || "";
+  pendingAddTargetUid = targetUid || "";
+  try {
+    localStorage.setItem(PENDING_ADD_KEY, JSON.stringify({
+      appName: pendingAddAppName, returnUid: pendingAddReturnUid,
+      targetUid: pendingAddTargetUid }));
+  } catch (e) {}
+}
+function newAccountAppName() {
+  return "acct-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 9);
+}
+function currentAccountName() {
+  if (cloudUser) return accountDisplayName(cloudUser);
+  var entry = accountEntry(persistedAuthUid());
+  return entry ? accountDisplayName(entry) : "";
+}
 /* ---------- রেফারেল (ঐচ্ছিক) ----------
    কোড না থাকলেও লগইন পুরোপুরি চলবে; ভুল কোডেও লগইন আটকাবে না। */
 var REF_PENDING_KEY = LS_KEY + "-ref-pending";
@@ -3137,14 +3420,29 @@ var CLOUD_CONFIG = {
   messagingSenderId: "165719444336",
   appId: "1:165719444336:web:af7161136b874f485c9db5"
 };
-function cloudMeta() {
-  try { return JSON.parse(localStorage.getItem(CLOUD_META_KEY)) || null; }
-  catch (e) { return null; }
-}
-function setCloudMeta(m) {
+function cloudMeta(uid) {
+  var targetUid = uid || (cloudUser && cloudUser.uid) || stateOwnerUid || "";
   try {
-    if (m) localStorage.setItem(CLOUD_META_KEY, JSON.stringify(m));
-    else localStorage.removeItem(CLOUD_META_KEY);
+    if (targetUid) {
+      var own = JSON.parse(localStorage.getItem(CLOUD_META_KEY + "-" + targetUid) || "null");
+      if (own && own.uid === targetUid) return own;
+    }
+    var legacy = JSON.parse(localStorage.getItem(CLOUD_META_KEY) || "null");
+    if (legacy && (!targetUid || legacy.uid === targetUid)) return legacy;
+    return null;
+  } catch (e) { return null; }
+}
+function setCloudMeta(m, uid) {
+  var targetUid = uid || (m && m.uid) || (cloudUser && cloudUser.uid) || stateOwnerUid || "";
+  try {
+    if (m) {
+      var str = JSON.stringify(m);
+      if (targetUid) localStorage.setItem(CLOUD_META_KEY + "-" + targetUid, str);
+      localStorage.setItem(CLOUD_META_KEY, str);
+    } else {
+      if (targetUid) localStorage.removeItem(CLOUD_META_KEY + "-" + targetUid);
+      localStorage.removeItem(CLOUD_META_KEY);
+    }
   } catch (e) { /* জায়গা না থাকলে শুধু এই সেশনে চলবে */ }
 }
 function cloudHash(str) {
@@ -3330,16 +3628,12 @@ function initCloud() {
     .then(function () { return loadCloudScript(base + "firebase-firestore-compat.js"); })
     .then(function () {
       if (!window.firebase || !firebase.auth || !firebase.firestore) throw new Error("sdk");
-      if (!firebase.apps.length) firebase.initializeApp(CLOUD_CONFIG);
-      cloudAuth = firebase.auth();
-      cloudDb = firebase.firestore();
       cloudSdkReady = true;
       cloudLoading = false;
       cloudSdkFailed = false;
       if (!authListenerSet) {
         authListenerSet = true;
-        cloudAuth.getRedirectResult().catch(cloudAuthError);
-        cloudAuth.onAuthStateChanged(onCloudUser);
+        setupAccountApps();
       }
       refreshCloudPanel();
       renderGate();
@@ -3363,6 +3657,201 @@ function initCloud() {
       else renderGate();
     });
 }
+function ensureAccountApp(appName) {
+  if (!appName) appName = "[DEFAULT]";
+  if (accountApps[appName]) return accountApps[appName];
+  if (!window.firebase || !firebase.auth || !firebase.firestore) return null;
+  var app = null;
+  try { app = firebase.app(appName); } catch (e) { app = null; }
+  if (!app) {
+    app = appName === "[DEFAULT]"
+      ? firebase.initializeApp(CLOUD_CONFIG)
+      : firebase.initializeApp(CLOUD_CONFIG, appName);
+  }
+  var auth = app.auth();
+  auth.languageCode = "en"; /* যাচাই/রিসেট মেইল ইংলিশে যাবে (অনুমোদিত) */
+  var inst = { app: app, auth: auth, db: app.firestore(), user: null, resolved: false };
+  accountApps[appName] = inst;
+  auth.onAuthStateChanged(function (user) { onAccountAuth(appName, user); });
+  return inst;
+}
+function cleanupTempApp(appName) {
+  delete confirmingAppNames[appName];
+  if (!appName || appName === activeAppName) return;
+  var used = rememberedAccounts.some(function (a) { return a.appName === appName; });
+  if (used) return;
+  var inst = accountApps[appName];
+  if (!inst) return;
+  delete accountApps[appName];
+  try { inst.app.delete().catch(function () {}); } catch (e) {}
+}
+function nextSignedInAccount(excludeAppName) {
+  var best = null;
+  rememberedAccounts.forEach(function (entry) {
+    if (entry.appName === excludeAppName) return;
+    var inst = accountApps[entry.appName];
+    if (!inst || !inst.user || inst.user.uid !== entry.uid) return;
+    var score = (entry.verified ? 10000000000000 : 0) + (entry.lastUsed || 0);
+    if (!best || score > best.score) {
+      best = { entry: entry, user: inst.user, appName: entry.appName, score: score };
+    }
+  });
+  return best;
+}
+function flushBeforeSwitch() {
+  clearTimeout(cloudTimer);
+  try { persistStateCache(); } catch (e) {}
+  if (cloudUser && !isAdmin() && cloudInitialDone &&
+      !needsEmailVerification(cloudUser)) {
+    uploadCloud(false); /* payload এখনই ধরা হয় — সুইচের পরেও পুরোনোটাই যাবে */
+  }
+}
+function activateAccount(user, appName, opts) {
+  opts = opts || {};
+  var inst = ensureAccountApp(appName);
+  if (!inst || !user) return;
+  var prevUid = cloudUser ? cloudUser.uid : "";
+  var switching = !!prevUid && prevUid !== user.uid;
+  if (switching) {
+    flushBeforeSwitch();
+    closeModal();
+    closeSupport();
+    closeAdminChat();
+    if (appConfigUnsub) {
+      try { appConfigUnsub(); } catch (e) {}
+      appConfigUnsub = null;
+    }
+  }
+  activeAppName = appName;
+  cloudAuth = inst.auth;
+  cloudDb = inst.db;
+  inst.user = user;
+  rememberAccount(user, appName);
+  onCloudUser(user);
+  if (opts.noticeMsg) notice(opts.noticeMsg);
+}
+function handleActiveSignedOut(appName) {
+  if (loggingOutAppName === appName) return; /* লগআউটের ধাপ নিজেই সামলাবে */
+  cloudUser = null;
+  var next = suppressAutoSwitch ? null : nextSignedInAccount(appName);
+  if (next) {
+    activateAccount(next.user, next.appName);
+    return;
+  }
+  suppressAutoSwitch = false;
+  onCloudUser(null);
+}
+function onAccountAuth(appName, user) {
+  var inst = accountApps[appName];
+  if (!inst) return;
+  /* দেরিতে আসা পুরোনো খবর বাদ: slot-এর এখনকার লগইনটাই আসল।
+     নতুন slot বানিয়ে সাথে সাথে লগইন করলে আগের "লগইন নাই" খবরটা
+     লগইনের পরেও আসতে পারে — ওইটায় অ্যাকাউন্ট ছাড়া যাবে না। */
+  var current = inst.auth.currentUser;
+  if (!user && current) user = current;
+  else if (user && (!current || current.uid !== user.uid)) return;
+  inst.user = user || null;
+  inst.resolved = true;
+  if (user && confirmingAppNames[appName] && pendingAddAppName !== appName) {
+    return; /* যোগ করার লগইন — ফলাফল নিশ্চিত হলেই তালিকা/সুইচ */
+  }
+  if (user) rememberAccount(user, appName);
+  if (appName === activeAppName) {
+    authResolved = true;
+    if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
+    if (user) activateAccount(user, appName);
+    else handleActiveSignedOut(appName);
+    return;
+  }
+  if (user && pendingAddAppName === appName) {
+    var targetUid = pendingAddTargetUid;
+    var returnUid = pendingAddReturnUid;
+    clearPendingAdd();
+    if (targetUid && targetUid !== user.uid) {
+      var target = accountEntry(targetUid);
+      if (target) { target.appName = newAccountAppName(); saveRememberedAccounts(); }
+    }
+    if (returnUid) addReturnUid = returnUid;
+    authResolved = true;
+    activateAccount(user, appName, {
+      noticeMsg: "নতুন অ্যাকাউন্ট যোগ হইছে — এখন " + accountDisplayName(user) });
+    return;
+  }
+  if (user && authResolved && !cloudUser && !suppressAutoSwitch) {
+    activateAccount(user, appName);
+    return;
+  }
+  refreshAccountsUi();
+}
+function setupAccountApps() {
+  var names = ["[DEFAULT]"];
+  rememberedAccounts.forEach(function (entry) {
+    if (names.indexOf(entry.appName) < 0) names.push(entry.appName);
+  });
+  if (pendingAddAppName && names.indexOf(pendingAddAppName) < 0) {
+    names.push(pendingAddAppName);
+  }
+  var activeEntry = accountEntry(persistedAuthUid());
+  activeAppName = activeEntry ? activeEntry.appName : "[DEFAULT]";
+  names.forEach(function (name) { ensureAccountApp(name); });
+  var inst = accountApps[activeAppName] || accountApps["[DEFAULT]"];
+  if (inst) { cloudAuth = inst.auth; cloudDb = inst.db; }
+  if (accountApps["[DEFAULT]"]) {
+    accountApps["[DEFAULT]"].auth.getRedirectResult().catch(cloudAuthError);
+  }
+  if (pendingAddAppName && pendingAddAppName !== "[DEFAULT]" &&
+      accountApps[pendingAddAppName]) {
+    var pendingName = pendingAddAppName;
+    accountApps[pendingName].auth.getRedirectResult().then(function (res) {
+      if (res && res.user) return; /* onAccountAuth-এ যোগ/সুইচ হবে */
+      setTimeout(function () {
+        if (pendingAddAppName === pendingName && accountApps[pendingName] &&
+            !accountApps[pendingName].user) {
+          clearPendingAdd();
+          cleanupTempApp(pendingName);
+        }
+      }, 3000);
+    }).catch(function (e) {
+      clearPendingAdd();
+      cloudAuthError(e);
+    });
+  }
+}
+function refreshAccountsUi() {
+  if (isGated()) {
+    if (authResolved && !cloudUser && rememberedAccounts.length) renderGate();
+    return;
+  }
+  if (document.querySelector(".mm-modal-backdrop")) return;
+  if (setSub === "accounts" || setSub === "profile" ||
+      adminSub === "accounts" || adminSub === "settings" ||
+      (tab === "managerInfo" && !setSub)) {
+    render();
+  }
+}
+function switchToAccount(uid) {
+  var entry = accountEntry(uid);
+  if (!entry) return;
+  if (cloudUser && cloudUser.uid === uid) {
+    notice("এখন এই অ্যাকাউন্টেই আছো ভাই");
+    return;
+  }
+  if (!cloudSdkReady || !window.firebase) {
+    notice("ইন্টারনেট চালু করে আবার চেষ্টা করুন — অ্যাকাউন্ট সুইচে লগইন যাচাই লাগবে।");
+    initCloud();
+    return;
+  }
+  var inst = ensureAccountApp(entry.appName);
+  var user = inst && (inst.auth.currentUser || inst.user);
+  if (user && user.uid === uid) {
+    closeModal();
+    activateAccount(user, entry.appName, {
+      noticeMsg: "অ্যাকাউন্ট সুইচ হইছে — এখন " + accountDisplayName(user) });
+    window.scrollTo(0, 0);
+    return;
+  }
+  openAddAccountModal(entry); /* সেশন শেষ — আবার লগইন করলেই সুইচ */
+}
 function onCloudUser(user) {
   authResolved = true;
   if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
@@ -3382,11 +3871,19 @@ function onCloudUser(user) {
     render();
     return;
   }
+  rememberAccount(cloudUser, activeAppName);
   setPersistedAuthUid(cloudUser.uid);
   gateBusy = false; gateGoogleBusy = false;
   if (prevUid !== cloudUser.uid) {
     cloudInitialDone = false;
-    myReferralCode = ""; referralCount = null;
+    cloudPending = false;
+    cloudConflictOpen = false;
+    myReferralCode = ""; referralCount = null; referralNote = "";
+    referralDoneUid = ""; referralBusyUid = "";
+    cloudStatus = "";
+    setSub = null;
+    adminSub = null;
+    tab = isAdmin() ? "admin" : "home";
   }
   if (needsEmailVerification(cloudUser)) {
     /* যাচাই হয়নি — গেটেই যাচাই স্ক্রিন, হিসাব/রেফারেল/অ্যাডমিন চলবে না */
@@ -3399,14 +3896,19 @@ function onCloudUser(user) {
   }
   stopVerifyTimer();
   stopVerifyPoll();
+  if (isAdmin()) {
+    /* অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ — হিসাব আগের ইউজার
+       অ্যাকাউন্টের cache-এই থাকবে, এখানে বদলাবে না */
+    try { persistStateCache(); } catch (e) {}
+  } else {
+    loadAccountState(cloudUser);
+  }
   hideGate();
   refreshCloudPanel();
   syncAdminMode();
   loadAppConfig();
   registerUserPresence();
   if (isAdmin()) {
-    /* অ্যাডমিন আইডিতে শুধু অ্যাডমিনের কাজ — হিসাব সিঙ্ক/রেফারেল এখানে না,
-       হিসাবের জন্য আলাদা ইউজার আইডি */
     render();
     return;
   }
@@ -3481,7 +3983,7 @@ function cloudSignIn(useRedirect) {
    মতোই মিলিয়ে (দরকার হলে কোনটা রাখবেন জিজ্ঞেস করে) সেভ হয়। */
 var AUTH_UID_KEY = LS_KEY + "-auth-uid";
 var authResolved = false, authListenerSet = false, authWaitTimer = null;
-var gateMode = "login"; /* login | signup */
+var gateMode = "login"; /* login | signup | forgot */
 var gateBusy = false, gateGoogleBusy = false;
 var gateError = "", gateInfo = "";
 var gateFields = { name: "", email: "", pass: "", pass2: "" };
@@ -3534,11 +4036,36 @@ var verifyTimerId = null;
 var verifyBusy = false;
 /* ===== ৬ সংখ্যার কোড + Approve (অনুমোদিত ডেমো থেকে মেইনে) =====
    CODE_VERIFY_ENDPOINT: কোড পাঠানো/যাচাইয়ের সার্ভার ঠিকানা।
-   সার্ভার চালু হলে এখানে ঠিকানাটা বসালেই কোড কাজ করবে —
-   সার্ভার Mess Manager নামে কোড + Approve বাটনের মেইল পাঠাবে,
-   অ্যাপ POST {action:"send"|"verify", email, uid, code, idToken} পাঠাবে।
+   সার্ভার চালু হলে এখানে ঠিকানাটা বসালেই কোড কাজ করবে।
    খালি থাকলে কোড যাচাই হবে না (ভুয়া সফল দেখানো হবে না) —
-   তখন মেইলের Approve / যাচাই লিংকেই অটো লগইন হবে (নিচের polling)। */
+   সাইনআপে তখন মেইলের Approve / যাচাই লিংকেই অটো লগইন হবে
+   (নিচের polling), আর ফরগেটে মেইলে রিসেট লিংক পাঠানো যাবে।
+
+   সার্ভারের কাজ (POST JSON, উত্তর JSON-এ {ok:true/false}):
+   - সাইনআপ যাচাই: {action:"send"|"verify", email, uid, code, idToken}
+     verify ঠিক হলে Firebase Admin দিয়ে emailVerified=true করবে।
+   - ফরগেট: {action:"reset-send", email} -> {ok, requestId}
+             {action:"reset-verify", email, code} -> {ok, resetToken}
+             {action:"reset-status", email, requestId}
+               -> {ok, approved, resetToken} (মেইলে Approve চাপা হইলে)
+             {action:"reset-complete", email, resetToken, newPassword}
+               -> {ok} (Admin দিয়ে পাসওয়ার্ড বদলাবে; টোকেন একবারই চলবে)
+
+   মেইল যাবে ইংলিশে, Mess Manager নামে (noreply@messmanager.app),
+   ইউজারের নিজের মেইল থেকে না। নমুনা (পাসওয়ার্ড বদলানো):
+     Subject: Your Mess Manager password reset code
+     Assalamu Alaikum. You asked to change your Mess Manager
+     password. Tap the Approve button below, or enter this code
+     in the app. Only after the code/Approve is verified can you
+     set a new password:
+       Your verification code: 524270
+       [ ✓ Approve ]
+       Or enter the code above in the app.
+     The code is valid for 15 minutes. If you did not ask to
+     change your password, ignore this email.
+     — Mess Manager Team
+   সাইনআপের মেইলও একই রকম ইংলিশে (Subject: Your Mess Manager
+   verification code), কোড + Approve বাটনসহ। */
 var CODE_VERIFY_ENDPOINT = "";
 var verifyPollId = null;
 var verifyCodeValue = "";
@@ -3623,15 +4150,21 @@ function verifyCodeSubmit() {
     renderGate();
   });
 }
-function bindOtpBoxes() {
+function bindOtpBoxes(submitFn, store) {
+  submitFn = submitFn || verifyCodeSubmit;
+  store = store || {
+    get: function () { return verifyCodeValue; },
+    set: function (v) { verifyCodeValue = v; }
+  };
   var boxes = document.querySelectorAll(".mm-otp-box");
   if (!boxes.length) return;
   var sync = function () {
-    verifyCodeValue = "";
+    var v = "";
     Array.prototype.forEach.call(boxes, function (b) {
-      verifyCodeValue += b.value;
+      v += b.value;
       b.classList.toggle("filled", !!b.value);
     });
+    store.set(v);
   };
   Array.prototype.forEach.call(boxes, function (box, i) {
     box.addEventListener("input", function () {
@@ -3639,18 +4172,18 @@ function bindOtpBoxes() {
         return String("০১২৩৪৫৬৭৮৯".indexOf(d));
       }).replace(/[^0-9]/g, "");
       if (digits.length > 1) { /* একসাথে পুরা কোড বসালে সব বক্সে ছড়িয়ে দাও */
-        var all = (verifyCodeValue.slice(0, i) + digits).slice(0, 6);
+        var all = (store.get().slice(0, i) + digits).slice(0, 6);
         Array.prototype.forEach.call(boxes, function (b, j) { b.value = all[j] || ""; });
         sync();
         var next = boxes[Math.min(all.length, 5)];
         if (next) next.focus();
-        if (all.length === 6) verifyCodeSubmit();
+        if (all.length === 6) submitFn();
         return;
       }
       box.value = digits;
       sync();
       if (digits && i < 5) boxes[i + 1].focus();
-      if (verifyCodeValue.length === 6) verifyCodeSubmit();
+      if (store.get().length === 6) submitFn();
     });
     box.addEventListener("keydown", function (ev) {
       if (ev.key === "Backspace" && !box.value && i > 0) {
@@ -3659,7 +4192,7 @@ function bindOtpBoxes() {
         boxes[i - 1].focus();
       } else if (ev.key === "Enter") {
         ev.preventDefault();
-        verifyCodeSubmit();
+        submitFn();
       }
     });
     box.addEventListener("paste", function (ev) {
@@ -3673,7 +4206,7 @@ function bindOtpBoxes() {
       sync();
       var next = boxes[Math.min(digits.length, 5)];
       if (next) next.focus();
-      if (digits.length === 6) verifyCodeSubmit();
+      if (digits.length === 6) submitFn();
     });
   });
   sync();
@@ -3754,7 +4287,26 @@ function verifyBackToLogin(mode) {
   gateError = ""; gateInfo = "";
   gateMode = mode === "signup" ? "signup" : "login";
   if (cloudUser && cloudUser.email) gateFields.email = cloudUser.email;
-  cloudSignOut();
+  var returnEntry = addReturnUid ? accountEntry(addReturnUid) : null;
+  var returnInst = returnEntry ? accountApps[returnEntry.appName] : null;
+  var returnUser = returnInst && (returnInst.auth.currentUser || returnInst.user);
+  addReturnUid = "";
+  if (returnEntry && returnUser && returnUser.uid === returnEntry.uid &&
+      cloudAuth && (!cloudUser || cloudUser.uid !== returnEntry.uid)) {
+    var outUid = cloudUser ? cloudUser.uid : "";
+    var outApp = activeAppName;
+    loggingOutAppName = outApp;
+    suppressAutoSwitch = true;
+    cloudAuth.signOut().catch(function () {}).then(function () {
+      forgetAccount(outUid);
+      loggingOutAppName = "";
+      suppressAutoSwitch = false;
+      activateAccount(returnUser, returnEntry.appName, {
+        noticeMsg: "আগের অ্যাকাউন্টে ফিরে আসছো।" });
+    });
+    return;
+  }
+  cloudSignOut({ toGate: true, gateMode: gateMode });
 }
 function renderVerifyGate(root) {
   var email = (cloudUser && cloudUser.email) || gateFields.email || "";
@@ -3824,6 +4376,7 @@ function renderGate() {
   var active = document.activeElement;
   var activeId = active && root.contains(active) ? active.id : "";
   if (needsEmailVerification(cloudUser)) { renderVerifyGate(root); return; }
+  if (gateMode === "forgot") { renderResetGate(root); return; }
   var title = effectiveAppName();
   var h = '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
     '<h1 class="mm-gate-title"><span data-no-translate>' + esc(title) + "</span></h1>" +
@@ -3838,6 +4391,7 @@ function renderGate() {
   var sdkReady = cloudSdkReady && !!cloudAuth;
   var busy = gateBusy || gateGoogleBusy;
   h += '<p class="mm-gate-note">লগইন করলেই ভিতরে ঢুকতে পারবেন — হিসাব আপনার অ্যাকাউন্টে সেভ থাকবে।</p>';
+  h += gateAccountsHtml();
   if (cloudSdkFailed) {
     h += '<div class="mm-gate-error mm-gate-offline" role="alert"><span>ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।</span>' +
       '<button type="button" class="mm-secondary" id="gate-retry">আবার চেষ্টা করুন</button></div>';
@@ -3882,8 +4436,9 @@ function renderGate() {
       ? (gateMode === "signup" ? "অ্যাকাউন্ট তৈরি হইতেছে…" : "লগইন হইতেছে…")
       : (gateMode === "signup" ? "অ্যাকাউন্ট তৈরি করুন" : "লগইন")) + "</button>";
   if (gateMode === "login") {
+    /* কোডের ধাপ SDK ছাড়াও খুলবে — লিংক পাঠাতে গেলে SDK লাগবে */
     h += '<button type="button" class="mm-gate-link" id="gate-forgot"' +
-      (sdkReady && !busy ? "" : " disabled") + ">পাসওয়ার্ড ভুলে গেছি</button>";
+      (!busy ? "" : " disabled") + ">পাসওয়ার্ড ভুলে গেছি</button>";
   }
   h += "</form>";
   if (isGated() && cloudStatus && cloudStatus !== gateError) {
@@ -3903,6 +4458,11 @@ function renderGate() {
   }
 }
 function bindGate() {
+  document.querySelectorAll("[data-gate-account]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      switchToAccount(b.getAttribute("data-gate-account"));
+    });
+  });
   var google = document.getElementById("gate-google");
   if (google) google.addEventListener("click", function () { gateGoogleSignIn(false); });
   var googleAlt = document.getElementById("gate-google-alt");
@@ -4031,32 +4591,353 @@ function gateEmailSubmit(ev) {
     renderGate();
   });
 }
+/* ---------- পাসওয়ার্ড ভুলে গেছি: আগে কোড, তারপর নতুন পাসওয়ার্ড ----------
+   ধাপ ১ ইমেইল -> ধাপ ২ কোড বক্স + Approve-এর অপেক্ষা -> ধাপ ৩ নতুন
+   পাসওয়ার্ড (কোড/Approve যাচাই ছাড়া আসবেই না) -> ধাপ ৪ শেষ।
+   কোড সার্ভার (CODE_VERIFY_ENDPOINT) চালু না থাকলে ভুয়া সফল দেখানো
+   হবে না — সৎভাবে জানিয়ে মেইলে রিসেট লিংক পাঠানোর বাটন থাকবে। */
+var resetStage = 1, resetEmail = "", resetCodeValue = "";
+var resetBusy = false, resetToken = "", resetRequestId = "";
+var resetCooldownUntil = 0, resetTimerId = null, resetPollId = null;
+var resetPassValue = "", resetPass2Value = "";
+function stopResetTimers() {
+  if (resetTimerId) { clearInterval(resetTimerId); resetTimerId = null; }
+  if (resetPollId) { clearInterval(resetPollId); resetPollId = null; }
+}
 function gateForgotPassword() {
   captureGateFields();
   gateError = ""; gateInfo = "";
+  resetStage = 1;
+  resetEmail = gateFields.email.trim();
+  resetCodeValue = ""; resetToken = ""; resetRequestId = "";
+  resetPassValue = ""; resetPass2Value = ""; resetBusy = false;
+  stopResetTimers();
+  gateMode = "forgot";
+  renderGate();
+  var el = document.getElementById("reset-email");
+  if (el) el.focus();
+}
+function closeForgotGate() {
+  stopResetTimers();
+  resetCodeValue = ""; resetToken = ""; resetRequestId = "";
+  resetPassValue = ""; resetPass2Value = ""; resetBusy = false;
+  gateError = ""; gateInfo = "";
+  if (resetEmail) gateFields.email = resetEmail;
+  gateMode = "login";
+  renderGate();
+}
+function resetEndpointCall(action, extra) {
+  if (!CODE_VERIFY_ENDPOINT) return Promise.resolve(null);
+  var body = { action: action, email: resetEmail };
+  if (extra) for (var k in extra) body[k] = extra[k];
+  return fetch(CODE_VERIFY_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  }).then(function (r) { return r.json().catch(function () { return {}; }); });
+}
+function captureResetFields() {
+  var em = document.getElementById("reset-email");
+  if (em) resetEmail = em.value.trim();
+  var p1 = document.getElementById("reset-pass");
+  if (p1) resetPassValue = p1.value;
+  var p2 = document.getElementById("reset-pass2");
+  if (p2) resetPass2Value = p2.value;
+}
+function resetEmailValid() {
+  captureResetFields();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(resetEmail)) return true;
+  gateError = "সঠিক ইমেইল ঠিকানা লিখুন।";
+  renderGate();
+  return false;
+}
+function resetSendCode(isResend) {
+  if (resetBusy) return;
+  gateError = ""; gateInfo = "";
+  if (!resetEmailValid()) return;
+  if (!CODE_VERIFY_ENDPOINT) {
+    gateError = "কোড মেইল সিস্টেম এখনো চালু হয়নি — নিচের বাটনে মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও।";
+    renderGate();
+    return;
+  }
+  resetBusy = true;
+  renderGate();
+  resetEndpointCall("reset-send").then(function (res) {
+    resetBusy = false;
+    if (res && res.ok) {
+      resetRequestId = res.requestId || "";
+      resetCodeValue = "";
+      resetStage = 2;
+      resetCooldownUntil = Date.now() + 45000;
+      gateInfo = isResend
+        ? "নতুন কোড পাঠানো হইছে — ইমেইল চেক করো।"
+        : "কোড পাঠানো হইছে — ইমেইল চেক করে কোডটা বসাও।";
+      renderGate();
+      startResetPoll();
+    } else {
+      gateError = "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
+      renderGate();
+    }
+  }).catch(function () {
+    resetBusy = false;
+    gateError = "কোড পাঠানো যায়নি — একটু পরে আবার চেষ্টা করো।";
+    renderGate();
+  });
+}
+function resetGotoPassword(info) {
+  stopResetTimers();
+  resetCodeValue = "";
+  resetStage = 3;
+  gateError = "";
+  gateInfo = info;
+  renderGate();
+  var el = document.getElementById("reset-pass");
+  if (el) el.focus();
+}
+function startResetPoll() {
+  if (resetPollId || !CODE_VERIFY_ENDPOINT || !resetRequestId) return;
+  resetPollId = setInterval(function () {
+    if (gateMode !== "forgot" || resetStage !== 2) { stopResetTimers(); return; }
+    resetEndpointCall("reset-status", { requestId: resetRequestId })
+      .then(function (res) {
+        if (res && res.ok && res.approved && res.resetToken) {
+          resetToken = res.resetToken;
+          resetGotoPassword("Approve হইছে — কোড যাচাই শেষ ✓ এখন নতুন পাসওয়ার্ড বসাও।");
+        }
+      }).catch(function () { /* ইন্টারনেট না থাকলে পরের বার আবার দেখবে */ });
+  }, 4000);
+}
+function resetVerifyCode() {
+  if (resetBusy) return;
+  var code = resetCodeValue.replace(/[^0-9]/g, "");
+  gateError = ""; gateInfo = "";
+  if (code.length !== 6) {
+    gateError = "পুরা ৬ সংখ্যার কোড বসাও।";
+    renderGate();
+    return;
+  }
+  if (!CODE_VERIFY_ENDPOINT) {
+    gateError = "কোড মেইল সিস্টেম এখনো চালু হয়নি — নিচের বাটনে মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও।";
+    resetStage = 1;
+    renderGate();
+    return;
+  }
+  resetBusy = true;
+  renderGate();
+  resetEndpointCall("reset-verify", { code: code }).then(function (res) {
+    resetBusy = false;
+    if (res && res.ok && res.resetToken) {
+      resetToken = res.resetToken;
+      resetGotoPassword("কোড যাচাই হইছে ✓ এখন নতুন পাসওয়ার্ড বসাও।");
+    } else {
+      resetCodeValue = "";
+      gateError = "ভুল কোড হইছে — ইমেইলের কোডটা আবার দেখে বসাও।";
+      renderGate();
+    }
+  }).catch(function () {
+    resetBusy = false;
+    gateError = "কোড যাচাই করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো।";
+    renderGate();
+  });
+}
+function resetSavePassword() {
+  if (resetBusy) return;
+  captureResetFields();
+  gateError = ""; gateInfo = "";
+  if (!resetToken) {
+    gateError = "আগে কোড যাচাই করো — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।";
+    resetStage = CODE_VERIFY_ENDPOINT ? 2 : 1;
+    renderGate();
+    return;
+  }
+  if (resetPassValue.length < 6) {
+    gateError = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+    renderGate();
+    return;
+  }
+  if (resetPassValue !== resetPass2Value) {
+    gateError = "দুইবারের পাসওয়ার্ড মিলে নাই। আবার লিখুন।";
+    renderGate();
+    return;
+  }
+  resetBusy = true;
+  renderGate();
+  resetEndpointCall("reset-complete", {
+    resetToken: resetToken, newPassword: resetPassValue
+  }).then(function (res) {
+    resetBusy = false;
+    if (res && res.ok) {
+      resetToken = ""; resetPassValue = ""; resetPass2Value = "";
+      resetStage = 4;
+      gateInfo = "";
+      renderGate();
+    } else {
+      if (res && res.expired) { resetToken = ""; resetStage = 2; }
+      gateError = "পাসওয়ার্ড বদলানো যায়নি — আবার কোড যাচাই করে চেষ্টা করো।";
+      renderGate();
+    }
+  }).catch(function () {
+    resetBusy = false;
+    gateError = "পাসওয়ার্ড বদলানো যায়নি — আবার কোড যাচাই করে চেষ্টা করো।";
+    renderGate();
+  });
+}
+function resetSendLinkFallback() {
+  if (resetBusy) return;
+  gateError = ""; gateInfo = "";
+  if (!resetEmailValid()) return;
   if (!gateSdkGuard()) return;
-  var email = gateFields.email.trim();
-  if (!email) {
-    gateError = "পাসওয়ার্ড বদলানোর লিংক পাঠাতে আগে উপরে আপনার ইমেইলটা লিখুন।";
-    renderGate(); return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    gateError = "সঠিক ইমেইল ঠিকানা লিখুন।"; renderGate(); return;
-  }
-  gateBusy = true;
+  resetBusy = true;
   renderGate();
   var done = function () {
-    gateBusy = false;
+    resetBusy = false;
     gateInfo = "পাসওয়ার্ড বদলানোর লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইমেইলটা দেখুন।";
     renderGate();
   };
-  cloudAuth.sendPasswordResetEmail(email).then(done).catch(function (e) {
+  cloudAuth.sendPasswordResetEmail(resetEmail).then(done).catch(function (e) {
     var code = (e && e.code) || "";
     if (code === "auth/user-not-found" || code === "auth/invalid-credential") { done(); return; }
-    gateBusy = false;
+    resetBusy = false;
     gateError = authErrorBn(e);
     renderGate();
   });
+}
+function resetSecondsLeft() {
+  return Math.max(0, Math.ceil((resetCooldownUntil - Date.now()) / 1000));
+}
+function paintResetTimer() {
+  var btn = document.getElementById("reset-resend");
+  var tm = document.getElementById("reset-timer");
+  if (!btn || !tm) {
+    if (resetTimerId) { clearInterval(resetTimerId); resetTimerId = null; }
+    return;
+  }
+  var left = resetSecondsLeft();
+  if (left <= 0) {
+    btn.disabled = false;
+    tm.textContent = "এখন আবার কোড পাঠাতে পারবে";
+    if (resetTimerId) { clearInterval(resetTimerId); resetTimerId = null; }
+  } else {
+    btn.disabled = true;
+    var mm = String(Math.floor(left / 60)).padStart(2, "0");
+    var ss = String(left % 60).padStart(2, "0");
+    tm.innerHTML = "আবার পাঠাতে পারবে <b>" + bnNum(mm) + ":" + bnNum(ss) + "</b> পরে";
+  }
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function startResetTimer() {
+  if (resetTimerId) { clearInterval(resetTimerId); resetTimerId = null; }
+  paintResetTimer();
+  if (resetSecondsLeft() > 0) resetTimerId = setInterval(paintResetTimer, 1000);
+}
+function renderResetGate(root) {
+  var subs = {
+    1: "ইমেইল দিলে Mess Manager নাম থেকে ৬ সংখ্যার কোড যাবে। আগে কোডটা বসাইতে হবে (বা মেইলে Approve চাপ দিতে হবে), তারপর নতুন পাসওয়ার্ড বসাইতে পারবে।",
+    2: "মেইলে যাওয়া ৬ সংখ্যার কোডটা এখানে বসাও। কোড ঠিক হইলেই নতুন পাসওয়ার্ড বসাইতে পারবে — কোড ছাড়া পাসওয়ার্ড বদলানো যাবে না।",
+    3: "কোড যাচাই হইছে ✓ এখন কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড দাও।",
+    4: "এখন নতুন পাসওয়ার্ড দিয়ে লগইন করো।"
+  };
+  var steps = { 1: "ধাপ ১ / ৪", 2: "ধাপ ২ / ৪", 3: "ধাপ ৩ / ৪", 4: "ধাপ ৪ / ৪" };
+  var h = '<img class="mm-gate-logo" alt="" src="' + esc(effectiveLogo()) + '">' +
+    '<h1 class="mm-gate-title"><span data-no-translate>' + esc(effectiveAppName()) + "</span></h1>" +
+    '<div class="mm-reset">' +
+    '<h2 class="mm-reset-title">' +
+    (resetStage === 4 ? "পাসওয়ার্ড বদলানো হইছে" : "পাসওয়ার্ড ভুলে গেছো?") + "</h2>" +
+    '<p class="mm-reset-sub">' + subs[resetStage] + "</p>" +
+    '<div class="mm-reset-prog"><div class="bar"><i style="width:' +
+    (resetStage * 25) + '%"></i></div><span>' + steps[resetStage] + "</span></div>";
+  if (gateError) h += '<p class="mm-gate-error" role="alert">' + esc(gateError) + "</p>";
+  if (gateInfo) h += '<p class="mm-gate-info" role="status">' + esc(gateInfo) + "</p>";
+  if (resetStage === 1) {
+    h += '<form id="reset-form" novalidate>' +
+      '<div class="mm-field"><label class="mm-label" for="reset-email">ইমেইল</label>' +
+      '<input id="reset-email" class="mm-input" type="email" autocomplete="email" inputmode="email" ' +
+      'autocapitalize="none" spellcheck="false" aria-label="ইমেইল" placeholder="আপনার ইমেইল লিখুন" value="' +
+      esc(resetEmail || gateFields.email) + '"></div>';
+    if (CODE_VERIFY_ENDPOINT) {
+      h += '<p class="mm-reset-mailnote">মেইলটা আসবে Mess Manager (noreply@messmanager.app) নামে — ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। কোড বসালেও হবে, Approve চাপ দিলেও হবে।</p>';
+    } else {
+      h += '<p class="mm-reset-mailnote">কোড মেইল সিস্টেম এখনো চালু হয়নি — চালু হইলে মেইলটা আসবে Mess Manager নামে, ইংলিশে, ৬ সংখ্যার কোড আর Approve বাটনসহ। এখন নিচের বাটনে মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও।</p>';
+    }
+    h += '<button type="submit" class="mm-primary" id="reset-send"' +
+      (resetBusy ? " disabled" : "") + ">" +
+      (resetBusy ? "পাঠানো হইতেছে…" : "কোড পাঠাও") + "</button>";
+    if (!CODE_VERIFY_ENDPOINT) {
+      h += '<button type="button" class="mm-secondary" id="reset-link"' +
+        (resetBusy ? " disabled" : "") + ">মেইলে পাসওয়ার্ড বদলানোর লিংক পাঠাও</button>";
+    }
+    h += "</form>";
+  } else if (resetStage === 2) {
+    h += '<h3 class="mm-reset-title" style="font-size:21px">আগে কোডটা বসাও</h3>' +
+      '<p class="mm-reset-sent"><span>কোড গেছে:</span><b data-no-translate>' +
+      esc(resetEmail) + "</b></p>" +
+      '<div class="mm-otp-row" role="group" aria-label="৬ সংখ্যার যাচাই কোড">' +
+      [0, 1, 2, 3, 4, 5].map(function (i) {
+        return '<input class="mm-otp-box" id="rotp-' + i + '" type="text" inputmode="numeric" ' +
+          'autocomplete="' + (i === 0 ? "one-time-code" : "off") + '" maxlength="6" ' +
+          'aria-label="কোডের ' + (i + 1) + ' নম্বর সংখ্যা" value="' +
+          esc(resetCodeValue[i] || "") + '">';
+      }).join("") + "</div>" +
+      '<button type="button" class="mm-verify-main" id="reset-verify"' +
+      (resetBusy ? " disabled" : "") + ">" +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>' +
+      "<span>" + (resetBusy ? "যাচাই হইতেছে…" : "কোড যাচাই করো") + "</span>" +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:auto"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>' +
+      '<div class="mm-approve-wait" role="status"><span class="mm-gate-spinner" aria-hidden="true"></span>' +
+      "<span>Approve-এর অপেক্ষায় আছি — মেইলে চাপ দিলেই নতুন পাসওয়ার্ড বসাইতে পারবে</span></div>" +
+      '<p class="mm-verify-resend">ইমেইল আসেনি? <button type="button" id="reset-resend"' +
+      (resetSecondsLeft() > 0 ? " disabled" : "") + ">আবার পাঠাও</button></p>" +
+      '<p class="mm-verify-timer" id="reset-timer"></p>';
+  } else if (resetStage === 3) {
+    h += '<form id="reset-pass-form" novalidate>' +
+      '<div class="mm-field"><label class="mm-label" for="reset-pass">নতুন পাসওয়ার্ড</label>' +
+      '<input id="reset-pass" class="mm-input" type="password" autocomplete="new-password" ' +
+      'aria-label="নতুন পাসওয়ার্ড" placeholder="••••••••" value="' + esc(resetPassValue) + '"></div>' +
+      '<div class="mm-field"><label class="mm-label" for="reset-pass2">আবার নতুন পাসওয়ার্ড</label>' +
+      '<input id="reset-pass2" class="mm-input" type="password" autocomplete="new-password" ' +
+      'aria-label="আবার নতুন পাসওয়ার্ড" placeholder="••••••••" value="' + esc(resetPass2Value) + '"></div>' +
+      '<button type="submit" class="mm-primary" id="reset-save"' +
+      (resetBusy ? " disabled" : "") + ">" +
+      (resetBusy ? "সেট করা হইতেছে…" : "নতুন পাসওয়ার্ড সেট করো") + "</button></form>";
+  } else {
+    h += '<div class="mm-reset-done-ic" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<button type="button" class="mm-primary" id="reset-login">এখন লগইন করো</button>';
+  }
+  if (resetStage !== 4) {
+    h += '<button type="button" class="mm-gate-link" id="reset-back">লগইনে ফিরো</button>';
+  }
+  h += "</div>";
+  root.innerHTML = h;
+  var form = document.getElementById("reset-form");
+  if (form) form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetSendCode(false);
+  });
+  var link = document.getElementById("reset-link");
+  if (link) link.addEventListener("click", resetSendLinkFallback);
+  if (resetStage === 2) {
+    bindOtpBoxes(resetVerifyCode, {
+      get: function () { return resetCodeValue; },
+      set: function (v) { resetCodeValue = v; }
+    });
+    document.getElementById("reset-verify").addEventListener("click", resetVerifyCode);
+    document.getElementById("reset-resend").addEventListener("click", function () {
+      if (resetSecondsLeft() <= 0) resetSendCode(true);
+    });
+    startResetTimer();
+    startResetPoll();
+  }
+  var passForm = document.getElementById("reset-pass-form");
+  if (passForm) passForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetSavePassword();
+  });
+  var loginBtn = document.getElementById("reset-login");
+  if (loginBtn) loginBtn.addEventListener("click", closeForgotGate);
+  var back = document.getElementById("reset-back");
+  if (back) back.addEventListener("click", closeForgotGate);
+  applyPrefs();
 }
 
 /* ---------- রেফারেল: নিজের কোড, কে refer করলো, কয়জন যোগ দিলো ----------
@@ -4081,10 +4962,11 @@ function referralDenied() {
 function ensureMyReferralCode(user, attempt) {
   attempt = attempt || 0;
   var code = deriveReferralCode(user.uid, attempt);
-  myReferralCode = code;
+  if (cloudUser && cloudUser.uid === user.uid) myReferralCode = code;
   refreshCloudPanel();
-  if (!cloudDb) return Promise.resolve(code);
-  var ref = cloudDb.collection("referralCodes").doc(code);
+  var db = cloudDb;
+  if (!db) return Promise.resolve(code);
+  var ref = db.collection("referralCodes").doc(code);
   return ref.get().then(function (snap) {
     if (snap.exists) {
       var d = snap.data() || {};
@@ -4105,28 +4987,30 @@ function ensureMyReferralCode(user, attempt) {
   });
 }
 function countMyReferrals(user) {
-  if (!cloudDb) return Promise.resolve();
-  return cloudDb.collection("referralEvents")
+  var db = cloudDb;
+  if (!db) return Promise.resolve();
+  return db.collection("referralEvents")
     .where("referrerUid", "==", user.uid).get()
     .then(function (qs) {
-      referralCount = qs.size;
+      if (cloudUser && cloudUser.uid === user.uid) referralCount = qs.size;
       refreshCloudPanel();
     })
     .catch(function () { referralCount = null; });
 }
 function recordReferralIfAny(user) {
   var pending = sanitizeRefCode(referralInput);
-  if (!pending || !cloudDb) return Promise.resolve();
+  var db = cloudDb;
+  if (!pending || !db) return Promise.resolve();
   if (pending === myReferralCode) {
     referralNote = "নিজের কোড নিজে ব্যবহার করা যাবে না, তবু লগইন হইছে।";
     setPendingReferral("");
     refreshCloudPanel();
     return Promise.resolve();
   }
-  var eventRef = cloudDb.collection("referralEvents").doc(user.uid);
+  var eventRef = db.collection("referralEvents").doc(user.uid);
   return eventRef.get().then(function (snap) {
     if (snap.exists) { setPendingReferral(""); return null; } /* একবারই, পরে বদলাবে না */
-    return cloudDb.collection("referralCodes").doc(pending).get();
+    return db.collection("referralCodes").doc(pending).get();
   }).then(function (codeSnap) {
     if (!codeSnap) return null;
     if (!codeSnap.exists) {
@@ -4195,7 +5079,8 @@ function shareReferralLink() {
       .catch(function () { /* শেয়ার বাতিল করলে কিছু হবে না */ });
   } else copyReferralLink();
 }
-function cloudSignOut() {
+function cloudSignOut(opts) {
+  opts = (opts && typeof opts === "object" && !opts.target) ? opts : {};
   if (!cloudAuth) {
     notice("ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
     initCloud();
@@ -4203,9 +5088,58 @@ function cloudSignOut() {
   }
   clearTimeout(cloudTimer);
   var wasAdmin = isAdmin();
-  cloudAuth.signOut().then(function () {
-    notice(wasAdmin ? "লগআউট হইছে ভাই।" : "লগআউট হইছে। হিসাব এই ফোনে থাকবে।");
-  }).catch(function () { notice("লগইন হয়নি। আবার চেষ্টা করুন।"); });
+  var outUid = cloudUser ? cloudUser.uid : "";
+  var outApp = activeAppName;
+  var outAuth = cloudAuth;
+  try { persistStateCache(); } catch (e) {}
+  var flush = Promise.resolve(false);
+  if (cloudUser && !wasAdmin && cloudInitialDone &&
+      !needsEmailVerification(cloudUser)) {
+    flush = Promise.race([uploadCloud(false),
+      new Promise(function (resolve) {
+        setTimeout(function () { resolve(false); }, 3000);
+      })]);
+  }
+  loggingOutAppName = outApp;
+  suppressAutoSwitch = true;
+  flush.then(function () { return outAuth.signOut(); }).then(function () {
+    forgetAccount(outUid);
+    loggingOutAppName = "";
+    var next = opts.toGate ? null : nextSignedInAccount(outApp);
+    if (next) {
+      suppressAutoSwitch = false;
+      activateAccount(next.user, next.appName, {
+        noticeMsg: wasAdmin ? "লগআউট হইছে ভাই।"
+          : "লগআউট হইছে। এখন " + accountDisplayName(next.user) });
+      window.scrollTo(0, 0);
+      return;
+    }
+    cloudUser = null;
+    cloudInitialDone = false;
+    cloudPending = false;
+    myReferralCode = ""; referralCount = null; referralDoneUid = "";
+    setPersistedAuthUid("");
+    var def = ensureAccountApp("[DEFAULT]");
+    activeAppName = "[DEFAULT]";
+    if (def) { cloudAuth = def.auth; cloudDb = def.db; }
+    if (appConfigUnsub) {
+      try { appConfigUnsub(); } catch (e) {}
+      appConfigUnsub = null;
+    }
+    gateBusy = false; gateGoogleBusy = false;
+    gateMode = opts.gateMode === "signup" ? "signup" : "login";
+    syncAdminMode();
+    showGate();
+    renderGate();
+    render();
+    suppressAutoSwitch = false;
+    notice(opts.noticeMsg ||
+      (wasAdmin ? "লগআউট হইছে ভাই।" : "লগআউট হইছে। হিসাব এই ফোনে থাকবে।"));
+  }).catch(function () {
+    loggingOutAppName = "";
+    suppressAutoSwitch = false;
+    notice("লগইন হয়নি। আবার চেষ্টা করুন।");
+  });
 }
 function cloudDocRef(uid) {
   return cloudDb.collection("messData").doc(uid);
@@ -4214,6 +5148,7 @@ function scheduleCloudSync(delay) {
   if (cloudHold || cloudApplying) return;
   if (needsEmailVerification(cloudUser)) return;
   if (!cloudUser || isAdmin()) return;
+  if (stateOwnerUid && stateOwnerUid !== cloudUser.uid) return;
   if (!cloudInitialDone) { cloudPending = true; return; }
   clearTimeout(cloudTimer);
   setCloudStatus("সেভ হইতেছে…");
@@ -4237,7 +5172,7 @@ function uploadCloud(force) {
     return Promise.resolve(false);
   }
   var hash = cloudHash(str);
-  var meta = cloudMeta();
+  var meta = cloudMeta(uid);
   if (!force && meta && meta.uid === uid && meta.hash === hash && !meta.pendingClear) {
     cloudPending = false;
     setCloudStatus(savedStatusText());
@@ -4245,29 +5180,32 @@ function uploadCloud(force) {
   }
   cloudUploading = true;
   setCloudStatus("সেভ হইতেছে…");
-  return cloudDocRef(uid).set({
+  var docRef = cloudDocRef(uid);
+  return docRef.set({
     data: str,
     version: 1,
     updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAtMs: Date.now()
   }).then(function () {
     cloudUploading = false;
-    if (!cloudUser || cloudUser.uid !== uid) return false;
-    var m2 = cloudMeta();
+    var m2 = cloudMeta(uid);
     if (m2 && m2.uid === uid && m2.pendingClear) {
       /* সেভ চলার মাঝে All Clear হয়েছে — পুরোনো হিসাব ফিরিয়ে আনা যাবে না */
-      cloudClearAfterAllClear();
+      if (cloudUser && cloudUser.uid === uid) cloudClearAfterAllClear();
       return false;
     }
+    setCloudMeta({ uid: uid, hash: hash }, uid);
+    if (!cloudUser || cloudUser.uid !== uid) return true;
     cloudPending = false;
-    setCloudMeta({ uid: uid, hash: hash });
     setCloudStatus(savedStatusText());
     if (cloudHash(cloudPayloadString()) !== hash) scheduleCloudSync(800);
     return true;
   }).catch(function () {
     cloudUploading = false;
-    cloudPending = true;
-    setCloudStatus("অনলাইনে সেভ হয়নি — ইন্টারনেট আসলে আবার চেষ্টা হবে। হিসাব এই ফোনে সেভ আছে।");
+    if (cloudUser && cloudUser.uid === uid) {
+      cloudPending = true;
+      setCloudStatus("অনলাইনে সেভ হয়নি — ইন্টারনেট আসলে আবার চেষ্টা হবে। হিসাব এই ফোনে সেভ আছে।");
+    }
     return false;
   });
 }
@@ -4332,14 +5270,18 @@ function reconcileCloud() {
   var uid = cloudUser.uid;
   cloudReconciling = true;
   setCloudStatus(cloudInitialDone ? "সেভ হইতেছে…" : "হিসাব আনা হচ্ছে…");
-  cloudDocRef(uid).get({ source: "server" }).then(function (snap) {
+  var docRef = cloudDocRef(uid);
+  docRef.get({ source: "server" }).then(function (snap) {
     cloudReconciling = false;
-    if (!cloudUser || cloudUser.uid !== uid) return;
-    var meta = cloudMeta();
+    if (!cloudUser || cloudUser.uid !== uid) {
+      if (cloudUser && !cloudInitialDone && !isAdmin()) reconcileCloud();
+      return;
+    }
+    var meta = cloudMeta(uid);
     if (meta && meta.uid === uid && meta.pendingClear) {
       /* All Clear-এর সময় ইন্টারনেট ছিল না — অনলাইনের কপিটা এখন মুছো */
-      return cloudDocRef(uid).delete().then(function () {
-        setCloudMeta({ uid: uid, hash: cloudHash(cloudPayloadString()) });
+      return docRef.delete().then(function () {
+        setCloudMeta({ uid: uid, hash: cloudHash(cloudPayloadString()) }, uid);
         cloudInitialDone = true;
         cloudPending = false;
         setCloudStatus("অনলাইনের হিসাবও মুছা হয়েছে।");
@@ -4361,7 +5303,7 @@ function reconcileCloud() {
     var localHash = cloudHash(cloudPayloadString());
     var cHash = cloudHash(cloudStr);
     if (localHash === cHash) {
-      setCloudMeta({ uid: uid, hash: localHash });
+      setCloudMeta({ uid: uid, hash: localHash }, uid);
       cloudInitialDone = true;
       cloudPending = false;
       setCloudStatus(savedStatusText());
@@ -4382,6 +5324,10 @@ function reconcileCloud() {
     askCloudConflict(parsed, doc, uid);
   }).catch(function () {
     cloudReconciling = false;
+    if (!cloudUser || cloudUser.uid !== uid) {
+      if (cloudUser && !cloudInitialDone && !isAdmin()) reconcileCloud();
+      return;
+    }
     cloudPending = true;
     setCloudStatus("অনলাইনে সেভ হয়নি — ইন্টারনেট আসলে আবার চেষ্টা হবে। হিসাব এই ফোনে সেভ আছে।");
   });
@@ -4390,16 +5336,17 @@ function cloudClearAfterAllClear() {
   clearTimeout(cloudTimer);
   if (!cloudUser || !cloudDb) return;
   var uid = cloudUser.uid;
+  var docRef = cloudDocRef(uid);
   cloudInitialDone = true;
-  setCloudMeta({ uid: uid, hash: "", pendingClear: true });
+  setCloudMeta({ uid: uid, hash: "", pendingClear: true }, uid);
   if (!navigator.onLine) {
     cloudPending = true;
     setCloudStatus("ইন্টারনেট নাই — হিসাব এই ফোনে সেভ আছে, ইন্টারনেট আসলেই অনলাইনে সেভ হবে।");
     return;
   }
   setCloudStatus("সেভ হইতেছে…");
-  cloudDocRef(uid).delete().then(function () {
-    setCloudMeta({ uid: uid, hash: cloudHash(cloudPayloadString()) });
+  docRef.delete().then(function () {
+    setCloudMeta({ uid: uid, hash: cloudHash(cloudPayloadString()) }, uid);
     cloudPending = false;
     setCloudStatus("অনলাইনের হিসাবও মুছা হয়েছে।");
   }).catch(function () {
@@ -4821,6 +5768,7 @@ function downloadBazarReceiptPng(x) {
 var CHAT_THREAD_KEY = "mess-manager-support-thread-v1";
 var chatLocal = [], chatRemote = [], chatTyping = false, chatAutoReplied = false;
 var chatUnsub = null, chatSysNote = "", chatRemoteSig = "", chatLocalSeq = 0;
+var chatSubToken = 0;
 function chatThreadId() {
   var id = "";
   try { id = localStorage.getItem(CHAT_THREAD_KEY) || ""; } catch (e) {}
@@ -4954,7 +5902,7 @@ function chatDeliver(msg) {
   msg.status = "sending";
   renderChat(true);
   var p = msg.payload;
-  waitForCloudDb().then(function (db) {
+  (msg.db ? Promise.resolve(msg.db) : waitForCloudDb()).then(function (db) {
     return db.collection("supportThreads").doc(chatThreadId()).collection("messages").add({
       text: p.text || "",
       screenshot: p.screenshot || "",
@@ -4962,9 +5910,9 @@ function chatDeliver(msg) {
       media: p.media || "",
       sender: "user",
       threadId: chatThreadId(),
-      uid: cloudUser ? cloudUser.uid : "",
-      email: cloudUser ? (cloudUser.email || "") : "",
-      name: cloudUser ? (cloudUser.displayName || "") : "",
+      uid: msg.uid || "",
+      email: msg.email || "",
+      name: msg.name || "",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   }).then(function (ref) {
@@ -4991,7 +5939,10 @@ function chatPushUser(view, payload) {
   var msg = {
     localId: ++chatLocalSeq, from: "user", ts: Date.now(), status: "sending",
     text: view.text || "", img: view.img || "", video: view.video || "",
-    audio: view.audio || "", sizeLabel: view.sizeLabel || "", payload: payload
+    audio: view.audio || "", sizeLabel: view.sizeLabel || "", payload: payload,
+    db: cloudDb, uid: cloudUser ? cloudUser.uid : "",
+    email: cloudUser ? (cloudUser.email || "") : "",
+    name: cloudUser ? (cloudUser.displayName || "") : ""
   };
   chatLocal.push(msg);
   chatDeliver(msg);
@@ -4999,8 +5950,9 @@ function chatPushUser(view, payload) {
 }
 function chatSubscribe() {
   if (chatUnsub) return;
+  var token = ++chatSubToken;
   waitForCloudDb().then(function (db) {
-    if (chatUnsub) return;
+    if (chatUnsub || token !== chatSubToken) return;
     chatUnsub = db.collection("supportThreads").doc(chatThreadId()).collection("messages")
       .orderBy("createdAt", "asc").limit(200)
       .onSnapshot(function (snap) {
@@ -5052,6 +6004,7 @@ function closeSupport() {
   stopChatRecording(true);
   var screen = document.getElementById("chatScreen");
   if (screen) screen.classList.remove("open");
+  chatSubToken++;
   if (chatUnsub) { try { chatUnsub(); } catch (e) {} chatUnsub = null; }
 }
 function syncChatBar() {
@@ -5234,7 +6187,7 @@ function bindSupport() {
    ইনবক্স supportThreads-এর সব থ্রেড collectionGroup দিয়ে পড়ে;
    রিপ্লাই sender:"support"। অনুমতি এখনো চালু না থাকলে সব জায়গায়
    বাংলায় বার্তা, অ্যাপ চলবে। */
-var ADMIN_EMAIL = "emonelan706@gmail.com";
+/* ADMIN_EMAIL উপরে (অ্যাকাউন্ট অংশে) দেওয়া আছে */
 var APP_CONFIG_KEY = "mess-manager-app-config-v1";
 var ADMIN_READ_KEY = "mess-manager-admin-read-v1";
 var ADMIN_PREFS_KEY = "mess-manager-admin-prefs-v1";
@@ -5591,14 +6544,16 @@ function applyLoadedAppConfig(next) {
 }
 function loadAppConfig() {
   if (appConfigUnsub || !cloudDb) return;
+  var db = cloudDb;
   try {
-    appConfigUnsub = cloudDb.collection("appConfig").doc("main").onSnapshot(function (doc) {
+    var unsub = db.collection("appConfig").doc("main").onSnapshot(function (doc) {
       applyLoadedAppConfig(parseAppConfigDoc((doc && doc.exists && doc.data()) || {}));
     }, function () {
       /* অনুমতি/ইন্টারনেট না থাকলে বিল্ট-ইন লোগো-নামই থাকবে;
          লগইনের পর আবার চেষ্টা হবে */
-      appConfigUnsub = null;
+      if (appConfigUnsub === unsub) appConfigUnsub = null;
     });
+    appConfigUnsub = unsub;
   } catch (e) { appConfigUnsub = null; }
 }
 /* সেটিং থেকে হাতে চেক: সার্ভার থেকে সরাসরি পড়ে আনে */
@@ -5634,9 +6589,11 @@ function saveAppConfig(patch, doneMsg) {
           updatedAt: Date.now() }
       : null;
   }
-  waitForCloudDb().then(function (db) {
+  var adminDb = cloudDb, adminEmail = cloudUser.email;
+  (adminDb ? Promise.resolve(adminDb) : waitForCloudDb()).then(function (db) {
+    if (!isAdmin()) throw { code: "permission-denied" };
     docPatch.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
-    docPatch.updatedBy = cloudUser.email;
+    docPatch.updatedBy = adminEmail;
     return db.collection("appConfig").doc("main").set(docPatch, { merge: true });
   }).then(function () {
     appConfig = next;
@@ -5747,7 +6704,7 @@ function groupAdminThreads(docs) {
 function startAdminInbox() {
   if (adminInboxUnsub || !isAdmin()) return;
   waitForCloudDb().then(function (db) {
-    if (adminInboxUnsub || !isAdmin()) return;
+    if (adminInboxUnsub || !isAdmin() || db !== cloudDb) return;
     var subscribe = function (q, isFallback) {
       adminInboxUnsub = q.onSnapshot(function (snap) {
         var docs = [];
@@ -5840,7 +6797,8 @@ function registerUserPresence() {
   var name = String(cloudUser.displayName || "").trim().slice(0, 80) ||
     String(cloudUser.email || "").split("@")[0].slice(0, 80) || "ব্যবহারকারী";
   var email = String(cloudUser.email || "");
-  waitForCloudDb().then(function (db) {
+  var db0 = cloudDb;
+  (db0 ? Promise.resolve(db0) : waitForCloudDb()).then(function (db) {
     var ref = db.collection("users").doc(uid);
     var stamp = firebase.firestore.FieldValue.serverTimestamp();
     return db.runTransaction(function (tx) {
@@ -5859,7 +6817,7 @@ var adminUsers = [], adminUsersUnsub = null, adminUsersError = "", adminUsersLoa
 function startAdminUsers() {
   if (adminUsersUnsub || !isAdmin()) return;
   waitForCloudDb().then(function (db) {
-    if (adminUsersUnsub || !isAdmin()) return;
+    if (adminUsersUnsub || !isAdmin() || db !== cloudDb) return;
     adminUsersUnsub = db.collection("users").limit(1000).onSnapshot(function (snap) {
       var list = [];
       snap.forEach(function (doc) {
@@ -6035,6 +6993,9 @@ function adminSettingsHtml() {
     "ফন্ট সাইজ", FONT_LABELS[adminPrefs.fontSize]);
   h += admRowSvgHtml("admTheme", "ic-navy", SET_ICONS.dark, "থিম",
     '<span data-no-translate>' + ADMIN_THEME_NAMES[adminPrefs.theme] + "</span>");
+  h += '</div><div class="mm-set-group" style="margin-bottom:9px">';
+  h += admRowSvgHtml("accounts", "ic-purple", SET_ICONS.accounts, "অ্যাকাউন্ট সুইচ",
+    '<span data-no-translate>' + esc(currentAccountName()) + "</span>");
   h += '</div><div class="mm-set-group" style="margin-bottom:0">';
   h += '<button type="button" class="mm-set-menu-row logout-menu" id="admin-logout">' +
     '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
@@ -6110,6 +7071,10 @@ function viewAdmin() {
         : "ইউজারের তথ্য লোড হইতেছে…") + "</p>" +
       '<div class="adm-list-card"><div id="admin-users-list">' + adminUsersListHtml() + "</div></div>" +
       '<p class="adm-stats-note">আগের ইউজাররা এই গণনা চালুর পর প্রথম লগইন থেকে তালিকায় আসবে।</p>';
+  }
+  if (adminSub === "accounts") {
+    return admSubHeadHtml("অ্যাকাউন্ট সুইচ", "settings") +
+      accountsSectionHtml(false);
   }
   if (adminSub === "settings") return adminSettingsHtml();
   if (adminSub === "admProfile") {
@@ -6265,6 +7230,7 @@ function viewAdmin() {
   return h;
 }
 function bindAdminView(view) {
+  bindAccountRows(view);
   updateAdminBadges();
   updateAdminUsersDom();
   syncAdminNoticeUi();
@@ -7253,6 +8219,7 @@ var SET_ICONS = {
   install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="3"/><circle cx="17.5" cy="5.5" r="3"/><circle cx="17.5" cy="18.5" r="3"/><path d="m8.6 10.6 6.3-3.7 1 1.7-6.3 3.7-1-1.7Zm0 2.8 1-1.7 6.3 3.7-1 1.7-6.3-3.7Z"/></svg>',
   support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="2"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 2h-2.5"/></svg>',
+  accounts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 4-4m0 0h-3m3 0v3M21 17l-4 4m0 0h3m-3 0v-3"/></svg>',
   logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h11"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
@@ -7286,6 +8253,406 @@ function referralRowsHtml(withShareButton) {
       "</small></span></div>";
   }
   return h;
+}
+/* ---------- অ্যাকাউন্ট সুইচের পর্দা ও নতুন অ্যাকাউন্ট যোগ ---------- */
+var ACCT_COLORS = ["linear-gradient(145deg,#0bc46e,#056b3c)",
+  "linear-gradient(145deg,#3b82f6,#1d4ed8)",
+  "linear-gradient(145deg,#f59e0b,#b45309)",
+  "linear-gradient(145deg,#e11d63,#9d174d)",
+  "linear-gradient(145deg,#0d9488,#115e59)",
+  "linear-gradient(145deg,#6d4bd8,#4c1d95)"];
+function accountRowHtml(entry, index, gate) {
+  var on = !!(cloudUser && cloudUser.uid === entry.uid);
+  var inst = accountApps[entry.appName];
+  var signedIn = !!(inst && inst.user && inst.user.uid === entry.uid);
+  var needsLogin = !!(cloudSdkReady && inst && inst.resolved && !signedIn && !on);
+  var name = accountDisplayName(entry);
+  var initial = String(name).trim().charAt(0) || "?";
+  var color = isAdminEmail(entry.email)
+    ? "linear-gradient(145deg,#7c3aed,#4c1d95)"
+    : ACCT_COLORS[index % ACCT_COLORS.length];
+  var avatar = entry.photo
+    ? '<span class="mm-avatar" data-no-translate style="background:' + color + '">' +
+      '<img alt="" src="' + esc(entry.photo) + '">' +
+      (on ? '<span class="dot"></span>' : "") + "</span>"
+    : '<span class="mm-avatar" data-no-translate style="background:' + color + '">' +
+      esc(initial) + (on ? '<span class="dot"></span>' : "") + "</span>";
+  var badges = "";
+  if (isAdminEmail(entry.email)) badges += '<span class="mm-acct-badge">অ্যাডমিন</span>';
+  if (!entry.verified) badges += '<span class="mm-acct-badge warn">যাচাই বাকি</span>';
+  else if (needsLogin) badges += '<span class="mm-acct-badge warn">আবার লগইন লাগবে</span>';
+  var sub = '<span data-no-translate>' + esc(entry.email || "") + "</span>";
+  if (entry.members !== null && entry.members !== undefined &&
+      !isAdminEmail(entry.email)) {
+    sub += " · " + bnNum(entry.members) + " জন সদস্য";
+  }
+  return '<button type="button" class="mm-acct-row' + (on ? " on" : "") +
+    (gate ? " mm-gate-acct-row" : "") + '" ' +
+    (gate ? 'data-gate-account="' : 'data-switch-account="') + esc(entry.uid) +
+    '" aria-pressed="' + on + '">' + avatar +
+    '<span class="mid"><b><span data-no-translate>' + esc(name) + "</span>" +
+    badges + "</b><small>" + sub + "</small></span>" +
+    (on ? '<span class="mm-acct-now">এখন আছো ✓</span>'
+        : '<span class="mm-acct-switch-btn">' +
+          (needsLogin ? "আবার লগইন" : "সুইচ করো") + "</span>") +
+    "</button>";
+}
+function accountRowsHtml() {
+  return rememberedAccounts.map(function (entry, i) {
+    return accountRowHtml(entry, i, false);
+  }).join("");
+}
+function accountsSectionHtml(withHeading) {
+  var h = "";
+  if (withHeading) {
+    h += '<div class="mm-acct-head"><h3>এই ফোনের অ্যাকাউন্ট</h3></div>';
+  }
+  h += '<p class="mm-note">এক ফোনে একাধিক অ্যাকাউন্ট রাখা যাবে — যেকোনোটায় চাপ দিলেই সাথে সাথে সুইচ হবে, লগ আউট লাগবে না। প্রতিটা অ্যাকাউন্টের হিসাব আলাদা, একটার হিসাব আরেকটায় মিশবে না।</p>';
+  h += '<div class="mm-card mm-acct-card">' +
+    (rememberedAccounts.length ? accountRowsHtml()
+      : emptyHtml("এখনো কোনো অ্যাকাউন্ট মনে রাখা নাই।")) + "</div>";
+  h += '<button type="button" class="mm-acct-add" data-add-account>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>' +
+    "নতুন অ্যাকাউন্ট যোগ করো</button>";
+  return h;
+}
+function gateAccountsHtml() {
+  if (!rememberedAccounts.length || cloudUser) return "";
+  return '<div class="mm-gate-accts"><h3>এই ফোনের অ্যাকাউন্ট</h3>' +
+    rememberedAccounts.map(function (entry, i) {
+      return accountRowHtml(entry, i, true);
+    }).join("") + "</div>";
+}
+function bindAccountRows(view) {
+  view.querySelectorAll("[data-switch-account]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      switchToAccount(b.getAttribute("data-switch-account"));
+    });
+  });
+  view.querySelectorAll("[data-add-account]").forEach(function (b) {
+    b.addEventListener("click", function () { openAddAccountModal(null); });
+  });
+}
+var addAcctMode = "login", addAcctBusy = false;
+var addAcctTempAppName = "", addAcctTargetUid = "";
+var addAcctFields = { name: "", email: "", pass: "", pass2: "", ref: "" };
+function captureAddFields() {
+  var map = { name: "add-name", email: "add-email", pass: "add-pass",
+    pass2: "add-pass2", ref: "add-ref-code" };
+  for (var k in map) {
+    var el = document.getElementById(map[k]);
+    if (el) addAcctFields[k] = el.value;
+  }
+}
+function cleanupAddTemp() {
+  if (addAcctTempAppName) {
+    cleanupTempApp(addAcctTempAppName);
+    addAcctTempAppName = "";
+  }
+  var target = accountEntry(addAcctTargetUid);
+  if (target) delete confirmingAppNames[target.appName];
+}
+function ensureAddInst() {
+  var appName;
+  if (addAcctTargetUid) {
+    var entry = accountEntry(addAcctTargetUid);
+    appName = entry ? entry.appName : newAccountAppName();
+  } else {
+    if (!addAcctTempAppName) addAcctTempAppName = newAccountAppName();
+    appName = addAcctTempAppName;
+  }
+  confirmingAppNames[appName] = true;
+  return { appName: appName, inst: ensureAccountApp(appName) };
+}
+function handleAccountLoginResult(user, appName, opts) {
+  opts = opts || {};
+  delete confirmingAppNames[appName];
+  if (cloudUser && cloudUser.uid === user.uid) {
+    if (appName !== activeAppName && accountApps[appName]) {
+      accountApps[appName].auth.signOut()
+        .then(function () { cleanupTempApp(appName); })
+        .catch(function () { cleanupTempApp(appName); });
+    }
+    return "এই অ্যাকাউন্টেই এখন আছো ভাই";
+  }
+  var existing = accountEntry(user.uid);
+  if (existing && existing.appName !== appName) {
+    var dup = accountApps[appName];
+    var done = function () { cleanupTempApp(appName); };
+    if (dup) dup.auth.signOut().then(done).catch(done);
+    else done();
+    closeModal();
+    notice("এই অ্যাকাউন্ট এই ফোনে আগেই আছে — ওইটাতেই সুইচ হইতেছে।");
+    switchToAccount(user.uid);
+    return "";
+  }
+  if (opts.targetUid && opts.targetUid !== user.uid) {
+    var target = accountEntry(opts.targetUid);
+    if (target) {
+      target.appName = newAccountAppName();
+      saveRememberedAccounts();
+    }
+  }
+  rememberAccount(user, appName);
+  closeModal();
+  activateAccount(user, appName, {
+    noticeMsg: (opts.added ? "নতুন অ্যাকাউন্ট যোগ হইছে — এখন "
+      : "অ্যাকাউন্ট সুইচ হইছে — এখন ") + accountDisplayName(user) });
+  window.scrollTo(0, 0);
+  return "";
+}
+function showAddError(msg) {
+  var err = document.getElementById("add-error");
+  if (err) {
+    err.textContent = msg || "";
+    err.style.display = msg ? "block" : "none";
+  }
+  applyPrefs();
+}
+function setAddBusy(busy) {
+  addAcctBusy = busy;
+  ["add-google", "add-google-alt", "add-submit", "add-cancel"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.disabled = busy;
+  });
+  var submit = document.getElementById("add-submit");
+  if (submit) {
+    submit.textContent = busy
+      ? (addAcctMode === "signup" ? "অ্যাকাউন্ট তৈরি হইতেছে…" : "লগইন হইতেছে…")
+      : addSubmitLabel();
+  }
+  var shade = document.querySelector(".mm-modal-shade");
+  if (shade) shade.style.pointerEvents = busy ? "none" : "";
+  applyPrefs();
+}
+function addSubmitLabel() {
+  if (addAcctTargetUid) return "লগইন করে সুইচ করো";
+  return addAcctMode === "signup" ? "যোগ করে সুইচ করো" : "লগইন করে যোগ করো";
+}
+function addPassField(label, id, autocomplete, value) {
+  return '<div class="mm-field"><label class="mm-label" for="' + id + '">' +
+    label + '</label><div class="mm-gate-passwrap">' +
+    '<input id="' + id + '" class="mm-input" type="password" autocomplete="' +
+    autocomplete + '" aria-label="' + label + '" placeholder="' + label +
+    ' লিখুন" value="' + esc(value) + '">' +
+    '<button type="button" class="mm-gate-eye" data-add-eye="' + id +
+    '" aria-label="পাসওয়ার্ড দেখান">' + EYE_SVG + "</button></div></div>";
+}
+function renderAddAccountModal() {
+  var target = accountEntry(addAcctTargetUid);
+  var title = target ? "আবার লগইন করো" : "নতুন অ্যাকাউন্ট যোগ করো";
+  var h = '<p class="mm-note" style="margin-top:0">' +
+    (target
+      ? '<span data-no-translate>' + esc(accountDisplayName(target)) +
+        "</span> অ্যাকাউন্টে আবার লগইন করলেই সুইচ হবে।"
+      : "এই ফোনে আরেকটা অ্যাকাউন্ট যোগ হবে। নতুন অ্যাকাউন্টের হিসাব আলাদা থাকবে — আগের অ্যাকাউন্টের হিসাব মিশবে না।") +
+    "</p>";
+  h += '<p class="mm-add-acct-error" id="add-error" role="alert" style="display:none"></p>';
+  h += '<button type="button" class="mm-gate-google" id="add-google">' +
+    GOOGLE_G_SVG + "Google দিয়ে লগইন করুন</button>" +
+    '<button type="button" class="mm-secondary" id="add-google-alt" style="width:100%;margin-top:.5rem">লগইন স্ক্রিন না আসলে এখানে চাপ দিন</button>';
+  h += '<div class="mm-gate-divider"><span>অথবা ইমেইল দিয়ে</span></div>';
+  if (!target) {
+    h += '<div class="mm-gate-modes" role="group" aria-label="লগইন">' +
+      '<button type="button" data-add-mode="login" class="' +
+      (addAcctMode === "login" ? "active" : "") + '">লগইন</button>' +
+      '<button type="button" data-add-mode="signup" class="' +
+      (addAcctMode === "signup" ? "active" : "") + '">নতুন অ্যাকাউন্ট</button></div>';
+  }
+  h += '<form id="add-form" novalidate>';
+  if (!target && addAcctMode === "signup") {
+    h += '<div class="mm-field"><label class="mm-label" for="add-name">নাম (ঐচ্ছিক)</label>' +
+      '<input id="add-name" class="mm-input" type="text" autocomplete="name" aria-label="নাম (ঐচ্ছিক)" placeholder="আপনার নাম লিখুন" value="' +
+      esc(addAcctFields.name) + '"></div>';
+  }
+  h += '<div class="mm-field"><label class="mm-label" for="add-email">ইমেইল</label>' +
+    '<input id="add-email" class="mm-input" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-label="ইমেইল" placeholder="আপনার ইমেইল লিখুন" value="' +
+    esc(addAcctFields.email) + '"></div>';
+  h += addPassField("পাসওয়ার্ড", "add-pass",
+    addAcctMode === "signup" ? "new-password" : "current-password",
+    addAcctFields.pass);
+  if (!target && addAcctMode === "signup") {
+    h += addPassField("আবার একই পাসওয়ার্ড", "add-pass2", "new-password",
+      addAcctFields.pass2);
+  }
+  if (!target) {
+    h += '<div class="mm-field"><label class="mm-label" for="add-ref-code">রেফারেল কোড (ঐচ্ছিক)</label>' +
+      '<input id="add-ref-code" class="mm-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="রেফারেল কোড (ঐচ্ছিক)" placeholder="বন্ধুর কোড থাকলে লিখুন, না থাকলে খালি রাখুন" value="' +
+      esc(addAcctFields.ref) + '">' +
+      '<p class="mm-note" style="margin-top:.25rem">কোড না থাকলেও লগইন হবে। বন্ধু রেফার করে থাকলে তার কোডটা এখানে বসবে।</p></div>';
+  }
+  h += '<div class="mm-split" style="margin-top:.75rem">' +
+    '<button type="button" class="mm-secondary" id="add-cancel">বাতিল</button>' +
+    '<button type="submit" class="mm-primary" id="add-submit">' +
+    addSubmitLabel() + "</button></div></form>";
+  var m = openModal(title, h);
+  var shade = document.querySelector(".mm-modal-shade");
+  if (shade) shade.addEventListener("click", function () {
+    if (!addAcctBusy) cleanupAddTemp();
+  });
+  m.querySelector("#add-cancel").addEventListener("click", function () {
+    if (addAcctBusy) return;
+    cleanupAddTemp();
+    closeModal();
+  });
+  m.querySelector("#add-google").addEventListener("click", function () {
+    addAccountGoogle(false);
+  });
+  m.querySelector("#add-google-alt").addEventListener("click", function () {
+    addAccountGoogle(true);
+  });
+  m.querySelectorAll("[data-add-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (addAcctBusy) return;
+      captureAddFields();
+      addAcctMode = b.getAttribute("data-add-mode") === "signup" ? "signup" : "login";
+      renderAddAccountModal();
+    });
+  });
+  m.querySelectorAll("[data-add-eye]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-add-eye"));
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.innerHTML = show ? EYE_OFF_SVG : EYE_SVG;
+      btn.setAttribute("aria-label", show ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখান");
+      input.focus();
+    });
+  });
+  m.querySelector("#add-form").addEventListener("submit", addAccountEmailSubmit);
+  applyPrefs();
+}
+function openAddAccountModal(targetEntry) {
+  if (!cloudSdkReady || !window.firebase) {
+    notice("ইন্টারনেট চালু করে আবার চেষ্টা করুন — অ্যাকাউন্ট সুইচে লগইন যাচাই লাগবে।");
+    initCloud();
+    return;
+  }
+  if (cloudUser) addReturnUid = cloudUser.uid;
+  addAcctTargetUid = targetEntry ? targetEntry.uid : "";
+  addAcctMode = "login";
+  addAcctBusy = false;
+  addAcctTempAppName = "";
+  addAcctFields = { name: "", email: targetEntry ? targetEntry.email : "",
+    pass: "", pass2: "", ref: referralInput || "" };
+  renderAddAccountModal();
+}
+function addAccountEmailSubmit(ev) {
+  ev.preventDefault();
+  if (addAcctBusy) return;
+  captureAddFields();
+  showAddError("");
+  var email = addAcctFields.email.trim();
+  var pass = addAcctFields.pass;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAddError("সঠিক ইমেইল ঠিকানা লিখুন।");
+    return;
+  }
+  if (!pass) { showAddError("পাসওয়ার্ড লিখুন।"); return; }
+  var signup = !addAcctTargetUid && addAcctMode === "signup";
+  if (signup) {
+    if (pass.length < 6) {
+      showAddError("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+      return;
+    }
+    if (pass !== addAcctFields.pass2) {
+      showAddError("দুইবারের পাসওয়ার্ড মিলে নাই। আবার লিখুন।");
+      return;
+    }
+  }
+  if (!addAcctTargetUid) setPendingReferral(addAcctFields.ref);
+  var got = ensureAddInst();
+  if (!got.inst) {
+    showAddError("ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+    return;
+  }
+  var name = addAcctFields.name.trim();
+  var targetUid = addAcctTargetUid;
+  setAddBusy(true);
+  var p = signup
+    ? got.inst.auth.createUserWithEmailAndPassword(email, pass)
+    : got.inst.auth.signInWithEmailAndPassword(email, pass);
+  p.then(function (cred) {
+    var user = cred && cred.user;
+    if (!user) throw new Error("no-user");
+    var after = Promise.resolve();
+    if (signup && name && user.updateProfile) {
+      after = user.updateProfile({ displayName: name }).catch(function () {});
+    }
+    return after.then(function () {
+      if (signup && needsEmailVerification(user)) {
+        return sendVerificationEmail(user);
+      }
+    }).then(function () { return user; });
+  }).then(function (user) {
+    var err = handleAccountLoginResult(user, got.appName, {
+      targetUid: targetUid, added: !targetUid });
+    if (err) { setAddBusy(false); showAddError(err); }
+  }).catch(function (e) {
+    setAddBusy(false);
+    if (signup && e && e.code === "auth/email-already-in-use") {
+      captureAddFields();
+      addAcctMode = "login";
+      renderAddAccountModal();
+    }
+    showAddError(authErrorBn(e));
+  });
+}
+function addAccountGoogle(useRedirect) {
+  if (addAcctBusy) return;
+  captureAddFields();
+  showAddError("");
+  if (!addAcctTargetUid) setPendingReferral(addAcctFields.ref);
+  var got = ensureAddInst();
+  if (!got.inst) {
+    showAddError("ইন্টারনেট সংযোগ লাগবে — লগইন করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন।");
+    return;
+  }
+  var targetUid = addAcctTargetUid;
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  var startRedirect = function () {
+    setPendingAdd(got.appName, addReturnUid, targetUid);
+    delete confirmingAppNames[got.appName];
+    return got.inst.auth.signInWithRedirect(provider);
+  };
+  setAddBusy(true);
+  if (useRedirect || isStandaloneApp()) {
+    startRedirect().catch(function (e) {
+      clearPendingAdd();
+      setAddBusy(false);
+      showAddError(authErrorBn(e));
+    });
+    return;
+  }
+  var started = Date.now();
+  got.inst.auth.signInWithPopup(provider).then(function (cred) {
+    var err = handleAccountLoginResult(cred.user, got.appName, {
+      targetUid: targetUid, added: !targetUid });
+    if (err) { setAddBusy(false); showAddError(err); }
+  }).catch(function (e) {
+    var code = (e && e.code) || "";
+    var instant = Date.now() - started < 2500;
+    if (code === "auth/popup-blocked" ||
+        code === "auth/web-storage-unsupported" ||
+        ((code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request") && instant)) {
+      startRedirect().catch(function (e2) {
+        clearPendingAdd();
+        setAddBusy(false);
+        showAddError(authErrorBn(e2));
+      });
+      return;
+    }
+    setAddBusy(false);
+    showAddError(
+      code === "auth/popup-closed-by-user" ||
+      code === "auth/cancelled-popup-request" ||
+      code === "auth/user-cancelled"
+        ? 'লগইন স্ক্রিনটা বন্ধ হয়ে গেছে। আবার চাপ দিন, না আসলে নিচের "লগইন স্ক্রিন না আসলে এখানে চাপ দিন" বাটনে চাপ দিন।'
+        : authErrorBn(e));
+  });
 }
 function budgetFormulaText(per, total) {
   var n = S.members.length;
@@ -7348,6 +8715,9 @@ function viewSettings(d, sums) {
     '<span class="mm-set-menu-ic ic-orange">' + SET_ICONS.support + "</span>" +
     '<span class="mm-set-menu-lbl">Support</span>' +
     '<span class="mm-set-menu-chev">' + SET_ICONS.chev + "</span></button>";
+  h += '</div><div class="mm-set-group" style="margin-bottom:9px">';
+  h += setMenuRowHtml("accounts", "ic-purple", SET_ICONS.accounts, "অ্যাকাউন্ট সুইচ",
+    '<span data-no-translate>' + esc(currentAccountName()) + "</span>");
   h += '</div><div class="mm-set-group" style="margin-bottom:0">';
   h += '<button type="button" class="mm-set-menu-row logout-menu" id="cloud-logout">' +
     '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
@@ -7387,6 +8757,11 @@ function setSubHtml(d, sums) {
     } else {
       h += '<div class="mm-panel" id="cloud-panel">' + cloudPanelInner() + "</div>";
     }
+    return h + accountsSectionHtml(true);
+  }
+  if (setSub === "accounts") {
+    h += setSubHeadHtml("অ্যাকাউন্ট সুইচ");
+    h += accountsSectionHtml(false);
     return h;
   }
   if (setSub === "security") {
@@ -8183,6 +9558,7 @@ function assertPin(pin, wrongMessage) {
 }
 function bindSettings(view) {
   bindCloudPanel();
+  bindAccountRows(view);
   view.querySelectorAll(".pin-input").forEach(function (input) {
     input.addEventListener("input", function () { input.value = onlyPinDigits(input.value); });
   });
@@ -8828,10 +10204,10 @@ window.addEventListener("appinstalled", function () {
 if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener("load", function () {
     /* GitHub Pages-এ sw.js index.html-এর পাশেই থাকে (পুরো অ্যাপের আওতা);
-       অন্য জায়গায় assets/sw.js থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
+       অন্য জায়গায় data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK থাকলে সেটা। কোনোটাই না থাকলে অ্যাপ এমনিতেই চলবে। */
     var onGithub = /\.github\.io$/i.test(window.location.hostname);
-    var first = onGithub ? "sw.js" : "assets/sw.js";
-    var second = onGithub ? "assets/sw.js" : "sw.js";
+    var first = onGithub ? "sw.js" : "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK";
+    var second = onGithub ? "data:application/javascript;base64,Lyog4Kau4Ka/4KayIOCmueCmv+CmuOCmvuCmrCDigJQg4KaF4Kar4Kay4Ka+4KaH4KaoIOCmleCnjeCmr+CmvuCmtuClpAogICDgpo/gpocg4Kar4Ka+4KaH4Kay4Kaf4Ka+IGFzc2V0cy8g4Kar4KeL4Kay4KeN4Kah4Ka+4Kaw4KeHIOCmpeCmvuCmleCmsuCnhyDgpo/gprAg4KaG4KaT4Kak4Ka+IOCmk+CmhyDgpqvgp4vgprLgp43gpqHgpr7gprAg4Kaq4Kaw4KeN4Kav4Kao4KeN4Kak4KaHOwogICBpbmRleC5odG1sLeCmj+CmsCDgpqrgpr7gprbgp4cgKOCmj+CmleCmhyDgpqvgp4vgprLgp43gpqHgpr7gprDgp4cpIOCmsOCmvuCmluCmsuCnhyDgpqrgp4HgprDgp4sg4KaF4KeN4Kav4Ka+4Kaq4Kaf4Ka+4KaHIOCmheCmq+CmsuCmvuCmh+CmqOCnhyDgpprgprLgpqzgp4fgpaQgKi8KdmFyIENBQ0hFID0gIm1pbC1oaXNhYWItdjQiOyAvKiB2MS41IOCmheCnjeCmr+CmvuCmleCmvuCmieCmqOCnjeCmnyDgprjgp4HgpofgppogKi8KdmFyIElOX0FTU0VUUyA9IC9cL2Fzc2V0c1wvc3dcLmpzJC8udGVzdChzZWxmLmxvY2F0aW9uLnBhdGhuYW1lKTsKdmFyIFJPT1QgPSBJTl9BU1NFVFMgPyAiLi4vIiA6ICIuLyI7CnZhciBBU1NFVFMgPSBJTl9BU1NFVFMgPyAiLi8iIDogImFzc2V0cy8iOwp2YXIgRklMRVMgPSBbCiAgUk9PVCArICJpbmRleC5odG1sIiwKICBST09UICsgIm1hbmlmZXN0LndlYm1hbmlmZXN0IiwKICBBU1NFVFMgKyAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogIEFTU0VUUyArICJpY29uLTE5Mi5wbmciLAogIEFTU0VUUyArICJpY29uLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogIEFTU0VUUyArICJpY29uLTE4MC5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKEZJTEVTLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyog4KaP4KaV4Kaf4Ka+IOCmq+CmvuCmh+CmsiDgpqjgpr4g4Kaq4KeH4Kay4KeH4KaTIOCmrOCmvuCmleCmv+Cml+CngeCmsuCniyDgpqXgpr7gppXgpqzgp4cgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyog4Kaq4KeH4KacIOCmluCni+CmsuCmvuCmsCDgprjgpq7gpq/gprwgKG5hdmlnYXRlKSDgpobgppfgp4cg4Kao4KeH4Kaf4KaT4Kav4Ka84Ka+4Kaw4KeN4KaVIOKAlCDgpqjgpqTgp4Hgpqgg4KaG4Kaq4Kah4KeH4KafIOCmuOCmmeCnjeCml+CnhyDgprjgppngp43gppfgp4cg4KaG4Ka44Kas4KeHOwogICAgIOCmh+CmqOCnjeCmn+CmvuCmsOCmqOCnh+CmnyDgpqjgpr4g4Kal4Ka+4KaV4Kay4KeHIOCmleCnjeCmr+CmvuCmtuCnh+CmsCDgppXgpqrgpr/gpaQgP3JlZj1DT0RFIOCmsuCmv+CmguCmleCnh+CmkyDgpo/gppXgpocg4Kaq4KeH4KacIOCmluCngeCmsuCmrOCnh+ClpCAqLwogIGlmIChldmVudC5yZXF1ZXN0Lm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgY29weSk7CiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3BvbnNlOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChuZXcgVVJMKFJPT1QgKyAiaW5kZXguaHRtbCIsIHNlbGYubG9jYXRpb24uaHJlZikuaHJlZiwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0LCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXNwb25zZSkgewogICAgICAgIGlmIChyZXNwb25zZSAmJiByZXNwb25zZS5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXNwb25zZS5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXNwb25zZTsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK" : "sw.js";
     navigator.serviceWorker.register(first).catch(function () {
       return navigator.serviceWorker.register(second);
     }).catch(function () {
