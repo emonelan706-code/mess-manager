@@ -893,8 +893,9 @@ html,body{overflow-x:clip}
 .mm-bazar-thumb{flex:none;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--muted);padding:0;cursor:pointer;overflow:hidden}
 .mm-bazar-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .mm-bazar-thumb svg{width:17px;height:17px}
-.mm-bazar-actions .mm-receipt-btn{flex:none;width:44px;min-height:44px;padding:.5rem;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;cursor:pointer}
-.mm-bazar-actions .mm-receipt-btn svg{width:20px;height:20px}
+.mm-bazar-actions .mm-receipt-btn,.mm-edit-btn{flex:none;width:44px;height:44px;min-height:44px;padding:.5rem;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.mm-bazar-actions .mm-receipt-btn svg,.mm-edit-btn svg{width:20px;height:20px}
+.mm-edit-btn:active{transform:scale(.96)}
 .mm-bazar-actions{display:flex;gap:6px;align-items:center}
 .mm-report-lines div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:1rem}
 .mm-report-lines div+div{border-top:1px dashed var(--line)}
@@ -6434,6 +6435,15 @@ function categoriesOf(x) {
   return cats.length ? cats : ["অন্যান্য"];
 }
 function categoryTextOf(x) { return categoriesOf(x).join(", "); }
+/* বাজারের শিরোনাম: পুরনো এন্ট্রিতে "কী কিনেছে" থাকলে সেটাই, নতুন এন্ট্রিতে (ওই ঘর নাই) খাতের নাম */
+function bazarTitleOf(x) {
+  var item = String((x && x.item) || "").trim();
+  return item || categoryTextOf(x);
+}
+function bazarDescOf(x) {
+  var item = String((x && x.item) || "").trim();
+  return item ? item + " — খাত: " + categoryTextOf(x) : categoryTextOf(x);
+}
 function categorySpansHtml(x) {
   return categoriesOf(x).map(function (c) { return esc(c); }).join(", ");
 }
@@ -7002,12 +7012,13 @@ function rowItem(leftHtml, amount, amountColor, actionsHtml) {
     '<span class="mm-amount"' + (amountColor ? ' style="color:' + amountColor + '"' : "") + ">" + esc(amount) + "</span>" +
     (actionsHtml || "") + "</div></div>";
 }
+var PENCIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
 function rowActions(kind, id, opts) {
   opts = opts || {};
   var h = "";
   if (opts.pdf) h += '<button type="button" class="mm-secondary" data-pdf="' + kind + ":" + id + '">PDF ডাউনলোড</button>';
-  h += '<button type="button" class="mm-secondary" aria-label="এডিট" data-edit="' + kind + ":" + id + '">' +
-    (opts.editLabel || "✎") + "</button>";
+  h += '<button type="button" class="mm-edit-btn" aria-label="এডিট" title="এডিট" data-edit="' + kind + ":" + id + '">' +
+    PENCIL_ICON + "</button>";
   h += '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="' + kind + ":" + id + '">×</button>';
   return h;
 }
@@ -7129,14 +7140,17 @@ function bazarRowHtml(x) {
     ? '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' +
       '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি"></button>'
     : '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' + IMAGE_ICON + "</button>";
+  var hasItem = !!String(x.item || "").trim();
+  var subParts = ['<span data-no-translate>' + esc(buyerNamesOf(x)) + "</span>"];
+  if (hasItem) subParts.push(categorySpansHtml(x));
+  if (x.note) subParts.push('<span data-no-translate>' + esc(x.note) + "</span>");
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
-    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(x.item) + "</b>" + thumb + "</div>" +
-    '<div class="mm-sub"><span data-no-translate>' + esc(buyerNamesOf(x)) + "</span> • " +
-    categorySpansHtml(x) + "</div></div>" +
+    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b>" + thumb + "</div>" +
+    '<div class="mm-sub">' + subParts.join(" • ") + "</div></div>" +
     '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
     '<span class="mm-bazar-actions">' +
     '<button type="button" class="mm-receipt-btn" aria-label="বিস্তারিত দেখো" data-bazar-detail="' + x.id + '">' + RECEIPT_ICON + "</button>" +
-    '<button type="button" class="mm-secondary" aria-label="এডিট" data-edit="market:' + x.id + '">এডিট</button>' +
+    '<button type="button" class="mm-edit-btn" aria-label="এডিট" title="এডিট" data-edit="market:' + x.id + '">' + PENCIL_ICON + '</button>' +
     '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
     "</span></div></div>";
 }
@@ -7151,7 +7165,7 @@ function managerSig() { return (S.settings && S.settings.manager) || "Emon"; }
 function receiptCardHtml(x) {
   return '<div class="mm-receipt-paper">' +
     "<h4>মেসের লেনদেনের রসিদ</h4>" + '<div class="ctr">বাজারের রসিদ</div>' + "<hr>" +
-    '<div class="lr"><span>বিবরণ</span><b data-no-translate>' + esc(x.item || "—") + "</b></div>" +
+    '<div class="lr"><span>বিবরণ</span><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b></div>" +
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
     '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(buyerNamesOf(x)) + "</b></div>" +
     '<div class="lr"><span>খাত</span><b>' + categorySpansHtml(x) + "</b></div>" +
@@ -7176,7 +7190,7 @@ function showBazarDetail(id) {
   m.querySelector("#bazar-receipt-dl").addEventListener("click", function () { downloadBazarReceiptPng(x); });
   m.querySelector("#bazar-receipt-pdf").addEventListener("click", function () {
     receipt("বাজারের রসিদ", x.date, x.id, buyerNamesOf(x),
-      x.item + " — খাত: " + categoryTextOf(x), x.amount);
+      bazarDescOf(x), x.amount);
   });
   m.querySelector("#bazar-detail-close").addEventListener("click", closeModal);
   applyPrefs();
@@ -7184,7 +7198,7 @@ function showBazarDetail(id) {
 /* একটা বাজারের রসিদ আলাদা ছবি (PNG) — সাদা কার্ডের হুবহু একই লাইন */
 function downloadBazarReceiptPng(x) {
   var rows = [
-    ["বিবরণ", x.item],
+    ["বিবরণ", bazarTitleOf(x)],
     ["পরিমাণ", money(x.amount)],
     ["কে কিনেছে", buyerNamesOf(x)],
     ["খাত", categoryTextOf(x)],
@@ -7258,7 +7272,7 @@ function downloadBazarReceiptPng(x) {
     ctx.beginPath(); ctx.moveTo(cx - 160, y + 66); ctx.lineTo(cx + 160, y + 66); ctx.stroke(); ctx.restore();
     ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
     ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 100);
-    var name = "রসিদ-" + String(x.item).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".png";
+    var name = "রসিদ-" + String(bazarTitleOf(x)).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".png";
     function done() { notice("রসিদ ডাউনলোড হইছে।"); }
     if (cv.toBlob) {
       cv.toBlob(function (blob) {
@@ -9674,8 +9688,6 @@ function viewMarket(d) {
   var h = '<div class="mm-panel"><h2>🛒 নতুন বাজার/খরচ যোগ করুন</h2><form id="market-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
   h += buyerFieldHtml(S.members.length ? [S.members[0].id] : []);
-  h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" placeholder="যেমন: চাল, ডাল, ডিম" required>');
-  h += categoryFieldHtml([MARKET_CATEGORIES[0]]);
   h += field("টাকার পরিমাণ",
     '<div class="mm-amount-photo">' + amountInput("amount", "টাকার পরিমাণ") +
     '<button type="button" class="mm-photo-btn" id="market-photo-btn" aria-label="বাজারের রসিদের ছবি যোগ করুন">' +
@@ -9686,7 +9698,7 @@ function viewMarket(d) {
     '<img id="market-photo-img" alt="রসিদের ছবি"></button>' +
     '<span class="mm-photo-name">রসিদের ছবি যোগ হইছে</span>' +
     '<button type="button" class="mm-photo-remove" id="market-photo-remove" aria-label="রসিদের ছবি মুছুন">×</button></div>');
-  h += field("বিস্তারিত (ঐচ্ছিক)", '<input name="note" aria-label="বিস্তারিত" class="mm-input" placeholder="দোকান/মন্তব্য">', true);
+  h += categoryFieldHtml([MARKET_CATEGORIES[0]]);
   h += '</div><button type="submit" class="mm-primary">বাজার যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>বাজারের তালিকা</h2>';
   if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
@@ -9707,7 +9719,7 @@ function viewDeposit(d) {
     h += rowItem(
       "<div>" + nameHtml(x.memberId) +
         '<div class="mm-sub" style="color:var(--green);font-weight:650">' + esc(x.date) + " • জমা</div></div>",
-      money(x.amount), "var(--green)", rowActions("deposit", x.id, { pdf: true, editLabel: "এডিট" }));
+      money(x.amount), "var(--green)", rowActions("deposit", x.id, { pdf: true }));
   });
   h += '</div><div class="mm-panel"><h2>➕➖ সদস্যের টাকা যোগ / উত্তোলন</h2><form id="adjust-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
@@ -10802,7 +10814,7 @@ function bindView(d, sums) {
       if (kind === "market") {
         var x = S.market.find(function (r) { return r.id === id; });
         if (x) receipt("বাজারের রসিদ", x.date, x.id, buyerNamesOf(x),
-          x.item + " — খাত: " + categoryTextOf(x), x.amount);
+          bazarDescOf(x), x.amount);
       } else if (kind === "deposit") {
         var y = S.deposits.find(function (r) { return r.id === id; });
         if (y) receipt("টাকা জমার রসিদ", y.date, y.id, nameOf(y.memberId), "জমা", y.amount);
@@ -10867,7 +10879,6 @@ function bindView(d, sums) {
     var f = fd(e.target);
     if (!validDateStr(f.date) || lockedNotice(f.date)) return;
     var amount = validAmount(f.amount);
-    if (!String(f.item || "").trim()) { notice("কী কিনেছে লিখুন"); return; }
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
     var buyerIds = multiSelected(e.target, "buyer").map(Number)
       .filter(function (id) { return !!id; });
@@ -10879,9 +10890,9 @@ function bindView(d, sums) {
     var add = function (photo) {
       S.market.push({
         id: nid(), date: f.date, buyerId: buyerIds[0], buyerIds: buyerIds,
-        item: String(f.item).trim(),
+        item: "",
         category: cats.join(", "), categories: cats, amount: amount,
-        note: String(f.note || "").trim(), photo: photo || ""
+        note: "", photo: photo || ""
       });
       save(); render();
     };
@@ -11153,7 +11164,6 @@ function openEdit(kind, id) {
   };
   var h = '<form id="edit-form">';
   if (kind === "market") {
-    h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" value="' + esc(row.item) + '">');
     h += buyerFieldHtml(buyerIdsOf(row));
     h += categoryFieldHtml(categoriesOf(row));
   }
@@ -11172,7 +11182,7 @@ function openEdit(kind, id) {
       '<option value="plus"' + (row.type === "plus" ? " selected" : "") + ">plus — টাকা যোগ</option>" +
       '<option value="minus"' + (row.type === "minus" ? " selected" : "") + ">minus — টাকা নেওয়া</option></select>");
   }
-  if (kind !== "deposit" && kind !== "extra") {
+  if (kind !== "deposit" && kind !== "extra" && kind !== "market") {
     h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" value="' + esc(row.note || "") + '">');
   }
   h += '<p class="mm-error" id="edit-error" role="alert" style="display:none"></p>' +
@@ -11203,7 +11213,6 @@ function openEdit(kind, id) {
     } else {
       var amt = validAmount(f.amount);
       if (!amt) { fail("সঠিক টাকার পরিমাণ দিন।"); return; }
-      if (kind === "market" && !String(f.item || "").trim()) { fail("কী কিনেছে লিখুন"); return; }
       var editBuyerIds = null, editCats = null;
       if (kind === "market") {
         editBuyerIds = multiSelected(e.target, "buyer").map(Number)
@@ -11214,7 +11223,6 @@ function openEdit(kind, id) {
       }
       row.amount = amt;
       if (kind === "market") {
-        row.item = String(f.item).trim();
         row.buyerIds = editBuyerIds;
         row.buyerId = editBuyerIds[0];
         row.categories = editCats;
@@ -11223,7 +11231,7 @@ function openEdit(kind, id) {
       if (kind === "extra") row.category = String(f.category || "").trim() || row.category;
       if (kind === "adjustment") row.type = f.adjType === "minus" ? "minus" : "plus";
     }
-    if (kind !== "deposit" && kind !== "extra" && f.note !== undefined) row.note = String(f.note || "").trim();
+    if (kind !== "deposit" && kind !== "extra" && kind !== "market" && f.note !== undefined) row.note = String(f.note || "").trim();
     save();
     closeModal();
     render();
@@ -11712,8 +11720,8 @@ function buildBackupPayload() {
       return { id: String(x.id), date: x.date,
         buyer: buyerIdsOf(x).length ? String(buyerIdsOf(x)[0]) : "",
         buyers: buyerIdsOf(x).map(String),
-        item: x.item, category: categoryTextOf(x), categories: categoriesOf(x),
-        amount: x.amount, note: x.note, photo: x.photo || "" };
+        item: x.item || "", category: categoryTextOf(x), categories: categoriesOf(x),
+        amount: x.amount, note: x.note || "", photo: x.photo || "" };
     }),
     deposits: S.deposits.map(function (x) { return { id: String(x.id), date: x.date, person: String(x.memberId), amount: x.amount }; }),
     adjustments: S.adjustments.map(function (x) {
@@ -11820,7 +11828,7 @@ function applyImport(d) {
     });
     if (!cats.length) cats = ["অন্যান্য"];
     return { id: nid(), date: x.date, buyerId: buyerIds.length ? buyerIds[0] : null,
-      buyerIds: buyerIds, item: str(x.item, "বাজার"),
+      buyerIds: buyerIds, item: str(x.item),
       category: cats.join(", "), categories: cats,
       amount: num(x.amount), note: str(x.note), photo: photo };
   });
@@ -11985,7 +11993,7 @@ function makeReportPdf(d, sums, btn) {
       heads: ["তারিখ", "কে কিনেছে", "কী কিনেছে", "খাত", "বিস্তারিত", "টাকা"],
       widths: [1, 1.3, 1.3, 1.2, 1, 0.9],
       rows: byDate(d.market).filter(function (x) { return x.amount !== 0; }).map(function (x) {
-        return [x.date, buyerNamesOf(x), x.item, categoryTextOf(x), x.note || "-", money(x.amount)];
+        return [x.date, buyerNamesOf(x), bazarTitleOf(x), categoryTextOf(x), x.note || "-", money(x.amount)];
       }),
       total: ["মোট বাজার", "", "", "", "", money(sums.marketTotal)]
     },
