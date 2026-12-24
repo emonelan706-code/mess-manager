@@ -809,9 +809,10 @@ html[data-font-size="extra-small"]{font-size:11.5px}
 .mm-receipt-paper{background:#fff;color:#222;border-radius:6px;padding:22px 20px;box-shadow:0 8px 26px rgba(0,0,0,.25);font-size:14.5px;line-height:1.7;margin:16px 0}
 .mm-receipt-paper h4{margin:0;text-align:center;font-size:19px}
 .mm-receipt-paper .ctr{text-align:center;color:#666}
-.mm-receipt-paper .sig{margin-top:6px}
-.mm-receipt-paper .sig b{color:#222;font-size:16px;font-style:italic}
-.mm-receipt-paper .sig-line{display:block;width:180px;max-width:70%;margin:2px auto 4px;border-top:1.5px solid #888}
+.mm-receipt-paper .sig{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.35}
+.mm-receipt-paper .sig b{display:block;color:#222;font-size:16px;font-style:italic}
+.mm-receipt-paper .sig-line{display:block;width:180px;max-width:70%;margin:0;border-top:1.5px solid #888}
+.mm-receipt-paper .sig-label{display:block}
 .mm-receipt-paper hr{border:none;border-top:1.5px dashed #bbb;margin:12px 0}
 .mm-receipt-paper .lr{display:flex;justify-content:space-between;gap:16px}
 .mm-receipt-paper .lr b{text-align:right}
@@ -3100,7 +3101,7 @@ async function downloadReportPdf(report, filename) {
     ctx().fillStyle = DARK;
     ctx().font = `italic 700 18px ${FONT}`;
     ctx().fillText(report.managerName || "", sigX + sigW / 2, y);
-    y += 30;
+    y += 25;
     ctx().strokeStyle = "#526273";
     ctx().lineWidth = 1;
     ctx().beginPath();
@@ -3195,7 +3196,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
     ctx.fillStyle = "#172033";
     ctx.font = `italic 700 16px ${FONT}`;
     ctx.fillText(manager, sigX + sigW / 2, y);
-    y += 26;
+    y += 23;
     ctx.strokeStyle = "#526273";
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -3216,7 +3217,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.1"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.2"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -5883,7 +5884,7 @@ function receiptCardHtml(x) {
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
     '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(nameOf(x.buyerId)) + "</b></div>" +
     '<div class="lr"><span>তারিখ</span><span>' + esc(receiptDateBn(x.date)) + "</span></div><hr>" +
-    '<div class="ctr sig"><b data-no-translate>' + esc(managerSig()) + '</b><span class="sig-line"></span>ম্যানেজারের স্বাক্ষর</div></div>';
+    '<div class="ctr sig"><b data-no-translate>' + esc(managerSig()) + '</b><span class="sig-line"></span><span class="sig-label">ম্যানেজারের স্বাক্ষর</span></div></div>';
 }
 function showBazarDetail(id) {
   var x = S.market.find(function (r) { return r.id === id; });
@@ -5932,7 +5933,7 @@ function downloadBazarReceiptPng(x) {
     var rowLines = rows.map(function (r) { return wrap(r[1], inner - 250); });
     var rowH = rowLines.map(function (l) { return Math.max(62, l.length * 44 + 20); });
     var rowsH = rowH.reduce(function (a, h) { return a + h; }, 0);
-    var H = pad + 196 + rowsH + 180 + pad;
+    var H = pad + 196 + rowsH + 144 + pad;
     cv.width = W; cv.height = H;
     ctx.fillStyle = "#e9f2ec"; ctx.fillRect(0, 0, W, H);
     function rr(rx, ry, w, h, r) {
@@ -5973,14 +5974,16 @@ function downloadBazarReceiptPng(x) {
       }
     });
     y += 14; dashed(y);
-    /* ম্যানেজারের স্বাক্ষর — দাগের উপরে নাম, দাগের নিচে "ম্যানেজারের স্বাক্ষর" */
-    ctx.textAlign = "center";
+    /* ম্যানেজারের স্বাক্ষর — নামের baseline-এর ঠিক নিচে দাগ (12px ফাঁক),
+       দাগের নিচে পরিষ্কার ফাঁক রেখে "ম্যানেজারের স্বাক্ষর" (baseline দাগের 34px নিচে,
+       29px ফন্টের অক্ষরের মাথা দাগের ~13px নিচে থাকে — দাগ লেখা ছোঁয় না) */
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.font = 'italic 700 38px "Baloo Da 2","Hind Siliguri",sans-serif'; ctx.fillStyle = "#14211a";
-    ctx.fillText(managerSig(), cx, y + 34);
+    ctx.fillText(managerSig(), cx, y + 54);
     ctx.save(); ctx.strokeStyle = "#526273"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(cx - 160, y + 88); ctx.lineTo(cx + 160, y + 88); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx - 160, y + 66); ctx.lineTo(cx + 160, y + 66); ctx.stroke(); ctx.restore();
     ctx.font = '400 29px "Hind Siliguri",sans-serif'; ctx.fillStyle = "#68796e";
-    ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 102);
+    ctx.fillText("ম্যানেজারের স্বাক্ষর", cx, y + 100);
     var name = "রসিদ-" + String(x.item).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".png";
     function done() { notice("রসিদ ডাউনলোড হইছে।"); }
     if (cv.toBlob) {
