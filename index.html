@@ -1587,7 +1587,7 @@ html.mm-admin[data-theme="sky"] .adm-bell-badge,html.mm-admin[data-theme="sky"] 
     <h1 id="nativeauth-title">Gmail বেছে নাও</h1>
     <p id="nativeauth-msg">Google লগইন খুলতেছে…</p>
     <a class="mm-nativeauth-btn" id="nativeauth-open" href="#" style="display:none">অ্যাপে ফিরো</a>
-    <button type="button" class="mm-nativeauth-btn" id="nativeauth-retry" style="display:none">আবার চেষ্টা করো</button>
+    <button type="button" class="mm-nativeauth-btn" id="nativeauth-retry" style="display:none">Gmail দিয়ে লগইন করো</button>
   </div>
 </div>
 <script>
@@ -2223,6 +2223,15 @@ const EN = {
     "অ্যাপ না খুললে নিচের বাটনে চাপ দাও।": "If the app does not open, tap the button below.",
     "অ্যাপে ফিরো": "Return to the app",
     "আবার চেষ্টা করো": "Try again",
+    "Gmail দিয়ে লগইন করো": "Sign in with Gmail",
+    "নিচের বাটনে চাপ দিয়ে Gmail বেছে নাও।": "Tap the button below and choose your Gmail.",
+    "Google লগইন স্ক্রিন খুলে নাই — আবার চাপ দাও।": "The Google sign-in screen did not open — tap again.",
+    "Gmail বাছাই বন্ধ হইছে — আবার চাপ দাও।": "Gmail choosing was closed — tap again.",
+    "লগইন সার্ভারে পৌঁছানো যায়নি — আবার চেষ্টা করো।": "Could not reach the sign-in server — please try again.",
+    "এই ব্রাউজারে Google লগইন হবে না — Chrome-এ খুলো।": "Google sign-in will not work in this browser — open it in Chrome.",
+    "Chrome-এর স্টোরেজ বন্ধ আছে — চালু করে আবার চেষ্টা করো।": "Chrome storage is turned off — turn it on and try again.",
+    "এই Google অ্যাকাউন্টটা বন্ধ আছে।": "This Google account is disabled.",
+    "অনেকবার চেষ্টা হইছে — একটু পরে আবার চেষ্টা করো।": "Too many tries — please try again a little later.",
     "লগইন হয়নি": "Sign-in did not work",
     "লগইন হয়নি, আবার চাপ দাও।": "Sign-in did not work, tap again.",
     "লগইন হয়নি, আবার চেষ্টা করো।": "Sign-in did not work, please try again.",
@@ -3900,11 +3909,11 @@ function initCloud() {
     clearTimeout(authWaitTimer);
     authWaitTimer = setTimeout(function () {
       if (authResolved) return;
+      /* Chrome-এর Gmail বাছাই পেজে এই টাইমারে ভুল দেখানো যাবে না —
+         SDK আসা পর্যন্ত অপেক্ষা, SDK লোড না হইলেই শুধু ইন্টারনেটের
+         বার্তা (নিচের catch-এ) */
+      if (nativeAuthMode) return;
       cloudLoading = false;
-      if (nativeAuthMode) {
-        nativeAuthChromeError("ইন্টারনেট নাই, লগইন হয়নি।");
-        return;
-      }
       if (persistedCanEnter()) { hideGate(); return; }
       cloudSdkFailed = true;
       renderGate();
@@ -3923,6 +3932,10 @@ function initCloud() {
       if (!authListenerSet) {
         authListenerSet = true;
         setupAccountApps();
+      }
+      if (nativeAuthMode) {
+        if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
+        startNativeAuthChrome();
       }
       refreshCloudPanel();
       renderGate();
@@ -3944,7 +3957,7 @@ function initCloud() {
       cloudSdkFailed = true;
       cloudSignInPending = false;
       if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
-      if (nativeAuthMode) nativeAuthChromeError("ইন্টারনেট নাই, লগইন হয়নি।");
+      if (nativeAuthMode) nativeAuthSdkError();
       refreshCloudPanel();
       /* আগে লগইন করা আছে কিন্তু SDK আসে নাই (ইন্টারনেট নাই) — হিসাব
          এই ফোনেই আছে, ভিতরে ঢুকতে দাও; যাচাই পরে হবে। লগইন করা না
@@ -4967,12 +4980,34 @@ function openNativeAuth(target) {
 }
 function nativeAuthErrorText(e) {
   var code = (e && e.code) || "";
+  if (code === "auth/popup-blocked") {
+    return "Google লগইন স্ক্রিন খুলে নাই — আবার চাপ দাও।";
+  }
+  if (code === "auth/popup-closed-by-user" ||
+      code === "auth/cancelled-popup-request" ||
+      code === "auth/user-cancelled") {
+    return "Gmail বাছাই বন্ধ হইছে — আবার চাপ দাও।";
+  }
   if (code === "auth/network-request-failed") {
-    return "ইন্টারনেট নাই, লগইন হয়নি।";
+    return "লগইন সার্ভারে পৌঁছানো যায়নি — আবার চেষ্টা করো।";
   }
   if (code === "auth/unauthorized-domain") {
     return "এই লিংক থেকে Google লগইন হবে না।";
   }
+  if (code === "auth/disallowed-useragent" ||
+      code === "auth/operation-not-supported-in-this-environment") {
+    return "এই ব্রাউজারে Google লগইন হবে না — Chrome-এ খুলো।";
+  }
+  if (code === "auth/web-storage-unsupported") {
+    return "Chrome-এর স্টোরেজ বন্ধ আছে — চালু করে আবার চেষ্টা করো।";
+  }
+  if (code === "auth/user-disabled") {
+    return "এই Google অ্যাকাউন্টটা বন্ধ আছে।";
+  }
+  if (code === "auth/too-many-requests") {
+    return "অনেকবার চেষ্টা হইছে — একটু পরে আবার চেষ্টা করো।";
+  }
+  if (code) return "লগইন হয়নি, আবার চেষ্টা করো। (" + code + ")";
   return "লগইন হয়নি, আবার চেষ্টা করো।";
 }
 function nativeAuthFailed(e, target) {
@@ -5036,17 +5071,13 @@ if (window.__pendingNativeAuthToken) {
   window.__pendingNativeAuthToken = "";
   window.__nativeAuthToken(pendingNativeToken);
 }
-/* ----- Chrome-এর দিক (?nativeauth=1): Gmail বেছে টোকেন অ্যাপে পাঠাও ----- */
-function nativeAuthStage() {
-  try { return sessionStorage.getItem(NATIVE_AUTH_STAGE_KEY) || ""; }
-  catch (e) { return ""; }
-}
-function setNativeAuthStage(stage) {
-  try {
-    if (stage) sessionStorage.setItem(NATIVE_AUTH_STAGE_KEY, stage);
-    else sessionStorage.removeItem(NATIVE_AUTH_STAGE_KEY);
-  } catch (e) { /* sessionStorage না থাকলেও একবারের চেষ্টা চলবে */ }
-}
+/* ----- Chrome-এর দিক (?nativeauth=1): Gmail বেছে টোকেন অ্যাপে পাঠাও -----
+   নিজে নিজে redirect/popup খুলবে না (Chrome বাধা দেয়, আর redirect-এর
+   ফলাফল github.io থেকে firebaseapp হ্যান্ডলারের স্টোরেজ আলাদা থাকায়
+   হারিয়ে যায়)। পেজে বাটন আসবে, চাপ দিলেই popup-এ ফোনের Gmail
+   অ্যাকাউন্টগুলা দেখাবে; বেছে নিলে টোকেন নিয়ে অ্যাপে ফিরবে। আগের
+   কোনো redirect থেকে ফিরে থাকলে তার ফলাফলটাও আগে ধরা হয়। */
+var nativeAuthPopupBusy = false, nativeAuthPopupStarted = false;
 function nativeAuthScreen(title, msg, mode) {
   var titleEl = document.getElementById("nativeauth-title");
   var msgEl = document.getElementById("nativeauth-msg");
@@ -5055,15 +5086,30 @@ function nativeAuthScreen(title, msg, mode) {
   if (titleEl) titleEl.textContent = title;
   if (msgEl) msgEl.textContent = msg;
   if (openEl) openEl.style.display = mode === "open" ? "block" : "none";
-  if (retryEl) retryEl.style.display = mode === "retry" ? "block" : "none";
+  if (retryEl) {
+    retryEl.style.display =
+      (mode === "start" || mode === "retry") ? "block" : "none";
+    retryEl.textContent = mode === "retry"
+      ? "আবার চেষ্টা করো" : "Gmail দিয়ে লগইন করো";
+  }
   if (typeof applyPrefs === "function") applyPrefs();
 }
+function nativeAuthShowStart() {
+  nativeAuthScreen("Gmail বেছে নাও",
+    "নিচের বাটনে চাপ দিয়ে Gmail বেছে নাও।", "start");
+}
 function nativeAuthChromeError(msg) {
-  nativeAuthScreen("লগইন হয়নি", msg || "লগইন হয়নি, আবার চেষ্টা করো।", "retry");
+  /* আসল কারণটা দেখিয়ে আবার চাপ দেওয়ার বাটনই থাকবে */
+  nativeAuthScreen("লগইন হয়নি",
+    msg || "লগইন হয়নি, আবার চেষ্টা করো।", "start");
+}
+function nativeAuthSdkError() {
+  /* SDK-ই লোড হয়নি — শুধু এই ক্ষেত্রেই ইন্টারনেটের বার্তা */
+  nativeAuthScreen("লগইন হয়নি", "ইন্টারনেট নাই, লগইন হয়নি।", "retry");
 }
 function nativeAuthReturnToApp(idToken) {
   var url = "messmanager://auth?token=" + encodeURIComponent(idToken);
-  setNativeAuthStage("");
+  try { sessionStorage.removeItem(NATIVE_AUTH_STAGE_KEY); } catch (e) {}
   var openEl = document.getElementById("nativeauth-open");
   if (openEl) openEl.setAttribute("href", url);
   nativeAuthScreen("অ্যাপে ফিরতেছো…",
@@ -5075,48 +5121,44 @@ function nativeAuthProvider() {
   provider.setCustomParameters({ prompt: "select_account" });
   return provider;
 }
-function nativeAuthRedirect() {
-  setNativeAuthStage("redirect");
-  nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
-  cloudAuth.signInWithRedirect(nativeAuthProvider())
-    .catch(function (e) { nativeAuthChromeError(nativeAuthErrorText(e)); });
-}
-function nativeAuthPopupOnce(force) {
-  if (!force && nativeAuthStage() === "popup") {
-    nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
-    return;
-  }
-  setNativeAuthStage("popup");
+function nativeAuthPopup() {
+  /* শুধু বাটনে চাপ দিলেই চলবে — চাপ ছাড়া popup Chrome আটকে দেয় */
+  if (nativeAuthPopupBusy || !cloudAuth) return;
+  nativeAuthPopupBusy = true;
+  nativeAuthPopupStarted = true;
   nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
   cloudAuth.signInWithPopup(nativeAuthProvider()).then(function (cred) {
+    nativeAuthPopupBusy = false;
     var idToken = cred && cred.credential && cred.credential.idToken;
     if (idToken) nativeAuthReturnToApp(idToken);
     else nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
   }).catch(function (e) {
+    nativeAuthPopupBusy = false;
     nativeAuthChromeError(nativeAuthErrorText(e));
   });
 }
 function startNativeAuthChrome() {
   if (!nativeAuthMode || nativeAuthStarted || !cloudAuth) return;
   nativeAuthStarted = true;
+  if (authWaitTimer) { clearTimeout(authWaitTimer); authWaitTimer = null; }
   nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
+  var redirectDone = false;
+  /* redirect-এর ফলাফল আটকে থাকলে বাটন দেখিয়ে দাও — চাপ দিলে
+     popup-এই লগইন হবে, পেজে আটকে থাকবে না */
+  var redirectWait = setTimeout(function () {
+    if (!redirectDone && !nativeAuthPopupStarted) nativeAuthShowStart();
+  }, 8000);
   cloudAuth.getRedirectResult().then(function (res) {
+    redirectDone = true;
+    clearTimeout(redirectWait);
+    if (nativeAuthPopupStarted) return; /* বাটনে চাপ দিয়ে popup-এ লগইন চলতেছে/হইছে */
     var idToken = res && res.credential && res.credential.idToken;
     if (idToken) { nativeAuthReturnToApp(idToken); return; }
-    var user = (res && res.user) || cloudAuth.currentUser;
-    if (user) {
-      /* redirect থেকে ফিরেছে কিন্তু টোকেন আসে নাই — popup-এ একবার
-         Gmail বেছে টোকেনটা নাও, বারবার ঘুরবে না */
-      nativeAuthPopupOnce(false);
-      return;
-    }
-    if (nativeAuthStage()) {
-      /* আগেই একবার গিয়ে ফিরেছে, লগইন হয়নি — নিজে নিজে আবার যাবে না */
-      nativeAuthChromeError("লগইন হয়নি, আবার চেষ্টা করো।");
-      return;
-    }
-    nativeAuthRedirect();
+    nativeAuthShowStart();
   }).catch(function (e) {
+    redirectDone = true;
+    clearTimeout(redirectWait);
+    if (nativeAuthPopupStarted) return;
     nativeAuthChromeError(nativeAuthErrorText(e));
   });
 }
@@ -5125,13 +5167,13 @@ function startNativeAuthChrome() {
   if (!retryEl) return;
   retryEl.addEventListener("click", function () {
     if (!cloudSdkReady || !cloudAuth) {
+      /* SDK লোড হয়নি — আবার লোডের চেষ্টা, হইলেই বাটন আসবে */
       nativeAuthStarted = false;
       nativeAuthScreen("Gmail বেছে নাও", "Google লগইন খুলতেছে…", "wait");
       initCloud();
       return;
     }
-    if (cloudAuth.currentUser) nativeAuthPopupOnce(true);
-    else { setNativeAuthStage(""); nativeAuthRedirect(); }
+    nativeAuthPopup();
   });
 })();
 function authErrorBn(e) {
