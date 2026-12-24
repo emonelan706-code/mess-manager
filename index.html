@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="বাজার, জমা, মিল আর মাসিক হিসাব — সব এক জায়গায়">
-<meta name="theme-color" content="#116b50">
+<meta name="theme-color" content="#079e57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -550,6 +553,170 @@ html:not(.mm-gated) .mm-gate { display: none; }
 }
 @media print { .mm-gate { display: none !important; } }
 
+/* ===== ডেমোর অনুমোদিত নতুন লুক (Facebook/WeChat-মানের সবুজ ডিজাইন) =====
+   শুধু সাজ বদলেছে: লগইন গেট, Firebase সিঙ্ক, রেফারেল, ডাটা, হিসাবের
+   নিয়ম, স্প্ল্যাশ আর PDF — সব আগের মতোই। ডার্ক থিমে পেছন কালোই থাকে। */
+:root{
+  --bg:#eef3f0; --card:#ffffff; --surface2:#f4f8f5; --ink:#14211a; --muted:#68796e;
+  --green:#079e57; --brand2:#06c167; --brand-deep:#056b3c; --red:#e5484d;
+  --line:#e1eae4; --blue:#2f6fed; --tab-bg:#f4f8f5; --tab-ink:#68796e; --tab-active:#056b3c;
+  --secondary-bg:#e6f7ee; --secondary-ink:#056b3c; --danger-bg:#fdecec; --input-bg:#f4f8f5;
+  --pill-bg:#e6f7ee; --pill-ink:#056b3c; --select-all-bg:#f4f8f5;
+  --shadow:0 10px 30px rgba(10,60,35,.10); --shadow-sm:0 3px 12px rgba(10,60,35,.07);
+  --receipt-bg:#fbfefc; --calc-bg:#ffffff; --calc-key:#f4f8f5; --calc-op-bg:#e6f7ee; --calc-op-ink:#056b3c;
+  --nav-bg:rgba(255,255,255,.94); --radius:22px;
+  --font-sans:"Hind Siliguri",system-ui,"Noto Sans Bengali",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#101511; --surface2:#171e19; --ink:#eef5f1; --muted:#93a89c;
+  --green:#06c167; --brand-deep:#5eeaa5; --red:#ff5a5a; --line:#232d27; --blue:#4da3ff;
+  --tab-bg:#171e19; --tab-ink:#93a89c; --tab-active:#5eeaa5;
+  --secondary-bg:#0d2b1d; --secondary-ink:#5eeaa5; --danger-bg:#33181a; --input-bg:#171e19;
+  --pill-bg:#0d2b1d; --pill-ink:#5eeaa5; --select-all-bg:#171e19;
+  --shadow:0 10px 30px rgba(0,0,0,.6); --shadow-sm:0 3px 12px rgba(0,0,0,.5);
+  --receipt-bg:#101510; --calc-bg:#101511; --calc-key:#171e19; --calc-op-bg:#0d2b1d; --calc-op-ink:#5eeaa5;
+  --nav-bg:rgba(16,21,17,.96);
+}
+body{
+  background:radial-gradient(700px 420px at 12% -5%,rgba(6,193,103,.20),transparent 60%),
+  radial-gradient(640px 420px at 95% 105%,rgba(6,193,103,.14),transparent 60%),var(--bg);
+  min-height:100dvh;
+}
+:root[data-theme="dark"] body{background:var(--bg)}
+/* উপরের বার: ডেমোর অ্যাপবারের মতো হালকা, লোগো + নাম + থিম বাটন */
+.mm-header{background:transparent;color:var(--ink);border-radius:0;max-width:760px;margin:0 auto;padding:1rem 1.125rem .25rem}
+.mm-header-top{align-items:center}
+.mm-header-brand{display:flex;align-items:center;gap:.75rem;min-width:0}
+.mm-header-logo{width:2.875rem;height:2.875rem;border-radius:.875rem;flex:none;box-shadow:var(--shadow-sm)}
+.mm-header h1{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.4375rem;line-height:1.2}
+.mm-header p{color:var(--muted);opacity:1;margin-top:.125rem}
+.mm-theme-btn{width:2.75rem;height:2.75rem;border-radius:.875rem;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow-sm)}
+.mm-main{padding:.5rem 1.125rem calc(8.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* নিচের মেনু বার (ডেমোর মতো ভাসমান) */
+.mm-tabs{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+  width:min(680px,calc(100% - 28px));
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0;
+  background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:26px;box-shadow:0 16px 40px rgba(5,50,30,.18);
+  padding:8px 6px;
+}
+.mm-tabs button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;
+  padding:7px 0 5px;border-radius:18px;background:transparent;color:var(--muted);
+  font-weight:600;font-size:.8125rem;transition:.25s;
+}
+.mm-tabs button svg{width:24px;height:24px;transition:.25s}
+.mm-tabs button.active{background:var(--pill-bg);color:var(--brand-deep);font-weight:700}
+.mm-tabs button.active svg{transform:translateY(-2px) scale(1.08)}
+@media(min-width:600px){.mm-tabs{grid-template-columns:repeat(5,1fr)}}
+/* মাস বাছাই */
+.mm-monthbar{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:.5rem .5rem .5rem 1rem;margin:.75rem 0}
+.mm-monthbar input{max-width:175px;border-radius:999px;background:var(--surface2);font-weight:700;text-align:center}
+/* ব্যালান্স কার্ড + পরিসংখ্যান */
+#kpis{display:block;margin:.75rem 0}
+.mm-hero{border-radius:26px;padding:1.3125rem;color:#fff;position:relative;overflow:hidden;background:linear-gradient(145deg,#0bc46e,#079e57 55%,#045c34);box-shadow:0 18px 36px rgba(7,158,87,.32)}
+.mm-hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);top:-120px;right:-70px}
+.mm-hero-lbl{opacity:.92;font-size:.9375rem;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.mm-hero-big{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:2.625rem;line-height:1.15;margin:2px 0 4px;position:relative;z-index:1}
+.mm-hero-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin:13px 0 6px;position:relative;z-index:1}
+.mm-hero-bar i{display:block;height:100%;border-radius:99px;background:#fff}
+.mm-hero-note{font-size:.84375rem;opacity:.92;position:relative;z-index:1}
+.mm-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.875rem}
+@media(min-width:700px){.mm-stat-grid{grid-template-columns:repeat(4,1fr)}}
+.mm-card,.mm-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm)}
+.mm-kpi{padding:1rem 1.125rem}
+.mm-kpi small{font-size:.875rem}
+.mm-kpi strong{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.5625rem;line-height:1.3}
+.mm-kpi .mm-kpi-sub{font-size:.8125rem;color:var(--muted)}
+.mm-panel{padding:1.125rem;margin:.875rem 0}
+.mm-panel h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.25rem;margin:0 0 .875rem}
+.mm-page-title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.6875rem;margin:.5rem 0 .125rem}
+.mm-page-sub{color:var(--muted);margin:0 0 1rem;font-size:.9375rem;line-height:1.55}
+/* ফর্ম ও বাটন */
+.mm-input,.mm-select{padding:.8125rem .9375rem;border:1.5px solid var(--line);border-radius:15px;background:var(--input-bg);transition:.2s}
+.mm-input:focus,.mm-select:focus{outline:none;border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 4px rgba(6,193,103,.15)}
+.mm-label{font-size:.9375rem;color:var(--ink);font-weight:600;margin:0 0 .375rem}
+.mm-primary{background:linear-gradient(135deg,#0bc46e,#079e57);border-radius:16px;padding:.9375rem;font-size:1.0625rem;font-weight:700;min-height:56px;box-shadow:0 12px 26px rgba(7,158,87,.32);transition:.2s}
+.mm-primary:active{transform:scale(.98)}
+.mm-secondary{background:var(--secondary-bg);color:var(--secondary-ink);border-radius:14px;padding:.75rem .875rem;font-weight:700;min-height:44px;transition:.2s}
+.mm-secondary:active{transform:scale(.97)}
+.mm-danger{background:var(--danger-bg);color:var(--red);border-radius:999px;padding:.5rem .8125rem;font-weight:700;min-height:38px}
+.mm-danger-big{border-radius:16px;padding:.9375rem;min-height:56px;font-size:1.0625rem}
+.mm-rowitem{padding:.875rem 0}
+.mm-rowitem b{font-size:1rem}
+.mm-sub{font-size:.84375rem;line-height:1.45}
+.mm-amount{font-size:1.0625rem}
+.mm-member-check{border-radius:14px;background:var(--surface2)}
+.mm-select-all-row{border-radius:14px}
+.mm-font-option{border-radius:14px;background:var(--surface2)}
+.mm-font-option.active{background:var(--card);color:var(--brand-deep);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.mm-day-card{border-radius:16px;background:var(--surface2);padding:.75rem}
+/* সদস্যের গোল ছবি-অক্ষর (সারাংশ) */
+.mm-avatar{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1rem}
+.mm-member-line{display:flex;align-items:center;gap:.75rem;min-width:0}
+/* খরচের চার্ট */
+.mm-donut{width:8rem;height:8rem;flex:0 0 8rem}
+.mm-donut::after{content:"";position:absolute;inset:17%;border-radius:50%;background:var(--card)}
+.mm-legend-row{font-size:.90625rem;padding:.5rem 0}
+/* আরো মেনু */
+.mm-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:359px){.mm-more-grid{grid-template-columns:1fr}}
+.mm-more-item{display:flex;align-items:center;gap:.75rem;padding:1rem .875rem;text-align:left;min-height:76px;cursor:pointer;font:inherit;color:var(--ink);transition:.2s;width:100%}
+.mm-more-item:active{transform:scale(.97)}
+.mm-more-item b{font-size:.96875rem;line-height:1.35;display:block}
+.mm-more-item small{color:var(--muted);font-size:.78125rem;line-height:1.35;display:block}
+.mm-more-item.mm-more-danger b{color:var(--red)}
+.mm-cat-ic{flex:none;width:2.75rem;height:2.75rem;border-radius:14px;display:grid;place-items:center}
+.mm-cat-ic svg{width:22px;height:22px}
+.q-green{background:#e6f7ee;color:#079e57}.q-red{background:#fdecec;color:#e5484d}
+.q-amber{background:#fef3e2;color:#d97706}.q-blue{background:#e7f0fe;color:#2f6fed}
+.q-purple{background:#ece7fe;color:#6d4bd8}
+:root[data-theme="dark"] .q-green{background:#0d2b1d;color:#5eeaa5}
+:root[data-theme="dark"] .q-red{background:#33181a;color:#ff8a8e}
+:root[data-theme="dark"] .q-amber{background:#33250e;color:#f5b04c}
+:root[data-theme="dark"] .q-blue{background:#16233d;color:#7aa7ff}
+:root[data-theme="dark"] .q-purple{background:#221a3d;color:#b49aff}
+/* লগইন গেট: ডেমোর লগইন পর্দার লুক, ভিতরের লগইন হুবহু আগের */
+.mm-gate{background:linear-gradient(155deg,#0bc46e,#079e57 48%,#045c34)}
+.mm-gate-card{border-radius:26px;padding:1.25rem 1.25rem 1.375rem;border:1px solid var(--line)}
+.mm-gate-title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.875rem}
+.mm-gate-google{border:1.5px solid var(--line);border-radius:16px;padding:.8125rem;min-height:54px;background:var(--card);color:var(--ink)}
+.mm-gate-modes{background:var(--surface2);border-radius:14px;padding:4px;gap:0}
+.mm-gate-modes button{border-radius:11px;background:transparent;color:var(--muted);font-weight:700;min-height:44px}
+.mm-gate-modes button.active{background:var(--card);color:var(--brand-deep);box-shadow:var(--shadow-sm)}
+.mm-gate .mm-primary{min-height:56px}
+/* মোডাল, ক্যালকুলেটর, নোটিশ */
+.mm-modal{border-radius:28px 28px 0 0;background:var(--card)}
+@media(min-width:600px){.mm-modal{border-radius:26px}}
+.mm-modal h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.3125rem}
+.mm-calc{border-radius:28px 28px 0 0}
+.mm-calc-key{border-radius:15px}
+.mm-calc-done{background:linear-gradient(135deg,#0bc46e,#079e57)}
+.mm-notice{bottom:calc(6.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:999px;background:#14211a;font-weight:600}
+:root[data-theme="dark"] .mm-notice{background:#eef5f1;color:#14211a}
+/* লগইন গেট থাকলে ভিতরের মেনু বার দেখা যাবে না (গেটই পুরো পর্দা) */
+html.mm-gated .mm-tabs{display:none!important}
+/* ছোট ফোনে লগইন কার্ড যাতে ফোনের নিচের বারের উপরে পুরোটা থাকে */
+.mm-gate{padding-bottom:calc(5.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-height:900px){
+  .mm-gate{padding-top:.625rem}
+  .mm-gate-card{padding:.875rem 1rem 1rem}
+  .mm-gate-logo{width:3rem;height:3rem;border-radius:.75rem;margin-bottom:.375rem}
+  .mm-gate-title{font-size:1.375rem}
+  .mm-gate-tagline,.mm-gate-note{display:none}
+  .mm-gate-google{min-height:48px;padding:.625rem}
+  .mm-gate-divider{margin:.625rem 0 .5rem}
+  .mm-gate-modes{margin-bottom:.625rem}
+  .mm-gate-modes button{min-height:40px;padding:.5rem .25rem}
+  .mm-gate .mm-field{margin-bottom:.5rem}
+  .mm-gate .mm-input{min-height:44px;padding:.625rem .875rem}
+  .mm-gate .mm-primary{min-height:50px;padding:.75rem}
+}
+@media(prefers-reduced-motion:reduce){.mm-tabs button,.mm-tabs button svg,.mm-primary,.mm-more-item{transition:none}}
+@media print{.mm-tabs{display:none}.mm-main{padding-bottom:1rem}}
+
 </style>
 </head>
 <body>
@@ -571,6 +738,8 @@ html:not(.mm-gated) .mm-gate { display: none; }
   if (icon && img) img.src = icon.href;
   var gateImg = document.getElementById("mm-gate-logo");
   if (icon && gateImg) gateImg.src = icon.href;
+  var headerImg = document.getElementById("mm-header-logo");
+  if (icon && headerImg) headerImg.src = icon.href;
   /* হোম স্ক্রিনের অ্যাপে (standalone) লোগো পুরোপুরি ~২ সেকেন্ড, ব্রাউজারে ~১ সেকেন্ড ধরে থাকে */
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (standalone) document.documentElement.classList.add("mm-standalone");
@@ -582,9 +751,12 @@ html:not(.mm-gated) .mm-gate { display: none; }
 </script>
 <header class="mm-header">
   <div class="mm-header-top">
-    <div>
-      <h1 id="app-title">🏠 মেস ম্যানেজার</h1>
+    <div class="mm-header-brand">
+      <img class="mm-header-logo" id="mm-header-logo" alt="">
+      <div>
+      <h1 id="app-title">মেস ম্যানেজার</h1>
       <p id="app-tagline">বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়</p>
+      </div>
     </div>
     <div class="mm-controls">
       <button type="button" class="mm-theme-btn" id="theme-btn" aria-label="ডার্ক থিম চালু করুন" aria-pressed="false"></button>
@@ -1584,8 +1756,8 @@ var TABS = [
   ["reports", "মাসিক রিপোর্ট"], ["people", "সদস্য"],
   ["manager", "ম্যানেজার"], ["managerInfo", "সেটিং"]
 ];
-var MARKET_CATEGORIES = ["মাংস", "মাছ", "সবজি", "চাল", "ডাল", "ডিম", "তেল-মসলা", "জ্বালানি", "অন্যান্য"];
-var EXTRA_CATEGORIES = ["বুয়ার বিল", "বাসা ভাড়া", "বিদ্যুৎ বিল", "গ্যাস বিল", "পানির বিল", "ইন্টারনেট বিল", "পরিষ্কার-পরিচ্ছন্নতা", "অন্য বিল"];
+var MARKET_CATEGORIES = ["মাংস", "মাছ", "সবজি", "চাল", "ডাল", "ডিম", "তেল-মসলা", "জ্বালানি", "ওষুধ", "অন্যান্য"];
+var EXTRA_CATEGORIES = ["বুয়ার বিল", "বাসা ভাড়া", "বিদ্যুৎ বিল", "গ্যাস বিল", "পানির বিল", "ইন্টারনেট বিল", "পরিষ্কার-পরিচ্ছন্নতা", "ওষুধ", "অন্য বিল"];
 var DEFAULT_SETTINGS = {
   appTitle: "মেস ম্যানেজার", manager: "Emon",
   tagline: "বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়",
@@ -2807,7 +2979,7 @@ function render() {
   var d = monthData();
   var sums = computeSums(d);
   var s = S.settings;
-  document.getElementById("app-title").innerHTML = "🏠 <span data-no-translate>" + esc(s.appTitle || "মেস ম্যানেজার") + "</span>";
+  document.getElementById("app-title").innerHTML = "<span data-no-translate>" + esc(s.appTitle || "মেস ম্যানেজার") + "</span>";
   document.getElementById("app-tagline").textContent = s.tagline || "";
   document.getElementById("app-tagline").toggleAttribute("data-no-translate", !!(s.tagline && s.tagline !== DEFAULT_SETTINGS.tagline));
   var themeBtn = document.getElementById("theme-btn");
@@ -2818,27 +2990,39 @@ function render() {
       ? "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"
       : "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z") + '"/></svg>';
   var nav = document.getElementById("tabs");
-  nav.innerHTML = TABS.map(function (t) {
-    return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '"' +
-      (tab === t[0] ? ' class="active"' : "") + ">" + esc(t[1]) + "</button>";
-  }).join("") +
-    '<button type="button" class="mm-all-clear" id="all-clear-btn" aria-label="All Clear — সব ডাটা মুছো">🗑️ All Clear</button>';
+  var mainTabs = ["home", "market", "deposit", "meals"];
+  nav.innerHTML = NAV_ITEMS.map(function (t) {
+    var on = t[0] === "more" ? mainTabs.indexOf(tab) < 0 : tab === t[0];
+    return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + on + '"' +
+      (on ? ' class="active"' : "") + ">" + t[2] + esc(t[1]) + "</button>";
+  }).join("");
   nav.querySelectorAll("[data-tab]").forEach(function (b) {
-    b.addEventListener("click", function () { tab = b.getAttribute("data-tab"); render(); });
+    b.addEventListener("click", function () {
+      tab = b.getAttribute("data-tab"); render(); window.scrollTo(0, 0);
+    });
   });
-  document.getElementById("all-clear-btn").addEventListener("click", openAllClear);
   var monthInput = document.getElementById("month-input");
   if (monthInput.value !== month) monthInput.value = month;
+  var mealBalance = sums.deposit - sums.marketTotal;
+  var spentPct = sums.deposit > 0 ? Math.min(100, Math.max(0, sums.marketTotal / sums.deposit * 100)) : 0;
   document.getElementById("kpis").innerHTML =
-    '<div class="mm-card mm-kpi"><small>মোট বাজার</small><strong>' + money(sums.marketTotal) + "</strong></div>" +
-    '<div class="mm-card mm-kpi"><small style="color:var(--green);font-weight:650">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + "</strong></div>" +
-    '<div class="mm-card mm-kpi"><small style="color:var(--red);font-weight:650">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + "</strong></div>" +
-    '<div class="mm-card mm-kpi"><small>প্রতি মিল রেট</small><strong>' + money(sums.rate) + "</strong></div>";
+    '<div class="mm-hero"><div class="mm-hero-lbl">মিলের হিসাবে হাতে আছে</div>' +
+    '<div class="mm-hero-big">' + money(mealBalance) + "</div>" +
+    '<div class="mm-hero-bar"><i style="width:' + spentPct + '%"></i></div>' +
+    '<div class="mm-hero-note">' + (sums.deposit > 0
+      ? "এই মাসের জমার " + bnNum(Math.round(spentPct)) + "% বাজারে খরচ হয়েছে"
+      : "এখনো জমা হয়নি") + "</div></div>" +
+    '<div class="mm-stat-grid">' +
+    '<div class="mm-card mm-kpi"><small style="color:var(--green);font-weight:650">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + '</strong><div class="mm-kpi-sub">' + bnNum(d.members.length) + " জন সদস্য</div></div>" +
+    '<div class="mm-card mm-kpi"><small style="color:var(--red);font-weight:650">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
+    '<div class="mm-card mm-kpi"><small>মোট বাজার</small><strong>' + money(sums.marketTotal) + '</strong><div class="mm-kpi-sub">' + bnNum(d.market.length) + " বার বাজার</div></div>" +
+    '<div class="mm-card mm-kpi"><small>প্রতি মিল রেট</small><strong>' + money(sums.rate) + '</strong><div class="mm-kpi-sub">মোট মিল ' + bnNum(sums.meals) + "</div></div>" +
+    "</div>";
   var view = document.getElementById("view");
   var views = {
     home: viewHome, market: viewMarket, deposit: viewDeposit, meals: viewMeals,
     extras: viewExtras, dues: viewDues, calendar: viewCalendar, reports: viewReports,
-    people: viewPeople, manager: viewManager, managerInfo: viewSettings
+    people: viewPeople, manager: viewManager, managerInfo: viewSettings, more: viewMore
   };
   view.innerHTML = views[tab](d, sums);
   bindView(d, sums);
@@ -2850,6 +3034,81 @@ function pdfPanelHtml() {
     '<button type="button" class="mm-primary" id="pdf-btn">PDF ডাউনলোড করুন</button></div>';
 }
 
+
+/* ---------- নিচের মেনু বার ও "আরো" (ডেমোর গোছানো নেভিগেশন) ---------- */
+function navIcon(paths) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+}
+var NAV_ITEMS = [
+  ["home", "সারাংশ", navIcon('<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>')],
+  ["market", "বাজার", navIcon('<circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>')],
+  ["deposit", "জমা", navIcon('<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>')],
+  ["meals", "মিল", navIcon('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>')],
+  ["more", "আরো", navIcon('<rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/>')]
+];
+var MORE_META = {
+  home: ["মোট জমা, ব্যয়, চার্ট", "q-green", '<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/>'],
+  market: ["বাজার খরচ ও রসিদ", "q-red", '<circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/>'],
+  deposit: ["জমা ও টাকা যোগ/উত্তোলন", "q-green", '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>'],
+  meals: ["মিল, অটো মিল, দৈনিক তালিকা", "q-amber", '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'],
+  extras: ["ভাড়া ও সব বিল আলাদা হিসাবে", "q-blue", '<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'],
+  dues: ["ধার নেওয়া ও পরিশোধ", "q-purple", '<path d="M11 17a4.5 4.5 0 0 1-6.4 0L2 14.4a2 2 0 0 1 2.8-2.8l1.7 1.7V6a2 2 0 0 1 4 0v5"/><path d="M10.5 5.5a2 2 0 0 1 4 0V11M14.5 6.5a2 2 0 0 1 4 0V13a8 8 0 0 1-8 8h-1.2"/>'],
+  calendar: ["ক্যালেন্ডার ও অতিথি মিল", "q-blue", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+  reports: ["রিপোর্ট, PDF, মাস বন্ধ", "q-green", '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'],
+  people: ["সদস্য যোগ, এডিট, মুছুন", "q-amber", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
+  manager: ["নাম, পরিচিতি, PDF-এর লেখা", "q-purple", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'],
+  managerInfo: ["PIN, ফন্ট, ভাষা, ব্যাকআপ", "q-blue", '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/>']
+};
+function viewMore() {
+  var h = '<h2 class="mm-page-title">আরো অপশন</h2>' +
+    '<p class="mm-page-sub">আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।</p>' +
+    '<div class="mm-more-grid">';
+  TABS.forEach(function (t) {
+    var m = MORE_META[t[0]] || ["", "q-green", ""];
+    h += '<button type="button" class="mm-card mm-more-item" data-goto-tab="' + t[0] + '">' +
+      '<span class="mm-cat-ic ' + m[1] + '">' + navIcon(m[2]) + "</span>" +
+      "<span><b>" + esc(t[1]) + "</b><small>" + esc(m[0]) + "</small></span></button>";
+  });
+  h += '<button type="button" class="mm-card mm-more-item mm-more-danger" id="all-clear-btn" aria-label="All Clear — সব ডাটা মুছো">' +
+    '<span class="mm-cat-ic q-red">' + navIcon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/>') + "</span>" +
+    "<span><b>All Clear</b><small>PIN দিয়ে সব ডাটা মুছুন</small></span></button>";
+  return h + "</div>";
+}
+/* খরচের চার্ট: শুধু বাজারের খাত (ভাড়া-বিল আলাদা হিসাবে থাকে) */
+function expenseChartHtml(d, sums) {
+  var h = '<div class="mm-panel"><h2>📊 খরচের চার্ট</h2>';
+  if (!d.market.length || !sums.marketTotal) {
+    return h + emptyHtml("এই মাসে এখনো কোনো খরচের তথ্য নেই।") + "</div>";
+  }
+  var grouped = {};
+  d.market.forEach(function (x) {
+    var k = x.category || "অন্যান্য";
+    grouped[k] = (grouped[k] || 0) + x.amount;
+  });
+  var rows = Object.keys(grouped).map(function (k) { return [k, grouped[k]]; })
+    .sort(function (a, b) { return b[1] - a[1]; });
+  var colors = ["#e5484d", "#2f6fed", "#f59e0b", "#079e57", "#6d4bd8", "#06a6c1", "#d94b8c", "#7a9a01", "#8a6d3b", "#5b6b7a"];
+  var acc = 0, stops = [];
+  rows.forEach(function (r, i) {
+    var from = acc / sums.marketTotal * 360;
+    acc += r[1];
+    var to = acc / sums.marketTotal * 360;
+    stops.push(colors[i % colors.length] + " " + from + "deg " + to + "deg");
+  });
+  h += '<div class="mm-chart-wrap"><div class="mm-donut" role="img" aria-label="খাতভিত্তিক খরচের গোল চার্ট:" style="background:conic-gradient(' +
+    stops.join(",") + ')"></div><div class="mm-legend">' +
+    '<div class="mm-legend-row mm-legend-total"><span class="mm-legend-name">মোট বাজার</span>' +
+    '<span class="mm-legend-value"><b>' + money(sums.marketTotal) + "</b></span></div>";
+  rows.forEach(function (r, i) {
+    h += '<div class="mm-legend-row"><span class="mm-legend-name">' +
+      '<i class="mm-dot" style="background:' + colors[i % colors.length] + '"></i>' + esc(r[0]) +
+      (i === 0 ? " (সবচেয়ে বেশি)" : "") + "</span>" +
+      '<span class="mm-legend-value"><b>' + money(r[1]) + '</b><span class="mm-legend-pct">' +
+      bnNum(Math.round(r[1] / sums.marketTotal * 100)) + "%</span></span></div>";
+  });
+  return h + "</div></div></div>";
+}
+
 /* ---------- সারাংশ ---------- */
 function viewHome(d, sums) {
   var h = "";
@@ -2858,16 +3117,20 @@ function viewHome(d, sums) {
       emptyHtml("এখনো সদস্য যোগ করা হয়নি। সদস্য ট্যাব থেকে নাম যোগ করুন।") + "</div>";
   } else {
     h += '<div class="mm-panel"><h2>🍚 মিলের হিসাব</h2>';
-    d.members.forEach(function (p) {
+    var avatarColors = ["#079e57", "#2f6fed", "#d97706", "#6d4bd8", "#e5484d", "#06a6c1"];
+    d.members.forEach(function (p, i) {
       var paid = memberMealPaid(d, p.id);
       var eaten = memberMeals(d, p.id);
       h += rowItem(
-        "<div>" + nameHtml(p.id) + '<div class="mm-sub">মোট মিল ' + bnNum(eaten) +
-          " • মিল খরচ " + money(eaten * sums.rate) + "</div></div>",
+        '<div class="mm-member-line"><span class="mm-avatar" data-no-translate style="background:' +
+          avatarColors[i % avatarColors.length] + '">' + esc(String(p.name || "?").trim().charAt(0) || "?") + "</span>" +
+          "<div>" + nameHtml(p.id) + '<div class="mm-sub">মোট মিল ' + bnNum(eaten) +
+          " • মিল খরচ " + money(eaten * sums.rate) + "</div></div></div>",
         "জমা " + money(paid), "var(--green)");
     });
     h += "</div>";
   }
+  h += expenseChartHtml(d, sums);
   h += pdfPanelHtml();
   return h;
 }
@@ -3248,6 +3511,13 @@ function receipt(title, date, id, who, detail, amount) {
 }
 function bindView(d, sums) {
   var view = document.getElementById("view");
+  view.querySelectorAll("[data-goto-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tab = b.getAttribute("data-goto-tab"); render(); window.scrollTo(0, 0);
+    });
+  });
+  var allClearBtn = document.getElementById("all-clear-btn");
+  if (allClearBtn) allClearBtn.addEventListener("click", openAllClear);
   view.querySelectorAll(".mm-amount-input").forEach(function (input) {
     input.addEventListener("click", function () { openCalc(input); });
     input.addEventListener("focus", function () { openCalc(input); });
@@ -4430,6 +4700,30 @@ if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) 
   });
 }
 if (typeof EN === "object" && EN) {
+  EN["আরো"] = "More";
+  EN["মিল"] = "Meals";
+  EN["আরো অপশন"] = "More options";
+  EN["আগের ফাইলের সব সেকশন গুছিয়ে এখানে — যেটা লাগবে চাপ দাও।"] = "All sections from your original file, organized here — tap what you need.";
+  EN["মিলের হিসাবে হাতে আছে"] = "Meal balance in hand";
+  EN["এই মাসের জমার"] = "of this month's deposit";
+  EN["বাজারে খরচ হয়েছে"] = "spent on market";
+  EN["এখনো জমা হয়নি"] = "No deposit yet";
+  EN["জন সদস্য"] = "members";
+  EN["মোট বাজার/খরচ"] = "Total market/expense";
+  EN["বার বাজার"] = "market entries";
+  EN["ওষুধ"] = "Medicine";
+  EN["মোট জমা, ব্যয়, চার্ট"] = "Total deposit, expense, chart";
+  EN["বাজার খরচ ও রসিদ"] = "Market expense & receipts";
+  EN["জমা ও টাকা যোগ/উত্তোলন"] = "Deposits & add/withdraw";
+  EN["মিল, অটো মিল, দৈনিক তালিকা"] = "Meals, auto meals, daily list";
+  EN["ভাড়া ও সব বিল আলাদা হিসাবে"] = "Rent & bills, separate account";
+  EN["ধার নেওয়া ও পরিশোধ"] = "Loans & repayment";
+  EN["ক্যালেন্ডার ও অতিথি মিল"] = "Calendar & guest meals";
+  EN["রিপোর্ট, PDF, মাস বন্ধ"] = "Report, PDF, close month";
+  EN["সদস্য যোগ, এডিট, মুছুন"] = "Add, edit, remove members";
+  EN["নাম, পরিচিতি, PDF-এর লেখা"] = "Name, tagline, PDF text";
+  EN["PIN, ফন্ট, ভাষা, ব্যাকআপ"] = "PIN, font, language, backup";
+  EN["PIN দিয়ে সব ডাটা মুছুন"] = "Delete all data with PIN";
   EN["📱 অ্যাপ হিসেবে ইনস্টল"] = "📱 Install as App";
   EN["অ্যাপ ইনস্টল করুন"] = "Install app";
   EN["ফোনের হোম স্ক্রিনে অ্যাপ হিসেবে বসালে এক চাপেই খুলবে, ইন্টারনেট ছাড়াও হিসাব চলবে। Chrome-এর মেনু (⋮) থেকে Install app / Add to Home screen চাপলেও বসবে।"] =
