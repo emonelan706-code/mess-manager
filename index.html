@@ -1822,19 +1822,19 @@ b,strong{font-weight:700}
 .mm-sec-link{font-size:.8125rem;font-weight:700;min-height:32px;padding:4px 2px;color:var(--accent)}
 .mm-note{font-size:.8125rem;font-weight:600;line-height:1.55;color:var(--muted)}
 .mm-empty{padding:18px 14px;font-size:.875rem;font-weight:600;line-height:1.55}
-/* সারাংশ: হাতে আছে/জমা/ব্যয় স্বাভাবিক মোটা, বাজেট বক্স গোছানো */
-#kpis .mm-hero{width:auto;margin:0;border-radius:20px;padding:16px}
-#kpis .mm-hero-top{gap:12px;align-items:flex-start}
-#kpis .mm-hero-lbl{font-size:.84375rem;font-weight:500;line-height:1.4;opacity:1}
-#kpis .mm-hero-big{font-size:1.75rem;font-weight:600;line-height:1.25;margin:2px 0 4px;white-space:nowrap}
-#kpis .mm-hero-bar{height:6px;margin:10px 0 5px}
-#kpis .mm-hero-note{font-size:.78125rem;font-weight:700;line-height:1.45;opacity:1}
-#kpis .mm-budget-box{flex:0 0 122px;margin:0;padding:9px 11px;border-radius:14px;gap:1px;line-height:1.3;letter-spacing:0}
-#kpis .mm-budget-box .bb-lbl{font-size:.65625rem;font-weight:700;color:#47604f}
-#kpis .mm-budget-box .bb-amt{font-size:1.03125rem;font-weight:800;color:#1e56d8;line-height:1.15;margin-bottom:3px;white-space:nowrap}
-#kpis .mm-budget-box .bb-row{font-size:.6875rem;font-weight:700;color:#2f4237;white-space:nowrap}
-#kpis .mm-budget-box .bb-uthche{color:#6d28d9;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(109,75,216,.32)}
-#kpis .mm-budget-box .bb-pct{font-size:.6875rem;font-weight:800;color:#7c3aed;white-space:nowrap}
+/* সারাংশ: হাতে আছে/জমা/ব্যয় স্বাভাবিক মোটা; নীল কার্ড ও বাজেট বক্স পুরোনো ছোট মাপে */
+#kpis .mm-hero{width:calc(100% - 32px);margin:0 auto;border-radius:22px;padding:13px 15px}
+#kpis .mm-hero-top{gap:10px;align-items:flex-start}
+#kpis .mm-hero-lbl{font-size:12.5px;font-weight:500;line-height:1.3;opacity:1;font-synthesis:none;-webkit-font-smoothing:antialiased}
+#kpis .mm-hero-big{font-size:26px;font-weight:600;line-height:1.15;margin:1px 0 2px;white-space:nowrap;font-synthesis:none;text-shadow:none;-webkit-font-smoothing:antialiased}
+#kpis .mm-hero-bar{height:5.5px;margin:8px 0 4px}
+#kpis .mm-hero-note{font-size:12px;font-weight:600;line-height:1.35;opacity:1}
+#kpis .mm-budget-box{flex:0 0 86px;margin:-6px -6px 0 0;padding:5px 7px;border-radius:10px;gap:0;line-height:1.25;letter-spacing:-.2px}
+#kpis .mm-budget-box .bb-lbl{font-size:9px;font-weight:700;color:#47604f;white-space:nowrap}
+#kpis .mm-budget-box .bb-amt{font-size:11.5px;font-weight:800;color:#1e56d8;line-height:1.2;margin-bottom:1px;white-space:nowrap}
+#kpis .mm-budget-box .bb-row{font-size:9px;font-weight:700;color:#2f4237;white-space:nowrap}
+#kpis .mm-budget-box .bb-uthche{color:#6d28d9;margin-top:2px;padding-top:2px;border-top:1px dashed rgba(109,75,216,.32)}
+#kpis .mm-budget-box .bb-pct{font-size:9px;font-weight:800;color:#7c3aed;white-space:nowrap}
 html[data-theme="black"] #kpis .mm-budget-box .bb-lbl,html[data-theme="binance"] #kpis .mm-budget-box .bb-lbl{color:#cfe3d4}
 html[data-theme="black"] #kpis .mm-budget-box .bb-amt{color:#aed8ff}
 html[data-theme="black"] #kpis .mm-budget-box .bb-row{color:#eef7f0}
@@ -1845,8 +1845,8 @@ html[data-theme="binance"] #kpis .mm-budget-box .bb-row{color:#eaecef}
 html[data-theme="binance"] #kpis .mm-budget-box .bb-uthche,html[data-theme="binance"] #kpis .mm-budget-box .bb-pct{color:#fcd535}
 #kpis .mm-stat-grid{width:auto;margin:12px 0 0;gap:12px}
 #kpis .mm-kpi{padding:14px 16px}
-#kpis .mm-kpi small{display:block;font-size:.8125rem;font-weight:500;line-height:1.4}
-#kpis .mm-kpi strong{display:block;font-size:1.375rem;font-weight:600;line-height:1.35;white-space:nowrap}
+#kpis .mm-kpi small{display:block;font-size:.8125rem;font-weight:500;line-height:1.4;font-synthesis:none;-webkit-font-smoothing:antialiased}
+#kpis .mm-kpi strong{display:block;font-size:1.375rem;font-weight:600;line-height:1.35;white-space:nowrap;font-synthesis:none;-webkit-font-smoothing:antialiased}
 #kpis .mm-kpi .mm-kpi-sub{font-size:.78125rem;font-weight:600;line-height:1.45;color:var(--muted)}
 .mm-meal-rate-line{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow-sm);font-size:.9375rem;font-weight:600;color:var(--muted)}
 .mm-meal-rate-line b{font-size:1rem;font-weight:800;color:var(--accent);white-space:nowrap}
