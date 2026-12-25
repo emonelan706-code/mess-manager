@@ -10610,9 +10610,11 @@ function viewDeposit(d) {
 var mealSelected = null;
 function viewMeals(d, sums) {
   if (!mealSelected) {
+    /* অটোমিল চালু থাকলে অটোর সদস্যরাই টিক-দেওয়া থাকবে; নাহলে কেউ না —
+       যাকে টিক দিবে শুধু সেই, সবাই শুধু "সবাইকে নির্বাচন" টিকেই */
     mealSelected = S.autoMeals && S.autoMeals.enabled
       ? autoMemberIds()
-      : S.members.map(function (m) { return m.id; });
+      : [];
   }
   mealSelected = mealSelected.filter(function (id) {
     return S.members.some(function (m) { return m.id === id; });
@@ -11881,19 +11883,23 @@ function bindView(d, sums) {
       nameOf(row.memberId), minus ? "উত্তোলন" : "জমা", amount);
   });
 
-  form = document.getElementById("meal-form");
-  if (form) {
+  /* মিল ফর্মের নিজের ভ্যারিয়েবল — শেয়ার্ড form পরে অন্য ফর্মে বদলে
+     (মিল পেজে null হয়ে) গেলে টিক/সাবমিটের হ্যান্ডলার ভেঙে যেত */
+  var mealForm = document.getElementById("meal-form");
+  if (mealForm) {
     var syncSel = function () {
       mealSelected = Array.prototype.map.call(
-        form.querySelectorAll(".meal-check:checked"), function (c) { return Number(c.value); });
+        mealForm.querySelectorAll(".meal-check:checked"), function (c) { return Number(c.value); });
       var all = document.getElementById("meal-all");
       if (all) all.checked = S.members.length > 0 && mealSelected.length === S.members.length;
-      syncAutoSelection(mealSelected);
+      /* অটোমিল চালু থাকলেই টিকের তালিকা অটোর তালিকা; বন্ধ থাকলে
+         হাতে টিক দেওয়া অটোমিলের তালিকা বদলাবে না */
+      if (S.autoMeals && S.autoMeals.enabled) syncAutoSelection(mealSelected);
     };
-    form.querySelectorAll(".meal-check").forEach(function (c) { c.addEventListener("change", syncSel); });
+    mealForm.querySelectorAll(".meal-check").forEach(function (c) { c.addEventListener("change", syncSel); });
     var allBox = document.getElementById("meal-all");
     if (allBox) allBox.addEventListener("change", function () {
-      form.querySelectorAll(".meal-check").forEach(function (c) { c.checked = allBox.checked; });
+      mealForm.querySelectorAll(".meal-check").forEach(function (c) { c.checked = allBox.checked; });
       syncSel();
     });
     var autoTick = document.getElementById("auto-meal-tick");
@@ -11916,7 +11922,7 @@ function bindView(d, sums) {
       save(); render();
       notice("আজ সবার ১টা করে মিল যোগ হয়েছে।");
     });
-    form.addEventListener("submit", function (e) {
+    mealForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!S.members.length) { notice("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।"); return; }
       syncSel();
