@@ -17,7 +17,7 @@ try {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1797,6 +1797,204 @@ html[data-theme="white"] .mm-gate-lang button,html[data-theme="blue"] .mm-gate-l
 html[data-theme="white"] .mm-gate-lang button.on,html[data-theme="blue"] .mm-gate-lang button.on,html[data-theme="black"] .mm-gate-lang button.on,html[data-theme="green"] .mm-gate-lang button.on,html[data-theme="binance"] .mm-gate-lang button.on{background:#fff;color:#056b3c;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 html[data-theme="sky"] .mm-verify-main{background:linear-gradient(135deg,#1e8cff,#0b7bff);box-shadow:0 16px 32px rgba(11,123,255,.34)}
 html[data-theme="binance"] .mm-verify-main,html[data-theme="binance"] .mm-verify-check{background:linear-gradient(135deg,#fcd535,#f0b90b);color:#181a20;box-shadow:0 12px 26px rgba(240,185,11,.32)}
+
+/* ===== অনুমোদিত ডেমো আসল অ্যাপে (v2.52): সব পেজে একরকম ডিজাইন =====
+   এক ফন্ট, এক কার্ড, এক ফাঁক, এক লেখার সাইজ/মোটা ভাব, ছোট তালিকার
+   সারি ও ছোট বাটন। থিমের রং আগের মতোই; শুধু মাপ/সাজ ডেমোর। */
+:root{--font-sans:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+body,button,input,select,textarea{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;letter-spacing:normal}
+body{font-weight:500;line-height:1.5}
+b,strong{font-weight:700}
+.mm-header h1,.mm-hero-big,.mm-kpi strong,.mm-panel h2,.mm-page-title,.mm-gate-title,
+.mm-modal h2,.mm-set-head h2,.mm-set-sub-head h2,.mm-adm-head h2,.adm-name,
+.adm-strip-stat b,.mm-verify h2,.mm-reset-title,.mm-update-card h2,
+.mm-update-appname,.chat-screen{font-family:inherit;letter-spacing:normal}
+.mm-header{padding-left:16px;padding-right:16px}
+.mm-main{padding-left:16px;padding-right:16px}
+.mm-panel,.mm-card,.mm-set-menu-row,.mm-opt-item,.adm-card,.mm-gate-card{
+  border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.mm-panel{padding:14px;margin:12px 0}
+.mm-page-title{font-size:1.5rem;font-weight:800;line-height:1.35;margin:6px 2px 2px}
+.mm-page-sub{font-size:.875rem;font-weight:600;line-height:1.5;color:var(--muted);margin:0 2px 14px}
+.mm-panel h2{font-size:1.0625rem;font-weight:800;line-height:1.4;margin:0 0 10px}
+.mm-sec-head{margin:0 0 8px}
+.mm-sec-head h2{margin:0}
+.mm-sec-link{font-size:.8125rem;font-weight:700;min-height:32px;padding:4px 2px;color:var(--accent)}
+.mm-note{font-size:.8125rem;font-weight:600;line-height:1.55;color:var(--muted)}
+.mm-empty{padding:18px 14px;font-size:.875rem;font-weight:600;line-height:1.55}
+/* সারাংশ: হাতে আছে/জমা/ব্যয় স্বাভাবিক মোটা, বাজেট বক্স গোছানো */
+#kpis .mm-hero{width:auto;margin:0;border-radius:20px;padding:16px}
+#kpis .mm-hero-top{gap:12px;align-items:flex-start}
+#kpis .mm-hero-lbl{font-size:.84375rem;font-weight:500;line-height:1.4;opacity:1}
+#kpis .mm-hero-big{font-size:1.75rem;font-weight:600;line-height:1.25;margin:2px 0 4px;white-space:nowrap}
+#kpis .mm-hero-bar{height:6px;margin:10px 0 5px}
+#kpis .mm-hero-note{font-size:.78125rem;font-weight:700;line-height:1.45;opacity:1}
+#kpis .mm-budget-box{flex:0 0 122px;margin:0;padding:9px 11px;border-radius:14px;gap:1px;line-height:1.3;letter-spacing:0}
+#kpis .mm-budget-box .bb-lbl{font-size:.65625rem;font-weight:700;color:#47604f}
+#kpis .mm-budget-box .bb-amt{font-size:1.03125rem;font-weight:800;color:#1e56d8;line-height:1.15;margin-bottom:3px;white-space:nowrap}
+#kpis .mm-budget-box .bb-row{font-size:.6875rem;font-weight:700;color:#2f4237;white-space:nowrap}
+#kpis .mm-budget-box .bb-uthche{color:#6d28d9;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(109,75,216,.32)}
+#kpis .mm-budget-box .bb-pct{font-size:.6875rem;font-weight:800;color:#7c3aed;white-space:nowrap}
+html[data-theme="black"] #kpis .mm-budget-box .bb-lbl,html[data-theme="binance"] #kpis .mm-budget-box .bb-lbl{color:#cfe3d4}
+html[data-theme="black"] #kpis .mm-budget-box .bb-amt{color:#aed8ff}
+html[data-theme="black"] #kpis .mm-budget-box .bb-row{color:#eef7f0}
+html[data-theme="black"] #kpis .mm-budget-box .bb-uthche{color:#e3d3ff}
+html[data-theme="black"] #kpis .mm-budget-box .bb-pct{color:#d6c2ff}
+html[data-theme="binance"] #kpis .mm-budget-box .bb-amt{color:#f8d12f}
+html[data-theme="binance"] #kpis .mm-budget-box .bb-row{color:#eaecef}
+html[data-theme="binance"] #kpis .mm-budget-box .bb-uthche,html[data-theme="binance"] #kpis .mm-budget-box .bb-pct{color:#fcd535}
+#kpis .mm-stat-grid{width:auto;margin:12px 0 0;gap:12px}
+#kpis .mm-kpi{padding:14px 16px}
+#kpis .mm-kpi small{display:block;font-size:.8125rem;font-weight:500;line-height:1.4}
+#kpis .mm-kpi strong{display:block;font-size:1.375rem;font-weight:600;line-height:1.35;white-space:nowrap}
+#kpis .mm-kpi .mm-kpi-sub{font-size:.78125rem;font-weight:600;line-height:1.45;color:var(--muted)}
+.mm-meal-rate-line{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow-sm);font-size:.9375rem;font-weight:600;color:var(--muted)}
+.mm-meal-rate-line b{font-size:1rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.mm-opt-row{margin-left:-16px;margin-right:-16px;padding:4px 16px 10px;gap:10px}
+.mm-opt-item{flex:0 0 78px;padding:12px 4px 10px;gap:8px}
+.mm-opt-item .mm-cat-ic{width:42px;height:42px;border-radius:13px}
+.mm-opt-item .mm-cat-ic svg{width:21px;height:21px}
+.mm-opt-lbl{font-size:.78125rem;font-weight:700;line-height:1.4;min-height:35px}
+/* তালিকার সারি: বাজার, জমা, ভাড়া-বিল, মিল, ধার-বাকি, অতিথি — সব ছোট এক মাপে */
+.mm-rowitem,.mm-bazar-row{gap:9px;padding:9px 0;align-items:center}
+.mm-rowitem>div:first-child,.mm-bazar-row .mid{flex:1;min-width:0}
+.mm-rowitem b,.mm-bazar-name b{font-size:.90625rem;font-weight:700;line-height:1.35}
+.mm-sub{font-size:.75rem;font-weight:600;line-height:1.4;color:var(--muted);margin-top:1px}
+.mm-guest-line{font-size:.8125rem;font-weight:700;line-height:1.45;min-height:19px;color:var(--ink)}
+.mm-amount{font-size:.90625rem;font-weight:800;line-height:1.35;white-space:nowrap}
+.mm-avatar{width:36px;height:36px;font-size:.9375rem;font-weight:700}
+.mm-cat-ic{width:36px;height:36px;border-radius:12px}
+.mm-cat-ic svg{width:19px;height:19px}
+.mm-amt-col{gap:5px}
+.mm-amt-col small{font-size:.71875rem;font-weight:700}
+.mm-row-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.mm-row-actions{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+.mm-row-act,.mm-bazar-thumb,.mm-bazar-actions .mm-receipt-btn,.mm-edit-btn,
+.mm-row-actions .mm-danger{flex:none;width:28px;height:28px;min-height:28px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface2);color:var(--muted);
+  display:grid;place-items:center;padding:0;font-size:.9375rem;font-weight:700;line-height:1;cursor:pointer}
+.mm-row-act svg,.mm-bazar-thumb svg,.mm-bazar-actions .mm-receipt-btn svg,.mm-edit-btn svg{width:15px;height:15px}
+.mm-row-act:active,.mm-bazar-thumb:active,.mm-edit-btn:active{transform:scale(.92)}
+.mm-row-actions .mm-danger,.mm-row-act.danger{color:var(--red);background:var(--danger-bg);border-color:transparent}
+.mm-row-act.pdf-mini,.mm-secondary.pdf-mini{width:auto;min-width:0;padding:0 8px;font-size:.65625rem;font-weight:800;letter-spacing:.3px;color:var(--blue);background:var(--blue-bg)}
+.mm-pdf-row{display:flex;justify-content:flex-end;margin:12px 0}
+.mm-pdf-btn{width:auto;min-height:34px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--accent-soft,var(--secondary-bg));color:var(--accent2,var(--secondary-ink));
+  font:inherit;font-size:.8125rem;font-weight:800;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mm-pdf-btn svg{width:15px;height:15px}
+.mm-pdf-btn:disabled{opacity:.55}
+/* চার্ট */
+.mm-chart-wrap{gap:16px;flex-wrap:nowrap}
+.mm-donut{width:118px;height:118px;flex:0 0 118px;margin:0}
+.mm-legend{flex:1;min-width:0}
+.mm-legend-row{gap:8px;padding:5px 0;font-size:.84375rem;font-weight:600;line-height:1.4}
+.mm-legend-name{gap:8px;min-width:0}
+.mm-dot{width:11px;height:11px;flex-basis:11px;border-radius:4px}
+.mm-legend-value{gap:6px}
+.mm-legend-value b{font-size:.84375rem;font-weight:800;white-space:nowrap}
+.mm-legend-pct{flex:none;min-width:38px;text-align:right;font-size:.78125rem;font-weight:700;color:var(--muted);white-space:nowrap}
+/* মিল হিসাবের টেবিল: অঙ্ক ভাঙবে না, এক লাইনে থাকবে */
+.mm-tbl-wrap{overflow:hidden;border-radius:14px}
+.mm-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.78125rem}
+.mm-tbl th{font-size:.75rem;font-weight:700;line-height:1.4;padding:8px 2px;color:var(--muted);text-align:center;word-break:keep-all;overflow-wrap:normal;border-bottom:1px solid var(--line)}
+.mm-tbl td{font-size:.78125rem;font-weight:600;line-height:1.45;padding:8px 2px;text-align:center;white-space:nowrap;word-break:normal;border-bottom:1px solid var(--line)}
+.mm-tbl td b{font-weight:800}
+.mm-tbl th:first-child,.mm-tbl td:first-child{text-align:left;padding-left:2px;font-weight:700;white-space:normal;word-break:break-word}
+.mm-tbl td:last-child{padding-right:2px}
+.mm-tbl .mm-tbl-bal small{display:block;font-size:.6875rem;font-weight:700;line-height:1.3}
+.mm-tbl tr.total td{font-weight:800;border-bottom:0;background:var(--surface2)}
+/* ফর্ম: শিরোনাম, লেবেল, ঘর, নীল বাটন একটু ছোট — সব ফর্মে এক */
+.mm-grid{gap:10px}
+.mm-field{margin-bottom:10px;position:relative}
+.mm-label{display:block;font-size:.84375rem;font-weight:700;line-height:1.45;color:var(--ink);margin:0 0 4px}
+.mm-input,.mm-select,.mm-multi-field-btn{padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;
+  font-size:.9375rem;font-weight:600;line-height:1.45;min-height:44px;background:var(--input-bg)}
+textarea.mm-input{min-height:58px}
+.mm-amount-input{font-size:1rem;font-weight:800}
+.mm-primary{padding:11px 16px;border-radius:14px;font-size:.96875rem;font-weight:800;line-height:1.4;min-height:46px}
+.mm-secondary{padding:10px 14px;border-radius:14px;font-size:.90625rem;font-weight:800;line-height:1.4;min-height:44px}
+.mm-danger-big{padding:11px 16px;border-radius:14px;font-size:.96875rem;min-height:46px}
+.mm-modal{padding:12px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:24px 24px 0 0}
+@media(min-width:600px){.mm-modal{border-radius:22px;padding:22px 20px}}
+.mm-modal h2{font-size:1.125rem;font-weight:800;line-height:1.35;margin:0 0 10px}
+.mm-name-suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);
+  border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden;max-height:216px;overflow-y:auto}
+.mm-name-suggest[hidden]{display:none}
+.mm-name-suggest button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 12px;
+  font:inherit;font-size:.90625rem;font-weight:600;color:var(--ink);background:var(--card);border:0;cursor:pointer}
+.mm-name-suggest button+button{border-top:1px solid var(--line)}
+.mm-name-suggest button:active{background:var(--surface2)}
+.mm-name-suggest .mm-avatar{width:28px;height:28px;font-size:.8125rem}
+.mm-auto-preview{font-size:.8125rem;font-weight:700;line-height:1.5;color:var(--brand-deep);
+  background:var(--green-bg);border-radius:12px;padding:8px 12px;margin:-2px 0 10px;display:none}
+html[data-theme="black"] .mm-auto-preview{color:#5eeaa5}
+.mm-auto-preview.show{display:block}
+.mm-sign-chips{display:flex;gap:7px;margin-bottom:10px}
+.mm-sign-chips button{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);
+  color:var(--muted);font:inherit;font-size:.875rem;font-weight:700;min-height:38px;cursor:pointer}
+.mm-sign-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mm-amount-photo .mm-amount-input{padding-right:52px}
+.mm-photo-btn{right:6px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.mm-photo-btn svg{width:18px;height:18px}
+.mm-photo-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.mm-photo-btn.has-photo::after{display:none}
+.mm-photo-x{position:absolute;right:0;top:0;z-index:2;width:19px;height:19px;min-height:19px;border-radius:50%;
+  border:0;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;line-height:1;
+  display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mm-photo-x[hidden]{display:none}
+/* মিল ফর্ম: আগের রূপই, শুধু মাপ বাকি সবার সাথে মিলানো */
+.mm-select-all-row{gap:8px;border-radius:14px;padding:8px 12px;margin-bottom:10px;background:var(--accent-soft,var(--surface2));border:1px solid var(--line)}
+.mm-check-label{gap:8px;font-size:.875rem;font-weight:800;min-height:36px;white-space:nowrap}
+.mm-check-label input,.mm-member-check input{width:21px;height:21px;accent-color:var(--accent)}
+.mm-member-checks{gap:8px;margin-bottom:12px}
+.mm-member-check{gap:8px;padding:10px 12px;border-radius:14px;font-size:.90625rem;font-weight:700;min-height:44px;background:var(--card)}
+.mm-stepper{gap:8px}
+.mm-stepper input{min-height:48px;text-align:center;font-size:1.0625rem;font-weight:800}
+.mm-step-btn{width:48px;height:48px;min-height:48px;border-radius:14px;font-size:1.375rem;font-weight:800}
+.mm-meal-actions{display:grid;grid-template-columns:1fr;gap:8px}
+.mm-meal-actions .mm-secondary{width:100%}
+/* আরো মেনু ও সেটিং সারি ছোট */
+.mm-more-grid{gap:10px}
+.mm-more-item{gap:9px;padding:11px 12px;min-height:58px}
+.mm-more-item b{font-size:.875rem;font-weight:700}
+.mm-more-item small{font-size:.71875rem;font-weight:600}
+.mm-more-item.support b{font-size:.9375rem}
+.mm-set-head{margin:6px 2px 14px;text-align:left}
+.mm-set-head h2{font-size:1.5rem;font-weight:800;line-height:1.35}
+.mm-set-group{gap:8px;margin-bottom:18px}
+.mm-set-menu-row{gap:11px;padding:10px 13px;min-height:54px;border-radius:17px}
+.mm-set-menu-ic{width:38px;height:38px;border-radius:12px;font-size:1rem}
+.mm-set-menu-ic svg{width:21px;height:21px}
+.mm-set-menu-lbl{font-size:.96875rem;font-weight:700}
+.mm-set-menu-val{font-size:.84375rem;font-weight:600}
+.mm-set-menu-chev svg{width:17px;height:17px}
+.mm-set-sub-head{margin:6px 0 14px}
+.mm-set-sub-head h2{font-size:1.5rem;font-weight:800;line-height:1.35}
+.mm-set-row{gap:10px;padding:11px 13px;min-height:52px}
+.mm-set-row .mm-cat-ic{width:36px;height:36px;border-radius:12px}
+.mm-set-row .mid b{font-size:.90625rem;font-weight:700}
+.mm-set-row .mid small{font-size:.78125rem;font-weight:600}
+.mm-report-lines div{padding:9px 0;font-size:.90625rem;font-weight:600;line-height:1.5}
+.mm-report-lines b{font-weight:800;white-space:nowrap}
+.mm-day-card{border-radius:14px;padding:10px 12px;font-size:.875rem;font-weight:600}
+.mm-support-pill{min-height:44px;padding:10px 18px;font-size:.9375rem;font-weight:800}
+@media(max-width:380px){
+  .mm-header,.mm-main{padding-left:14px;padding-right:14px}
+  .mm-opt-row{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+  #kpis .mm-budget-box{flex-basis:114px;padding:8px 9px}
+  #kpis .mm-budget-box .bb-amt{font-size:.96875rem}
+  #kpis .mm-budget-box .bb-row,#kpis .mm-budget-box .bb-pct{font-size:.65625rem}
+  #kpis .mm-hero-big{font-size:1.5625rem}
+  .mm-donut{width:112px;height:112px;flex-basis:112px}
+  .mm-chart-wrap{gap:12px}
+  .mm-legend-row,.mm-legend-value b{font-size:.84375rem}
+  .mm-tbl td{font-size:.75rem}
+  .mm-panel{padding:12px}
+}
+
+.mm-donut-center{position:absolute;inset:17%;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.mm-donut-center small{font-size:.75rem;font-weight:600;color:var(--muted);line-height:1.3}
+.mm-donut-center b{font-size:1rem;font-weight:800;color:var(--ink);line-height:1.3;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3075,7 +3273,45 @@ const EN = {
     "এসি": "AC",
     "পরে": "later",
     "আজ": "Today",
-    "অআ": "Aa"
+    "অআ": "Aa",
+    "নাম বদলানো আর মুছা": "Rename and delete",
+    "নাম বদলানো আর মুছা এখান থেকে। নতুন নাম জমা/বাজারের ফর্মে লিখলেই সদস্য হয়ে যাবে।": "Rename and delete here. A new name typed in the deposit/market form becomes a member.",
+    "কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।": "No members yet. A name typed in the deposit/market form becomes a member.",
+    "অটোমিল চালু করুন": "Turn on auto meals",
+    "আজ সবার মিল যোগ": "Add today's meals for all",
+    "উত্তোলন যোগ করুন": "Add withdrawal",
+    "টাকা উত্তোলনের রসিদ": "Money Withdrawal Receipt",
+    "জমা/উত্তোলন": "Deposit/Withdrawal",
+    "খাত নিজে বুঝবে": "Category is detected automatically",
+    "অটো খাত:": "Auto category:",
+    "খাত:": "Category:",
+    "মোট:": "Total:",
+    "পুরোনো এন্ট্রি — আগের খাতই থাকবে:": "Old entry — previous category stays:",
+    "যেমন: মাছ ১০০০, মাংস ২০০০": "e.g. Fish 1000, Meat 2000",
+    "নাম লিখো": "Write a name",
+    "কে কিনেছে, নাম লিখো": "Write who bought it",
+    "কে জমা দিল, নাম লিখো": "Write who deposited",
+    "কে টাকা নিল, নাম লিখো": "Write who took the money",
+    "কার অতিথি, নাম লিখো": "Write whose guest it is",
+    "কার মিল, নাম লিখো": "Write whose meal it is",
+    "কী কিনেছে লিখো": "Write what was bought",
+    "অটোমিল চালু — টিক-দেওয়া সদস্যদের প্রতিদিন ১টা করে মিল উঠবে।": "Auto meals on — ticked members get 1 meal every day.",
+    "অটোমিল বন্ধ।": "Auto meals off.",
+    "আজ সবার ১টা করে মিল যোগ হয়েছে।": "Added 1 meal for everyone today.",
+    "ভাড়া ও বিল মিলের হিসাব থেকে আলাদা — সবার মধ্যে সমান ভাগ হবে।": "Rent and bills are separate from meals — shared equally by everyone.",
+    "কার টাকা?": "Whose money?",
+    "কার মিল?": "Whose meal?",
+    "নতুন নাম": "New name",
+    "নাম বদলাও": "Rename",
+    "মাসের বাজেট — সেটিংয়ে বদলাও": "Monthly budget — change in Settings",
+    "৫. আগের টাকা যোগ / উত্তোলন": "5. Previous money add / withdraw",
+    "নাম লিখলেই সাজেশন আসবে": "Type a name for suggestions",
+    "জমা না উত্তোলন?": "Deposit or withdrawal?",
+    "＋ জমা": "+ Deposit",
+    "− উত্তোলন": "- Withdrawal",
+    "নাম লেখো": "Write a name",
+    "নাম লেখো (একাধিক হলে কমা দাও)": "Write names (comma for more than one)",
+    "নতুন নাম লিখলে সদস্য হয়ে যাবে": "A new name becomes a member"
 };
 const PHRASES = Object.keys(EN)
     .filter((k) => k.trim().length >= 2)
@@ -3587,7 +3823,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.51"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.52"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -3789,7 +4025,7 @@ function defaultState() {
     members: [], market: [], deposits: [], adjustments: [], mealEntries: [],
     extras: [], debts: [], guests: [], monthLocks: [], budgets: {},
     settings: Object.assign({}, DEFAULT_SETTINGS),
-    autoMeals: { enabled: false, startDate: "", dailyCount: 1, skips: [] },
+    autoMeals: { enabled: false, startDate: "", dailyCount: 1, skips: [], memberIds: [], memberSince: {} },
     pin: null, pinRecovery: null,
     pinAttempts: { count: 0, lockedUntil: 0 },
     recoveryAttempts: { count: 0, lockedUntil: 0 },
@@ -3873,8 +4109,23 @@ function normalizeState(parsed) {
   var st = Object.assign(defaultState(), parsed || {});
   st.settings = Object.assign({}, DEFAULT_SETTINGS, (parsed && parsed.settings) || {});
   if (!st.budgets || typeof st.budgets !== "object" || Array.isArray(st.budgets)) st.budgets = {};
-  st.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [] },
-    (parsed && parsed.autoMeals) || {});
+  var rawAuto = (parsed && parsed.autoMeals) || {};
+  st.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [], memberIds: [], memberSince: {} },
+    rawAuto);
+  if (!Array.isArray(st.autoMeals.skips)) st.autoMeals.skips = [];
+  if (!st.autoMeals.memberSince || typeof st.autoMeals.memberSince !== "object" ||
+      Array.isArray(st.autoMeals.memberSince)) st.autoMeals.memberSince = {};
+  if (!Object.prototype.hasOwnProperty.call(rawAuto, "memberIds")) {
+    /* পুরোনো অটো মিলে সবারই মিল উঠতো — ওই সদস্যরাই টিক-দেওয়া থাকবে */
+    st.autoMeals.memberIds = st.autoMeals.enabled && Array.isArray(st.members)
+      ? st.members.map(function (m) { return m && m.id; }).filter(Boolean) : [];
+    st.autoMeals.memberIds.forEach(function (id) {
+      if (!st.autoMeals.memberSince[id]) st.autoMeals.memberSince[id] = st.autoMeals.startDate || today;
+    });
+  }
+  if (!Array.isArray(st.autoMeals.memberIds)) st.autoMeals.memberIds = [];
+  st.autoMeals.memberIds = st.autoMeals.memberIds.map(Number)
+    .filter(function (id, i, arr) { return id && arr.indexOf(id) === i; });
   ["members", "market", "deposits", "adjustments", "mealEntries", "extras",
    "debts", "guests", "monthLocks"].forEach(function (k) {
     if (!Array.isArray(st[k])) st[k] = [];
@@ -3882,14 +4133,19 @@ function normalizeState(parsed) {
   st.market = st.market.map(function (x) {
     if (!x || typeof x !== "object") return x;
     var ids = buyerIdsOf(x), cats = categoriesOf(x);
+    var parts = Array.isArray(x.parts) ? x.parts.map(function (pt) {
+      return pt && typeof pt === "object"
+        ? { cat: String(pt.cat || "").trim(), amt: Number(pt.amt) || 0 } : null;
+    }).filter(function (pt) { return pt && pt.cat && pt.amt > 0; }) : [];
     return Object.assign({}, x, {
       buyerId: ids.length ? ids[0] : (x.buyerId || null), buyerIds: ids,
-      category: cats.join(", "), categories: cats
+      category: cats.join(", "), categories: cats,
+      parts: parts, autoCat: x.autoCat === true
     });
   });
   if (st.theme === "dark") st.theme = "black";
   if (st.theme === "light" || !st.theme) st.theme = "white";
-  if (["white", "black", "blue", "green"].indexOf(st.theme) < 0) st.theme = "white";
+  if (["white", "black", "blue", "green", "sky"].indexOf(st.theme) < 0) st.theme = "white";
   if (typeof st.nextId !== "number" || !(st.nextId > 0)) st.nextId = 1;
   return st;
 }
@@ -6406,6 +6662,293 @@ function nameOf(id) {
    পুরোনো একক এন্ট্রি (buyerId/category) হুবহু চলবে; নতুনে buyerIds/
    categories অ্যারে থাকে, buyerId = প্রথমজন আর category = জোড়া লেখা,
    যাতে পুরোনো অ্যাপ/ক্লাউড সিঙ্কেও হিসাব ঠিক থাকে। */
+
+/* ---------- নাম লিখলেই সদস্য: সাজেশন + নতুন নামে অটো সদস্য ---------- */
+var MEMBER_COLORS = ["#079e57", "#2f6fed", "#e5484d", "#f59e0b", "#6d4bd8", "#0e7490", "#db2777", "#0d9488"];
+function cleanName(v) { return String(v || "").trim().replace(/\s+/g, " "); }
+function findMemberByName(name) {
+  var key = cleanName(name).toLowerCase();
+  if (!key) return null;
+  return S.members.find(function (m) { return cleanName(m.name).toLowerCase() === key; }) || null;
+}
+function ensureMemberByName(name) {
+  var clean = cleanName(name);
+  if (!clean) return null;
+  var found = findMemberByName(clean);
+  if (found) return found.id;
+  var member = { id: nid(), name: clean };
+  S.members.push(member);
+  if (typeof mealSelected !== "undefined" && Array.isArray(mealSelected) &&
+      mealSelected.indexOf(member.id) < 0) mealSelected.push(member.id);
+  if (S.autoMeals && S.autoMeals.enabled) {
+    if (!Array.isArray(S.autoMeals.memberIds)) S.autoMeals.memberIds = [];
+    if (S.autoMeals.memberIds.indexOf(member.id) < 0) S.autoMeals.memberIds.push(member.id);
+    if (!S.autoMeals.memberSince || typeof S.autoMeals.memberSince !== "object") S.autoMeals.memberSince = {};
+    if (!S.autoMeals.memberSince[member.id]) S.autoMeals.memberSince[member.id] = today;
+  }
+  return member.id;
+}
+function ensureMembersByNames(names) {
+  var out = [];
+  (names || []).forEach(function (name) {
+    var mid = ensureMemberByName(name);
+    if (mid && out.indexOf(mid) < 0) out.push(mid);
+  });
+  return out;
+}
+function splitNames(v) {
+  return String(v || "").split(",").map(cleanName).filter(function (x) { return !!x; });
+}
+function memberAvatarHtml(name, index) {
+  var i = typeof index === "number" && index >= 0 ? index : 0;
+  return '<span class="mm-avatar" data-no-translate style="background:' +
+    MEMBER_COLORS[i % MEMBER_COLORS.length] + '">' +
+    esc(initialOf(cleanName(name)) || "?") + "</span>";
+}
+function nameFieldHtml(name, label, value, opts) {
+  opts = opts || {};
+  return '<div class="mm-field mm-name-field' + (opts.wide ? " mm-wide" : "") + '">' +
+    '<label class="mm-label">' + esc(label) + "</label>" +
+    '<input name="' + esc(name) + '" aria-label="' + esc(label) + '" class="mm-input mm-name-input" type="text" autocomplete="off" ' +
+    'placeholder="' + esc(opts.placeholder || (opts.multi ? "নাম লেখো (একাধিক হলে কমা দাও)" : "নাম লেখো")) + '" value="' +
+    esc(value || "") + '"' + (opts.multi ? ' data-multi-name="1"' : "") +
+    (opts.extra ? ' data-extra="' + esc(opts.extra) + '"' : "") +
+    (opts.required ? " required" : "") + ">" +
+    '<div class="mm-name-suggest" hidden></div></div>';
+}
+function bindNameInputs(root) {
+  if (!root) return;
+  root.querySelectorAll(".mm-name-input").forEach(function (input) {
+    if (input.getAttribute("data-name-bound")) return;
+    input.setAttribute("data-name-bound", "1");
+    var box = input.parentElement.querySelector(".mm-name-suggest");
+    if (!box) return;
+    var segment = function () {
+      if (!input.getAttribute("data-multi-name")) return input.value;
+      var parts = input.value.split(",");
+      return parts[parts.length - 1];
+    };
+    var chosen = function () {
+      if (!input.getAttribute("data-multi-name")) return [];
+      return input.value.split(",").slice(0, -1).map(cleanName).filter(Boolean);
+    };
+    var show = function () {
+      var q = cleanName(segment());
+      var already = chosen().map(function (x) { return x.toLowerCase(); });
+      var opts = S.members.map(function (m) { return m.name; });
+      var extra = input.getAttribute("data-extra");
+      if (extra) opts = [extra].concat(opts);
+      var hits = opts.filter(function (n) {
+        return already.indexOf(cleanName(n).toLowerCase()) < 0 &&
+          (!q || cleanName(n).toLowerCase().indexOf(q.toLowerCase()) >= 0) &&
+          cleanName(n).toLowerCase() !== q.toLowerCase();
+      }).slice(0, 7);
+      if (!hits.length) { box.hidden = true; box.innerHTML = ""; return; }
+      box.innerHTML = hits.map(function (n) {
+        var idx = S.members.findIndex(function (m) { return m.name === n; });
+        return '<button type="button" data-suggest="' + esc(n) + '">' +
+          memberAvatarHtml(n, idx >= 0 ? idx : 0) +
+          '<span data-no-translate>' + esc(n) + "</span></button>";
+      }).join("");
+      box.hidden = false;
+      if (typeof applyPrefs === "function") applyPrefs();
+    };
+    input.addEventListener("input", show);
+    input.addEventListener("focus", show);
+    input.addEventListener("blur", function () {
+      setTimeout(function () { box.hidden = true; }, 180);
+    });
+    box.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-suggest]") : null;
+      if (!b) return;
+      var name = b.getAttribute("data-suggest");
+      if (input.getAttribute("data-multi-name")) {
+        var prev = chosen();
+        input.value = (prev.length ? prev.join(", ") + ", " : "") + name + ", ";
+      } else input.value = name;
+      box.hidden = true;
+      input.focus();
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      if (input.getAttribute("data-multi-name")) show();
+    });
+  });
+}
+function signChipsHtml(sign) {
+  var minus = Number(sign) < 0;
+  return '<div class="mm-field"><label class="mm-label">জমা না উত্তোলন?</label>' +
+    '<input type="hidden" name="sign" value="' + (minus ? "-1" : "1") + '">' +
+    '<div class="mm-sign-chips" role="group" aria-label="জমা না উত্তোলন?">' +
+    '<button type="button" class="' + (!minus ? "on" : "") + '" data-sign-chip="1" aria-pressed="' + !minus + '">＋ জমা</button>' +
+    '<button type="button" class="' + (minus ? "on" : "") + '" data-sign-chip="-1" aria-pressed="' + minus + '">− উত্তোলন</button>' +
+    "</div></div>";
+}
+function signOfForm(form) {
+  var hidden = form ? form.querySelector('[name="sign"]') : null;
+  return hidden && Number(hidden.value) < 0 ? -1 : 1;
+}
+function bindSignChips(root) {
+  if (!root) return;
+  root.querySelectorAll(".mm-sign-chips").forEach(function (wrap) {
+    if (wrap.getAttribute("data-sign-bound")) return;
+    wrap.setAttribute("data-sign-bound", "1");
+    wrap.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-sign-chip]") : null;
+      if (!btn) return;
+      var sign = btn.getAttribute("data-sign-chip");
+      var form = wrap.closest ? wrap.closest("form") : null;
+      var hidden = form ? form.querySelector('[name="sign"]') : null;
+      if (hidden) hidden.value = sign;
+      wrap.querySelectorAll("[data-sign-chip]").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      var submit = form ? form.querySelector("[data-sign-submit]") : null;
+      if (submit) submit.textContent = Number(sign) < 0
+        ? (submit.getAttribute("data-minus-label") || "উত্তোলন যোগ করুন")
+        : (submit.getAttribute("data-plus-label") || "জমা যোগ করুন");
+      if (typeof applyPrefs === "function") applyPrefs();
+    });
+  });
+}
+
+/* ---------- অটো খাত: "কী কিনেছে" লেখা দেখেই খাত ---------- */
+var CAT_KEYWORDS = [
+  ["পরিষ্কার-পরিচ্ছন্নতা", ["পরিষ্কার", "সাবান", "শ্যাম্পু", "ডিটারজেন্ট", "হারপিক", "ফিনাইল", "ব্লিচ", "টুথপেস্ট", "টুথব্রাশ", "ব্রাশ", "টিস্যু", "ঝাড়ু", "মপ", "বালতি", "গামছা", "তোয়ালে"]],
+  ["রান্নাঘরের সামগ্রী", ["হাঁড়ি", "কড়াই", "পাতিল", "থালা", "বাটি", "গ্লাস", "চামচ", "ছুরি", "বটি", "খুন্তি", "ঢাকনা", "জগ", "মগ", "কুকার", "ফ্রাইপ্যান", "চুলা", "রান্নাঘর"]],
+  ["তেল-মসলা", ["তেল-মসলা", "মসলা", "মশলা", "তেল", "হলুদ", "লবণ", "চিনি", "আটা", "ময়দা", "সুজি", "ঘি", "সয়াবিন", "জিরা", "ধনিয়া", "এলাচ", "দারুচিনি", "তেজপাতা", "লং", "গোলমরিচ", "সস", "ভিনেগার", "টেস্টিং"]],
+  ["জ্বালানি", ["গ্যাস", "সিলিন্ডার", "জ্বালানি", "কেরোসিন", "লাকড়ি", "কয়লা", "ম্যাচ", "লাইটার", "মোমবাতি"]],
+  ["ওষুধ", ["ওষুধ", "ঔষধ", "প্যারাসিটামল", "ট্যাবলেট", "সিরাপ", "ব্যান্ডেজ", "মলম", "ভিটামিন", "medicine"]],
+  ["মাংস", ["মাংস", "গরু", "খাসি", "মুরগি", "হাঁস", "কলিজা", "কিমা", "beef", "chicken", "meat"]],
+  ["মাছ", ["মাছ", "রুই", "কাতলা", "ইলিশ", "পাঙ্গাশ", "তেলাপিয়া", "চিংড়ি", "শিং", "কই", "বোয়াল", "পুঁটি", "টেংরা", "fish"]],
+  ["ডিম", ["ডিম", "egg"]],
+  ["ডাল", ["ডাল", "মসুর", "মুগ", "মাষকলাই", "খেসারি"]],
+  ["চাল", ["চাল", "rice"]],
+  ["নাস্তা ও খাবার", ["বিস্কুট", "নাস্তা", "পাউরুটি", "রুটি", "কেক", "চানাচুর", "মুড়ি", "চিড়া", "খেজুর", "কলা", "আপেল", "কমলা", "আম", "দুধ", "দই", "মিষ্টি", "জুস", "কোলা", "চা", "কফি", "ছোলা", "বাদাম", "ফল"]],
+  ["সবজি", ["সবজি", "আলু", "পেঁয়াজ", "রসুন", "আদা", "কাঁচামরিচ", "মরিচ", "টমেটো", "বেগুন", "লাউ", "কুমড়া", "শসা", "গাজর", "ফুলকপি", "বাঁধাকপি", "শাক", "ধনেপাতা", "লেবু", "পটল", "ঢেঁড়স", "বরবটি", "সিম", "পেঁপে", "মূলা", "শালগম", "করলা", "ঝিঙা", "চিচিঙ্গা", "কাঁচা কলা", "বিট", "ওল", "কচু"]]
+];
+function detectCat(text) {
+  var t = String(text || "").toLowerCase();
+  for (var i = 0; i < CAT_KEYWORDS.length; i++) {
+    var words = CAT_KEYWORDS[i][1];
+    for (var j = 0; j < words.length; j++) {
+      if (t.indexOf(words[j]) >= 0) return CAT_KEYWORDS[i][0];
+    }
+  }
+  return "অন্যান্য";
+}
+function toEnDigits(str) {
+  return String(str || "").replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+}
+/* "মাছ ১০০০, মাংস ২০০০" -> আলাদা খাত ও টাকা; পরিমাণ (২ কেজি, ৩০টা) টাকা না */
+function parseBazarItems(text) {
+  var raw = String(text || "").trim();
+  if (!raw) return [];
+  var segs = raw.split(/[,;，\n]+|\s+(?:আর|এবং)\s+/)
+    .map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
+  if (!segs.length) segs = [raw];
+  return segs.map(function (seg) {
+    var en = toEnDigits(seg), amt = null, m;
+    if ((m = en.match(/৳\s*([\d,]+(?:\.\d+)?)/)) ||
+        (m = en.match(/([\d,]+(?:\.\d+)?)\s*(?:টাকা|tk|taka)/i))) {
+      amt = parseFloat(m[1].replace(/,/g, ""));
+    } else if ((m = en.match(/([\d,]+(?:\.\d+)?)\s*$/))) {
+      var rest = en.slice(0, m.index).trim();
+      var v = parseFloat(m[1].replace(/,/g, ""));
+      if (rest && v >= 50) amt = v;
+    }
+    return { text: seg, cat: detectCat(seg), amt: amt };
+  });
+}
+function mergeBazarParts(parts) {
+  var merged = {}, order = [];
+  (parts || []).forEach(function (x) {
+    if (!x || !x.cat) return;
+    if (!(x.cat in merged)) { merged[x.cat] = 0; order.push(x.cat); }
+    merged[x.cat] += Number(x.amt) || 0;
+  });
+  return order.map(function (c) {
+    return { cat: c, amt: Math.round(merged[c] * 100) / 100 };
+  }).filter(function (x) { return x.amt > 0; });
+}
+function bazarParts(itemText, totalAmt) {
+  var parsed = parseBazarItems(itemText);
+  if (!parsed.length) return [{ cat: "অন্যান্য", amt: totalAmt || 0 }];
+  var priced = parsed.filter(function (x) { return x.amt != null; });
+  var unpriced = parsed.filter(function (x) { return x.amt == null; });
+  var sum = priced.reduce(function (a, x) { return a + x.amt; }, 0);
+  var rest = Math.max(0, (totalAmt || 0) - sum);
+  var parts = priced.map(function (x) { return { cat: x.cat, amt: x.amt }; });
+  if (unpriced.length) {
+    var each = rest / unpriced.length;
+    unpriced.forEach(function (x) { parts.push({ cat: x.cat, amt: each }); });
+  }
+  return mergeBazarParts(parts);
+}
+function entryParts(x) {
+  var amount = Number(x && x.amount) || 0;
+  var stored = x && Array.isArray(x.parts) ? mergeBazarParts(x.parts) : [];
+  if (stored.length) {
+    var sum = stored.reduce(function (a, pt) { return a + pt.amt; }, 0);
+    if (amount > 0 && sum > 0 && Math.abs(sum - amount) > 0.005) {
+      return mergeBazarParts(stored.map(function (pt) {
+        return { cat: pt.cat, amt: pt.amt * amount / sum };
+      }));
+    }
+    return stored;
+  }
+  /* পুরোনো এন্ট্রি: আগের খাতই থাকবে, টাকা খাতগুলোতে সমান ভাগে চার্টে যাবে */
+  var cats = categoriesOf(x);
+  var each = cats.length ? amount / cats.length : amount;
+  return mergeBazarParts(cats.map(function (c) { return { cat: c, amt: each }; }));
+}
+function updateAutoPreview(scope, fromItem) {
+  if (!scope) return;
+  var itemEl = scope.querySelector('[name="item"]');
+  var amtEl = scope.querySelector('[name="amount"]');
+  var prev = scope.querySelector(".mm-auto-preview");
+  if (!itemEl || !prev) return;
+  var preserve = prev.getAttribute("data-preserve-cats");
+  if (preserve) {
+    var cats = splitMulti(preserve);
+    var total0 = amtEl ? validAmount(amtEl.value) : 0;
+    var each0 = cats.length ? total0 / cats.length : total0;
+    prev.innerHTML = "পুরোনো এন্ট্রি — আগের খাতই থাকবে: " + cats.map(function (c) {
+      return esc(c) + (total0 > 0 ? " " + money(each0) : "");
+    }).join(" · ");
+    prev.className = "mm-auto-preview show";
+    if (typeof applyPrefs === "function") applyPrefs();
+    return;
+  }
+  var parsed = parseBazarItems(itemEl.value);
+  if (!parsed.length) { prev.className = "mm-auto-preview"; prev.textContent = ""; return; }
+  var pricedSum = parsed.reduce(function (a, x) { return a + (x.amt || 0); }, 0);
+  if (fromItem && pricedSum > 0 && amtEl) amtEl.value = String(Math.round(pricedSum * 100) / 100);
+  var total = amtEl ? validAmount(amtEl.value) : pricedSum;
+  var parts = bazarParts(itemEl.value, total || pricedSum);
+  var sum = parts.reduce(function (a, x) { return a + x.amt; }, 0);
+  prev.innerHTML = "অটো খাত: " + parts.map(function (x) {
+    var pct = sum > 0 ? Math.round(x.amt / sum * 100) : 0;
+    return esc(x.cat) + (x.amt > 0 ? " " + money(x.amt) + " (" + bnNum(pct) + "%)" : "");
+  }).join(" · ") + (pricedSum > 0 ? " · মোট " + money(pricedSum) : "");
+  prev.className = "mm-auto-preview show";
+  if (typeof applyPrefs === "function") applyPrefs();
+}
+function bindAutoPreview(scope, row) {
+  if (!scope) return;
+  var itemEl = scope.querySelector('[name="item"]');
+  var amtEl = scope.querySelector('[name="amount"]');
+  if (!itemEl || itemEl.getAttribute("data-auto-bound")) return;
+  if (row && !row.autoCat) {
+    var prevEl = scope.querySelector(".mm-auto-preview");
+    if (prevEl) prevEl.setAttribute("data-preserve-cats", categoriesOf(row).join(", "));
+  }
+  itemEl.setAttribute("data-auto-bound", "1");
+  itemEl.addEventListener("input", function () { updateAutoPreview(scope, true); });
+  if (amtEl) amtEl.addEventListener("input", function () { updateAutoPreview(scope, false); });
+  updateAutoPreview(scope, false);
+}
 function splitMulti(v) {
   return String(v || "").split(",").map(function (x) { return x.trim(); })
     .filter(function (x) { return !!x; });
@@ -6776,49 +7319,6 @@ function confirmModal(message, fn) {
 function field(label, inner, wide) {
   return '<div class="mm-field' + (wide ? " mm-wide" : "") + '"><label class="mm-label">' + esc(label) + "</label>" + inner + "</div>";
 }
-function memberSelect(name, ariaLabel, opts) {
-  opts = opts || {};
-  var h = '<select name="' + name + '" aria-label="' + esc(ariaLabel) + '" class="mm-select"' + (opts.required ? " required" : "") + ">";
-  if (opts.placeholder) h += '<option value="">' + esc(opts.placeholder) + "</option>";
-  if (!S.members.length && !opts.placeholder) h += '<option value="">আগে সদস্য যোগ করুন</option>';
-  S.members.forEach(function (m) {
-    h += '<option value="' + m.id + '" data-no-translate' +
-      (opts.value === m.id ? " selected" : "") + ">" + esc(m.name) + "</option>";
-  });
-  return h + "</select>";
-}
-/* বাজার একাধিক সিলেক্ট: আগের ড্রপডাউন ঘরটাই — চাপ দিলে আগের সারি-লিস্ট
-   খোলে (ডানদিকে গোল চিহ্ন), ২-৩টায় চাপ দিলে একাধিক অন/অফ হয়, লিস্ট
-   খোলাই থাকে, বাইরে চাপ দিলে বন্ধ। বেছে নেওয়াগুলো ঘরে
-   কমা দিয়ে জোড়া দেখায়। একটাই এন্ট্রি, একটাই টাকা — ভাগ হয় না। */
-function multiItemsOf(group, selected) {
-  var items = group === "buyer"
-    ? S.members.map(function (m) { return { value: String(m.id), label: m.name }; })
-    : MARKET_CATEGORIES.map(function (c) { return { value: c, label: c }; });
-  (selected || []).forEach(function (v) {
-    v = String(v);
-    if (!items.some(function (it) { return it.value === v; })) {
-      items.unshift({ value: v, label: group === "buyer" ? nameOf(Number(v)) : v });
-    }
-  });
-  return items;
-}
-function multiOrderedSel(group, selected) {
-  var sel = (selected || []).map(String);
-  return multiItemsOf(group, sel)
-    .filter(function (it) { return sel.indexOf(it.value) >= 0; })
-    .map(function (it) { return it.value; });
-}
-function multiLabels(group, selected) {
-  var items = multiItemsOf(group, selected);
-  return multiOrderedSel(group, selected).map(function (v) {
-    var it = items.find(function (x) { return x.value === v; });
-    return it ? it.label : v;
-  });
-}
-function multiFieldText(group, selected) {
-  return multiLabels(group, selected).join(", ");
-}
 /* নামের প্রথম অক্ষর (কার/মাত্রাসহ): রাতুল→রা, মুহিব→মু, আক্তার→আ */
 function initialOf(label) {
   var s = String(label || "").trim();
@@ -6833,176 +7333,6 @@ function initialOf(label) {
   var m = s.match(/^[\s\S][\u0981-\u0983\u09be-\u09c4\u09c7-\u09c8\u09cb-\u09cd\u09d7\u09e2-\u09e3]*/);
   return m ? m[0] : s.charAt(0);
 }
-var multiMeasureCtx = null;
-/* ঘর বর্ডারের ভেতরেই থাকবে: পুরো জোড়া নাম না আঁটলে শেষের
-   নামগুলো একে একে ছোট প্রথম অক্ষরে (রা. আ. ত.) বদলে যায়।
-   শুধু এই ঘরের দেখানো লেখা — এন্ট্রি/বিস্তারিত/রসিদে পুরো নামই থাকে। */
-function fitMultiFieldBtn(btn) {
-  if (!btn) return;
-  var group = btn.getAttribute("data-multi-open");
-  var sel = [];
-  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
-  var labels = multiLabels(group, sel);
-  var span = btn.querySelector("span");
-  if (!span || !labels.length) return;
-  btn.title = labels.join(", ");
-  var avail = span.clientWidth;
-  if (!avail) return; /* এখনো লেআউট হয়নি — bind-এর rAF আবার ডাকবে */
-  if (!multiMeasureCtx) {
-    try { multiMeasureCtx = document.createElement("canvas").getContext("2d"); } catch (e) {}
-  }
-  var full = labels.join(", ");
-  if (!multiMeasureCtx || labels.length < 2) { span.textContent = full; return; }
-  var cs = window.getComputedStyle(span);
-  multiMeasureCtx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-  var measure = function (t) { return multiMeasureCtx.measureText(t).width; };
-  if (measure(full) <= avail) { span.textContent = full; return; }
-  for (var k = labels.length - 1; k >= 0; k--) {
-    var head = labels.slice(0, k).join(", ");
-    var tail = labels.slice(k).map(function (l) { return initialOf(l) + "."; }).join(" ");
-    var cand = head ? head + ", " + tail : tail;
-    /* ছোট অক্ষর আসলে আরো সরু, তাই পুরো মাপে মাপলেও আঁটবেই */
-    if (measure(cand) <= avail || k === 0) {
-      span.innerHTML = (head ? esc(head) + ", " : "") +
-        "<small>" + esc(tail) + "</small>";
-      return;
-    }
-  }
-}
-function fitAllMultiFields() {
-  document.querySelectorAll(".mm-multi-field-btn").forEach(fitMultiFieldBtn);
-}
-function multiFieldHtml(label, group, selected, noTranslate) {
-  var sel = multiOrderedSel(group, selected || []);
-  var txt = multiFieldText(group, sel);
-  return '<div class="mm-field"><label class="mm-label">' + esc(label) + "</label>" +
-    '<button type="button" class="mm-multi-field-btn" data-multi-open="' + group + '"' +
-    ' data-multi-selected="' + esc(JSON.stringify(sel)) + '"' +
-    (txt ? ' title="' + esc(txt) + '"' : "") +
-    ' aria-label="' + esc(label) + '" aria-haspopup="listbox" aria-expanded="false">' +
-    '<span class="' + (txt ? "" : "empty") + '"' +
-    (noTranslate && txt ? " data-no-translate" : "") + ">" +
-    esc(txt || "বেছে নাও") + "</span>" +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>';
-}
-function buyerFieldHtml(selectedIds) {
-  if (!S.members.length && !(selectedIds || []).length) {
-    return '<div class="mm-field"><label class="mm-label">কে কিনেছে?</label>' +
-      emptyHtml("আগে সদস্য যোগ করুন।") + "</div>";
-  }
-  return multiFieldHtml("কে কিনেছে?", "buyer", selectedIds || [], true);
-}
-function categoryFieldHtml(selectedCats) {
-  return multiFieldHtml("কোন খাত?", "category", selectedCats || [], false);
-}
-var pickState = null;
-function refreshMultiFieldBtn(btn) {
-  var group = btn.getAttribute("data-multi-open");
-  var sel = [];
-  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
-  sel = multiOrderedSel(group, sel);
-  btn.setAttribute("data-multi-selected", JSON.stringify(sel));
-  var txt = multiFieldText(group, sel);
-  var span = btn.querySelector("span");
-  if (span) {
-    span.textContent = txt || "বেছে নাও";
-    span.classList.toggle("empty", !txt);
-    if (group === "buyer" && txt) span.setAttribute("data-no-translate", "");
-    else span.removeAttribute("data-no-translate");
-  }
-  if (txt) fitMultiFieldBtn(btn); else btn.removeAttribute("title");
-  if (typeof applyPrefs === "function") applyPrefs();
-}
-function closePick() {
-  if (!pickState) return;
-  var st = pickState;
-  pickState = null;
-  if (st.wrap && st.wrap.parentNode) st.wrap.parentNode.removeChild(st.wrap);
-  if (st.btn) st.btn.setAttribute("aria-expanded", "false");
-  document.removeEventListener("keydown", st.onKey, true);
-  navCloseOverlay("pick");
-}
-function openPick(btn) {
-  closePick();
-  var group = btn.getAttribute("data-multi-open");
-  var sel = [];
-  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
-  sel = sel.map(String);
-  var items = multiItemsOf(group, sel);
-  var label = group === "buyer" ? "কে কিনেছে?" : "কোন খাত?";
-  var wrap = document.createElement("div");
-  wrap.className = "mm-pick-wrap";
-  var rows = items.map(function (it) {
-    var on = sel.indexOf(it.value) >= 0;
-    return '<button type="button" class="mm-pick-row' + (on ? " on" : "") +
-      '" data-pick="' + esc(it.value) + '" role="option" aria-selected="' + on + '">' +
-      "<span" + (group === "buyer" ? " data-no-translate" : "") + ">" +
-      esc(it.label) + '</span><i class="mm-pick-circle"></i></button>';
-  }).join("");
-  wrap.innerHTML =
-    '<button type="button" class="mm-pick-scrim" data-close-pick aria-label="বন্ধ করুন"></button>' +
-    '<div class="mm-pick-panel" role="listbox" aria-multiselectable="true" aria-label="' +
-    esc(label) + '"><div class="mm-pick-list">' + rows + "</div></div>";
-  document.body.appendChild(wrap);
-  /* পেজ কোনোভাবে পাশে সরে থাকলে লিস্ট খোলার সময় সোজা করে দাও,
-     যাতে লেখা বামে কেটে না যায় */
-  if (window.scrollX) window.scrollTo(0, window.scrollY);
-  btn.setAttribute("aria-expanded", "true");
-  var onKey = function (e) {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePick(); }
-  };
-  pickState = { wrap: wrap, btn: btn, group: group, onKey: onKey };
-  document.addEventListener("keydown", onKey, true);
-  navOpenOverlay("pick");
-  wrap.querySelector("[data-close-pick]").addEventListener("click", closePick);
-  wrap.querySelector(".mm-pick-list").addEventListener("click", function (e) {
-    var row = e.target.closest ? e.target.closest("[data-pick]") : null;
-    if (!row || !pickState) return;
-    var v = row.getAttribute("data-pick");
-    var cur = [];
-    try { cur = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (err) {}
-    cur = cur.map(String);
-    var i = cur.indexOf(v);
-    if (i >= 0) cur.splice(i, 1); else cur.push(v);
-    btn.setAttribute("data-multi-selected", JSON.stringify(cur));
-    row.classList.toggle("on", i < 0);
-    row.setAttribute("aria-selected", String(i < 0));
-    refreshMultiFieldBtn(btn);
-  });
-  if (typeof applyPrefs === "function") applyPrefs();
-}
-function bindMultiFields(root) {
-  if (!root) return;
-  root.querySelectorAll("[data-multi-open]").forEach(function (btn) {
-    if (!btn.getAttribute("data-multi-bound")) {
-      btn.setAttribute("data-multi-bound", "1");
-      btn.addEventListener("click", function () { openPick(btn); });
-    }
-    fitMultiFieldBtn(btn);
-  });
-  /* লেআউট/ফন্ট বসার পর আবার মেপে ছোট অক্ষর ঠিক করা */
-  if (window.requestAnimationFrame) {
-    requestAnimationFrame(function () {
-      root.querySelectorAll("[data-multi-open]").forEach(fitMultiFieldBtn);
-    });
-  }
-  if (!window.__mmMultiFitResize) {
-    window.__mmMultiFitResize = true;
-    var t = null;
-    window.addEventListener("resize", function () {
-      clearTimeout(t);
-      t = setTimeout(fitAllMultiFields, 120);
-    });
-  }
-}
-function multiSelected(root, group) {
-  if (!root) return [];
-  var btn = root.querySelector('[data-multi-open="' + group + '"]');
-  if (!btn) return [];
-  var sel = [];
-  try { sel = JSON.parse(btn.getAttribute("data-multi-selected") || "[]"); } catch (e) {}
-  return multiOrderedSel(group, sel);
-}
 function amountInput(name, ariaLabel, value) {
   return '<input name="' + name + '" aria-label="' + esc(ariaLabel) +
     '" class="mm-input mm-amount-input" placeholder="৳" type="text" inputmode="none" readonly required value="' +
@@ -7010,45 +7340,65 @@ function amountInput(name, ariaLabel, value) {
 }
 function emptyHtml(text) { return '<div class="mm-empty">' + esc(text) + "</div>"; }
 function rowItem(leftHtml, amount, amountColor, actionsHtml) {
-  return '<div class="mm-rowitem">' + leftHtml + '<div class="mm-row-actions">' +
+  return '<div class="mm-rowitem">' + leftHtml + '<div class="mm-row-side">' +
     '<span class="mm-amount"' + (amountColor ? ' style="color:' + amountColor + '"' : "") + ">" + esc(amount) + "</span>" +
-    (actionsHtml || "") + "</div></div>";
+    (actionsHtml ? '<span class="mm-row-actions">' + actionsHtml + "</span>" : "") +
+    "</div></div>";
 }
 var PENCIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
 function rowActions(kind, id, opts) {
   opts = opts || {};
   var h = "";
-  if (opts.pdf) h += '<button type="button" class="mm-secondary" data-pdf="' + kind + ":" + id + '">PDF ডাউনলোড</button>';
+  if (opts.pdf) h += '<button type="button" class="mm-row-act pdf-mini" aria-label="PDF ডাউনলোড" data-pdf="' + kind + ":" + id + '">PDF</button>';
   h += '<button type="button" class="mm-edit-btn" aria-label="এডিট" title="এডিট" data-edit="' + kind + ":" + id + '">' +
     PENCIL_ICON + "</button>";
-  h += '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="' + kind + ":" + id + '">×</button>';
+  h += '<button type="button" class="mm-row-act danger" aria-label="মুছুন" data-del="' + kind + ":" + id + '">×</button>';
   return h;
 }
 function nameHtml(id) { return '<b data-no-translate>' + esc(nameOf(id)) + "</b>"; }
 
 /* ---------- অটো মিল ---------- */
+function autoMemberIds() {
+  var auto = S.autoMeals || {};
+  var ids = Array.isArray(auto.memberIds) ? auto.memberIds.map(Number) : [];
+  return ids.filter(function (id, i) {
+    return id && ids.indexOf(id) === i &&
+      S.members.some(function (m) { return m.id === id; });
+  });
+}
 function runAutoMeals() {
   var auto = S.autoMeals;
   if (!auto.enabled || !auto.startDate || !S.members.length) return 0;
+  var ids = autoMemberIds();
+  if (!ids.length) return 0;
   var start = new Date(auto.startDate + "T00:00:00Z");
   var end = new Date(today + "T00:00:00Z");
   if (isNaN(start.getTime()) || start > end) return 0;
-  var existing = {};
-  S.mealEntries.forEach(function (r) { existing[r.date + "|" + r.memberId] = true; });
+  var autoExisting = {}, anyExisting = {};
+  S.mealEntries.forEach(function (r) {
+    anyExisting[r.date + "|" + r.memberId] = true;
+    if (r.auto) autoExisting[r.date + "|" + r.memberId] = true;
+  });
   var locked = {};
   S.monthLocks.forEach(function (m) { locked[m] = true; });
   var skips = {};
   (auto.skips || []).forEach(function (k) { skips[k] = true; });
+  var since = auto.memberSince || {};
   var added = 0, guard = 0, cursor = new Date(start);
   while (cursor <= end && guard < 2000) {
     guard++;
     var date = cursor.toISOString().slice(0, 10);
     if (!locked[date.slice(0, 7)]) {
-      S.members.forEach(function (member) {
-        var key = date + "|" + member.id;
-        if (skips[key] || existing[key]) return;
-        S.mealEntries.push({ id: nid(), date: date, memberId: member.id, count: auto.dailyCount, note: "অটো মিল", auto: true });
-        existing[key] = true;
+      ids.forEach(function (memberId) {
+        var key = date + "|" + memberId;
+        if (skips[key] || autoExisting[key]) return;
+        if (since[memberId] && date < since[memberId]) return;
+        /* আগের দিনে হাতে মিল দেওয়া থাকলে পুরোনো হিসাব বদলাবে না;
+           আজ টিক দিলে আজকের অটো মিল উঠবে */
+        if (date < today && anyExisting[key]) return;
+        S.mealEntries.push({ id: nid(), date: date, memberId: memberId, count: 1, note: "অটো মিল", auto: true });
+        autoExisting[key] = true;
+        anyExisting[key] = true;
         added++;
       });
     }
@@ -7056,6 +7406,42 @@ function runAutoMeals() {
   }
   if (added) save();
   return added;
+}
+function syncAutoSelection(ids) {
+  var auto = S.autoMeals;
+  var next = (ids || []).map(Number).filter(function (id, i, arr) {
+    return id && arr.indexOf(id) === i &&
+      S.members.some(function (m) { return m.id === id; });
+  });
+  var prev = autoMemberIds();
+  if (!auto.memberSince || typeof auto.memberSince !== "object") auto.memberSince = {};
+  next.forEach(function (id) {
+    if (prev.indexOf(id) < 0 || !auto.memberSince[id]) auto.memberSince[id] = today;
+  });
+  prev.forEach(function (id) {
+    if (next.indexOf(id) < 0) delete auto.memberSince[id];
+  });
+  auto.memberIds = next;
+  auto.dailyCount = 1;
+  save();
+  return auto.enabled ? runAutoMeals() : 0;
+}
+function setAutoMealsEnabled(on, selectedIds) {
+  var auto = S.autoMeals;
+  if (on) {
+    var wasEnabled = !!auto.enabled;
+    auto.enabled = true;
+    if (!wasEnabled || !auto.startDate) auto.startDate = today;
+    auto.dailyCount = 1;
+    if (!auto.memberSince || typeof auto.memberSince !== "object") auto.memberSince = {};
+    if (!wasEnabled) auto.memberSince = {};
+    auto.memberIds = [];
+    return syncAutoSelection(selectedIds || []);
+  }
+  auto.enabled = false;
+  auto.memberSince = {};
+  save();
+  return 0;
 }
 
 
@@ -7080,21 +7466,22 @@ function budgetTotalOf(b) {
 }
 function budgetPct(part, total) { return total > 0 ? Math.round(part / total * 100) : 0; }
 function budgetBoxHtml(sums, budgetTotal) {
-  var h = '<button type="button" class="mm-budget-box" id="budget-box" aria-label="মাসের বাজেট — সেটিংয়ে বদলাও">';
+  var h = '<button type="button" class="mm-budget-box" id="budget-box" aria-label="মাসের বাজেট — সেটিংয়ে বদলাও">' +
+    '<span class="bb-lbl">মোট বাজেট</span>';
   if (budgetTotal > 0) {
     var baki = budgetTotal - sums.deposit;
-    h += '<span class="bb-total">মোট বাজেট ' + money(budgetTotal) + "</span>" +
-      '<span class="bb-baki">' + (baki > 0
+    h += '<span class="bb-amt">' + money(budgetTotal) + "</span>" +
+      '<span class="bb-row">' + (baki > 0
         ? "বাকি " + money(baki) + " (" + bnNum(budgetPct(baki, budgetTotal)) + "%)"
         : baki < 0
           ? "বেশি উঠছে " + money(-baki) + " (" + bnNum(budgetPct(-baki, budgetTotal)) + "%)"
           : "বাকি " + money(0) + " (০%)") + "</span>" +
-      '<span class="bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
+      '<span class="bb-row bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
       '<span class="bb-pct">' + bnNum(budgetPct(sums.deposit, budgetTotal)) + "% উঠছে</span>";
   } else {
-    h += '<span class="bb-total">মোট বাজেট লেখা নাই</span>' +
-      '<span class="bb-baki">সেটিংয়ে লেখো</span>' +
-      '<span class="bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
+    h += '<span class="bb-amt">লেখা নাই</span>' +
+      '<span class="bb-row">সেটিংয়ে লেখো</span>' +
+      '<span class="bb-row bb-uthche">উঠছে ' + money(sums.deposit) + "</span>" +
       '<span class="bb-pct">—% উঠছে</span>';
   }
   return h + "</button>";
@@ -7139,24 +7526,22 @@ function bazarCatMeta(cat) {
 }
 function bazarRowHtml(x) {
   var meta = bazarCatMeta(categoriesOf(x)[0]);
-  /* নামের পাশে ছোট ছবি: আপলোড করা থাকলে আসল ছবিটাই, না থাকলে ছবির চিহ্ন;
-     এই সাইডে শুধু ছবিই — চাপ দিলে শুধু আপলোড করা ছবিটা খুলবে, রসিদ আসবে না */
+  /* ছবি/রসিদ/কলম/× — চারটাই ছোট, ডানদিকে এক সারিতে।
+     ছবির সাইডে শুধু ছবিই, রসিদের সাইডে শুধু রসিদ/বিস্তারিত। */
   var thumb = x.photo
     ? '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' +
       '<img src="' + esc(x.photo) + '" alt="রসিদের ছবি"></button>'
     : '<button type="button" class="mm-bazar-thumb" data-photo="' + x.id + '" aria-label="রসিদের ছবি দেখো">' + IMAGE_ICON + "</button>";
-  var hasItem = !!String(x.item || "").trim();
-  var subParts = ['<span data-no-translate>' + esc(buyerNamesOf(x)) + "</span>"];
-  if (hasItem) subParts.push(categorySpansHtml(x));
+  var subParts = ['<span data-no-translate>' + esc(buyerNamesOf(x)) + "</span>", esc(receiptDateBn(x.date))];
   if (x.note) subParts.push('<span data-no-translate>' + esc(x.note) + "</span>");
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
-    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b>" + thumb + "</div>" +
+    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b></div>" +
     '<div class="mm-sub">' + subParts.join(" • ") + "</div></div>" +
-    '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
-    '<span class="mm-bazar-actions">' +
+    '<div class="mm-row-side"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
+    '<span class="mm-row-actions mm-bazar-actions">' + thumb +
     '<button type="button" class="mm-receipt-btn" aria-label="বিস্তারিত দেখো" data-bazar-detail="' + x.id + '">' + RECEIPT_ICON + "</button>" +
-    '<button type="button" class="mm-edit-btn" aria-label="এডিট" title="এডিট" data-edit="market:' + x.id + '">' + PENCIL_ICON + '</button>' +
-    '<button type="button" class="mm-danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
+    '<button type="button" class="mm-edit-btn" aria-label="এডিট" title="এডিট" data-edit="market:' + x.id + '">' + PENCIL_ICON + "</button>" +
+    '<button type="button" class="mm-row-act danger" aria-label="মুছুন" data-del="market:' + x.id + '">×</button>' +
     "</span></div></div>";
 }
 function receiptDateBn(dateStr) {
@@ -7188,8 +7573,8 @@ function showBazarDetail(id) {
     '<div><span>টাকা</span><b style="color:var(--red)">−' + money(x.amount) + "</b></div></div>" +
     receiptCardHtml(x) +
     '<div class="mm-split">' +
-    '<button type="button" class="mm-primary" id="bazar-receipt-dl">রসিদ ডাউনলোড</button>' +
-    '<button type="button" class="mm-secondary" id="bazar-receipt-pdf">PDF ডাউনলোড</button>' +
+    '<button type="button" class="mm-secondary" id="bazar-receipt-dl">রসিদ ডাউনলোড</button>' +
+    '<button type="button" class="mm-secondary pdf-mini" id="bazar-receipt-pdf" aria-label="PDF ডাউনলোড">PDF</button>' +
     '<button type="button" class="mm-secondary" id="bazar-detail-close">বন্ধ করো</button></div>';
   var m = openModal("বিস্তারিত", body);
   m.querySelector("#bazar-receipt-dl").addEventListener("click", function () { downloadBazarReceiptPng(x); });
@@ -9538,8 +9923,8 @@ function render() {
     '<div class="mm-hero-bar"><i style="width:' + spentPct + '%"></i></div>' +
     '<div class="mm-hero-note">' + heroNote + "</div></div>" +
     '<div class="mm-stat-grid">' +
-    '<div class="mm-card mm-kpi"><small style="color:var(--green);font-weight:650">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + '</strong><div class="mm-kpi-sub">' + bnNum(d.members.length) + " জন সদস্য</div></div>" +
-    '<div class="mm-card mm-kpi"><small style="color:var(--red);font-weight:650">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
+    '<div class="mm-card mm-kpi"><small style="color:var(--green)">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + '</strong><div class="mm-kpi-sub">' + bnNum(d.members.length) + " জন সদস্য</div></div>" +
+    '<div class="mm-card mm-kpi"><small style="color:var(--red)">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
     "</div>" +
     '<div class="mm-meal-rate-line"><span>মিল রেট</span> <b>' + money(sums.rate) + "</b></div>";
   var updateBannerDismiss = document.getElementById("update-banner-dismiss");
@@ -9571,9 +9956,9 @@ function render() {
   saveUiState();
 }
 function pdfPanelHtml() {
-  return '<div class="mm-panel"><h2>📄 মাসিক PDF রিপোর্ট</h2>' +
-    '<p class="mm-note">নির্বাচিত মাসের সব বাজার, জমা, মিল ও সদস্যভিত্তিক চূড়ান্ত হিসাব একসঙ্গে সাজিয়ে PDF ফাইল হিসেবে ডাউনলোড হবে।</p>' +
-    '<button type="button" class="mm-primary" id="pdf-btn">PDF ডাউনলোড করুন</button></div>';
+  return '<div class="mm-pdf-row"><button type="button" class="mm-pdf-btn" id="pdf-btn" aria-label="PDF ডাউনলোড করুন">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6m0 6 2.5-2.5M12 18l-2.5-2.5"/></svg>' +
+    "PDF</button></div>";
 }
 
 
@@ -9597,7 +9982,7 @@ var MORE_META = {
   dues: ["ধার নেওয়া ও পরিশোধ", "q-purple", '<path d="M11 17a4.5 4.5 0 0 1-6.4 0L2 14.4a2 2 0 0 1 2.8-2.8l1.7 1.7V6a2 2 0 0 1 4 0v5"/><path d="M10.5 5.5a2 2 0 0 1 4 0V11M14.5 6.5a2 2 0 0 1 4 0V13a8 8 0 0 1-8 8h-1.2"/>'],
   calendar: ["ক্যালেন্ডার ও অতিথি মিল", "q-blue", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   reports: ["রিপোর্ট, PDF, মাস বন্ধ", "q-green", '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'],
-  people: ["সদস্য যোগ, এডিট, মুছুন", "q-amber", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
+  people: ["নাম বদলানো আর মুছা", "q-amber", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
   manager: ["নাম, পরিচিতি, PDF-এর লেখা", "q-purple", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'],
   managerInfo: ["PIN, ফন্ট, ভাষা, ব্যাকআপ", "q-blue", '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/>']
 };
@@ -9625,30 +10010,36 @@ function expenseChartHtml(d, sums) {
   if (!d.market.length || !sums.marketTotal) {
     return h + emptyHtml("এই মাসে এখনো কোনো খরচের তথ্য নেই।") + "</div>";
   }
+  /* এক এন্ট্রির ভাগ (মাছ/মাংস) আলাদা খাতে, আলাদা এন্ট্রির একই খাত একসাথে যোগ */
   var grouped = {};
   d.market.forEach(function (x) {
-    var k = categoryTextOf(x);
-    grouped[k] = (grouped[k] || 0) + x.amount;
+    entryParts(x).forEach(function (pt) {
+      grouped[pt.cat] = (grouped[pt.cat] || 0) + pt.amt;
+    });
   });
   var rows = Object.keys(grouped).map(function (k) { return [k, grouped[k]]; })
+    .filter(function (r) { return r[1] > 0; })
     .sort(function (a, b) { return b[1] - a[1]; });
-  var colors = ["#e5484d", "#2f6fed", "#f59e0b", "#079e57", "#6d4bd8", "#06a6c1", "#d94b8c", "#7a9a01", "#8a6d3b", "#5b6b7a"];
+  var catColors = {
+    "মাংস": "#e5484d", "মাছ": "#2f6fed", "সবজি": "#079e57", "চাল": "#f59e0b",
+    "ডাল": "#a16207", "ডিম": "#ea7a0a", "তেল-মসলা": "#6d4bd8", "জ্বালানি": "#dc2626",
+    "ওষুধ": "#db2777", "পরিষ্কার-পরিচ্ছন্নতা": "#0d9488", "রান্নাঘরের সামগ্রী": "#64748b",
+    "নাস্তা ও খাবার": "#c026d3", "অন্যান্য": "#94a3b8"
+  };
   var acc = 0, stops = [];
-  rows.forEach(function (r, i) {
+  rows.forEach(function (r) {
     var from = acc / sums.marketTotal * 360;
     acc += r[1];
     var to = acc / sums.marketTotal * 360;
-    stops.push(colors[i % colors.length] + " " + from + "deg " + to + "deg");
+    stops.push((catColors[r[0]] || "#94a3b8") + " " + from + "deg " + to + "deg");
   });
   h += '<div class="mm-chart-wrap"><div class="mm-donut" role="img" aria-label="খাতভিত্তিক খরচের গোল চার্ট:" style="background:conic-gradient(' +
-    stops.join(",") + ')"></div><div class="mm-legend">' +
-    '<div class="mm-legend-row mm-legend-total"><span class="mm-legend-name">মোট বাজার</span>' +
-    '<span class="mm-legend-value"><b>' + money(sums.marketTotal) + "</b></span></div>";
-  rows.forEach(function (r, i) {
+    stops.join(",") + ')"><span class="mm-donut-center"><small>মোট খরচ</small><b>' +
+    money(sums.marketTotal) + '</b></span></div><div class="mm-legend">';
+  rows.forEach(function (r) {
     h += '<div class="mm-legend-row"><span class="mm-legend-name">' +
-      '<i class="mm-dot" style="background:' + colors[i % colors.length] + '"></i>' + esc(r[0]) +
-      (i === 0 ? " (সবচেয়ে বেশি)" : "") + "</span>" +
-      '<span class="mm-legend-value"><b>' + money(r[1]) + '</b><span class="mm-legend-pct">' +
+      '<i class="mm-dot" style="background:' + (catColors[r[0]] || "#94a3b8") + '"></i>' + esc(r[0]) +
+      '</span><span class="mm-legend-value"><b>' + money(r[1]) + '</b><span class="mm-legend-pct">' +
       bnNum(Math.round(r[1] / sums.marketTotal * 100)) + "%</span></span></div>";
   });
   return h + "</div></div></div>";
@@ -9660,7 +10051,7 @@ function viewHome(d, sums) {
   h += '<div class="mm-panel"><div class="mm-sec-head"><h2>মাসিক সদস্য হিসাব</h2>' +
     '<button type="button" class="mm-sec-link" data-goto-tab="deposit">জমা দেখো</button></div>';
   if (!d.members.length) {
-    h += emptyHtml("এখনো সদস্য যোগ করা হয়নি। সদস্য ট্যাব থেকে নাম যোগ করুন।");
+    h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
   } else {
     var avatarColors = ["#079e57", "#2f6fed", "#d97706", "#6d4bd8", "#e5484d", "#06a6c1"];
     d.members.forEach(function (p, i) {
@@ -9668,7 +10059,7 @@ function viewHome(d, sums) {
       var guest = memberGuestMeals(d, p.id);
       h += '<div class="mm-rowitem"><div class="mm-member-line">' +
         '<span class="mm-avatar" data-no-translate style="background:' +
-        avatarColors[i % avatarColors.length] + '">' + esc(String(p.name || "?").trim().charAt(0) || "?") + "</span>" +
+        avatarColors[i % avatarColors.length] + '">' + esc(initialOf(p.name) || "?") + "</span>" +
         "<div>" + nameHtml(p.id) +
         '<div class="mm-guest-line">' + (guest > 0 ? "অতিথি মিল " + bnNum(guest) + "টা" : "&nbsp;") + "</div></div></div>" +
         '<div class="mm-amt-col"><span class="mm-amount" style="color:var(--green)">' + money(paid) + "</span>" +
@@ -9692,18 +10083,15 @@ function viewHome(d, sums) {
 function viewMarket(d) {
   var h = '<div class="mm-panel"><h2>🛒 নতুন বাজার/খরচ যোগ করুন</h2><form id="market-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += buyerFieldHtml(S.members.length ? [S.members[0].id] : []);
+  h += nameFieldHtml("buyer", "কে কিনেছে?", S.members.length ? S.members[0].name : "", { multi: true });
+  h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" type="text" autocomplete="off" placeholder="যেমন: মাছ ১০০০, মাংস ২০০০" required>', true);
+  h += '<div class="mm-auto-preview mm-wide"></div>';
   h += field("টাকার পরিমাণ",
     '<div class="mm-amount-photo">' + amountInput("amount", "টাকার পরিমাণ") +
     '<button type="button" class="mm-photo-btn" id="market-photo-btn" aria-label="বাজারের রসিদের ছবি যোগ করুন">' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="11" r="1.6"/><path d="m21 17-4.5-4.5L9 20"/><path d="M18 2.5v4M16 4.5h4"/></svg></button>' +
-    '<input name="photo" aria-label="বাজারের রসিদের ছবি" type="file" accept="image/*" style="display:none"></div>' +
-    '<div class="mm-photo-preview" id="market-photo-preview" style="display:none">' +
-    '<button type="button" class="mm-photo-thumb" id="market-photo-thumb" aria-label="রসিদের ছবি বদলান">' +
-    '<img id="market-photo-img" alt="রসিদের ছবি"></button>' +
-    '<span class="mm-photo-name">রসিদের ছবি যোগ হইছে</span>' +
-    '<button type="button" class="mm-photo-remove" id="market-photo-remove" aria-label="রসিদের ছবি মুছুন">×</button></div>');
-  h += categoryFieldHtml([MARKET_CATEGORIES[0]]);
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L17 11l3 3"/></svg></button>' +
+    '<button type="button" class="mm-photo-x" id="market-photo-remove" aria-label="রসিদের ছবি মুছুন" hidden>×</button>' +
+    '<input name="photo" aria-label="বাজারের রসিদের ছবি" type="file" accept="image/*" style="display:none"></div>', true);
   h += '</div><button type="submit" class="mm-primary">বাজার যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>বাজারের তালিকা</h2>';
   if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
@@ -9715,50 +10103,57 @@ function viewMarket(d) {
 function viewDeposit(d) {
   var h = '<div class="mm-panel"><h2>💰 টাকা জমা যোগ করুন</h2><form id="deposit-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += field("কে জমা দিল?", memberSelect("person", "কে জমা দিল?", { required: true }));
-  h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"), true);
-  h += '</div><button type="submit" class="mm-primary">জমা যোগ করুন</button></form></div>';
-  h += '<div class="mm-panel"><h2>জমার তালিকা</h2>';
-  if (!d.deposits.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
-  d.deposits.forEach(function (x) {
-    h += rowItem(
-      "<div>" + nameHtml(x.memberId) +
-        '<div class="mm-sub" style="color:var(--green);font-weight:650">' + esc(x.date) + " • জমা</div></div>",
-      money(x.amount), "var(--green)", rowActions("deposit", x.id, { pdf: true }));
-  });
-  h += '</div><div class="mm-panel"><h2>➕➖ সদস্যের টাকা যোগ / উত্তোলন</h2><form id="adjust-form"><div class="mm-grid">';
-  h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += field("সদস্য", memberSelect("person", "সদস্য", { required: true }));
-  h += field("লেনদেনের ধরন", '<select name="type" aria-label="লেনদেনের ধরন" class="mm-select">' +
-    '<option value="plus">＋ টাকা যোগ / জমা</option><option value="minus">− টাকা নেওয়া / উত্তোলন</option></select>');
+  h += nameFieldHtml("person", "কে জমা দিল?", "");
+  h += signChipsHtml(1);
   h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
-  h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" placeholder="যেমন: অতিরিক্ত টাকা দিল / ব্যক্তিগত প্রয়োজনে নিল">', true);
-  h += '</div><button type="submit" class="mm-primary">লেনদেন যোগ করুন</button></form>' +
-    '<p class="mm-note">＋ দিলে সদস্যের জমার হিসাবে যোগ হবে, − দিলে জমা থেকে বাদ যাবে।</p>';
-  d.adjustments.forEach(function (x) {
+  h += '</div><button type="submit" class="mm-primary" data-sign-submit data-plus-label="জমা যোগ করুন" data-minus-label="উত্তোলন যোগ করুন">জমা যোগ করুন</button></form></div>';
+  h += '<div class="mm-panel"><h2>জমার তালিকা</h2>';
+  var rows = d.deposits.map(function (x) { return { kind: "deposit", row: x }; })
+    .concat(d.adjustments.map(function (x) { return { kind: "adjustment", row: x }; }))
+    .sort(function (a, b) {
+      return String(b.row.date).localeCompare(String(a.row.date)) || (b.row.id - a.row.id);
+    });
+  if (!rows.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
+  rows.forEach(function (entry) {
+    var x = entry.row;
+    var minus = entry.kind === "adjustment" ? x.type === "minus" : x.amount < 0;
+    var label = minus ? "উত্তোলন" : entry.kind === "adjustment" ? "টাকা যোগ" : "জমা";
+    var idx = S.members.findIndex(function (m) { return m.id === x.memberId; });
     h += rowItem(
-      "<div>" + nameHtml(x.memberId) + " — " + (x.type === "minus" ? "টাকা নিয়েছে" : "টাকা যোগ করেছে") +
-        '<div class="mm-sub">' + esc(x.date) + (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
-      (x.type === "minus" ? "− " : "＋ ") + money(x.amount),
-      x.type === "minus" ? "var(--red)" : "var(--green)", rowActions("adjustment", x.id));
+      '<div class="mm-member-line">' + memberAvatarHtml(nameOf(x.memberId), idx) +
+        "<div>" + nameHtml(x.memberId) +
+        '<div class="mm-sub" style="color:' + (minus ? "var(--red)" : "var(--green)") + ';font-weight:700">' +
+        esc(receiptDateBn(x.date)) + " • " + label +
+        (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") +
+        "</div></div></div>",
+      (minus ? "−" : "+") + money(Math.abs(x.amount)),
+      minus ? "var(--red)" : "var(--green)",
+      rowActions(entry.kind, x.id, { pdf: true }));
   });
   return h + "</div>";
 }
 
 /* ---------- মিল হিসাব ---------- */
 var mealSelected = null;
-function viewMeals(d) {
-  if (!mealSelected) mealSelected = S.members.map(function (m) { return m.id; });
-  mealSelected = mealSelected.filter(function (id) { return S.members.some(function (m) { return m.id === id; }); });
+function viewMeals(d, sums) {
+  if (!mealSelected) {
+    mealSelected = S.autoMeals && S.autoMeals.enabled
+      ? autoMemberIds()
+      : S.members.map(function (m) { return m.id; });
+  }
+  mealSelected = mealSelected.filter(function (id) {
+    return S.members.some(function (m) { return m.id === id; });
+  });
   var allSel = S.members.length > 0 && mealSelected.length === S.members.length;
+  var autoOn = !!(S.autoMeals && S.autoMeals.enabled);
   var h = '<div class="mm-panel"><h2>🍚 মিল যোগ করুন</h2><form id="meal-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
   h += field("মিলের বিবরণ / কী মিল?", '<input name="note" aria-label="মিলের বিবরণ" class="mm-input" placeholder="যেমন: সকাল, দুপুর, রাত">');
   var checks = '<div class="mm-select-all-row"><label class="mm-check-label">' +
     '<input type="checkbox" id="meal-all" aria-label="সবাইকে নির্বাচন"' + (allSel ? " checked" : "") + "><b>সবাইকে নির্বাচন</b></label>" +
-    '<span class="mm-note" id="meal-sel-note">' +
-    (!S.members.length ? "কেউ নির্বাচিত নয়" : allSel ? "সব সদস্য নির্বাচিত" : bnNum(mealSelected.length) + " জন নির্বাচিত") + "</span></div>";
-  if (!S.members.length) checks += emptyHtml("আগে সদস্য যোগ করুন।");
+    '<label class="mm-check-label"><input type="checkbox" id="auto-meal-tick" aria-label="অটোমিল চালু করুন"' +
+    (autoOn ? " checked" : "") + "><b>অটোমিল চালু করুন</b></label></div>";
+  if (!S.members.length) checks += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
   else {
     checks += '<div class="mm-member-checks">' + S.members.map(function (m) {
       return '<label class="mm-member-check"><input type="checkbox" class="meal-check" value="' + m.id +
@@ -9772,51 +10167,51 @@ function viewMeals(d) {
     '<input name="count" id="meal-count" aria-label="মিল সংখ্যা" class="mm-input" type="number" min="1" step="1" value="1" required>' +
     '<button type="button" class="mm-secondary mm-step-btn mm-plus-btn" id="meal-plus" aria-label="মিল বাড়ান">＋</button></div>' +
     '<p class="mm-note">＋ চাপলে মিল ১ করে বাড়বে, − চাপলে ১ করে কমবে। একবারে সবাইকে বা বেছে নেওয়া সদস্যদের মিল যোগ করতে পারবে।</p>', true);
-  h += '</div><button type="submit" class="mm-primary">নির্বাচিত সবার মিল যোগ করুন</button></form></div>';
-  h += autoMealHtml();
+  h += '</div><div class="mm-meal-actions">' +
+    '<button type="submit" class="mm-primary">নির্বাচিত সবার মিল যোগ করুন</button>' +
+    '<button type="button" class="mm-secondary" id="meal-today-all">আজ সবার মিল যোগ</button>' +
+    "</div></form></div>";
   h += '<div class="mm-panel"><h2>সদস্যভিত্তিক মিলের হিসাব</h2>';
-  if (!d.members.length) h += emptyHtml("আগে সদস্য যোগ করুন।");
-  d.members.forEach(function (p) {
-    var g = memberGuestMeals(d, p.id);
-    h += rowItem(
-      "<div>" + nameHtml(p.id) + '<div class="mm-sub">এই মাসের মোট মিল' +
-        (g ? " (নিজের " + bnNum(memberOwnMeals(d, p.id)) + " + অতিথি " + bnNum(g) + ")" : "") + "</div></div>",
-      bnNum(memberMeals(d, p.id)) + " মিল");
-  });
+  if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
+  else h += mealTableHtml(d, sums);
   h += '</div><div class="mm-panel"><h2>দৈনিক মিলের তালিকা</h2>';
   if (!d.mealEntries.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.mealEntries.forEach(function (x) {
     h += rowItem(
-      "<div>" + nameHtml(x.memberId) + '<div class="mm-sub">' + esc(x.date) + " • মিল" +
+      "<div>" + nameHtml(x.memberId) + '<div class="mm-sub">' + esc(receiptDateBn(x.date)) + " • মিল" +
         (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
       bnNum(x.count) + " মিল", null, rowActions("meal", x.id));
   });
   return h + "</div>";
 }
-function autoMealHtml() {
-  var auto = S.autoMeals;
-  var h = '<div class="mm-panel"><h2>🔁 প্রতিদিনের অটো মিল</h2>' +
-    '<label class="mm-check-label"><input type="checkbox" id="auto-enabled" aria-label="প্রতিদিন স্বয়ংক্রিয়ভাবে মিল যোগ চালু"' +
-    (auto.enabled ? " checked" : "") + ">প্রতিদিন স্বয়ংক্রিয়ভাবে মিল যোগ চালু</label>" +
-    '<div class="mm-grid" style="margin-top:.625rem">';
-  h += field("শুরুর তারিখ", '<input id="auto-start" aria-label="শুরুর তারিখ" type="date" class="mm-input" value="' + esc(auto.startDate || today) + '">');
-  h += field("প্রতিদিন প্রত্যেক সদস্যের মিল", '<input id="auto-count" aria-label="প্রতিদিন প্রত্যেক সদস্যের মিল" class="mm-input" type="number" min="1" max="10" step="1" value="' + (auto.dailyCount || 1) + '">');
-  h += '</div><button type="button" class="mm-secondary" id="auto-save">অটো মিল সেটিংস সেভ</button>' +
-    '<p class="mm-note">অ্যাপ খুললে শুরুর তারিখ থেকে আজ পর্যন্ত বাদ না দেওয়া দিনগুলোর মিল যোগ হবে। অ্যাপ বন্ধ থাকা অবস্থায় ফোনে ব্যাকগ্রাউন্ডে কাজ করবে না; আবার অ্যাপ খুললে বাকি দিনগুলো হিসাব করবে।</p>' +
-    '<hr style="border:0;border-top:1px solid var(--line);margin:.75rem 0"><b>কোনো সদস্যকে নির্দিষ্ট দিনে বাদ দিন</b>' +
-    '<div class="mm-grid" style="margin-top:.5rem">';
-  h += field("তারিখ", '<input id="skip-date" aria-label="বাদ দেওয়ার তারিখ" type="date" class="mm-input" value="' + today + '">');
-  h += field("সদস্য", memberSelect("skip-person", "বাদ দেওয়ার সদস্য").replace('name="skip-person"', 'id="skip-person"'));
-  h += '</div><button type="button" class="mm-secondary" id="skip-add">এই দিনের মিল বাদ দিন</button>';
-  var skips = (auto.skips || []).slice().sort();
-  if (!skips.length) h += emptyHtml("কোনো দিন বাদ দেওয়া হয়নি।");
-  skips.forEach(function (key) {
-    var parts = key.split("|");
-    h += '<div class="mm-rowitem"><div>' + nameHtml(Number(parts[1])) +
-      '<div class="mm-sub">' + esc(parts[0]) + ' • অটো মিল বাদ</div></div>' +
-      '<button type="button" class="mm-danger" data-skip-del="' + esc(key) + '">বাতিল</button></div>';
-  });
-  return h + "</div>";
+function mealTableHtml(d, sums) {
+  var ownTotal = 0, guestTotal = 0;
+  var rows = d.members.map(function (p) {
+    var paid = memberMealPaid(d, p.id);
+    var own = memberOwnMeals(d, p.id);
+    var guest = memberGuestMeals(d, p.id);
+    var total = own + guest;
+    var bal = paid - total * sums.rate;
+    ownTotal += own;
+    guestTotal += guest;
+    var balHtml = Math.abs(bal) < 0.005
+      ? '<small>হিসাব সমান</small><b>' + money(0) + "</b>"
+      : "<small>" + (bal > 0 ? "পাবে" : "দিবে") + "</small><b>" + money(Math.abs(bal)) + "</b>";
+    return "<tr><td data-no-translate>" + esc(p.name) + '</td><td style="color:var(--green)"><b>' +
+      money(paid) + "</b></td><td>" + bnNum(own) + "</td><td>" + bnNum(guest) +
+      "</td><td><b>" + bnNum(total) + "</b></td><td>" + money(sums.rate) +
+      '</td><td class="mm-tbl-bal" style="color:' + (bal >= 0 ? "var(--green)" : "var(--red)") + '">' +
+      balHtml + "</td></tr>";
+  }).join("");
+  return '<div class="mm-tbl-wrap"><table class="mm-tbl" id="mealTable">' +
+    '<colgroup><col style="width:16%"><col style="width:15%"><col style="width:8%">' +
+    '<col style="width:12%"><col style="width:11%"><col style="width:15%"><col style="width:23%"></colgroup>' +
+    "<thead><tr><th>সদস্যের নাম</th><th>জমা দিছে</th><th>মিল</th><th>অতিথি মিল</th>" +
+    "<th>মোট মিল</th><th>মিল রেট</th><th>পাবে/দিবে</th></tr></thead><tbody>" + rows +
+    '<tr class="total"><td>সর্বমোট</td><td>' + money(sums.deposit) + "</td><td>" + bnNum(ownTotal) +
+    "</td><td>" + bnNum(guestTotal) + "</td><td>" + bnNum(ownTotal + guestTotal) +
+    "</td><td>" + money(sums.rate) + "</td><td></td></tr>" +
+    "</tbody></table></div>";
 }
 
 /* ---------- বাসা ভাড়া ও অন্যান্য ---------- */
@@ -9826,28 +10221,26 @@ function viewExtras(d, sums) {
   h += field("কিসের খরচ? (আলাদা আলাদা লিখুন)",
     '<input name="category" aria-label="কিসের খরচ?" class="mm-input" list="extra-categories" value="বাসা ভাড়া" placeholder="যেমন: বাসা ভাড়া, গ্যাস বিল, বুয়ার বিল" required>' +
     '<datalist id="extra-categories">' + EXTRA_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + "</datalist>");
-  h += field("কে টাকা দিয়েছে?", memberSelect("payer", "কে টাকা দিয়েছে?", { placeholder: "মেসের জমা টাকা থেকে" }));
+  h += nameFieldHtml("payer", "কে দিল?", "মেসের জমা টাকা থেকে", { extra: "মেসের জমা টাকা থেকে" });
   h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
-  h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" placeholder="বিল/দোকান/মন্তব্য">', true);
   h += '</div><button type="submit" class="mm-primary">বাসা ভাড়া ও অন্যান্য যোগ করুন</button></form>' +
-    '<p class="mm-note">বুয়ার বিল, গ্যাস, বিদ্যুৎ বিলের মতো খরচ এখানে লিখুন। প্রতিটা খরচ আলাদা আলাদা লিখুন — বাসা ভাড়া একটা, গ্যাস বিল আরেকটা। এই টাকা মিলের হিসাবের সাথে মিশবে না — বাসা ভাড়া ও বিলের আলাদা হিসাবে সবার মধ্যে সমান ভাগ হইয়া কে কত পাবে/দিবে সেটা দেখাবে। কেউ নিজের পকেট থেকে দিলে তার নাম বেছে নিন, টাকাটা বিলের হিসাবে তার দেওয়া ধরা হবে; মেসের জমা টাকা থেকে দিলে ওই অপশনটাই রাখুন।</p></div>';
+    '<p class="mm-note">ভাড়া ও বিল মিলের হিসাব থেকে আলাদা — সবার মধ্যে সমান ভাগ হবে।</p></div>';
   h += '<div class="mm-panel"><h2>🏠 বাসা ভাড়া ও বিলের হিসাব</h2>' +
     '<p class="mm-note">মোট বাসা ভাড়া ও বিল ' + money(sums.otherTotal) + " • জনপ্রতি ভাগ " + money(sums.billShare) + "</p>";
-  if (!d.members.length) h += emptyHtml("আগে সদস্য যোগ করুন।");
+  if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
   d.members.forEach(function (p) {
     var paid = memberBillPaid(d, p.id);
     var bal = paid - sums.billShare;
-    h += '<div class="mm-rowitem"><div>' + nameHtml(p.id) +
-      '<div class="mm-sub">নিজে দিছে ' + money(paid) + '</div></div><div style="text-align:right">' +
-      '<div class="mm-amount">ভাগ ' + money(sums.billShare) + "</div>" +
-      '<div class="mm-amount" style="color:' + (bal >= 0 ? "var(--green)" : "var(--red)") + '">' + balanceText(bal) + "</div></div></div>";
+    h += rowItem(
+      "<div>" + nameHtml(p.id) + '<div class="mm-sub">নিজে দিছে ' + money(paid) +
+        " • ভাগ " + money(sums.billShare) + "</div></div>",
+      balanceText(bal), bal >= 0 ? "var(--green)" : "var(--red)");
   });
-  h += '<p class="mm-note">বাসা ভাড়া, বিদ্যুৎ/কারেন্ট বিল, গ্যাস বিলসহ সব বিল সবার মধ্যে সমান ভাগ হয়; কেউ নিজের পকেট থেকে বিল দিলে সেই টাকা এই হিসাবে তার দেওয়া ধরা হয়, মিলের জমায় নয়।</p></div>';
-  h += '<div class="mm-panel"><h2>বাসা ভাড়া ও অন্যান্যের তালিকা</h2>';
+  h += '</div><div class="mm-panel"><h2>বাসা ভাড়া ও অন্যান্যের তালিকা</h2>';
   if (!d.extras.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.extras.forEach(function (x) {
     h += rowItem(
-      "<div><b data-no-translate>" + esc(x.category) + '</b><div class="mm-sub">' + esc(x.date) + " • " +
+      "<div><b data-no-translate>" + esc(x.category) + '</b><div class="mm-sub">' + esc(receiptDateBn(x.date)) + " • " +
         (x.payerId ? 'নিজের পকেট থেকে দিয়েছে: <span data-no-translate>' + esc(nameOf(x.payerId)) + "</span>" : "মেসের জমা টাকা থেকে") +
         (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
       "ব্যয় " + money(x.amount), "var(--red)", rowActions("extra", x.id, { pdf: true }));
@@ -9859,29 +10252,31 @@ function viewExtras(d, sums) {
 function viewDues(d) {
   var h = '<div class="mm-panel"><h2>🤝 ধার ও বাকি হিসাব</h2><form id="debt-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += field("কে টাকা নিল?", memberSelect("person", "কে টাকা নিল?", { required: true }));
+  h += nameFieldHtml("person", "কে টাকা নিল?", "");
   h += field("ধার / পরিশোধ", '<select name="type" aria-label="ধার / পরিশোধ" class="mm-select">' +
     '<option value="borrow">ধার নিল</option><option value="repay">ধার পরিশোধ</option></select>');
   h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
   h += field("কার কাছ থেকে / কাকে দিল", '<input name="with" aria-label="কার কাছ থেকে / কাকে দিল" class="mm-input" placeholder="নাম লিখুন">', true);
-  h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" placeholder="ঐচ্ছিক">', true);
   h += '</div><button type="submit" class="mm-primary">ধার/পরিশোধ যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>সদস্যভিত্তিক বাকি</h2>';
-  if (!d.members.length) h += emptyHtml("সদস্য নেই।");
-  d.members.forEach(function (p) {
+  if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
+  d.members.forEach(function (p, i) {
     var bal = d.debts.filter(function (x) { return x.memberId === p.id; })
       .reduce(function (a, x) { return a + (x.type === "borrow" ? x.amount : -x.amount); }, 0);
-    h += rowItem(nameHtml(p.id), (bal > 0 ? "ধার বাকি " : "পরিশোধ/অগ্রিম ") + money(Math.abs(bal)));
+    h += rowItem(
+      '<div class="mm-member-line">' + memberAvatarHtml(p.name, i) + "<div>" + nameHtml(p.id) + "</div></div>",
+      (bal > 0 ? "ধার বাকি " : "পরিশোধ/অগ্রিম ") + money(Math.abs(bal)),
+      bal > 0 ? "var(--red)" : "var(--green)");
   });
   h += '</div><div class="mm-panel"><h2>ধার লেনদেন</h2>';
   if (!d.debts.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.debts.forEach(function (x) {
     h += rowItem(
       "<div>" + nameHtml(x.memberId) + " — " + (x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে") +
-        '<div class="mm-sub">' + esc(x.date) +
+        '<div class="mm-sub">' + esc(receiptDateBn(x.date)) +
         (x.withText ? ' • <span data-no-translate>' + esc(x.withText) + "</span>" : "") +
         (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
-      money(x.amount), null, rowActions("debt", x.id));
+      money(x.amount), x.type === "borrow" ? "var(--red)" : "var(--green)", rowActions("debt", x.id));
   });
   return h + "</div>";
 }
@@ -9895,24 +10290,25 @@ function viewCalendar(d) {
   var h = '<div class="mm-panel"><h2>📅 মিল ক্যালেন্ডার</h2>';
   if (!days.length) h += emptyHtml("এই মাসে মিলের তথ্য নেই।");
   days.forEach(function (day) {
-    h += '<div class="mm-day-card"><b>' + esc(day) + "</b><span>" + bnNum(byDay[day]) + " মিল</span></div>";
+    h += '<div class="mm-day-card"><b>' + esc(receiptDateBn(day)) + "</b><span>" + bnNum(byDay[day]) + " মিল</span></div>";
   });
   h += '</div><div class="mm-panel"><h2>👤 অতিথির মিল যোগ করুন</h2><form id="guest-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += field("কোন সদস্যের অতিথি?", memberSelect("host", "কোন সদস্যের অতিথি?", { placeholder: "সদস্য নির্বাচন করুন", required: true }));
+  h += nameFieldHtml("host", "কার অতিথি?", S.members.length ? S.members[0].name : "");
   h += field("অতিথির নিজের নাম", '<input name="name" aria-label="অতিথির নিজের নাম" class="mm-input" placeholder="অতিথির নাম লিখুন" required>');
   h += field("মিল সংখ্যা",
     '<div class="mm-stepper"><button type="button" class="mm-secondary mm-step-btn" id="guest-minus" aria-label="অতিথির মিল কমান">−</button>' +
     '<input name="count" id="guest-count" aria-label="অতিথির মিল সংখ্যা" class="mm-input" type="number" min="1" step="1" value="1" required>' +
     '<button type="button" class="mm-secondary mm-step-btn mm-plus-btn" id="guest-plus" aria-label="অতিথির মিল বাড়ান">＋</button></div>');
-  h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" placeholder="দুপুর / রাত">');
   h += '</div><button type="submit" class="mm-primary">অতিথির মিল যোগ করুন</button></form>';
   if (!d.guests.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.guests.forEach(function (x) {
+    var idx = S.members.findIndex(function (m) { return m.id === x.hostId; });
     h += rowItem(
-      "<div><b data-no-translate>" + esc(x.name) + '</b><div class="mm-sub">' + esc(x.date) +
+      '<div class="mm-member-line">' + memberAvatarHtml(nameOf(x.hostId), idx) +
+        "<div><b data-no-translate>" + esc(x.name) + '</b><div class="mm-sub">' + esc(receiptDateBn(x.date)) +
         ' • <span data-no-translate>' + esc(nameOf(x.hostId)) + "</span>-এর অতিথি • অতিথির মিল" +
-        (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
+        (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div></div>",
       bnNum(x.count) + " মিল", null, rowActions("guest", x.id));
   });
   return h + "</div>";
@@ -9943,14 +10339,18 @@ function viewReports(d, sums) {
 
 /* ---------- সদস্য ---------- */
 function viewPeople(d) {
-  var h = '<div class="mm-panel"><h2>👥 নতুন সদস্য যোগ করুন</h2><form id="member-form">';
-  h += field("সদস্যের নাম", '<input name="name" aria-label="সদস্যের নাম" class="mm-input" placeholder="নাম লিখুন" required>');
-  h += '<button type="submit" class="mm-primary">সদস্য যোগ করুন</button></form></div>';
+  var h = '<h2 class="mm-page-title">সদস্য</h2>' +
+    '<p class="mm-page-sub">নাম বদলানো আর মুছা এখান থেকে। নতুন নাম জমা/বাজারের ফর্মে লিখলেই সদস্য হয়ে যাবে।</p>';
   h += '<div class="mm-panel"><h2>সদস্য তালিকা</h2>';
   if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই।");
-  d.members.forEach(function (p) {
-    h += '<div class="mm-rowitem"><b data-no-translate>' + esc(p.name) + "</b>" +
-      '<button type="button" class="mm-danger" data-remove-member="' + p.id + '">মুছুন</button></div>';
+  d.members.forEach(function (p, i) {
+    h += '<div class="mm-rowitem"><div class="mm-member-line">' + memberAvatarHtml(p.name, i) +
+      "<div><b data-no-translate>" + esc(p.name) + '</b><div class="mm-sub">জমা ' +
+      money(memberMealPaid(d, p.id)) + " · মিল " + bnNum(memberMeals(d, p.id)) + "টা</div></div></div>" +
+      '<span class="mm-row-actions">' +
+      '<button type="button" class="mm-edit-btn" aria-label="নাম বদলাও" title="নাম বদলাও" data-rename-member="' + p.id + '">' + PENCIL_ICON + "</button>" +
+      '<button type="button" class="mm-row-act danger" aria-label="মুছুন" data-remove-member="' + p.id + '">×</button>' +
+      "</span></div>";
   });
   return h + "</div>";
 }
@@ -10764,10 +11164,6 @@ function fd(form) {
 }
 function validAmount(v) { var n = Number(v); return n > 0 && isFinite(n) ? Math.round(n * 100) / 100 : 0; }
 function validDateStr(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")); }
-function needMembers() {
-  if (!S.members.length) { notice("আগে সদস্য যোগ করুন।"); return true; }
-  return false;
-}
 function receipt(title, date, id, who, detail, amount) {
   if (typeof downloadReceiptPdf !== "function") return;
   downloadReceiptPdf(title, date, String(id), who, detail, money(amount),
@@ -10776,7 +11172,9 @@ function receipt(title, date, id, who, detail, amount) {
 }
 function bindView(d, sums) {
   var view = document.getElementById("view");
-  bindMultiFields(view);
+  bindNameInputs(view);
+  bindSignChips(view);
+  bindAutoPreview(view);
   view.querySelectorAll("[data-goto-tab]").forEach(function (b) {
     b.addEventListener("click", function () {
       tab = b.getAttribute("data-goto-tab");
@@ -10822,7 +11220,12 @@ function bindView(d, sums) {
           bazarDescOf(x), x.amount);
       } else if (kind === "deposit") {
         var y = S.deposits.find(function (r) { return r.id === id; });
-        if (y) receipt("টাকা জমার রসিদ", y.date, y.id, nameOf(y.memberId), "জমা", y.amount);
+        if (y) receipt(y.amount < 0 ? "টাকা উত্তোলনের রসিদ" : "টাকা জমার রসিদ", y.date, y.id,
+          nameOf(y.memberId), y.amount < 0 ? "উত্তোলন" : "জমা", Math.abs(y.amount));
+      } else if (kind === "adjustment") {
+        var adj = S.adjustments.find(function (r) { return r.id === id; });
+        if (adj) receipt(adj.type === "minus" ? "টাকা উত্তোলনের রসিদ" : "টাকা জমার রসিদ", adj.date, adj.id,
+          nameOf(adj.memberId), adj.type === "minus" ? "উত্তোলন" : "টাকা যোগ", Math.abs(adj.amount));
       } else if (kind === "extra") {
         var z = S.extras.find(function (r) { return r.id === id; });
         if (z) receipt("বাসা ভাড়া ও অন্যান্যের রসিদ", z.date, z.id,
@@ -10849,30 +11252,30 @@ function bindView(d, sums) {
     b.addEventListener("click", function () { showBazarDetail(Number(b.getAttribute("data-bazar-detail"))); });
   });
 
-  /* বাজার ফর্মের রসিদ-ছবি: আইকনে চাপ দিলে ছবি বাছাই, দিলে প্রিভিউ দেখা যায় */
+  /* বাজার ফর্মের রসিদ-ছবি: ছোট চারকোণা বক্সে চাপ দিলে ছবি বাছাই, দিলে ওই বক্সেই প্রিভিউ */
   var photoBtn = document.getElementById("market-photo-btn");
   if (photoBtn) {
     var photoInput = document.querySelector('#market-form [name="photo"]');
-    var photoPreview = document.getElementById("market-photo-preview");
-    var photoImg = document.getElementById("market-photo-img");
+    var photoRemove = document.getElementById("market-photo-remove");
+    var photoUrl = "";
     var clearPhoto = function () {
       photoInput.value = "";
-      photoPreview.style.display = "none";
+      photoBtn.innerHTML = IMAGE_ICON;
       photoBtn.classList.remove("has-photo");
-      if (photoImg.src) { URL.revokeObjectURL(photoImg.src); photoImg.removeAttribute("src"); }
+      if (photoRemove) photoRemove.hidden = true;
+      if (photoUrl) { URL.revokeObjectURL(photoUrl); photoUrl = ""; }
     };
-    var openPhotoPicker = function () { photoInput.click(); };
-    photoBtn.addEventListener("click", openPhotoPicker);
-    document.getElementById("market-photo-thumb").addEventListener("click", openPhotoPicker);
-    document.getElementById("market-photo-remove").addEventListener("click", clearPhoto);
+    photoBtn.addEventListener("click", function () { photoInput.click(); });
+    if (photoRemove) photoRemove.addEventListener("click", clearPhoto);
     photoInput.addEventListener("change", function () {
       var file = photoInput.files && photoInput.files[0];
       if (!file) return;
       if (file.size > 1200000) { clearPhoto(); notice("ছবিটি ১.২MB-এর নিচে রাখুন।"); return; }
-      if (photoImg.src) URL.revokeObjectURL(photoImg.src);
-      photoImg.src = URL.createObjectURL(file);
-      photoPreview.style.display = "flex";
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = URL.createObjectURL(file);
+      photoBtn.innerHTML = '<img alt="বাজারের রসিদের ছবি" src="' + photoUrl + '">';
       photoBtn.classList.add("has-photo");
+      if (photoRemove) photoRemove.hidden = false;
     });
   }
 
@@ -10880,84 +11283,93 @@ function bindView(d, sums) {
   form = document.getElementById("market-form");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (needMembers()) return;
     var f = fd(e.target);
     if (!validDateStr(f.date) || lockedNotice(f.date)) return;
-    var amount = validAmount(f.amount);
-    if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
-    var buyerIds = multiSelected(e.target, "buyer").map(Number)
-      .filter(function (id) { return !!id; });
-    if (!buyerIds.length) { notice("অন্তত একজন ব্যক্তি সিলেক্ট করো"); return; }
-    var cats = multiSelected(e.target, "category");
-    if (!cats.length) { notice("অন্তত একটা খাত সিলেক্ট করো"); return; }
+    var item = String(f.item || "").trim();
+    if (!item) { notice("কী কিনেছে লিখো"); return; }
+    var buyerNames = splitNames(f.buyer);
+    if (!buyerNames.length) { notice("কে কিনেছে, নাম লিখো"); return; }
+    var parts = bazarParts(item, validAmount(f.amount));
+    var total = parts.reduce(function (a, pt) { return a + pt.amt; }, 0);
+    if (!total) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
     var fileInput = e.target.querySelector('[name="photo"]');
     var file = fileInput && fileInput.files && fileInput.files[0];
+    if (file && file.size > 1200000) { notice("ছবিটি ১.২MB-এর নিচে রাখুন।"); return; }
     var add = function (photo) {
+      var buyerIds = ensureMembersByNames(buyerNames);
       S.market.push({
         id: nid(), date: f.date, buyerId: buyerIds[0], buyerIds: buyerIds,
-        item: "",
-        category: cats.join(", "), categories: cats, amount: amount,
+        item: item,
+        category: parts.map(function (pt) { return pt.cat; }).join(", "),
+        categories: parts.map(function (pt) { return pt.cat; }),
+        parts: parts, autoCat: true, amount: total,
         note: "", photo: photo || ""
       });
       save(); render();
     };
-    if (file && file.size > 0) {
-      if (file.size > 1200000) { notice("ছবিটি ১.২MB-এর নিচে রাখুন।"); return; }
-      shrinkPhoto(file, add);
-    } else add("");
+    if (file && file.size > 0) shrinkPhoto(file, add);
+    else add("");
   });
 
   form = document.getElementById("deposit-form");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (needMembers()) return;
     var f = fd(e.target);
     if (!validDateStr(f.date) || lockedNotice(f.date)) return;
+    var personName = cleanName(f.person);
+    if (!personName) { notice("কে জমা দিল, নাম লিখো"); return; }
     var amount = validAmount(f.amount);
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
-    var row = { id: nid(), date: f.date, memberId: Number(f.person), amount: amount };
+    var minus = signOfForm(e.target) < 0;
+    var row = {
+      id: nid(), date: f.date, memberId: ensureMemberByName(personName),
+      amount: minus ? -amount : amount,
+      type: minus ? "withdrawal" : "deposit", note: ""
+    };
     S.deposits.push(row);
     save(); render();
-    receipt("টাকা জমার রসিদ", row.date, row.id, nameOf(row.memberId), "জমা", amount);
-  });
-
-  form = document.getElementById("adjust-form");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (needMembers()) return;
-    var f = fd(e.target);
-    if (!validDateStr(f.date) || lockedNotice(f.date)) return;
-    var amount = validAmount(f.amount);
-    if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
-    S.adjustments.push({
-      id: nid(), date: f.date, memberId: Number(f.person),
-      type: f.type === "minus" ? "minus" : "plus", amount: amount, note: String(f.note || "").trim()
-    });
-    save(); render();
+    receipt(minus ? "টাকা উত্তোলনের রসিদ" : "টাকা জমার রসিদ", row.date, row.id,
+      nameOf(row.memberId), minus ? "উত্তোলন" : "জমা", amount);
   });
 
   form = document.getElementById("meal-form");
   if (form) {
     var syncSel = function () {
       mealSelected = Array.prototype.map.call(
-        document.getElementById("meal-form").querySelectorAll(".meal-check:checked"), function (c) { return Number(c.value); });
+        form.querySelectorAll(".meal-check:checked"), function (c) { return Number(c.value); });
       var all = document.getElementById("meal-all");
       if (all) all.checked = S.members.length > 0 && mealSelected.length === S.members.length;
-      var note = document.getElementById("meal-sel-note");
-      if (note) note.textContent = !S.members.length ? "কেউ নির্বাচিত নয়"
-        : mealSelected.length === S.members.length ? "সব সদস্য নির্বাচিত"
-        : bnNum(mealSelected.length) + " জন নির্বাচিত";
+      syncAutoSelection(mealSelected);
     };
     form.querySelectorAll(".meal-check").forEach(function (c) { c.addEventListener("change", syncSel); });
     var allBox = document.getElementById("meal-all");
     if (allBox) allBox.addEventListener("change", function () {
-      document.getElementById("meal-form").querySelectorAll(".meal-check").forEach(function (c) { c.checked = allBox.checked; });
+      form.querySelectorAll(".meal-check").forEach(function (c) { c.checked = allBox.checked; });
       syncSel();
     });
+    var autoTick = document.getElementById("auto-meal-tick");
+    if (autoTick) autoTick.addEventListener("change", function () {
+      syncSel();
+      setAutoMealsEnabled(autoTick.checked, mealSelected);
+      render();
+      notice(autoTick.checked
+        ? "অটোমিল চালু — টিক-দেওয়া সদস্যদের প্রতিদিন ১টা করে মিল উঠবে।"
+        : "অটোমিল বন্ধ।");
+    });
     stepper("meal-minus", "meal-plus", "meal-count");
+    var todayAll = document.getElementById("meal-today-all");
+    if (todayAll) todayAll.addEventListener("click", function () {
+      if (!S.members.length) { notice("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।"); return; }
+      if (lockedNotice(today)) return;
+      S.members.forEach(function (m) {
+        S.mealEntries.push({ id: nid(), date: today, memberId: m.id, count: 1, note: "", auto: false });
+      });
+      save(); render();
+      notice("আজ সবার ১টা করে মিল যোগ হয়েছে।");
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (needMembers()) return;
+      if (!S.members.length) { notice("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।"); return; }
       syncSel();
       if (!mealSelected.length) { notice("কমপক্ষে একজন সদস্য নির্বাচন করুন।"); return; }
       var f = fd(e.target);
@@ -10971,34 +11383,6 @@ function bindView(d, sums) {
       notice(bnNum(mealSelected.length) + " জন সদস্যের " + bnNum(count) + " মিল যোগ হয়েছে।");
     });
   }
-  var autoSave = document.getElementById("auto-save");
-  if (autoSave) autoSave.addEventListener("click", function () {
-    var n = Math.floor(Number(document.getElementById("auto-count").value));
-    if (!Number.isInteger(n) || n < 1 || n > 10) { notice("প্রতিদিন ১ থেকে ১০ মিলের মধ্যে দিন।"); return; }
-    S.autoMeals.enabled = document.getElementById("auto-enabled").checked;
-    S.autoMeals.startDate = document.getElementById("auto-start").value || today;
-    S.autoMeals.dailyCount = n;
-    save();
-    runAutoMeals();
-    render();
-    notice("অটো মিল সেটিংস সেভ হয়েছে।");
-  });
-  var skipAdd = document.getElementById("skip-add");
-  if (skipAdd) skipAdd.addEventListener("click", function () {
-    var date = document.getElementById("skip-date").value;
-    var person = Number(document.getElementById("skip-person").value);
-    if (!date || !person) { notice("তারিখ ও সদস্য নির্বাচন করুন।"); return; }
-    var key = date + "|" + person;
-    if (S.autoMeals.skips.indexOf(key) < 0) S.autoMeals.skips.push(key);
-    save(); render();
-  });
-  view.querySelectorAll("[data-skip-del]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var key = b.getAttribute("data-skip-del");
-      S.autoMeals.skips = S.autoMeals.skips.filter(function (k) { return k !== key; });
-      save(); render();
-    });
-  });
 
   form = document.getElementById("extra-form");
   if (form) form.addEventListener("submit", function (e) {
@@ -11008,9 +11392,11 @@ function bindView(d, sums) {
     var amount = validAmount(f.amount);
     if (!String(f.category || "").trim()) { notice("কিসের খরচ লিখুন।"); return; }
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
+    var payerName = cleanName(f.payer);
     S.extras.push({
       id: nid(), date: f.date, category: String(f.category).trim(),
-      payerId: Number(f.payer) ? Number(f.payer) : null, amount: amount, note: String(f.note || "").trim()
+      payerId: payerName && payerName !== "মেসের জমা টাকা থেকে" ? ensureMemberByName(payerName) : null,
+      amount: amount, note: ""
     });
     save(); render();
   });
@@ -11018,15 +11404,16 @@ function bindView(d, sums) {
   form = document.getElementById("debt-form");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (needMembers()) return;
     var f = fd(e.target);
     if (!validDateStr(f.date) || lockedNotice(f.date)) return;
+    var personName = cleanName(f.person);
+    if (!personName) { notice("কে টাকা নিল, নাম লিখো"); return; }
     var amount = validAmount(f.amount);
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
     S.debts.push({
-      id: nid(), date: f.date, memberId: Number(f.person),
+      id: nid(), date: f.date, memberId: ensureMemberByName(personName),
       type: f.type === "repay" ? "repay" : "borrow", amount: amount,
-      withText: String(f.with || "").trim(), note: String(f.note || "").trim()
+      withText: String(f.with || "").trim(), note: ""
     });
     save(); render();
   });
@@ -11036,15 +11423,15 @@ function bindView(d, sums) {
     stepper("guest-minus", "guest-plus", "guest-count");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (needMembers()) return;
       var f = fd(e.target);
       if (!validDateStr(f.date) || lockedNotice(f.date)) return;
-      if (!Number(f.host)) { notice("সদস্য নির্বাচন করুন।"); return; }
+      var hostName = cleanName(f.host);
+      if (!hostName) { notice("কার অতিথি, নাম লিখো"); return; }
       if (!String(f.name || "").trim()) { notice("অতিথির নাম লিখুন"); return; }
       var count = Math.max(1, Math.floor(Number(f.count) || 1));
       S.guests.push({
-        id: nid(), date: f.date, hostId: Number(f.host),
-        name: String(f.name).trim(), count: count, note: String(f.note || "").trim()
+        id: nid(), date: f.date, hostId: ensureMemberByName(hostName),
+        name: String(f.name).trim(), count: count, note: ""
       });
       save(); render();
     });
@@ -11061,17 +11448,33 @@ function bindView(d, sums) {
     else confirmModal(month + " মাসের হিসাব বন্ধ করবেন?", toggle);
   });
 
-  form = document.getElementById("member-form");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = String(fd(e.target).name || "").trim();
-    if (!name) return;
-    if (S.members.some(function (m) { return m.name.toLowerCase() === name.toLowerCase(); })) {
-      notice("এই নামের সদস্য আগে থেকেই আছে।"); return;
-    }
-    S.members.push({ id: nid(), name: name });
-    mealSelected = null;
-    save(); render();
+  view.querySelectorAll("[data-rename-member]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = Number(b.getAttribute("data-rename-member"));
+      var member = S.members.find(function (m) { return m.id === id; });
+      if (!member) return;
+      var m = openModal("নাম বদলাও",
+        '<form id="rename-form">' +
+        field("নতুন নাম", '<input name="name" aria-label="নতুন নাম" class="mm-input" value="' + esc(member.name) + '" required>') +
+        '<p class="mm-error" id="rename-error" role="alert" style="display:none"></p>' +
+        '<div class="mm-split" style="margin-top:.75rem">' +
+        '<button type="button" class="mm-secondary" id="rename-cancel">বাতিল</button>' +
+        '<button type="submit" class="mm-primary">সেভ করুন</button></div></form>');
+      m.querySelector("#rename-cancel").addEventListener("click", closeModal);
+      m.querySelector("#rename-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = cleanName(fd(e.target).name);
+        var err = m.querySelector("#rename-error");
+        var fail = function (msg) { err.textContent = msg; err.style.display = "block"; };
+        if (!name) { fail("নাম লিখো"); return; }
+        if (S.members.some(function (x) {
+          return x.id !== id && x.name.toLowerCase() === name.toLowerCase();
+        })) { fail("এই নামের সদস্য আগে থেকেই আছে।"); return; }
+        member.name = name;
+        save(); closeModal(); render();
+      });
+      applyPrefs();
+    });
   });
   view.querySelectorAll("[data-remove-member]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -11088,7 +11491,14 @@ function bindView(d, sums) {
           return Object.assign({}, x, { buyerIds: ids, buyerId: ids.length ? ids[0] : null });
         }).filter(function (x) { return x.buyerIds.length > 0; });
         S.extras = S.extras.filter(function (x) { return x.payerId !== id; });
-        mealSelected = null;
+        if (mealSelected) mealSelected = mealSelected.filter(function (x) { return x !== id; });
+        if (S.autoMeals) {
+          S.autoMeals.memberIds = autoMemberIds().filter(function (x) { return x !== id; });
+          if (S.autoMeals.memberSince) delete S.autoMeals.memberSince[id];
+          S.autoMeals.skips = (S.autoMeals.skips || []).filter(function (k) {
+            return Number(String(k).split("|")[1]) !== id;
+          });
+        }
         save(); render();
       });
     });
@@ -11169,33 +11579,46 @@ function openEdit(kind, id) {
   };
   var h = '<form id="edit-form">';
   if (kind === "market") {
-    h += buyerFieldHtml(buyerIdsOf(row));
-    h += categoryFieldHtml(categoriesOf(row));
+    h += nameFieldHtml("buyer", "কে কিনেছে?", buyerIdsOf(row).map(nameOf).join(", "), { multi: true });
+    h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" type="text" autocomplete="off" value="' +
+      esc(row.item || categoryTextOf(row)) + '">');
+    h += '<div class="mm-auto-preview"></div>';
   }
-  if (kind === "extra") h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
+  if (kind === "deposit") {
+    h += nameFieldHtml("person", "কে জমা দিল?", nameOf(row.memberId));
+    h += signChipsHtml(row.amount < 0 ? -1 : 1);
+  }
+  if (kind === "adjustment") h += nameFieldHtml("person", "কার টাকা?", nameOf(row.memberId));
+  if (kind === "debt") h += nameFieldHtml("person", "কে টাকা নিল?", nameOf(row.memberId));
+  if (kind === "meal") h += nameFieldHtml("person", "কার মিল?", nameOf(row.memberId));
+  if (kind === "extra") {
+    h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
+    h += nameFieldHtml("payer", "কে দিল?", row.payerId ? nameOf(row.payerId) : "মেসের জমা টাকা থেকে",
+      { extra: "মেসের জমা টাকা থেকে" });
+  }
   if (kind === "guest") {
     h += field("অতিথির নাম", '<input name="guestName" aria-label="অতিথির নাম" class="mm-input" value="' + esc(row.name) + '">');
-    h += field("কোন সদস্যের অতিথি?", memberSelect("host", "কোন সদস্যের অতিথি?", { value: row.hostId }));
+    h += nameFieldHtml("host", "কার অতিথি?", nameOf(row.hostId));
   }
   if (kind === "meal" || kind === "guest") {
     h += field("মিল সংখ্যা", '<input name="count" aria-label="মিল সংখ্যা" class="mm-input" type="number" min="1" step="1" value="' + row.count + '">');
   } else {
-    h += field(kind === "deposit" ? "নতুন টাকার পরিমাণ" : "টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ", row.amount));
+    h += field(kind === "deposit" ? "নতুন টাকার পরিমাণ" : "টাকার পরিমাণ",
+      amountInput("amount", "টাকার পরিমাণ", Math.abs(row.amount)));
   }
   if (kind === "adjustment") {
     h += field("ধরন", '<select name="adjType" aria-label="ধরন" class="mm-select">' +
       '<option value="plus"' + (row.type === "plus" ? " selected" : "") + ">plus — টাকা যোগ</option>" +
       '<option value="minus"' + (row.type === "minus" ? " selected" : "") + ">minus — টাকা নেওয়া</option></select>");
   }
-  if (kind !== "deposit" && kind !== "extra" && kind !== "market") {
-    h += field("বিবরণ", '<input name="note" aria-label="বিবরণ" class="mm-input" value="' + esc(row.note || "") + '">');
-  }
   h += '<p class="mm-error" id="edit-error" role="alert" style="display:none"></p>' +
     '<div class="mm-split" style="margin-top:.75rem">' +
     '<button type="button" class="mm-secondary" id="edit-cancel">বাতিল</button>' +
     '<button type="submit" class="mm-primary">সেভ করুন</button></div></form>';
   var m = openModal(titles[kind], h);
-  bindMultiFields(m);
+  bindNameInputs(m);
+  bindSignChips(m);
+  bindAutoPreview(m, row);
   uiEdit = { kind: kind, id: id };
   saveUiState();
   m.querySelectorAll(".mm-amount-input").forEach(function (input) {
@@ -11212,31 +11635,70 @@ function openEdit(kind, id) {
     if (kind === "meal" || kind === "guest") {
       var cnt = Math.floor(Number(f.count));
       if (!(cnt >= 1)) { fail("মিল সংখ্যা ১ বা তার বেশি হতে হবে।"); return; }
+      var hostName = cleanName(f.host);
+      var mealName = cleanName(f.person);
       if (kind === "guest" && !String(f.guestName || "").trim()) { fail("অতিথির নাম লিখুন"); return; }
+      if (kind === "guest" && !hostName) { fail("কার অতিথি, নাম লিখো"); return; }
+      if (kind === "meal" && !mealName) { fail("কার মিল, নাম লিখো"); return; }
       row.count = cnt;
-      if (kind === "guest") { row.name = String(f.guestName).trim(); row.hostId = Number(f.host) || row.hostId; }
+      if (kind === "guest") {
+        row.name = String(f.guestName).trim();
+        row.hostId = ensureMemberByName(hostName);
+      }
+      if (kind === "meal") row.memberId = ensureMemberByName(mealName);
     } else {
       var amt = validAmount(f.amount);
       if (!amt) { fail("সঠিক টাকার পরিমাণ দিন।"); return; }
-      var editBuyerIds = null, editCats = null;
-      if (kind === "market") {
-        editBuyerIds = multiSelected(e.target, "buyer").map(Number)
-          .filter(function (bid) { return !!bid; });
-        if (!editBuyerIds.length) { fail("অন্তত একজন ব্যক্তি সিলেক্ট করো"); return; }
-        editCats = multiSelected(e.target, "category");
-        if (!editCats.length) { fail("অন্তত একটা খাত সিলেক্ট করো"); return; }
+      var personName = cleanName(f.person);
+      if ((kind === "deposit" || kind === "adjustment" || kind === "debt") && !personName) {
+        fail("নাম লিখো"); return;
       }
-      row.amount = amt;
+      var editBuyerNames = null, editItem = "";
       if (kind === "market") {
-        row.buyerIds = editBuyerIds;
-        row.buyerId = editBuyerIds[0];
-        row.categories = editCats;
-        row.category = editCats.join(", ");
+        editBuyerNames = splitNames(f.buyer);
+        if (!editBuyerNames.length) { fail("কে কিনেছে, নাম লিখো"); return; }
+        editItem = String(f.item || "").trim();
+        if (!editItem) { fail("কী কিনেছে লিখো"); return; }
       }
-      if (kind === "extra") row.category = String(f.category || "").trim() || row.category;
-      if (kind === "adjustment") row.type = f.adjType === "minus" ? "minus" : "plus";
+      if (kind === "market") {
+        var buyerIds = ensureMembersByNames(editBuyerNames);
+        row.buyerIds = buyerIds;
+        row.buyerId = buyerIds[0];
+        if (row.autoCat) {
+          var editParts = bazarParts(editItem, amt);
+          row.item = editItem;
+          row.parts = editParts;
+          row.categories = editParts.map(function (pt) { return pt.cat; });
+          row.category = row.categories.join(", ");
+          row.amount = editParts.reduce(function (a, pt) { return a + pt.amt; }, 0) || amt;
+        } else {
+          /* পুরোনো এন্ট্রি: লেখা বদলালেও আগের খাত ঠিক থাকবে */
+          row.item = editItem;
+          row.amount = amt;
+          if (Array.isArray(row.parts) && row.parts.length) {
+            var oldTotal = row.parts.reduce(function (a, pt) { return a + pt.amt; }, 0);
+            row.parts = row.parts.map(function (pt) {
+              return { cat: pt.cat, amt: oldTotal > 0 ? amt * pt.amt / oldTotal : amt / row.parts.length };
+            });
+          }
+        }
+      } else if (kind === "deposit") {
+        var minus = signOfForm(e.target) < 0;
+        row.memberId = ensureMemberByName(personName);
+        row.amount = minus ? -amt : amt;
+        row.type = minus ? "withdrawal" : "deposit";
+      } else {
+        row.amount = amt;
+        if (kind === "adjustment" || kind === "debt") row.memberId = ensureMemberByName(personName);
+        if (kind === "extra") {
+          row.category = String(f.category || "").trim() || row.category;
+          var payerName = cleanName(f.payer);
+          row.payerId = payerName && payerName !== "মেসের জমা টাকা থেকে"
+            ? ensureMemberByName(payerName) : null;
+        }
+        if (kind === "adjustment") row.type = f.adjType === "minus" ? "minus" : "plus";
+      }
     }
-    if (kind !== "deposit" && kind !== "extra" && kind !== "market" && f.note !== undefined) row.note = String(f.note || "").trim();
     save();
     closeModal();
     render();
@@ -11391,6 +11853,7 @@ function closeCalc(focusBack, keepNav) {
   if (doneInput && doneInput.getAttribute("data-budget-field")) {
     budgetInputChanged(doneInput.getAttribute("data-budget-field"));
   }
+  if (doneInput) doneInput.dispatchEvent(new Event("input", { bubbles: true }));
   if (wasOpen && !keepNav) navCloseOverlay("calc");
 }
 document.addEventListener("keydown", function (e) {
@@ -11691,8 +12154,7 @@ function openAllClear() {
       S.members = []; S.market = []; S.deposits = []; S.adjustments = [];
       S.mealEntries = []; S.extras = []; S.debts = []; S.guests = []; S.monthLocks = [];
       S.budgets = {};
-      S.autoMeals.startDate = today;
-      S.autoMeals.skips = [];
+      S.autoMeals = { enabled: false, startDate: "", dailyCount: 1, skips: [], memberIds: [], memberSince: {} };
       mealSelected = null;
       cloudHold = true;
       save();
@@ -11726,9 +12188,13 @@ function buildBackupPayload() {
         buyer: buyerIdsOf(x).length ? String(buyerIdsOf(x)[0]) : "",
         buyers: buyerIdsOf(x).map(String),
         item: x.item || "", category: categoryTextOf(x), categories: categoriesOf(x),
+        parts: entryParts(x), autoCat: x.autoCat === true,
         amount: x.amount, note: x.note || "", photo: x.photo || "" };
     }),
-    deposits: S.deposits.map(function (x) { return { id: String(x.id), date: x.date, person: String(x.memberId), amount: x.amount }; }),
+    deposits: S.deposits.map(function (x) {
+      return { id: String(x.id), date: x.date, person: String(x.memberId), amount: x.amount,
+        type: x.amount < 0 ? "withdrawal" : "deposit", note: x.note || "" };
+    }),
     adjustments: S.adjustments.map(function (x) {
       return { id: String(x.id), date: x.date, person: String(x.memberId), type: x.type, amount: x.amount, note: x.note };
     }),
@@ -11832,15 +12298,25 @@ function applyImport(d) {
       if (c && cats.indexOf(c) < 0) cats.push(c);
     });
     if (!cats.length) cats = ["অন্যান্য"];
+    var parts = [];
+    (Array.isArray(x.parts) ? x.parts : []).forEach(function (pt) {
+      var cat = str(pt && pt.cat).trim();
+      var amt = num(pt && pt.amt);
+      if (cat && amt > 0) parts.push({ cat: cat, amt: amt });
+    });
     return { id: nid(), date: x.date, buyerId: buyerIds.length ? buyerIds[0] : null,
       buyerIds: buyerIds, item: str(x.item),
       category: cats.join(", "), categories: cats,
+      parts: parts, autoCat: x.autoCat === true,
       amount: num(x.amount), note: str(x.note), photo: photo };
   });
   S.deposits = rows(d.deposits, function (x) {
     var mid = memberOf(x.person);
-    if (!validDateStr(x.date) || !mid || num(x.amount) <= 0) return null;
-    return { id: nid(), date: x.date, memberId: mid, amount: num(x.amount) };
+    if (!validDateStr(x.date) || !mid || num(x.amount) === 0) return null;
+    var amt = num(x.amount);
+    if (x.type === "withdrawal" && amt > 0) amt = -amt;
+    return { id: nid(), date: x.date, memberId: mid, amount: amt,
+      type: amt < 0 ? "withdrawal" : "deposit", note: str(x.note) };
   });
   S.adjustments = rows(d.adjustments, function (x) {
     var mid = memberOf(x.person);
@@ -11888,10 +12364,28 @@ function applyImport(d) {
     footerNote: str(s.footerNote, DEFAULT_SETTINGS.footerNote)
   };
   var autoRaw = s.autoMeals || {};
+  var autoIds, autoSince = {};
+  if (Array.isArray(autoRaw.memberIds)) {
+    autoIds = autoRaw.memberIds.map(function (v) { return idMap[str(v)]; })
+      .filter(function (v, i, arr) { return v && arr.indexOf(v) === i; });
+    autoIds.forEach(function (id) {
+      var oldKey = Object.keys(idMap).find(function (k) { return idMap[k] === id; });
+      var since = autoRaw.memberSince && oldKey ? autoRaw.memberSince[oldKey] : "";
+      autoSince[id] = validDateStr(since) ? since
+        : validDateStr(autoRaw.startDate) ? autoRaw.startDate : today;
+    });
+  } else if (autoRaw.enabled === true) {
+    autoIds = members.map(function (m) { return m.id; });
+    autoIds.forEach(function (id) {
+      autoSince[id] = validDateStr(autoRaw.startDate) ? autoRaw.startDate : today;
+    });
+  } else autoIds = [];
   S.autoMeals = {
     enabled: autoRaw.enabled === true,
     startDate: validDateStr(autoRaw.startDate) ? autoRaw.startDate : "",
-    dailyCount: Math.min(10, Math.max(1, Math.floor(num(autoRaw.dailyCount) || 1))),
+    dailyCount: 1,
+    memberIds: autoIds,
+    memberSince: autoSince,
     skips: (Array.isArray(autoRaw.skips) ? autoRaw.skips : []).map(function (k) {
       var parts = str(k).split("|");
       var mapped = parts[1] ? idMap[parts[1]] : null;
@@ -11909,7 +12403,7 @@ function applyImport(d) {
 
 /* ---------- মাসিক PDF রিপোর্ট ---------- */
 function makeReportPdf(d, sums, btn) {
-  if (!d.members.length) { notice("আগে সদস্য যোগ করুন।"); return; }
+  if (!d.members.length) { notice("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।"); return; }
   if (typeof downloadReportPdf !== "function") { notice("PDF ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।"); return; }
   btn.disabled = true;
   btn.textContent = "PDF তৈরি হচ্ছে…";
@@ -12006,12 +12500,12 @@ function makeReportPdf(d, sums, btn) {
       title: "৪. টাকা জমার তালিকা",
       heads: ["তারিখ", "সদস্যের নাম", "টাকার পরিমাণ"],
       rows: byDate(d.deposits).filter(function (x) { return x.amount !== 0; }).map(function (x) {
-        return [x.date, nameOf(x.memberId), money(x.amount)];
+        return [x.date, nameOf(x.memberId) + (x.amount < 0 ? " (উত্তোলন)" : ""), money(x.amount)];
       }),
       total: ["মোট জমা", "", money(d.deposits.reduce(function (a, x) { return a + x.amount; }, 0))]
     },
     {
-      title: "৫. সদস্যের টাকা যোগ / উত্তোলন",
+      title: "৫. আগের টাকা যোগ / উত্তোলন",
       heads: ["তারিখ", "সদস্য", "লেনদেন", "বিবরণ", "টাকা"],
       rows: byDate(d.adjustments).filter(function (x) { return x.amount !== 0; }).map(function (x) {
         return [x.date, nameOf(x.memberId), x.type === "minus" ? "উত্তোলন (−)" : "যোগ (+)", x.note || "-", money(x.amount)];
@@ -12094,10 +12588,10 @@ function makeReportPdf(d, sums, btn) {
     managerName: S.settings.manager || "Emon"
   }, "Mess-Report-" + month + ".pdf").then(function () {
     btn.disabled = false;
-    btn.textContent = "PDF ডাউনলোড করুন";
+    btn.textContent = "PDF";
   }).catch(function () {
     btn.disabled = false;
-    btn.textContent = "PDF ডাউনলোড করুন";
+    btn.textContent = "PDF";
     notice("PDF ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।");
   });
 }
