@@ -2574,6 +2574,16 @@ const EN = {
     "ধার নিয়েছে": "took a loan",
     "পরিশোধ করেছে": "has repaid",
     "ধার এডিট": "Edit loan",
+    "কে টাকা দিলো?": "Who gave the money?",
+    "কে টাকা নিলো?": "Who took the money?",
+    "কে টাকা দিলো, নাম লিখো": "Write who gave the money",
+    "কে টাকা নিলো, নাম লিখো": "Write who took the money",
+    "একই নাম দুইবার দেওয়া যাবে না": "The same name cannot be given twice",
+    "দিলো": "gave",
+    "নিলো": "took",
+    "কে দিলো": "Who gave",
+    "কে নিলো": "Who took",
+    "যোগ করুন": "Add",
     // বাকিতে কেনা বাজার / দোকানের বাকি
     "বাকিতে কিনেছি": "Bought on credit",
     "দোকানের নাম": "Shop name",
@@ -10410,7 +10420,7 @@ var MORE_META = {
   deposit: ["জমা ও টাকা যোগ/উত্তোলন", "q-green", '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>'],
   meals: ["মিল, অটো মিল, দৈনিক তালিকা", "q-amber", '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'],
   extras: ["ভাড়া ও সব বিল আলাদা হিসাবে", "q-blue", '<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'],
-  dues: ["ধার নেওয়া ও পরিশোধ", "q-purple", '<path d="M11 17a4.5 4.5 0 0 1-6.4 0L2 14.4a2 2 0 0 1 2.8-2.8l1.7 1.7V6a2 2 0 0 1 4 0v5"/><path d="M10.5 5.5a2 2 0 0 1 4 0V11M14.5 6.5a2 2 0 0 1 4 0V13a8 8 0 0 1-8 8h-1.2"/>'],
+  dues: ["ধার-বাকি", "q-purple", '<path d="M11 17a4.5 4.5 0 0 1-6.4 0L2 14.4a2 2 0 0 1 2.8-2.8l1.7 1.7V6a2 2 0 0 1 4 0v5"/><path d="M10.5 5.5a2 2 0 0 1 4 0V11M14.5 6.5a2 2 0 0 1 4 0V13a8 8 0 0 1-8 8h-1.2"/>'],
   calendar: ["ক্যালেন্ডার ও অতিথি মিল", "q-blue", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   reports: ["রিপোর্ট, PDF, মাস বন্ধ", "q-green", '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'],
   people: ["নাম বদলানো আর মুছা", "q-amber", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
@@ -10698,15 +10708,21 @@ function viewExtras(d, sums) {
 }
 
 /* ---------- ধার-বাকি ---------- */
+/* সহজ হিসাব: কে টাকা দিলো, কে টাকা নিলো, পরিমাণ। আগের ডাটাতেই সেভ হয় —
+   নিলো = memberId, দিলো = withText, type "borrow"। আগের "repay" এন্ট্রিতে
+   memberId-ই টাকা দিয়েছিল, withText নিয়েছিল — দেখানোর সময় উল্টে নেওয়া হয়,
+   ডাটা বদলায় না। */
+function debtParties(x) {
+  if (x.type === "repay") return { giver: nameOf(x.memberId), receiver: cleanName(x.withText) };
+  return { giver: cleanName(x.withText), receiver: nameOf(x.memberId) };
+}
 function viewDues(d) {
   var h = '<div class="mm-panel"><h2>🤝 ধার ও বাকি হিসাব</h2><form id="debt-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += nameFieldHtml("person", "কে টাকা নিল?", "");
-  h += field("ধার / পরিশোধ", '<select name="type" aria-label="ধার / পরিশোধ" class="mm-select">' +
-    '<option value="borrow">ধার নিল</option><option value="repay">ধার পরিশোধ</option></select>');
+  h += nameFieldHtml("giver", "কে টাকা দিলো?", "");
+  h += nameFieldHtml("receiver", "কে টাকা নিলো?", "");
   h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
-  h += nameFieldHtml("with", "কার কাছ থেকে / কাকে দিল", "", { wide: true, placeholder: "নাম লিখুন" });
-  h += '</div><button type="submit" class="mm-primary">ধার/পরিশোধ যোগ করুন</button></form></div>';
+  h += '</div><button type="submit" class="mm-primary">যোগ করুন</button></form></div>';
   /* দোকানের বাকি: বাকিতে কেনা বাজার থেকে আসে, মাস বদলালেও বাকি থাকে —
      তাই সব মাস মিলিয়ে হিসাব। শোধ করলে শুধু বাকি কমে, মিলের হিসাবে
      আর যোগ হয় না। */
@@ -10742,16 +10758,6 @@ function viewDues(d) {
         '<p class="mm-note">শোধ করলে শুধু দোকানের বাকি কমবে — মিলের হিসাবে আর যোগ হবে না, কারণ বাজারটা আগেই হিসাবে ধরা আছে।</p></form>';
     }
   }
-  h += '</div><div class="mm-panel"><h2>সদস্যভিত্তিক বাকি</h2>';
-  if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
-  d.members.forEach(function (p, i) {
-    var bal = d.debts.filter(function (x) { return x.memberId === p.id && x.type !== "shopRepay"; })
-      .reduce(function (a, x) { return a + (x.type === "borrow" ? x.amount : -x.amount); }, 0);
-    h += rowItem(
-      '<div class="mm-member-line">' + memberAvatarHtml(p.name, i) + "<div>" + nameHtml(p.id) + "</div></div>",
-      (bal > 0 ? "ধার বাকি " : "পরিশোধ/অগ্রিম ") + money(Math.abs(bal)),
-      bal > 0 ? "var(--red)" : "var(--green)");
-  });
   h += '</div><div class="mm-panel"><h2>ধার লেনদেন</h2>';
   if (!d.debts.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.debts.forEach(function (x) {
@@ -10763,12 +10769,16 @@ function viewDues(d) {
         money(x.amount), "var(--green)", rowActions("debt", x.id));
       return;
     }
+    var parties = debtParties(x);
+    var who = parties.giver && parties.receiver
+      ? '<b data-no-translate>' + esc(parties.giver) + "</b> দিলো → " +
+        '<b data-no-translate>' + esc(parties.receiver) + "</b> নিলো"
+      : nameHtml(x.memberId) + " — " + (x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে");
     h += rowItem(
-      "<div>" + nameHtml(x.memberId) + " — " + (x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে") +
+      "<div>" + who +
         '<div class="mm-sub">' + esc(receiptDateBn(x.date)) +
-        (x.withText ? ' • <span data-no-translate>' + esc(x.withText) + "</span>" : "") +
         (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
-      money(x.amount), x.type === "borrow" ? "var(--red)" : "var(--green)", rowActions("debt", x.id));
+      money(x.amount), "var(--red)", rowActions("debt", x.id));
   });
   return h + "</div>";
 }
@@ -11913,17 +11923,22 @@ function bindView(d, sums) {
     e.preventDefault();
     var f = fd(e.target);
     if (!validDateStr(f.date) || lockedNotice(f.date)) return;
-    var personName = cleanName(f.person);
-    if (!personName) { notice("কে টাকা নিল, নাম লিখো"); return; }
+    var giverName = cleanName(f.giver);
+    if (!giverName) { notice("কে টাকা দিলো, নাম লিখো"); return; }
+    var receiverName = cleanName(f.receiver);
+    if (!receiverName) { notice("কে টাকা নিলো, নাম লিখো"); return; }
+    if (nameKey(giverName) === nameKey(receiverName)) {
+      notice("একই নাম দুইবার দেওয়া যাবে না"); return;
+    }
     var amount = validAmount(f.amount);
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
-    /* কার কাছ থেকে/কাকে: আগের সদস্য হলে তার নামেই থাকবে, নতুন সদস্য হবে না */
-    var withName = cleanName(f.with);
-    var withMember = withName ? findMemberByName(withName) : null;
+    /* কে দিলো: আগের সদস্য হলে তার নামেই থাকবে, নতুন সদস্য হবে না।
+       আগের ডাটার ঘরেই সেভ — নিলো memberId, দিলো withText। */
+    var giverMember = findMemberByName(giverName);
     S.debts.push({
-      id: nid(), date: f.date, memberId: ensureMemberByName(personName),
-      type: f.type === "repay" ? "repay" : "borrow", amount: amount,
-      withText: withMember ? withMember.name : withName, note: ""
+      id: nid(), date: f.date, memberId: ensureMemberByName(receiverName),
+      type: "borrow", amount: amount,
+      withText: giverMember ? giverMember.name : giverName, note: ""
     });
     save(); render();
   });
@@ -12143,7 +12158,11 @@ function openEdit(kind, id) {
       '<datalist id="shop-names">' + shopDues().map(function (e) {
         return '<option value="' + esc(e.shop) + '">';
       }).join("") + "</datalist>");
-  } else if (kind === "debt") h += nameFieldHtml("person", "কে টাকা নিল?", nameOf(row.memberId));
+  } else if (kind === "debt") {
+    var debtWho = debtParties(row);
+    h += nameFieldHtml("giver", "কে টাকা দিলো?", debtWho.giver);
+    h += nameFieldHtml("receiver", "কে টাকা নিলো?", debtWho.receiver);
+  }
   if (kind === "meal") h += nameFieldHtml("person", "কার মিল?", nameOf(row.memberId));
   if (kind === "extra") {
     h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
@@ -12212,11 +12231,19 @@ function openEdit(kind, id) {
     } else {
       var amt = validAmount(f.amount);
       if (!amt) { fail("সঠিক টাকার পরিমাণ দিন।"); return; }
-      var personName = cleanName(f.person);
+      var personName = cleanName(f.person || f.receiver);
       var isShopRepay = kind === "debt" && row.type === "shopRepay";
       if ((kind === "deposit" || kind === "adjustment" ||
           (kind === "debt" && !isShopRepay)) && !personName) {
-        fail("নাম লিখো"); return;
+        fail(kind === "debt" ? "কে টাকা নিলো, নাম লিখো" : "নাম লিখো"); return;
+      }
+      var giverEditName = cleanName(f.giver);
+      if (kind === "debt" && !isShopRepay && !giverEditName) {
+        fail("কে টাকা দিলো, নাম লিখো"); return;
+      }
+      if (kind === "debt" && !isShopRepay &&
+          nameKey(giverEditName) === nameKey(personName)) {
+        fail("একই নাম দুইবার দেওয়া যাবে না"); return;
       }
       var editShop = canonicalShopName(f.shop);
       if ((isShopRepay || (kind === "market" && f.credit)) && !editShop) {
@@ -12262,6 +12289,12 @@ function openEdit(kind, id) {
         row.amount = amt;
         if (isShopRepay) { row.shop = editShop; row.withText = editShop; }
         else if (kind === "adjustment" || kind === "debt") row.memberId = ensureMemberByName(personName);
+        if (kind === "debt" && !isShopRepay) {
+          /* আগের ডাটার ঘরেই: নিলো memberId, দিলো withText */
+          var giverMember = findMemberByName(giverEditName);
+          row.withText = giverMember ? giverMember.name : giverEditName;
+          row.type = "borrow";
+        }
         if (kind === "extra") {
           row.category = String(f.category || "").trim() || row.category;
           var payerName = cleanName(f.payer);
@@ -13152,14 +13185,15 @@ function makeReportPdf(d, sums, btn) {
     },
     {
       title: "৯. ধার ও বাকি",
-      heads: ["তারিখ", "সদস্য", "লেনদেন", "পরিমাণ", "বিবরণ"],
+      heads: ["তারিখ", "কে দিলো", "কে নিলো", "পরিমাণ", "বিবরণ"],
       rows: byDate(d.debts).filter(function (x) { return x.amount !== 0; }).map(function (x) {
         if (x.type === "shopRepay") {
-          return [x.date, cleanName(x.shop), "দোকানের বাকি শোধ",
-            money(x.amount), x.note || "-"];
+          return [x.date, "-", cleanName(x.shop),
+            money(x.amount), x.note || "দোকানের বাকি শোধ"];
         }
-        return [x.date, nameOf(x.memberId), x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে",
-          money(x.amount), x.note || x.withText || "-"];
+        var parties = debtParties(x);
+        return [x.date, parties.giver || "-", parties.receiver || "-",
+          money(x.amount), x.note || "-"];
       })
     }
   ].filter(function (s) { return s.rows.length > 0; })
