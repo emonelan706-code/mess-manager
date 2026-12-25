@@ -4479,6 +4479,7 @@ function loadAccountState(user) {
   if (adoptLegacy) {
     /* লগইনের আগের/অ্যাডমিনের নিচে থাকা হিসাব প্রথম ইউজার অ্যাকাউন্টেরই */
     stateOwnerUid = user.uid;
+    runAutoMeals();
     try { persistStateCache(); } catch (e) {}
     mealSelected = null;
     return;
@@ -4495,6 +4496,7 @@ function loadAccountState(user) {
   }
   stateOwnerUid = user.uid;
   mealSelected = null;
+  runAutoMeals();
   try { persistStateCache(); } catch (e) {}
 }
 function nid() { return S.nextId++; }
@@ -7796,14 +7798,43 @@ function autoMemberIds() {
       S.members.some(function (m) { return m.id === id; });
   });
 }
+function refreshToday() {
+  var nowToday = todayISO();
+  if (nowToday !== today) {
+    if (month === today.slice(0, 7)) month = nowToday.slice(0, 7);
+    today = nowToday;
+  }
+}
 function runAutoMeals() {
+  refreshToday();
+  var changed = 0;
+  /* আজকের অটো মিল আজ উঠবে না — দিন শেষ হয়ে রাত ১২টা পার হলে
+     আগামীকাল আজকের তারিখেই উঠবে। আজকের তারিখে আগে থেকে ওঠা
+     অটো মিল সরিয়ে দাও; হাতে দেওয়া/অতিথি মিল আর অন্য তারিখের
+     entry ছোঁয়া হবে না */
+  var beforeCount = S.mealEntries.length;
+  S.mealEntries = S.mealEntries.filter(function (r) {
+    return !(r.date === today && r.auto);
+  });
+  changed = beforeCount - S.mealEntries.length;
   var auto = S.autoMeals;
-  if (!auto.enabled || !auto.startDate || !S.members.length) return 0;
+  if (!auto.enabled || !auto.startDate || !S.members.length) {
+    if (changed) save();
+    return changed;
+  }
   var ids = autoMemberIds();
-  if (!ids.length) return 0;
+  if (!ids.length) {
+    if (changed) save();
+    return changed;
+  }
   var start = new Date(auto.startDate + "T00:00:00Z");
+  /* শেষ তারিখ গতকাল — আজকেরটা আগামীকাল রাত ১২টার পর উঠবে */
   var end = new Date(today + "T00:00:00Z");
-  if (isNaN(start.getTime()) || start > end) return 0;
+  end.setUTCDate(end.getUTCDate() - 1);
+  if (isNaN(start.getTime()) || start > end) {
+    if (changed) save();
+    return changed;
+  }
   var autoExisting = {}, anyExisting = {};
   S.mealEntries.forEach(function (r) {
     anyExisting[r.date + "|" + r.memberId] = true;
@@ -7823,9 +7854,8 @@ function runAutoMeals() {
         var key = date + "|" + memberId;
         if (skips[key] || autoExisting[key]) return;
         if (since[memberId] && date < since[memberId]) return;
-        /* আগের দিনে হাতে মিল দেওয়া থাকলে পুরোনো হিসাব বদলাবে না;
-           আজ টিক দিলে আজকের অটো মিল উঠবে */
-        if (date < today && anyExisting[key]) return;
+        /* ওই দিনে হাতে মিল দেওয়া থাকলে পুরোনো হিসাব বদলাবে না */
+        if (anyExisting[key]) return;
         S.mealEntries.push({ id: nid(), date: date, memberId: memberId, count: 1, note: "অটো মিল", auto: true });
         autoExisting[key] = true;
         anyExisting[key] = true;
@@ -7834,8 +7864,19 @@ function runAutoMeals() {
     }
     cursor.setUTCDate(cursor.getUTCDate() + 1);
   }
-  if (added) save();
-  return added;
+  if (added || changed) save();
+  return added + changed;
+}
+var autoMealClock = null;
+function startAutoMealClock() {
+  if (autoMealClock) return;
+  /* অ্যাপ খোলা থাকা অবস্থায় রাত ১২টা পার হলে reload ছাড়াই
+     আগের দিনের অটো মিল উঠবে আর screen refresh হবে */
+  autoMealClock = setInterval(function () {
+    if (todayISO() === today) return;
+    runAutoMeals();
+    render();
+  }, 30000);
 }
 function syncAutoSelection(ids) {
   var auto = S.autoMeals;
@@ -13080,6 +13121,8 @@ function applyImport(d) {
     }).filter(Boolean)
   };
   mealSelected = null;
+  /* ক্লাউড/ব্যাকআপ থেকে এলেও আজকের অটো মিল আজ থাকবে না */
+  runAutoMeals();
   save();
   render();
   if (!cloudApplying && cloudUser) {
@@ -13458,6 +13501,7 @@ applyAppConfigDom();
 renderGate();
 initCloud();
 runAutoMeals();
+startAutoMealClock();
 render();
 restoreUiDraft();
 setTimeout(restoreUiScroll, 80);
