@@ -3614,6 +3614,34 @@ async function downloadReportPdf(report, filename) {
             newPage();
     };
     const ctx = () => page.ctx;
+    // সবার প্রথমে বিসমিল্লাহ, তারপর দাগের মাঝে উক্তি, তারপর হিসাব
+    ctx().textAlign = "center";
+    ctx().fillStyle = DARK;
+    ctx().font = `700 16px ${FONT}`;
+    ctx().fillText("বিসমিল্লাহির রাহমানির রাহিম", W / 2, y);
+    y += 28;
+    const quoteW = Math.min(CW, 400);
+    const quoteX = (W - quoteW) / 2;
+    const quoteLine = () => {
+        ctx().strokeStyle = "#526273";
+        ctx().lineWidth = 1;
+        ctx().beginPath();
+        ctx().moveTo(quoteX, y);
+        ctx().lineTo(quoteX + quoteW, y);
+        ctx().stroke();
+    };
+    quoteLine();
+    y += 9;
+    ctx().fillStyle = "#234b3b";
+    ctx().font = `italic 600 12px ${FONT}`;
+    for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত; সততাই সব হিসাবের আসল ভিত্তি।”", quoteW - 24)) {
+        ctx().fillText(line, W / 2, y);
+        y += 18;
+    }
+    y += 2;
+    quoteLine();
+    y += 18;
+    ctx().textAlign = "left";
     // শিরোনাম
     ctx().fillStyle = DARK;
     ctx().font = `700 20px ${FONT}`;
@@ -3653,6 +3681,70 @@ async function downloadReportPdf(report, filename) {
         ctx().fillText(value, x + 7, by + 26);
     });
     y += Math.ceil(report.summary.length / cols) * (boxH + gap) + 8;
+    // খরচের চার্ট: গোল চার্ট, খাত অনুযায়ী রং, টাকা আর শতাংশ
+    if (report.chart?.items?.length) {
+        const items = report.chart.items;
+        const chartTotal = items.reduce((a, it) => a + it.value, 0);
+        if (chartTotal > 0) {
+            const rowH = 19;
+            const donutD = 150;
+            const legendH = items.length * rowH;
+            const chartH = Math.max(donutD, legendH);
+            ensure(32 + chartH + 18);
+            ctx().fillStyle = "#f3f8f5";
+            ctx().fillRect(M, y, CW, 24);
+            ctx().fillStyle = GREEN;
+            ctx().fillRect(M, y, 4, 24);
+            ctx().fillStyle = DARK;
+            ctx().font = `700 13px ${FONT}`;
+            ctx().textAlign = "left";
+            ctx().fillText("খরচের চার্ট", M + 10, y + 5);
+            y += 32;
+            const cx = M + donutD / 2 + 6;
+            const cy = y + chartH / 2;
+            const rOut = donutD / 2;
+            const rIn = rOut * 0.62;
+            let start = -Math.PI / 2;
+            for (const it of items) {
+                const sweep = (it.value / chartTotal) * Math.PI * 2;
+                ctx().beginPath();
+                ctx().arc(cx, cy, rOut, start, start + sweep);
+                ctx().arc(cx, cy, rIn, start + sweep, start, true);
+                ctx().closePath();
+                ctx().fillStyle = it.color;
+                ctx().fill();
+                ctx().strokeStyle = "#ffffff";
+                ctx().lineWidth = 1.5;
+                ctx().stroke();
+                start += sweep;
+            }
+            ctx().textAlign = "center";
+            ctx().fillStyle = MUTED;
+            ctx().font = `700 9px ${FONT}`;
+            ctx().fillText("মোট খরচ", cx, cy - 16);
+            ctx().fillStyle = DARK;
+            ctx().font = `700 13px ${FONT}`;
+            ctx().fillText(report.chart.totalText, cx, cy - 3);
+            ctx().textAlign = "left";
+            const lx = M + donutD + 28;
+            const lw = CW - donutD - 28;
+            let ly = y + Math.max(0, (donutD - legendH) / 2);
+            for (const it of items) {
+                ctx().fillStyle = it.color;
+                ctx().beginPath();
+                ctx().roundRect(lx, ly + 2, 11, 11, 3);
+                ctx().fill();
+                ctx().fillStyle = "#182235";
+                ctx().font = `600 10.5px ${FONT}`;
+                ctx().fillText(it.label, lx + 18, ly);
+                const right = `${it.amountText}  ${it.pctText}`;
+                ctx().font = `700 10.5px ${FONT}`;
+                ctx().fillText(right, lx + lw - ctx().measureText(right).width, ly);
+                ly += rowH;
+            }
+            y += chartH + 18;
+        }
+    }
     const drawTable = (section) => {
         ensure(70);
         // সেকশন শিরোনাম
@@ -10236,7 +10328,7 @@ function expenseChartHtml(d, sums) {
 
 /* ---------- সারাংশ ---------- */
 function viewHome(d, sums) {
-  var h = appNoticeHtml() + pdfPanelHtml();
+  var h = appNoticeHtml();
   h += '<div class="mm-panel"><div class="mm-sec-head"><h2>মাসিক সদস্য হিসাব</h2>' +
     '<button type="button" class="mm-sec-link" data-goto-tab="deposit">জমা দেখো</button></div>';
   if (!d.members.length) {
@@ -10265,6 +10357,8 @@ function viewHome(d, sums) {
   h += '<div class="mm-support-corner-row mm-chart-support">' +
     '<button type="button" class="mm-support-pill" data-support-open aria-label="Support">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>Support</button></div>';
+  /* সারাংশের সবার নিচে ছোট PDF ডাউনলোড বাটন */
+  h += pdfPanelHtml();
   return h;
 }
 
@@ -12775,7 +12869,32 @@ function makeReportPdf(d, sums, btn) {
      s.title = s.title.replace(/^[০-৯]+\. /, bnNum(n) + ". ");
      return s;
    });
+  var chartGrouped = {};
+  d.market.forEach(function (x) {
+    entryParts(x).forEach(function (pt) {
+      chartGrouped[pt.cat] = (chartGrouped[pt.cat] || 0) + pt.amt;
+    });
+  });
+  var chartColors = {
+    "মাংস": "#e5484d", "মাছ": "#2f6fed", "সবজি": "#079e57", "চাল": "#f59e0b",
+    "ডাল": "#a16207", "ডিম": "#ea7a0a", "তেল-মসলা": "#6d4bd8", "জ্বালানি": "#dc2626",
+    "ওষুধ": "#db2777", "পরিষ্কার-পরিচ্ছন্নতা": "#0d9488", "রান্নাঘরের সামগ্রী": "#64748b",
+    "নাস্তা ও খাবার": "#c026d3", "অন্যান্য": "#94a3b8"
+  };
+  var chartItems = Object.keys(chartGrouped).map(function (k) { return [k, chartGrouped[k]]; })
+    .filter(function (r) { return r[1] > 0; })
+    .sort(function (a, b) { return b[1] - a[1]; })
+    .map(function (r) {
+      return {
+        label: r[0], value: r[1], color: chartColors[r[0]] || "#94a3b8",
+        amountText: money(r[1]),
+        pctText: bnNum(Math.round(r[1] / sums.marketTotal * 100)) + "%"
+      };
+    });
+  var pdfBtnHtml = btn.innerHTML;
   downloadReportPdf({
+    chart: sums.marketTotal > 0 && chartItems.length
+      ? { totalText: money(sums.marketTotal), items: chartItems } : null,
     title: S.settings.reportTitle || "মেসের মাসিক হিসাব",
     meta: "হিসাবের মাস: " + monthLabel + "   |   রিপোর্ট তৈরির তারিখ: " + today,
     summary: [
@@ -12791,10 +12910,10 @@ function makeReportPdf(d, sums, btn) {
     managerName: S.settings.manager || "Emon"
   }, "Mess-Report-" + month + ".pdf").then(function () {
     btn.disabled = false;
-    btn.textContent = "PDF";
+    btn.innerHTML = pdfBtnHtml;
   }).catch(function () {
     btn.disabled = false;
-    btn.textContent = "PDF";
+    btn.innerHTML = pdfBtnHtml;
     notice("PDF ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।");
   });
 }
