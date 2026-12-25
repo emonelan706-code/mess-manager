@@ -3740,7 +3740,7 @@ async function downloadReportPdf(report, filename) {
     y += 9;
     ctx().fillStyle = "#234b3b";
     ctx().font = `italic 600 12px ${FONT}`;
-    for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত; সততাই সব হিসাবের আসল ভিত্তি।”", quoteW - 24)) {
+    for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত।”", quoteW - 24)) {
         ctx().fillText(line, W / 2, y);
         y += 18;
     }
@@ -3941,41 +3941,55 @@ async function downloadReportPdf(report, filename) {
         ctx().fillText(line, M, y);
         y += 13;
     }
-    // ম্যানেজারের সিগনেচার — সিগনেচারের লাইনের উপরে ম্যানেজারের নাম
-    y += 18;
-    ensure(120);
+    // শেষের অংশ — ডান পাশে উপরে সবুজ কালিতে "সততাই সম্বল", তার নিচে
+    // ম্যানেজারের স্বাক্ষর; বাম পাশের কোণায় দাগের উপরে লাল কালিতে নোটিশ
+    // ("এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না"), যাতে চোখে পড়ে।
+    y += 16;
     const sigW = 300;
     const sigX = M + CW - sigW;
+    const footerText = String(report.footer || "").trim();
+    ctx().font = `700 14px ${FONT}`;
+    const footerLines = footerText ? wrap(ctx(), footerText, sigX - M - 16) : [];
+    const footerLineH = 20;
+    const sigShift = Math.max(0, footerLines.length * footerLineH + 16 - 95);
+    ensure(sigShift + 140);
+    const topY = y;
+    const lineY = topY + sigShift + 95;
+    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, সবুজ ও বোল্ড
+    ctx().textAlign = "right";
+    ctx().fillStyle = "#0a7a4b";
+    ctx().font = `700 16px ${FONT}`;
+    ctx().fillText("সততাই সম্বল", M + CW, topY + sigShift);
+    // ম্যানেজারের সিগনেচার — সিগনেচারের লাইনের উপরে ম্যানেজারের নাম
     ctx().textAlign = "center";
     ctx().fillStyle = DARK;
     ctx().font = `italic 700 18px ${FONT}`;
-    ctx().fillText(report.managerName || "", sigX + sigW / 2, y);
-    y += 25;
+    ctx().fillText(report.managerName || "", sigX + sigW / 2, topY + sigShift + 28);
     ctx().strokeStyle = "#526273";
     ctx().lineWidth = 1;
     ctx().beginPath();
-    ctx().moveTo(sigX, y);
-    ctx().lineTo(sigX + sigW, y);
+    ctx().moveTo(sigX, topY + sigShift + 53);
+    ctx().lineTo(sigX + sigW, topY + sigShift + 53);
     ctx().stroke();
-    y += 8;
     ctx().fillStyle = "#182235";
     ctx().font = `700 11px ${FONT}`;
-    ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, y);
-    y += 26;
-    ensure(44);
+    ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, topY + sigShift + 61);
+    // নোটিশ — বাম পাশের কোণায়, নিচের দাগের ঠিক উপরে, লাল কালিতে বোল্ড
+    ctx().textAlign = "left";
+    ctx().fillStyle = "#d92d20";
+    ctx().font = `700 14px ${FONT}`;
+    footerLines.forEach((line, i) => {
+        ctx().fillText(line, M, lineY - 8 - (footerLines.length - i) * footerLineH);
+    });
     ctx().strokeStyle = BORDER;
     ctx().beginPath();
-    ctx().moveTo(M, y);
-    ctx().lineTo(M + CW, y);
+    ctx().moveTo(M, lineY);
+    ctx().lineTo(M + CW, lineY);
     ctx().stroke();
-    y += 10;
-    ctx().fillStyle = "#526273";
-    ctx().font = `400 10px ${FONT}`;
-    ctx().fillText(report.footer, W / 2, y);
-    y += 16;
+    ctx().textAlign = "center";
     ctx().fillStyle = DARK;
     ctx().font = `700 12px ${FONT}`;
-    ctx().fillText(report.footerBold, W / 2, y);
+    ctx().fillText(report.footerBold, W / 2, lineY + 10);
     ctx().textAlign = "left";
     download(await buildPdf(pages, W, H), filename);
 }
@@ -4079,7 +4093,7 @@ var EXTRA_CATEGORIES = ["বুয়ার বিল", "বাসা ভাড�
 var DEFAULT_SETTINGS = {
   appTitle: "মেস ম্যানেজার", manager: "Emon",
   tagline: "বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়",
-  reportTitle: "মেসের মাসিক হিসাব", footerNote: "হিসাব যাচাই করে সংরক্ষণ করুন।"
+  reportTitle: "মেসের মাসিক হিসাব", footerNote: "এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না"
 };
 
 function todayISO() {
