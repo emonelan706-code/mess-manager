@@ -3597,19 +3597,22 @@ function setAppLanguage(lang) {
 
 // ক্যানভাসে এঁকে PDF বানানো (বাংলা লেখা ঠিকমতো আসে, ইন্টারনেট লাগে না)
 const SCALE = 2;
+/* মাসিক রিপোর্ট PDF: ৪ গুণ স্কেল (2380×3368, প্রায় 288 DPI) — জুম করলেও লেখা পরিষ্কার থাকে।
+   এর বেশি বাড়ালে অনেক ফোনের ক্যানভাস সীমা (4096px) ছাড়িয়ে পেজ ফাঁকা আসতে পারে। */
+const REPORT_SCALE = 4;
 const FONT = '"Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif';
 const GREEN = "#138a5b";
 const DARK = "#145b45";
 const MUTED = "#64748b";
 const BORDER = "#d6ded9";
-function makePage(w, h) {
+function makePage(w, h, scale = SCALE) {
     const canvas = document.createElement("canvas");
-    canvas.width = w * SCALE;
-    canvas.height = h * SCALE;
+    canvas.width = w * scale;
+    canvas.height = h * scale;
     const ctx = canvas.getContext("2d");
     if (!ctx)
         throw new Error("canvas");
-    ctx.scale(SCALE, SCALE);
+    ctx.scale(scale, scale);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
     ctx.textBaseline = "top";
@@ -3635,14 +3638,22 @@ function wrap(ctx, text, maxWidth) {
         lines.push(line);
     return lines;
 }
-async function canvasJpeg(canvas) {
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+async function canvasJpeg(canvas, quality = 0.92) {
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
     if (!blob)
         throw new Error("pdf");
     return new Uint8Array(await blob.arrayBuffer());
 }
-async function buildPdf(pages, pageW, pageH) {
-    const images = await Promise.all(pages.map(canvasJpeg));
+async function buildPdf(pages, pageW, pageH, quality) {
+    /* বড় রেজোলিউশনের পেজ একটা একটা করে এনকোড হয়, যাতে কম মেমোরির
+       ফোনেও একসাথে সব পেজের চাপ না পড়ে; এনকোড শেষে ক্যানভাস ছেড়ে দেওয়া হয় */
+    const dims = pages.map((p) => ({ w: p.width, h: p.height }));
+    const images = [];
+    for (const p of pages) {
+        images.push(await canvasJpeg(p, quality));
+        p.width = 0;
+        p.height = 0;
+    }
     const enc = new TextEncoder();
     const chunks = [];
     const offsets = [];
@@ -3669,8 +3680,8 @@ async function buildPdf(pages, pageW, pageH) {
         const content = `q ${pageW} 0 0 ${pageH} 0 0 cm /Im${i} Do Q`;
         obj(contentNum, `<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
         offsets[imageNum] = length;
-        push(`${imageNum} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pages[i]?.width ?? 0} ` +
-            `/Height ${pages[i]?.height ?? 0} /ColorSpace /DeviceRGB /BitsPerComponent 8 ` +
+        push(`${imageNum} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${dims[i]?.w ?? 0} ` +
+            `/Height ${dims[i]?.h ?? 0} /ColorSpace /DeviceRGB /BitsPerComponent 8 ` +
             `/Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
         push(img);
         push("\nendstream\nendobj\n");
@@ -3707,11 +3718,11 @@ async function downloadReportPdf(report, filename) {
     const M = 36;
     const CW = W - M * 2;
     const pages = [];
-    let page = makePage(W, H);
+    let page = makePage(W, H, REPORT_SCALE);
     pages.push(page.canvas);
     let y = M;
     const newPage = () => {
-        page = makePage(W, H);
+        page = makePage(W, H, REPORT_SCALE);
         pages.push(page.canvas);
         y = M;
     };
@@ -3991,7 +4002,7 @@ async function downloadReportPdf(report, filename) {
     ctx().font = `700 12px ${FONT}`;
     ctx().fillText(report.footerBold, W / 2, lineY + 10);
     ctx().textAlign = "left";
-    download(await buildPdf(pages, W, H), filename);
+    download(await buildPdf(pages, W, H, 0.96), filename);
 }
 async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, manager, filename) {
     const W = 420;
