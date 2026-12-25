@@ -2062,6 +2062,42 @@ html.mm-gated .mm-add-fab{display:none!important}
   #kpis .mm-budget-box .bb-amt{font-size:.875rem}
   #kpis .mm-budget-box .bb-row,#kpis .mm-budget-box .bb-pct{font-size:.59375rem}
 }
+
+/* ===== Heavy কালো থিম: কালোর চেয়েও বেশি গাঢ়, মিশমিশে কালো ===== */
+html[data-theme="heavy"]{color-scheme:dark;--bg:#000000;--card:#09090b;--surface:#09090b;--surface2:#131316;--ink:#f5f6f7;--muted:#a8adb3;--green:#2fbf71;--brand:#2fbf71;--brand2:#06c167;--brand-deep:#056b3c;--red:#e5484d;--red-bg:#2a1214;--green-bg:#081f14;--amber:#d97706;--amber-bg:#2a1e08;--line:#1e2025;--blue:#2f6fed;--blue-bg:#0f1c30;--purple:#6d4bd8;--accent:#2d88ff;--accent2:#1877f2;--accent-soft:#12233a;--tab-bg:#131316;--tab-ink:#a8adb3;--tab-active:#2d88ff;--secondary-bg:#12233a;--secondary-ink:#8fc1ff;--danger-bg:#2a1214;--input-bg:#131316;--pill-bg:#12233a;--pill-ink:#8fc1ff;--select-all-bg:#131316;--shadow:0 10px 30px rgba(0,0,0,.8);--shadow-sm:0 2px 10px rgba(0,0,0,.7);--receipt-bg:#09090b;--calc-bg:#09090b;--calc-key:#131316;--calc-op-bg:#12233a;--calc-op-ink:#8fc1ff;--nav-bg:rgba(9,9,11,.96);--purple-bg:#1a1430;--purple-ink:#b49aff}
+html[data-theme="heavy"] body{background:var(--bg)}
+html[data-theme="heavy"] .mm-gate{background:#000}
+html[data-theme="heavy"] .mm-hero{background:linear-gradient(148deg,#14161a,#0a0b0d 60%,#000);color:#fff;border:1px solid #1e2025;box-shadow:0 18px 36px rgba(0,0,0,.7)}
+html[data-theme="heavy"] .mm-hero::after{border-color:rgba(255,255,255,.08)}
+html[data-theme="heavy"] .mm-hero-lbl,html[data-theme="heavy"] .mm-hero-note{color:#a8adb3;opacity:1}
+html[data-theme="heavy"] .mm-hero-big{color:#fff;text-shadow:none}
+html[data-theme="heavy"] .mm-hero-bar{background:#26292f;box-shadow:none}
+html[data-theme="heavy"] .mm-hero-bar i{background:var(--accent);box-shadow:none}
+html[data-theme="heavy"] .mm-tabs button.active{color:#8fc1ff}
+html[data-theme="heavy"] .mm-theme-opt.on{background:var(--surface2)}
+html[data-theme="heavy"] .mm-support-pill{background:var(--accent);color:#fff}
+html[data-theme="heavy"] .mm-gate-lang{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22)}
+html[data-theme="heavy"] .mm-gate-lang button{color:#fff}
+html[data-theme="heavy"] .mm-gate-lang button.on{background:#fff;color:#000;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+html[data-theme="heavy"] .mm-budget-box{border-color:rgba(167,139,250,.38)}
+html[data-theme="heavy"] .mm-budget-box .bb-total{color:#aed8ff}
+html[data-theme="heavy"] .mm-budget-box .bb-baki{color:#d9e8de}
+html[data-theme="heavy"] .mm-budget-box .bb-uthche{color:#e3d3ff;border-top-color:rgba(227,211,255,.34)}
+html[data-theme="heavy"] .mm-budget-box .bb-pct{color:#d6c2ff}
+html[data-theme="heavy"] #kpis .mm-budget-box .bb-lbl{color:#cfe3d4}
+html[data-theme="heavy"] #kpis .mm-budget-box .bb-amt{color:#aed8ff}
+html[data-theme="heavy"] #kpis .mm-budget-box .bb-row{color:#eef7f0}
+html[data-theme="heavy"] #kpis .mm-budget-box .bb-uthche{color:#e3d3ff}
+html[data-theme="heavy"] #kpis .mm-budget-box .bb-pct{color:#d6c2ff}
+html[data-theme="heavy"] .ic-blue{background:#0f1e33}html[data-theme="heavy"] .ic-green{background:#081f14}
+html[data-theme="heavy"] .ic-purple{background:#1a1430}html[data-theme="heavy"] .ic-pink{background:#2c101c}
+html[data-theme="heavy"] .ic-navy{background:#141a33;color:#aebaf5}html[data-theme="heavy"] .ic-teal{background:#08201e}
+html[data-theme="heavy"] .ic-orange{background:#2c1c08}html[data-theme="heavy"] .ic-red{background:#2c1114}
+html[data-theme="heavy"] .mm-acct-switch-btn,html[data-theme="heavy"] .mm-acct-add{color:#5eeaa5}
+html[data-theme="heavy"] .mm-more-item.support b{color:var(--accent)}
+html[data-theme="heavy"] .mm-notice{background:#eef5f1;color:#14211a}
+html[data-theme="heavy"] .mm-app-notice{background:linear-gradient(135deg,#3a2c07,#2c2105);border-color:rgba(242,201,76,.55);color:#ffe9a8}
+html[data-theme="heavy"] .mm-auto-preview{color:#5eeaa5}
 </style>
 </head>
 <body>
@@ -3319,6 +3355,7 @@ const EN = {
     "রসিদ": "Receipt",
     "সাদা": "White",
     "কালো": "Black",
+    "Heavy কালো": "Heavy Black",
     "জন ×": "people ×",
     "হইছে": "done",
     "থিম:": "Theme:",
@@ -4308,7 +4345,7 @@ function normalizeState(parsed) {
   });
   if (st.theme === "dark") st.theme = "black";
   if (st.theme === "light" || !st.theme) st.theme = "white";
-  if (["white", "black", "blue", "green", "sky"].indexOf(st.theme) < 0) st.theme = "white";
+  if (["white", "black", "heavy", "blue", "green", "sky"].indexOf(st.theme) < 0) st.theme = "white";
   if (typeof st.nextId !== "number" || !(st.nextId > 0)) st.nextId = 1;
   return st;
 }
@@ -10077,10 +10114,10 @@ function bindAdmin() {
 }
 
 /* ---------- মূল পর্দা ---------- */
-var THEME_NAMES = { white: "সাদা", black: "কালো", blue: "নীল", green: "সবুজ", sky: "আকাশী" };
+var THEME_NAMES = { white: "সাদা", black: "কালো", heavy: "Heavy কালো", blue: "নীল", green: "সবুজ", sky: "আকাশী" };
 function normTheme() {
   if (S.theme === "dark") S.theme = "black";
-  if (["white", "black", "blue", "green", "sky"].indexOf(S.theme) < 0) S.theme = "white";
+  if (["white", "black", "heavy", "blue", "green", "sky"].indexOf(S.theme) < 0) S.theme = "white";
   return S.theme;
 }
 function applyPrefs() {
@@ -10090,11 +10127,11 @@ function applyPrefs() {
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.fontSize = fontSize;
   document.documentElement.style.colorScheme =
-    (theme === "black" || theme === "binance") ? "dark" : "light";
+    (theme === "black" || theme === "heavy" || theme === "binance") ? "dark" : "light";
   var tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.setAttribute("content",
     theme === "binance" ? "#0b0e11" :
-    theme === "black" ? "#000000" :
+    theme === "black" || theme === "heavy" ? "#000000" :
     theme === "blue" ? "#0b6bff" :
     theme === "green" ? "#079e57" :
     theme === "sky" ? "#0b7bff" :
@@ -11371,7 +11408,7 @@ function setSubHtml(d, sums) {
   if (setSub === "dark") {
     h += setSubHeadHtml("থিম / কালার");
     h += '<div class="mm-theme-opts" role="radiogroup" aria-label="থিম / কালার">' +
-      ["white", "black", "blue", "green", "sky"].map(function (t) {
+      ["white", "black", "heavy", "blue", "green", "sky"].map(function (t) {
         var on = normTheme() === t;
         return '<button type="button" class="mm-theme-opt' + (on ? " on" : "") +
           '" data-theme-choice="' + t + '" role="radio" aria-checked="' + on +
