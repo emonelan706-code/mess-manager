@@ -2037,6 +2037,31 @@ html.mm-gated .mm-add-fab{display:none!important}
 }
 .mm-form-flash{animation:mm-form-flash .9s ease-out 2}
 @media(prefers-reduced-motion:reduce){.mm-form-flash{animation:none;outline:2px solid #0a6cff;outline-offset:2px}}
+
+/* সারাংশের নীল কার্ড চিকন: পার্সেন্টেজের দাগ বামে টাকার অঙ্কের নিচে
+   ছোট করে, তার নিচে লেখা; কার্ড শেষ বাজেট বক্সের নিচের লাইন পর্যন্ত,
+   নিচে বাড়তি জায়গা নাই। বাজেট বক্সও কার্ড ছোট হওয়ার মাপে ছোট,
+   লেখা স্পষ্ট পড়া যায় এমন মাপে রাখা। */
+#kpis .mm-hero{padding:11px 14px 10px}
+#kpis .mm-hero-top{gap:10px;align-items:stretch}
+#kpis .mm-hero-main{display:flex;flex-direction:column;justify-content:flex-start}
+#kpis .mm-hero-lbl{font-size:12px;line-height:1.3}
+#kpis .mm-hero-big{font-size:25px;line-height:1.15;margin:1px 0 0}
+#kpis .mm-hero-bar{width:min(158px,86%);height:5px;margin:7px 0 4px}
+#kpis .mm-hero-note{font-size:11.5px;line-height:1.3}
+#kpis .mm-budget-box{flex:0 0 76px;align-self:stretch;margin:-4px -5px -3px 0;padding:4px 6px;border-radius:10px;line-height:1.22}
+#kpis .mm-budget-box .bb-lbl{font-size:8.5px}
+#kpis .mm-budget-box .bb-amt{font-size:10.5px;line-height:1.2}
+#kpis .mm-budget-box .bb-row{font-size:8.5px}
+#kpis .mm-budget-box .bb-uthche{margin-top:2px;padding-top:2px}
+#kpis .mm-budget-box .bb-pct{font-size:8.5px}
+@media(max-width:380px){
+  #kpis .mm-hero{padding:10px 13px 9px}
+  #kpis .mm-hero-big{font-size:1.4375rem}
+  #kpis .mm-budget-box{flex-basis:98px;padding:6px 7px;margin:-3px -4px -2px 0}
+  #kpis .mm-budget-box .bb-amt{font-size:.875rem}
+  #kpis .mm-budget-box .bb-row,#kpis .mm-budget-box .bb-pct{font-size:.59375rem}
+}
 </style>
 </head>
 <body>
@@ -2634,6 +2659,7 @@ const EN = {
     "নির্বাচিত মাসের সব বাজার, জমা, মিল ও সদস্যভিত্তিক চূড়ান্ত হিসাব একসঙ্গে সাজিয়ে PDF ফাইল হিসেবে ডাউনলোড হবে।": "All market, deposits, meals and final member accounts for the selected month are arranged together and downloaded as a PDF file.",
     "PDF তৈরি হচ্ছে…": "Creating PDF…",
     "PDF ডাউনলোড করুন": "Download PDF",
+    "মাসিক PDF ডাউনলোড": "Monthly PDF Download",
     "PDF ডাউনলোড": "Download PDF",
     "PDF ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।": "The PDF could not be downloaded. Try again.",
     "ম্যানুয়াল ব্যাকআপ চালু": "Manual backup on",
@@ -10153,10 +10179,10 @@ function render() {
     (!isAdmin() ? updateBannerHtml() : "") +
     '<div class="mm-hero"><div class="mm-hero-top"><div class="mm-hero-main">' +
     '<div class="mm-hero-lbl">মিলের হিসাবে হাতে আছে</div>' +
-    '<div class="mm-hero-big">' + money(mealBalance) + "</div></div>" +
-    budgetBoxHtml(sums, budgetTotal) + "</div>" +
+    '<div class="mm-hero-big">' + money(mealBalance) + "</div>" +
     '<div class="mm-hero-bar"><i style="width:' + spentPct + '%"></i></div>' +
     '<div class="mm-hero-note">' + heroNote + "</div></div>" +
+    budgetBoxHtml(sums, budgetTotal) + "</div></div>" +
     '<div class="mm-stat-grid">' +
     '<div class="mm-card mm-kpi"><small style="color:var(--green)">মোট জমা</small><strong style="color:var(--green)">' + money(sums.deposit) + '</strong><div class="mm-kpi-sub">' + bnNum(d.members.length) + " জন সদস্য</div></div>" +
     '<div class="mm-card mm-kpi"><small style="color:var(--red)">মোট ব্যয়</small><strong style="color:var(--red)">' + money(sums.expense) + '</strong><div class="mm-kpi-sub">মোট বাজার/খরচ</div></div>' +
@@ -10237,9 +10263,9 @@ function openAddForm() {
   }
 }
 function pdfPanelHtml() {
-  return '<div class="mm-pdf-row"><button type="button" class="mm-pdf-btn" id="pdf-btn" aria-label="PDF ডাউনলোড করুন">' +
+  return '<div class="mm-pdf-row"><button type="button" class="mm-pdf-btn" id="pdf-btn" aria-label="মাসিক PDF ডাউনলোড">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6m0 6 2.5-2.5M12 18l-2.5-2.5"/></svg>' +
-    "PDF</button></div>";
+    "মাসিক PDF ডাউনলোড</button></div>";
 }
 
 
