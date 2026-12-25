@@ -2572,6 +2572,7 @@ const EN = {
     "ধার লেনদেন:": "Loan transactions:",
     "ধার লেনদেন": "Loan transactions",
     "ধার নিয়েছে": "took a loan",
+    "ধার দিছে": "gave a loan",
     "পরিশোধ করেছে": "has repaid",
     "ধার এডিট": "Edit loan",
     "কে টাকা দিলো?": "Who gave the money?",
@@ -10771,8 +10772,8 @@ function viewDues(d) {
     }
     var parties = debtParties(x);
     var who = parties.giver && parties.receiver
-      ? '<b data-no-translate>' + esc(parties.giver) + "</b> দিলো → " +
-        '<b data-no-translate>' + esc(parties.receiver) + "</b> নিলো"
+      ? '<b data-no-translate>' + esc(parties.giver) + "</b> — " +
+        '<b data-no-translate>' + esc(parties.receiver) + "কে</b> ধার দিছে"
       : nameHtml(x.memberId) + " — " + (x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে");
     h += rowItem(
       "<div>" + who +
