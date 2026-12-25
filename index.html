@@ -7805,18 +7805,23 @@ function refreshToday() {
     today = nowToday;
   }
 }
+function autoMealDueToday() {
+  return new Date().getHours() >= 23;
+}
 function runAutoMeals() {
   refreshToday();
   var changed = 0;
-  /* আজকের অটো মিল আজ উঠবে না — দিন শেষ হয়ে রাত ১২টা পার হলে
-     আগামীকাল আজকের তারিখেই উঠবে। আজকের তারিখে আগে থেকে ওঠা
-     অটো মিল সরিয়ে দাও; হাতে দেওয়া/অতিথি মিল আর অন্য তারিখের
-     entry ছোঁয়া হবে না */
-  var beforeCount = S.mealEntries.length;
-  S.mealEntries = S.mealEntries.filter(function (r) {
-    return !(r.date === today && r.auto);
-  });
-  changed = beforeCount - S.mealEntries.length;
+  var dueToday = autoMealDueToday();
+  /* আজকের অটো মিল রাত ১১টায় উঠবে। রাত ১১টার আগে আজকের তারিখে
+     আগে থেকে ওঠা অটো মিল সরিয়ে দাও; হাতে দেওয়া/অতিথি মিল আর
+     অন্য তারিখের entry ছোঁয়া হবে না */
+  if (!dueToday) {
+    var beforeCount = S.mealEntries.length;
+    S.mealEntries = S.mealEntries.filter(function (r) {
+      return !(r.date === today && r.auto);
+    });
+    changed = beforeCount - S.mealEntries.length;
+  }
   var auto = S.autoMeals;
   if (!auto.enabled || !auto.startDate || !S.members.length) {
     if (changed) save();
@@ -7828,9 +7833,9 @@ function runAutoMeals() {
     return changed;
   }
   var start = new Date(auto.startDate + "T00:00:00Z");
-  /* শেষ তারিখ গতকাল — আজকেরটা আগামীকাল রাত ১২টার পর উঠবে */
+  /* রাত ১১টার আগে শেষ তারিখ গতকাল, রাত ১১টা থেকে আজ */
   var end = new Date(today + "T00:00:00Z");
-  end.setUTCDate(end.getUTCDate() - 1);
+  if (!dueToday) end.setUTCDate(end.getUTCDate() - 1);
   if (isNaN(start.getTime()) || start > end) {
     if (changed) save();
     return changed;
@@ -7854,8 +7859,9 @@ function runAutoMeals() {
         var key = date + "|" + memberId;
         if (skips[key] || autoExisting[key]) return;
         if (since[memberId] && date < since[memberId]) return;
-        /* ওই দিনে হাতে মিল দেওয়া থাকলে পুরোনো হিসাব বদলাবে না */
-        if (anyExisting[key]) return;
+        /* আগের দিনে হাতে মিল দেওয়া থাকলে পুরোনো হিসাব বদলাবে না;
+           আজ রাত ১১টায় টিক-দেওয়া সদস্যের অটো মিল উঠবে */
+        if (date < today && anyExisting[key]) return;
         S.mealEntries.push({ id: nid(), date: date, memberId: memberId, count: 1, note: "অটো মিল", auto: true });
         autoExisting[key] = true;
         anyExisting[key] = true;
@@ -7868,12 +7874,20 @@ function runAutoMeals() {
   return added + changed;
 }
 var autoMealClock = null;
+var autoMealClockKey = "";
+function autoMealClockNowKey() {
+  return todayISO() + "|" + (autoMealDueToday() ? "1" : "0");
+}
 function startAutoMealClock() {
   if (autoMealClock) return;
-  /* অ্যাপ খোলা থাকা অবস্থায় রাত ১২টা পার হলে reload ছাড়াই
-     আগের দিনের অটো মিল উঠবে আর screen refresh হবে */
+  autoMealClockKey = autoMealClockNowKey();
+  /* অ্যাপ খোলা থাকা অবস্থায় রাত ১১টা পার হলে reload ছাড়াই আজকের
+     অটো মিল উঠবে; রাত ১২টায় তারিখ বদলালে আগের দিনের backfill-ও
+     ঠিক থাকবে। দুই ক্ষেত্রেই screen refresh হবে */
   autoMealClock = setInterval(function () {
-    if (todayISO() === today) return;
+    var key = autoMealClockNowKey();
+    if (key === autoMealClockKey) return;
+    autoMealClockKey = key;
     runAutoMeals();
     render();
   }, 30000);
@@ -13121,7 +13135,7 @@ function applyImport(d) {
     }).filter(Boolean)
   };
   mealSelected = null;
-  /* ক্লাউড/ব্যাকআপ থেকে এলেও আজকের অটো মিল আজ থাকবে না */
+  /* ক্লাউড/ব্যাকআপ থেকে এলেও রাত ১১টার আগে আজকের অটো মিল থাকবে না */
   runAutoMeals();
   save();
   render();
