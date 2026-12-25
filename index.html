@@ -1859,6 +1859,14 @@ html[data-theme="binance"] #kpis .mm-budget-box .bb-uthche,html[data-theme="bina
 .mm-rowitem,.mm-bazar-row{gap:9px;padding:9px 0;align-items:center}
 .mm-rowitem>div:first-child,.mm-bazar-row .mid{flex:1;min-width:0}
 .mm-rowitem b,.mm-bazar-name b{font-size:.90625rem;font-weight:700;line-height:1.35}
+/* বাকিতে কেনা বাজারের চিহ্ন — তালিকার সারিতে নামের পাশে */
+.mm-credit-badge{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:999px;
+  background:var(--danger-bg);color:var(--red);font-size:.71875rem;font-weight:800;line-height:1.5;white-space:nowrap}
+.mm-credit-badge span{font-weight:700}
+/* বাজার ফর্মে "বাকিতে কিনেছি" টিক + দোকানের নাম */
+.mm-credit-wrap{margin-top:8px}
+.mm-credit-wrap[hidden]{display:none}
+.mm-credit-wrap .mm-note{margin:6px 0 0}
 .mm-sub{font-size:.75rem;font-weight:600;line-height:1.4;color:var(--muted);margin-top:1px}
 .mm-guest-line{font-size:.8125rem;font-weight:700;line-height:1.45;min-height:19px;color:var(--ink)}
 .mm-amount{font-size:.90625rem;font-weight:800;line-height:1.35;white-space:nowrap}
@@ -2566,6 +2574,26 @@ const EN = {
     "ধার নিয়েছে": "took a loan",
     "পরিশোধ করেছে": "has repaid",
     "ধার এডিট": "Edit loan",
+    // বাকিতে কেনা বাজার / দোকানের বাকি
+    "বাকিতে কিনেছি": "Bought on credit",
+    "দোকানের নাম": "Shop name",
+    "দোকানের নাম লিখুন": "Write the shop name",
+    "দোকানের নাম লিখো": "Write the shop name",
+    "টিক দিলে এই বাজার মিলের হিসাবে যোগ হবে, আর দোকানে কত বাকি রইলো ধার-বাকিতে দেখাবে।": "Ticking this adds the purchase to the meal accounts and shows the amount owed to the shop under Loans & Dues.",
+    "বাকি •": "Credit •",
+    "🏪 দোকানের বাকি": "🏪 Shop Dues",
+    "দোকানের বাকি": "Shop dues",
+    "কোনো দোকানে বাকি নাই। বাজার যোগ করার সময় “বাকিতে কিনেছি” টিক দিলে এখানে দেখাবে।": "No shop dues. Tick “Bought on credit” while adding a purchase and it will show here.",
+    "বাকিতে কেনা": "Bought on credit",
+    "পরিশোধ": "repaid",
+    "শোধ হয়ে গেছে": "Fully repaid",
+    "অগ্রিম": "Advance",
+    "সব দোকানে মোট বাকি": "Total due to all shops",
+    "কোন দোকানে শোধ করবে?": "Which shop to repay?",
+    "বাকি শোধ করুন": "Repay shop due",
+    "বাকি শোধ এডিট": "Edit due repayment",
+    "দোকানের বাকি শোধ": "shop due repaid",
+    "শোধ করলে শুধু দোকানের বাকি কমবে — মিলের হিসাবে আর যোগ হবে না, কারণ বাজারটা আগেই হিসাবে ধরা আছে।": "Repaying only reduces the shop due — it is not added to the meal accounts again, because the purchase was already counted.",
     // ক্যালেন্ডার ও অতিথি
     "📅 মিল ক্যালেন্ডার": "📅 Meal Calendar",
     "এই মাসের মোট মিল": "Total meals this month",
@@ -4343,7 +4371,10 @@ function normalizeState(parsed) {
     return Object.assign({}, x, {
       buyerId: ids.length ? ids[0] : (x.buyerId || null), buyerIds: ids,
       category: cats.join(", "), categories: cats,
-      parts: parts, autoCat: x.autoCat === true
+      parts: parts, autoCat: x.autoCat === true,
+      /* বাকিতে কেনা বাজার: পুরোনো এন্ট্রিতে এই ঘর নাই — তখন সাধারণ বাজারই */
+      credit: x.credit === true && !!cleanName(x.shop),
+      shop: x.credit === true ? cleanName(x.shop) : ""
     });
   });
   /* আগের হেভি কালো সেভ থাকলে নতুন কালোতেই যাবে — হিসাব বদলাবে না */
@@ -7287,7 +7318,53 @@ function bazarTitleOf(x) {
 }
 function bazarDescOf(x) {
   var item = String((x && x.item) || "").trim();
-  return item ? item + " — খাত: " + categoryTextOf(x) : categoryTextOf(x);
+  var desc = item ? item + " — খাত: " + categoryTextOf(x) : categoryTextOf(x);
+  if (x && x.credit === true && cleanName(x.shop)) desc += " (বাকি: " + cleanName(x.shop) + ")";
+  return desc;
+}
+/* ---------- বাকিতে কেনা বাজার / দোকানের বাকি ----------
+   বাকির বাজার সাধারণ বাজারই — মোট ব্যয়, মিল রেট, চার্ট সব হিসাবে
+   আগের মতোই যোগ হয়। বাড়তি শুধু credit + দোকানের নাম থাকে।
+   দোকানে বাকি = ওই দোকান থেকে বাকিতে কেনা মোট − শোধ করা মোট।
+   শোধ ধার-বাকিতে type:"shopRepay" সারি হিসেবে থাকে; ওই টাকা
+   মিলের হিসাবে আর যোগ হয় না (বাজার আগেই ধরা আছে)। */
+function canonicalShopName(shop) {
+  var name = cleanName(shop);
+  if (!name) return "";
+  var key = nameKey(name);
+  var found = "";
+  S.market.forEach(function (x) {
+    if (!found && x.credit === true && nameKey(x.shop) === key) found = cleanName(x.shop);
+  });
+  if (!found) S.debts.forEach(function (x) {
+    if (!found && x.type === "shopRepay" && nameKey(x.shop) === key) found = cleanName(x.shop);
+  });
+  return found || name;
+}
+function shopDues() {
+  var byKey = {}, list = [];
+  var entryOf = function (shop) {
+    var key = nameKey(shop);
+    if (!byKey[key]) {
+      byKey[key] = { shop: cleanName(shop), bought: 0, repaid: 0, due: 0 };
+      list.push(byKey[key]);
+    }
+    return byKey[key];
+  };
+  S.market.forEach(function (x) {
+    if (x.credit === true && cleanName(x.shop)) entryOf(x.shop).bought += Number(x.amount) || 0;
+  });
+  S.debts.forEach(function (x) {
+    if (x.type === "shopRepay" && cleanName(x.shop)) entryOf(x.shop).repaid += Number(x.amount) || 0;
+  });
+  list.forEach(function (e) { e.due = Math.round((e.bought - e.repaid) * 100) / 100; });
+  return list;
+}
+function creditBadgeHtml(x) {
+  if (!x || x.credit !== true) return "";
+  var shop = cleanName(x.shop);
+  return '<span class="mm-credit-badge">বাকি' +
+    (shop ? ' • <span data-no-translate>' + esc(shop) + "</span>" : "") + "</span>";
 }
 function categorySpansHtml(x) {
   return categoriesOf(x).map(function (c) { return esc(c); }).join(", ");
@@ -7837,7 +7914,8 @@ function bazarRowHtml(x) {
   /* তালিকার সারিতে শুধু তারিখ; কে কিনেছে রসিদ/বিস্তারিতের ভেতরে থাকবে */
   var subParts = [esc(receiptDateBn(x.date))];
   return '<div class="mm-bazar-row"><span class="mm-cat-ic ' + meta[1] + '">' + navIcon(meta[0]) + "</span>" +
-    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b></div>" +
+    '<div class="mid"><div class="mm-bazar-name"><b data-no-translate>' + esc(bazarTitleOf(x)) + "</b>" +
+    creditBadgeHtml(x) + "</div>" +
     '<div class="mm-sub">' + subParts.join(" • ") + "</div></div>" +
     '<div class="mm-row-side"><span class="mm-amount" style="color:var(--red)">−' + money(x.amount) + "</span>" +
     '<span class="mm-row-actions mm-bazar-actions">' + thumb +
@@ -7861,6 +7939,8 @@ function receiptCardHtml(x) {
     '<div class="lr"><span>পরিমাণ</span><b>' + money(x.amount) + "</b></div>" +
     '<div class="lr"><span>কে কিনেছে</span><b data-no-translate>' + esc(buyerNamesOf(x)) + "</b></div>" +
     '<div class="lr"><span>খাত</span><b>' + categorySpansHtml(x) + "</b></div>" +
+    (x.credit === true && cleanName(x.shop)
+      ? '<div class="lr"><span>বাকি</span><b data-no-translate>' + esc(cleanName(x.shop)) + "</b></div>" : "") +
     '<div class="lr"><span>তারিখ</span><span>' + esc(receiptDateBn(x.date)) + "</span></div><hr>" +
     '<div class="ctr sig"><b data-no-translate>' + esc(managerSig()) + '</b><span class="sig-line"></span><span class="sig-label">ম্যানেজারের স্বাক্ষর</span></div></div>';
 }
@@ -7871,6 +7951,8 @@ function showBazarDetail(id) {
     '<div><span>খাত</span><b>' + categorySpansHtml(x) + "</b></div>" +
     '<div><span>কে কিনেছে</span><b data-no-translate>' + esc(buyerNamesOf(x)) + "</b></div>" +
     '<div><span>কখন</span><b>' + esc(receiptDateBn(x.date)) + "</b></div>" +
+    (x.credit === true && cleanName(x.shop)
+      ? '<div><span>বাকি</span><b data-no-translate>' + esc(cleanName(x.shop)) + "</b></div>" : "") +
     (x.note ? '<div><span>বিবরণ</span><b data-no-translate>' + esc(x.note) + "</b></div>" : "") +
     '<div><span>টাকা</span><b style="color:var(--red)">−' + money(x.amount) + "</b></div></div>" +
     receiptCardHtml(x) +
@@ -7893,9 +7975,10 @@ function downloadBazarReceiptPng(x) {
     ["বিবরণ", bazarTitleOf(x)],
     ["পরিমাণ", money(x.amount)],
     ["কে কিনেছে", buyerNamesOf(x)],
-    ["খাত", categoryTextOf(x)],
-    ["তারিখ", receiptDateBn(x.date)]
+    ["খাত", categoryTextOf(x)]
   ];
+  if (x.credit === true && cleanName(x.shop)) rows.push(["বাকি", cleanName(x.shop)]);
+  rows.push(["তারিখ", receiptDateBn(x.date)]);
   function draw() {
     var W = 900, pad = 44, inner = W - pad * 2;
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
@@ -10442,6 +10525,18 @@ function viewMarket(d) {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L17 11l3 3"/></svg></button>' +
     '<button type="button" class="mm-photo-x" id="market-photo-remove" aria-label="রসিদের ছবি মুছুন" hidden>×</button>' +
     '<input name="photo" aria-label="বাজারের রসিদের ছবি" type="file" accept="image/*" style="display:none"></div>', true);
+  /* বাকিতে কিনলে টিক + দোকানের নাম — বাজার মিলের হিসাবেই যোগ হবে,
+     আবার ধার-বাকিতে ওই দোকানে কত বাকি রইলো দেখাবে */
+  h += '<div class="mm-field mm-wide"><label class="mm-check-label">' +
+    '<input type="checkbox" name="credit" id="market-credit" aria-label="বাকিতে কিনেছি"><b>বাকিতে কিনেছি</b></label>' +
+    '<div class="mm-credit-wrap" id="market-shop-wrap" hidden>' +
+    '<label class="mm-label" for="market-shop">দোকানের নাম</label>' +
+    '<input name="shop" id="market-shop" aria-label="দোকানের নাম" class="mm-input" type="text" autocomplete="off" list="shop-names" placeholder="দোকানের নাম লিখুন">' +
+    '<datalist id="shop-names">' + shopDues().map(function (e) {
+      return '<option value="' + esc(e.shop) + '">';
+    }).join("") + "</datalist>" +
+    '<p class="mm-note">টিক দিলে এই বাজার মিলের হিসাবে যোগ হবে, আর দোকানে কত বাকি রইলো ধার-বাকিতে দেখাবে।</p>' +
+    "</div></div>";
   h += '</div><button type="submit" class="mm-primary">বাজার যোগ করুন</button></form></div>';
   h += '<div class="mm-panel"><h2>বাজারের তালিকা</h2>';
   if (!d.market.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
@@ -10612,10 +10707,45 @@ function viewDues(d) {
   h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
   h += nameFieldHtml("with", "কার কাছ থেকে / কাকে দিল", "", { wide: true, placeholder: "নাম লিখুন" });
   h += '</div><button type="submit" class="mm-primary">ধার/পরিশোধ যোগ করুন</button></form></div>';
-  h += '<div class="mm-panel"><h2>সদস্যভিত্তিক বাকি</h2>';
+  /* দোকানের বাকি: বাকিতে কেনা বাজার থেকে আসে, মাস বদলালেও বাকি থাকে —
+     তাই সব মাস মিলিয়ে হিসাব। শোধ করলে শুধু বাকি কমে, মিলের হিসাবে
+     আর যোগ হয় না। */
+  var shops = shopDues();
+  var totalShopDue = shops.reduce(function (a, e) { return a + Math.max(0, e.due); }, 0);
+  h += '<div class="mm-panel"><h2>🏪 দোকানের বাকি</h2>';
+  if (!shops.length) {
+    h += emptyHtml("কোনো দোকানে বাকি নাই। বাজার যোগ করার সময় “বাকিতে কিনেছি” টিক দিলে এখানে দেখাবে।");
+  } else {
+    shops.forEach(function (e) {
+      var dueText = e.due > 0 ? "বাকি " + money(e.due)
+        : e.due < 0 ? "অগ্রিম " + money(-e.due) : "শোধ হয়ে গেছে";
+      h += rowItem(
+        "<div><b data-no-translate>" + esc(e.shop) + '</b><div class="mm-sub">বাকিতে কেনা ' +
+          money(e.bought) + " • পরিশোধ " + money(e.repaid) + "</div></div>",
+        dueText, e.due > 0 ? "var(--red)" : "var(--green)");
+    });
+    if (totalShopDue > 0) {
+      h += '<p class="mm-note">সব দোকানে মোট বাকি <b style="color:var(--red)">' +
+        money(totalShopDue) + "</b></p>";
+    }
+    var dueShops = shops.filter(function (e) { return e.due > 0; });
+    if (dueShops.length) {
+      h += '<form id="shop-repay-form"><div class="mm-grid">';
+      h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
+      h += field("কোন দোকানে শোধ করবে?",
+        '<select name="shop" aria-label="কোন দোকানে শোধ করবে?" class="mm-select">' +
+        dueShops.map(function (e) {
+          return '<option value="' + esc(e.shop) + '">' + esc(e.shop) + " — বাকি " + esc(money(e.due)) + "</option>";
+        }).join("") + "</select>");
+      h += field("টাকার পরিমাণ", amountInput("amount", "টাকার পরিমাণ"));
+      h += '</div><button type="submit" class="mm-primary">বাকি শোধ করুন</button>' +
+        '<p class="mm-note">শোধ করলে শুধু দোকানের বাকি কমবে — মিলের হিসাবে আর যোগ হবে না, কারণ বাজারটা আগেই হিসাবে ধরা আছে।</p></form>';
+    }
+  }
+  h += '</div><div class="mm-panel"><h2>সদস্যভিত্তিক বাকি</h2>';
   if (!d.members.length) h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
   d.members.forEach(function (p, i) {
-    var bal = d.debts.filter(function (x) { return x.memberId === p.id; })
+    var bal = d.debts.filter(function (x) { return x.memberId === p.id && x.type !== "shopRepay"; })
       .reduce(function (a, x) { return a + (x.type === "borrow" ? x.amount : -x.amount); }, 0);
     h += rowItem(
       '<div class="mm-member-line">' + memberAvatarHtml(p.name, i) + "<div>" + nameHtml(p.id) + "</div></div>",
@@ -10625,6 +10755,14 @@ function viewDues(d) {
   h += '</div><div class="mm-panel"><h2>ধার লেনদেন</h2>';
   if (!d.debts.length) h += emptyHtml("এই মাসে কোনো তথ্য নেই।");
   d.debts.forEach(function (x) {
+    if (x.type === "shopRepay") {
+      h += rowItem(
+        "<div><b data-no-translate>" + esc(cleanName(x.shop)) + "</b> — দোকানের বাকি শোধ" +
+          '<div class="mm-sub">' + esc(receiptDateBn(x.date)) +
+          (x.note ? ' • <span data-no-translate>' + esc(x.note) + "</span>" : "") + "</div></div>",
+        money(x.amount), "var(--green)", rowActions("debt", x.id));
+      return;
+    }
     h += rowItem(
       "<div>" + nameHtml(x.memberId) + " — " + (x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে") +
         '<div class="mm-sub">' + esc(receiptDateBn(x.date)) +
@@ -11634,6 +11772,16 @@ function bindView(d, sums) {
   }
 
   var form;
+  /* "বাকিতে কিনেছি" টিক দিলেই দোকানের নামের ঘর খুলবে */
+  var creditTick = document.getElementById("market-credit");
+  if (creditTick) creditTick.addEventListener("change", function () {
+    var wrap = document.getElementById("market-shop-wrap");
+    if (wrap) wrap.hidden = !creditTick.checked;
+    if (creditTick.checked) {
+      var shopInput = document.getElementById("market-shop");
+      if (shopInput) shopInput.focus();
+    }
+  });
   form = document.getElementById("market-form");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -11646,6 +11794,9 @@ function bindView(d, sums) {
     var parts = bazarParts(item, validAmount(f.amount));
     var total = parts.reduce(function (a, pt) { return a + pt.amt; }, 0);
     if (!total) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
+    var credit = !!f.credit;
+    var shop = credit ? canonicalShopName(f.shop) : "";
+    if (credit && !shop) { notice("দোকানের নাম লিখো"); return; }
     var fileInput = e.target.querySelector('[name="photo"]');
     var file = fileInput && fileInput.files && fileInput.files[0];
     if (file && file.size > 1200000) { notice("ছবিটি ১.২MB-এর নিচে রাখুন।"); return; }
@@ -11657,9 +11808,11 @@ function bindView(d, sums) {
         category: parts.map(function (pt) { return pt.cat; }).join(", "),
         categories: parts.map(function (pt) { return pt.cat; }),
         parts: parts, autoCat: true, amount: total,
+        credit: credit, shop: shop,
         note: "", photo: photo || ""
       });
       save(); render();
+      if (credit) notice("বাকিতে যোগ হয়েছে — " + shop + "-এ বাকি ধার-বাকিতে দেখাবে।");
     };
     if (file && file.size > 0) shrinkPhoto(file, add);
     else add("");
@@ -11773,6 +11926,33 @@ function bindView(d, sums) {
       withText: withMember ? withMember.name : withName, note: ""
     });
     save(); render();
+  });
+
+  /* দোকানের বাকি শোধ: শুধু বাকি কমে, মিলের হিসাবে আর যোগ হয় না */
+  form = document.getElementById("shop-repay-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = fd(e.target);
+    if (!validDateStr(f.date) || lockedNotice(f.date)) return;
+    var shop = canonicalShopName(f.shop);
+    if (!shop) { notice("দোকানের নাম লিখো"); return; }
+    var amount = validAmount(f.amount);
+    if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
+    var entry = shopDues().filter(function (x) { return nameKey(x.shop) === nameKey(shop); })[0];
+    var due = entry ? entry.due : 0;
+    if (amount > due + 0.005) {
+      notice(shop + "-এ বাকি আছে " + money(Math.max(0, due)) + " — তার বেশি শোধ করা যাবে না।");
+      return;
+    }
+    S.debts.push({
+      id: nid(), date: f.date, memberId: null, type: "shopRepay",
+      shop: shop, amount: amount, withText: shop, note: ""
+    });
+    save(); render();
+    var left = Math.round((due - amount) * 100) / 100;
+    notice(left > 0
+      ? "শোধ হয়েছে — " + shop + "-এ বাকি রইলো " + money(left) + "।"
+      : "শোধ হয়ে গেছে — " + shop + "-এ আর বাকি নাই।");
   });
 
   form = document.getElementById("guest-form");
@@ -11941,13 +12121,29 @@ function openEdit(kind, id) {
     h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" type="text" autocomplete="off" value="' +
       esc(row.item || categoryTextOf(row)) + '">');
     h += '<div class="mm-auto-preview"></div>';
+    h += '<div class="mm-field"><label class="mm-check-label">' +
+      '<input type="checkbox" name="credit" id="edit-credit" aria-label="বাকিতে কিনেছি"' +
+      (row.credit === true ? " checked" : "") + '><b>বাকিতে কিনেছি</b></label>' +
+      '<div class="mm-credit-wrap" id="edit-shop-wrap"' + (row.credit === true ? "" : " hidden") + '>' +
+      '<label class="mm-label" for="edit-shop">দোকানের নাম</label>' +
+      '<input name="shop" id="edit-shop" aria-label="দোকানের নাম" class="mm-input" type="text" autocomplete="off" list="shop-names" placeholder="দোকানের নাম লিখুন" value="' +
+      esc(row.shop || "") + '">' +
+      '<datalist id="shop-names">' + shopDues().map(function (e) {
+        return '<option value="' + esc(e.shop) + '">';
+      }).join("") + "</datalist></div></div>";
   }
   if (kind === "deposit") {
     h += nameFieldHtml("person", "কে জমা দিল?", nameOf(row.memberId));
     h += signChipsHtml(row.amount < 0 ? -1 : 1);
   }
   if (kind === "adjustment") h += nameFieldHtml("person", "কার টাকা?", nameOf(row.memberId));
-  if (kind === "debt") h += nameFieldHtml("person", "কে টাকা নিল?", nameOf(row.memberId));
+  if (kind === "debt" && row.type === "shopRepay") {
+    h += field("দোকানের নাম", '<input name="shop" aria-label="দোকানের নাম" class="mm-input" type="text" autocomplete="off" list="shop-names" placeholder="দোকানের নাম লিখুন" value="' +
+      esc(row.shop || "") + '">' +
+      '<datalist id="shop-names">' + shopDues().map(function (e) {
+        return '<option value="' + esc(e.shop) + '">';
+      }).join("") + "</datalist>");
+  } else if (kind === "debt") h += nameFieldHtml("person", "কে টাকা নিল?", nameOf(row.memberId));
   if (kind === "meal") h += nameFieldHtml("person", "কার মিল?", nameOf(row.memberId));
   if (kind === "extra") {
     h += field("খরচের ধরন", '<input name="category" aria-label="খরচের ধরন" class="mm-input" value="' + esc(row.category) + '">');
@@ -11973,8 +12169,17 @@ function openEdit(kind, id) {
     '<div class="mm-split" style="margin-top:.75rem">' +
     '<button type="button" class="mm-secondary" id="edit-cancel">বাতিল</button>' +
     '<button type="submit" class="mm-primary">সেভ করুন</button></div></form>';
-  var m = openModal(titles[kind], h);
+  var m = openModal(kind === "debt" && row.type === "shopRepay" ? "বাকি শোধ এডিট" : titles[kind], h);
   bindNameInputs(m);
+  var editCredit = m.querySelector("#edit-credit");
+  if (editCredit) editCredit.addEventListener("change", function () {
+    var wrap = m.querySelector("#edit-shop-wrap");
+    if (wrap) wrap.hidden = !editCredit.checked;
+    if (editCredit.checked) {
+      var shopInput = m.querySelector("#edit-shop");
+      if (shopInput) shopInput.focus();
+    }
+  });
   bindSignChips(m);
   bindAutoPreview(m, row);
   uiEdit = { kind: kind, id: id };
@@ -12008,8 +12213,14 @@ function openEdit(kind, id) {
       var amt = validAmount(f.amount);
       if (!amt) { fail("সঠিক টাকার পরিমাণ দিন।"); return; }
       var personName = cleanName(f.person);
-      if ((kind === "deposit" || kind === "adjustment" || kind === "debt") && !personName) {
+      var isShopRepay = kind === "debt" && row.type === "shopRepay";
+      if ((kind === "deposit" || kind === "adjustment" ||
+          (kind === "debt" && !isShopRepay)) && !personName) {
         fail("নাম লিখো"); return;
+      }
+      var editShop = canonicalShopName(f.shop);
+      if ((isShopRepay || (kind === "market" && f.credit)) && !editShop) {
+        fail("দোকানের নাম লিখো"); return;
       }
       var editBuyerNames = null, editItem = "";
       if (kind === "market") {
@@ -12022,6 +12233,8 @@ function openEdit(kind, id) {
         var buyerIds = ensureMembersByNames(editBuyerNames);
         row.buyerIds = buyerIds;
         row.buyerId = buyerIds[0];
+        row.credit = !!f.credit;
+        row.shop = row.credit ? editShop : "";
         if (row.autoCat) {
           var editParts = bazarParts(editItem, amt);
           row.item = editItem;
@@ -12047,7 +12260,8 @@ function openEdit(kind, id) {
         row.type = minus ? "withdrawal" : "deposit";
       } else {
         row.amount = amt;
-        if (kind === "adjustment" || kind === "debt") row.memberId = ensureMemberByName(personName);
+        if (isShopRepay) { row.shop = editShop; row.withText = editShop; }
+        else if (kind === "adjustment" || kind === "debt") row.memberId = ensureMemberByName(personName);
         if (kind === "extra") {
           row.category = String(f.category || "").trim() || row.category;
           var payerName = cleanName(f.payer);
@@ -12547,6 +12761,7 @@ function buildBackupPayload() {
         buyers: buyerIdsOf(x).map(String),
         item: x.item || "", category: categoryTextOf(x), categories: categoriesOf(x),
         parts: entryParts(x), autoCat: x.autoCat === true,
+        credit: x.credit === true, shop: x.credit === true ? cleanName(x.shop) : "",
         amount: x.amount, note: x.note || "", photo: x.photo || "" };
     }),
     deposits: S.deposits.map(function (x) {
@@ -12563,7 +12778,10 @@ function buildBackupPayload() {
       return { id: String(x.id), date: x.date, category: x.category, payer: x.payerId ? String(x.payerId) : "", amount: x.amount, note: x.note };
     }),
     debts: S.debts.map(function (x) {
-      return { id: String(x.id), date: x.date, person: String(x.memberId), type: x.type, amount: x.amount, with: x.withText, note: x.note };
+      return { id: String(x.id), date: x.date,
+        person: x.memberId == null ? "" : String(x.memberId), type: x.type,
+        shop: x.type === "shopRepay" ? cleanName(x.shop) : "",
+        amount: x.amount, with: x.withText, note: x.note };
     }),
     guests: S.guests.map(function (x) {
       return { id: "guest-" + x.id, date: x.date, host: String(x.hostId), name: x.name, count: x.count, note: x.note };
@@ -12668,10 +12886,12 @@ function applyImport(d) {
       var amt = num(pt && pt.amt);
       if (cat && amt > 0) parts.push({ cat: cat, amt: amt });
     });
+    var creditShop = x.credit === true ? cleanName(str(x.shop)) : "";
     return { id: nid(), date: x.date, buyerId: buyerIds.length ? buyerIds[0] : null,
       buyerIds: buyerIds, item: str(x.item),
       category: cats.join(", "), categories: cats,
       parts: parts, autoCat: x.autoCat === true,
+      credit: !!creditShop, shop: creditShop,
       amount: num(x.amount), note: str(x.note), photo: photo };
   });
   S.deposits = rows(d.deposits, function (x) {
@@ -12697,8 +12917,15 @@ function applyImport(d) {
     return { id: nid(), date: x.date, category: str(x.category, "অন্যান্য"), payerId: memberOf(x.payer), amount: num(x.amount), note: str(x.note) };
   });
   S.debts = rows(d.debts, function (x) {
+    if (!validDateStr(x.date) || num(x.amount) <= 0) return null;
+    if (x.type === "shopRepay") {
+      var repayShop = cleanName(str(x.shop) || str(x.with));
+      if (!repayShop) return null;
+      return { id: nid(), date: x.date, memberId: null, type: "shopRepay",
+        shop: repayShop, amount: num(x.amount), withText: repayShop, note: str(x.note) };
+    }
     var mid = memberOf(x.person);
-    if (!validDateStr(x.date) || !mid || num(x.amount) <= 0) return null;
+    if (!mid) return null;
     return { id: nid(), date: x.date, memberId: mid, type: x.type === "repay" ? "repay" : "borrow", amount: num(x.amount), withText: str(x.with), note: str(x.note) };
   });
   S.guests = rows(d.guests, function (x) {
@@ -12856,7 +13083,9 @@ function makeReportPdf(d, sums, btn) {
       heads: ["তারিখ", "কে কিনেছে", "কী কিনেছে", "খাত", "বিস্তারিত", "টাকা"],
       widths: [1, 1.3, 1.3, 1.2, 1, 0.9],
       rows: byDate(d.market).filter(function (x) { return x.amount !== 0; }).map(function (x) {
-        return [x.date, buyerNamesOf(x), bazarTitleOf(x), categoryTextOf(x), x.note || "-", money(x.amount)];
+        var detail = x.credit === true && cleanName(x.shop) ? "বাকি: " + cleanName(x.shop) : "";
+        if (x.note) detail = detail ? detail + " • " + x.note : x.note;
+        return [x.date, buyerNamesOf(x), bazarTitleOf(x), categoryTextOf(x), detail || "-", money(x.amount)];
       }),
       total: ["মোট বাজার", "", "", "", "", money(sums.marketTotal)]
     },
@@ -12925,6 +13154,10 @@ function makeReportPdf(d, sums, btn) {
       title: "৯. ধার ও বাকি",
       heads: ["তারিখ", "সদস্য", "লেনদেন", "পরিমাণ", "বিবরণ"],
       rows: byDate(d.debts).filter(function (x) { return x.amount !== 0; }).map(function (x) {
+        if (x.type === "shopRepay") {
+          return [x.date, cleanName(x.shop), "দোকানের বাকি শোধ",
+            money(x.amount), x.note || "-"];
+        }
         return [x.date, nameOf(x.memberId), x.type === "borrow" ? "ধার নিয়েছে" : "পরিশোধ করেছে",
           money(x.amount), x.note || x.withText || "-"];
       })
