@@ -2474,6 +2474,7 @@ const EN = {
     "💰 টাকা জমা যোগ করুন": "💰 Add Deposit",
     "কে জমা দিল?": "Who deposited?",
     "জমা যোগ করুন": "Add deposit",
+    "এই নামে জমা আগেই আছে — দরকার হইলে আগেরটা এডিট করো": "A deposit with this name already exists — edit the previous one if needed",
     "জমার তালিকা": "Deposit List",
     "জমা এডিট": "Edit deposit",
     "টাকা জমার রসিদ": "Deposit Receipt",
@@ -4065,7 +4066,7 @@ async function downloadReceiptPdf(title, date, receiptNo, who, detail, amount, m
 (function () {
 "use strict";
 var LS_KEY = "mil-hisaab-file-v1";
-var APP_VERSION = "2.52"; /* এই বিল্ডের ভার্সন — নতুন APK বানালে এখানেও বাড়াতে হবে */
+var APP_VERSION = "2.52"; /* এই বিল্ডের ভার্সন v2.52 — নতুন APK বানালে এখানেও বাড়াতে হবে */
 var TABS = [
   ["home", "সারাংশ"], ["market", "বাজার"], ["deposit", "জমা"],
   ["meals", "মিল হিসাব"], ["extras", "বাসা ভাড়া ও অন্যান্য"],
@@ -6970,6 +6971,22 @@ function nearNameDist(a, b) {
   if (a.charAt(0) !== b.charAt(0)) return false;
   if (d === 2 && len >= 4) return true;
   return d === 3 && len >= 8;
+}
+/* জমা ডুপ্লিকেট আটকানো: একই মাসে একই নামে দ্বিতীয় জমা যোগ হবে না।
+   স্পেস/চিহ্ন/বড়-ছোট হাতের অক্ষরের পার্থক্য (nameKey), কার-চিহ্নের
+   বানানভেদ (রাফি/রাফী, ইমন/ইমোন — nameSkeleton) আর কাছাকাছি বানান
+   (শাকিল/সাকিল — nearNameDist) — সবই একই নাম ধরা হয়। তবে শেষে
+   সংখ্যা দিয়ে আলাদা করা নাম (রাফি২) আলাদাই ধরা হয়, যাতে একই
+   নামের দুইজনকে সংখ্যা দিয়ে আলাদা করে যোগ করা যায়। */
+function sameDepositName(a, b) {
+  var ka = nameKey(a), kb = nameKey(b);
+  if (!ka || !kb) return false;
+  if (ka === kb) return true;
+  var da = ka.match(/\d+$/), db = kb.match(/\d+$/);
+  if ((da ? da[0] : "") !== (db ? db[0] : "")) return false;
+  var sa = nameSkeleton(ka), sb = nameSkeleton(kb);
+  if (sa && sa === sb) return true;
+  return nearNameDist(ka, kb) || nearNameDist(sa, sb);
 }
 /* সাজেশনের ক্রম: যত বেশি মিল, তত উপরে; ০ মানে সাজেশনে আসবে না */
 function nameSuggestScore(q, candidate) {
@@ -11839,6 +11856,20 @@ function bindView(d, sums) {
     var amount = validAmount(f.amount);
     if (!amount) { notice("সঠিক টাকার পরিমাণ দিন।"); return; }
     var minus = signOfForm(e.target) < 0;
+    /* একই মাসে একই নামে জমা আগে থাকলে আবার যোগ হবে না — দরকার
+       হইলে আগেরটাই এডিট করতে হবে। উত্তোলন আটকানো হয় না। চেকটা
+       সদস্য তৈরির আগেই, যাতে আটকে গেলে নতুন সদস্যও তৈরি না হয়। */
+    if (!minus) {
+      var depMonth = String(f.date).slice(0, 7);
+      var dupDeposit = S.deposits.some(function (x) {
+        return x.amount > 0 && String(x.date || "").slice(0, 7) === depMonth &&
+          sameDepositName(personName, nameOf(x.memberId));
+      });
+      if (dupDeposit) {
+        notice("এই নামে জমা আগেই আছে — দরকার হইলে আগেরটা এডিট করো");
+        return;
+      }
+    }
     var row = {
       id: nid(), date: f.date, memberId: ensureMemberByName(personName),
       amount: minus ? -amount : amount,
