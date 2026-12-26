@@ -7082,6 +7082,7 @@ function nameFieldHtml(name, label, value, opts) {
     '<input name="' + esc(name) + '" aria-label="' + esc(label) + '" class="mm-input mm-name-input" type="text" autocomplete="off" ' +
     'placeholder="' + esc(opts.placeholder || (opts.multi ? "নাম লেখো (একাধিক হলে কমা দাও)" : "নাম লেখো")) + '" value="' +
     esc(value || "") + '"' + (opts.multi ? ' data-multi-name="1"' : "") +
+    (opts.showAll ? ' data-show-all-names="1"' : "") +
     (opts.extra ? ' data-extra="' + esc(opts.extra) + '"' : "") +
     (opts.required ? " required" : "") + ">" +
     '<div class="mm-name-suggest" hidden></div></div>';
@@ -7117,7 +7118,8 @@ function bindNameInputs(root) {
       if (!q) {
         hits = opts.filter(function (n) {
           return already.indexOf(nameKey(n)) < 0;
-        }).slice(0, 7);
+        });
+        if (!input.getAttribute("data-show-all-names")) hits = hits.slice(0, 7);
       } else {
         /* হুবহু মিললে সাজেশন লাগে না (ওই সদস্যেই যোগ হবে);
            কাছাকাছি বানান হলেও আগের নামটা সাজেশনে আসবে */
@@ -10624,7 +10626,7 @@ function viewHome(d, sums) {
 function viewMarket(d) {
   var h = '<div class="mm-panel"><h2>🛒 নতুন বাজার/খরচ যোগ করুন</h2><form id="market-form"><div class="mm-grid">';
   h += field("তারিখ", '<input name="date" aria-label="তারিখ" type="date" class="mm-input" value="' + today + '" required>');
-  h += nameFieldHtml("buyer", "কে কিনেছে?", S.members.length ? S.members[0].name : "", { multi: true });
+  h += nameFieldHtml("buyer", "কে কিনেছে?", "", { multi: true, showAll: true });
   h += field("কী কিনেছে?", '<input name="item" aria-label="কী কিনেছে?" class="mm-input" type="text" autocomplete="off" placeholder="যেমন: মাছ ১০০০, মাংস ২০০০" required>', true);
   h += '<div class="mm-auto-preview mm-wide"></div>';
   h += field("টাকার পরিমাণ",
