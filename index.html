@@ -1311,16 +1311,16 @@ html.mm-admin .mm-adm-name-wrap input:focus{border-color:#6d4bd8;background:var(
 #adminChatScreen .chat-msg.from-user .chat-meta{color:#6d4bd8}
 #adminChatScreen .chat-send.admin-send{background:linear-gradient(145deg,#8b5cf6,#6d4bd8);box-shadow:0 8px 18px rgba(109,75,216,.4)}
 /* অ্যাডমিনের নোটিশ ব্যানার (ইউজারের হোমের উপরে) */
-.mm-app-notice{display:flex;align-items:flex-start;gap:11px;padding:13px 12px 13px 15px;border-radius:18px;background:linear-gradient(135deg,#fff7e0,#ffedb8);border:1.5px solid #f2c94c;color:#5b4300;box-shadow:0 8px 20px rgba(180,120,0,.16);margin:0 0 16px}
-.mm-app-notice .nic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#f59e0b;color:#fff}
+.mm-app-notice{display:flex;align-items:flex-start;gap:11px;padding:13px 12px 13px 15px;border-radius:18px;background:linear-gradient(135deg,#0a7a45,#056b3c);border:1.5px solid #056b3c;color:#fff;box-shadow:0 8px 20px rgba(5,107,60,.28);margin:0 0 16px}
+.mm-app-notice .nic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#0a7a45}
 .mm-app-notice .nic svg{width:20px;height:20px}
 .mm-app-notice .mid{flex:1;min-width:0}
 .mm-app-notice b{display:block;font-size:14px;line-height:1.35}
 .mm-app-notice p{margin:1px 0 0;font-size:15px;line-height:1.5;word-break:break-word;white-space:pre-wrap}
 .mm-app-notice .x{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:inherit;opacity:.75;background:none;border:0;cursor:pointer;font:inherit;padding:0}
 .mm-app-notice .x svg{width:17px;height:17px}
-.mm-app-notice .x:active{background:rgba(120,85,0,.14);transform:scale(.92)}
-:root[data-theme="dark"] .mm-app-notice{background:linear-gradient(135deg,#3a2c07,#2c2105);border-color:rgba(242,201,76,.55);color:#ffe9a8}
+.mm-app-notice .x:active{background:rgba(255,255,255,.18);transform:scale(.92)}
+:root[data-theme="dark"] .mm-app-notice{background:linear-gradient(135deg,#0a7a45,#056b3c);border-color:#056b3c;color:#fff}
 @media(max-width:380px){.adm-name{font-size:21px}.adm-logo{width:52px;height:52px;border-radius:15px}.adm-strip-stat b{font-size:23px}.adm-strip-stat small{font-size:11.5px}.adm-active small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.adm-bell,.adm-save-btn,.adm-notice-remove{transition:none}}
 
@@ -1748,7 +1748,7 @@ html[data-theme="black"] .mm-more-item.support b{color:var(--accent)}
 /* টোস্ট + নোটিশ ব্যানার: ডেমোর toast/notice */
 html[data-theme] .mm-notice,html.mm-admin[data-theme] .mm-notice{background:var(--ink);color:var(--bg);border:none}
 html[data-theme="black"] .mm-notice,html.mm-admin[data-theme="black"] .mm-notice{background:#eef5f1;color:#14211a}
-html[data-theme="black"] .mm-app-notice,html[data-theme="binance"] .mm-app-notice{background:linear-gradient(135deg,#3a2c07,#2c2105);border-color:rgba(242,201,76,.55);color:#ffe9a8}
+html[data-theme="black"] .mm-app-notice,html[data-theme="binance"] .mm-app-notice{background:linear-gradient(135deg,#0a7a45,#056b3c);border-color:#056b3c;color:#fff}
 /* নিচের মেনু: ডেমোর nav-bg/line/shadow, সক্রিয় accent-soft/accent */
 html[data-theme] .mm-tabs{background:var(--nav-bg);border:1px solid var(--line);box-shadow:var(--shadow)}
 html[data-theme] .mm-tabs button.active{background:var(--accent-soft);color:var(--accent)}
@@ -2113,7 +2113,7 @@ html[data-theme="black"] .ic-orange{background:#2c1c08}html[data-theme="black"] 
 html[data-theme="black"] .mm-acct-switch-btn,html[data-theme="black"] .mm-acct-add{color:#5eeaa5}
 html[data-theme="black"] .mm-more-item.support b{color:var(--accent)}
 html[data-theme="black"] .mm-notice{background:#eef5f1;color:#14211a}
-html[data-theme="black"] .mm-app-notice{background:linear-gradient(135deg,#3a2c07,#2c2105);border-color:rgba(242,201,76,.55);color:#ffe9a8}
+html[data-theme="black"] .mm-app-notice{background:linear-gradient(135deg,#0a7a45,#056b3c);border-color:#056b3c;color:#fff}
 html[data-theme="black"] .mm-auto-preview{color:#5eeaa5}
 html.mm-admin[data-theme="black"] .mm-hero{background:linear-gradient(148deg,#14161a,#0a0b0d 60%,#000);border:1px solid #1e2025;box-shadow:0 18px 36px rgba(0,0,0,.7)}
 html.mm-admin[data-theme="black"] .ic-blue{background:#0f1e33}html.mm-admin[data-theme="black"] .ic-green{background:#081f14}
@@ -2227,6 +2227,7 @@ html.mm-admin[data-theme="black"] .ic-orange{background:#2c1c08}html.mm-admin[da
 </header>
 <main class="mm-main">
   <nav class="mm-tabs" id="tabs" aria-label="মূল মেনু"></nav>
+  <div id="app-notice-slot"></div>
   <div id="optrow"></div>
   <div class="mm-cards" id="kpis"></div>
   <div id="view"></div>
@@ -10416,6 +10417,9 @@ function render() {
     var optClear = document.getElementById("opt-all-clear");
     if (optClear) optClear.addEventListener("click", openAllClear);
   }
+  /* অ্যাডমিন নোটিশ সারাংশের সবার উপরে (header-এর ঠিক নিচে, shortcut-এর আগে) */
+  var noticeSlot = document.getElementById("app-notice-slot");
+  if (noticeSlot) noticeSlot.innerHTML = tab === "home" ? appNoticeHtml() : "";
   var mealBalance = sums.deposit - sums.marketTotal;
   var budgetTotal = budgetTotalOf(budgetEntry());
   var spentPct, heroNote;
@@ -10608,8 +10612,7 @@ function expenseChartHtml(d, sums) {
 
 /* ---------- সারাংশ ---------- */
 function viewHome(d, sums) {
-  var h = appNoticeHtml();
-  h += '<div class="mm-panel"><div class="mm-sec-head"><h2>মাসিক সদস্য হিসাব</h2>' +
+  var h = '<div class="mm-panel"><div class="mm-sec-head"><h2>মাসিক সদস্য হিসাব</h2>' +
     '<button type="button" class="mm-sec-link" data-goto-tab="deposit">জমা দেখো</button></div>';
   if (!d.members.length) {
     h += emptyHtml("কোনো সদস্য নেই। জমা/বাজারের ফর্মে নাম লিখলেই সদস্য হয়ে যাবে।");
@@ -11809,7 +11812,7 @@ function bindView(d, sums) {
   var allClearBtn = document.getElementById("all-clear-btn");
   if (allClearBtn) allClearBtn.addEventListener("click", openAllClear);
   if (tab === "admin") bindAdminView(view);
-  var noticeDismiss = view.querySelector("#app-notice-dismiss");
+  var noticeDismiss = document.querySelector("#app-notice-dismiss");
   if (noticeDismiss) noticeDismiss.addEventListener("click", function () {
     try { localStorage.setItem(NOTICE_DISMISSED_KEY,
       String(appConfig.noticeAt || appConfig.noticeText)); } catch (e) {}
