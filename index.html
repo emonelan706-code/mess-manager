@@ -3733,7 +3733,7 @@ async function downloadReportPdf(report, filename) {
     const ctx = () => page.ctx;
     // সবার প্রথমে বিসমিল্লাহ, তারপর দাগের মাঝে উক্তি, তারপর হিসাব
     ctx().textAlign = "center";
-    ctx().fillStyle = "#b8860b";
+    ctx().fillStyle = "#d92d20";
     ctx().font = `800 19px ${FONT}`;
     ctx().fillText("বিসমিল্লাহির রাহমানির রাহিম", W / 2, y);
     y += 31;
@@ -3749,7 +3749,7 @@ async function downloadReportPdf(report, filename) {
     };
     quoteLine();
     y += 9;
-    ctx().fillStyle = "#0000e6";
+    ctx().fillStyle = "#0a7a4b";
     ctx().font = `italic 700 13px ${FONT}`;
     for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত।”", quoteW - 24)) {
         ctx().fillText(line, W / 2, y);
@@ -3952,7 +3952,7 @@ async function downloadReportPdf(report, filename) {
         ctx().fillText(line, M, y);
         y += 13;
     }
-    // শেষের অংশ — ডান পাশে উপরে নীল কালিতে "সততাই সম্বল", তার নিচে
+    // শেষের অংশ — ডান পাশে উপরে সবুজ কালিতে "সততাই সম্বল", তার নিচে
     // ম্যানেজারের স্বাক্ষর; বাম পাশে লাল কালিতে নোটিশ ("এখনই হিসাব বুঝে
     // নিন, পরে প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
     y += 16;
@@ -3966,9 +3966,9 @@ async function downloadReportPdf(report, filename) {
     ensure(sigShift + 140);
     const topY = y;
     const lineY = topY + sigShift + 95;
-    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, নীল ও বোল্ড
+    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, সবুজ ও বোল্ড
     ctx().textAlign = "right";
-    ctx().fillStyle = "#0000e6";
+    ctx().fillStyle = "#0a7a4b";
     ctx().font = `800 18px ${FONT}`;
     ctx().fillText("সততাই সম্বল", M + CW, topY + sigShift);
     // ম্যানেজারের সিগনেচার — সিগনেচারের লাইনের উপরে ম্যানেজারের নাম
