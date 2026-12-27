@@ -3959,7 +3959,7 @@ async function downloadReportPdf(report, filename) {
     const sigW = 300;
     const sigX = M + CW - sigW;
     const footerText = String(report.footer || "").trim();
-    ctx().font = `700 14px ${FONT}`;
+    ctx().font = `700 13px ${FONT}`;
     const footerLines = footerText ? wrap(ctx(), footerText, sigX - M - 16) : [];
     const footerLineH = 20;
     const sigShift = Math.max(0, footerLines.length * footerLineH + 16 - 95);
@@ -3989,7 +3989,7 @@ async function downloadReportPdf(report, filename) {
     // সমান উপরে থেকে শুরু (ম্যানেজারের নামের উপরে), Emon 27 Dec 2026
     ctx().textAlign = "left";
     ctx().fillStyle = "#d92d20";
-    ctx().font = `700 14px ${FONT}`;
+    ctx().font = `700 13px ${FONT}`;
     footerLines.forEach((line, i) => {
         ctx().fillText(line, M, topY + sigShift + i * footerLineH);
     });
