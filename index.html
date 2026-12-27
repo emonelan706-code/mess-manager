@@ -3750,10 +3750,10 @@ async function downloadReportPdf(report, filename) {
     quoteLine();
     y += 10;
     ctx().fillStyle = "#141414";
-    ctx().font = `italic 800 12px ${FONT}`;
+    ctx().font = `italic 800 11px ${FONT}`;
     for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত।”", quoteW - 24)) {
         ctx().fillText(line, W / 2, y);
-        y += 18;
+        y += 16;
     }
     y += 2;
     quoteLine();
@@ -4107,6 +4107,13 @@ var DEFAULT_SETTINGS = {
   tagline: "বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়",
   reportTitle: "মেসের মাসিক হিসাব", footerNote: "এখনই হিসাব বুঝে নিন, ২৪ ঘণ্টা পর আর প্রশ্ন করতে পারবেন না"
 };
+/* পুরোনো default লাল লেখা ("পরে প্রশ্ন...") যেকোনো variant-এ saved থাকলে
+   নতুন ২৪ ঘণ্টার লেখায় বদলে যাবে; সত্যিকারের custom লেখা untouched */
+function migrateFooterNote(v) {
+  var t = typeof v === "string" ? v : "";
+  var compact = t.replace(/[\s,।.!?\-–—]/g, "");
+  return compact.indexOf("পরেপ্রশ্ন") >= 0 ? DEFAULT_SETTINGS.footerNote : t;
+}
 
 function todayISO() {
   var n = new Date();
@@ -4377,6 +4384,7 @@ function forgetAccount(uid) {
 function normalizeState(parsed) {
   var st = Object.assign(defaultState(), parsed || {});
   st.settings = Object.assign({}, DEFAULT_SETTINGS, (parsed && parsed.settings) || {});
+  st.settings.footerNote = migrateFooterNote(st.settings.footerNote);
   if (!st.budgets || typeof st.budgets !== "object" || Array.isArray(st.budgets)) st.budgets = {};
   var rawAuto = (parsed && parsed.autoMeals) || {};
   st.autoMeals = Object.assign({ enabled: false, startDate: "", dailyCount: 1, skips: [], memberIds: [], memberSince: {} },
@@ -13106,7 +13114,7 @@ function applyImport(d) {
     manager: str(s.manager, DEFAULT_SETTINGS.manager),
     tagline: str(s.tagline, DEFAULT_SETTINGS.tagline),
     reportTitle: str(s.reportTitle, DEFAULT_SETTINGS.reportTitle),
-    footerNote: (function (v) { return v === "এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না" ? DEFAULT_SETTINGS.footerNote : v; })(str(s.footerNote, DEFAULT_SETTINGS.footerNote))
+    footerNote: migrateFooterNote(str(s.footerNote, DEFAULT_SETTINGS.footerNote))
   };
   var autoRaw = s.autoMeals || {};
   var autoIds, autoSince = {};
