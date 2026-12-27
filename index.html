@@ -3015,7 +3015,7 @@ const EN = {
     "লেখাগুলো সেভ হইছে — PDF-এও এই নাম-স্বাক্ষর যাবে": "Texts saved — this name and signature will go in the PDF too",
     "কোনো সদস্য নেই। সদস্য ট্যাব থেকে নাম যোগ করুন।": "No members yet. Add names from the Members tab.",
     "এই মাস বন্ধ — আগে মাসিক রিপোর্ট থেকে মাস খুলুন": "This month is closed — open it from the Monthly Report first",
-    "মেসেজ পাইছি ভাই, একটু অপেক্ষা করুন — দেখতেছি।": "Got your message Bhai, please wait a moment — I'm checking.",
+    "আপনার মেসেজ আমরা পেয়েছি এক মিনিটের মধ্যে আপনার সাথে যোগাযোগ করবো।": "We have received your message. We will contact you within one minute.",
     "নতুন লোগো বসে গেছে — লগইন স্ক্রিনেও দেখা যাবে": "New logo is set — it will show on the login screen too",
     "নোটিশ সরানো হইছে — ইউজারের হোমে আর দেখাইবো না": "Notice removed — it won't show on users' home anymore",
     "হোম স্ক্রিনে যোগ করুন — Play Store লাগবে না": "Add to home screen — no Play Store needed",
@@ -8344,7 +8344,7 @@ function chatDeliver(msg) {
       setTimeout(function () { chatTyping = true; renderChat(true); }, 650);
       setTimeout(function () {
         chatTyping = false;
-        chatLocal.push({ from: "support", text: "মেসেজ পাইছি ভাই, একটু অপেক্ষা করুন — দেখতেছি।", ts: Date.now() });
+        chatLocal.push({ from: "support", text: "আপনার মেসেজ আমরা পেয়েছি এক মিনিটের মধ্যে আপনার সাথে যোগাযোগ করবো।", ts: Date.now() });
         renderChat(true);
       }, 2100);
     }
