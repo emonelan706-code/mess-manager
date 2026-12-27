@@ -3953,8 +3953,8 @@ async function downloadReportPdf(report, filename) {
         y += 13;
     }
     // শেষের অংশ — ডান পাশে উপরে নীল কালিতে "সততাই সম্বল", তার নিচে
-    // ম্যানেজারের স্বাক্ষর; বাম পাশের কোণায় দাগের উপরে লাল কালিতে নোটিশ
-    // ("এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না"), যাতে চোখে পড়ে।
+    // ম্যানেজারের স্বাক্ষর; বাম পাশে লাল কালিতে নোটিশ ("এখনই হিসাব বুঝে
+    // নিন, পরে প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
     y += 16;
     const sigW = 300;
     const sigX = M + CW - sigW;
@@ -3985,12 +3985,13 @@ async function downloadReportPdf(report, filename) {
     ctx().fillStyle = "#182235";
     ctx().font = `700 11px ${FONT}`;
     ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, topY + sigShift + 61);
-    // নোটিশ — বাম পাশের কোণায়, নিচের দাগের ঠিক উপরে, লাল কালিতে বোল্ড
+    // নোটিশ — বাম পাশে, লাল কালিতে বোল্ড; প্রথম লাইন "সততাই সম্বল"-এর
+    // সমান উপরে থেকে শুরু (ম্যানেজারের নামের উপরে), Emon 27 Dec 2026
     ctx().textAlign = "left";
     ctx().fillStyle = "#d92d20";
     ctx().font = `700 14px ${FONT}`;
     footerLines.forEach((line, i) => {
-        ctx().fillText(line, M, lineY - 8 - (footerLines.length - i) * footerLineH);
+        ctx().fillText(line, M, topY + sigShift + i * footerLineH);
     });
     ctx().strokeStyle = BORDER;
     ctx().beginPath();
