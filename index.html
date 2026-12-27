@@ -3952,7 +3952,7 @@ async function downloadReportPdf(report, filename) {
         ctx().fillText(line, M, y);
         y += 13;
     }
-    // শেষের অংশ — ডান পাশে উপরে কালো কালিতে "সততাই সম্বল", তার নিচে
+    // শেষের অংশ — ডান পাশে উপরে সবুজ কালিতে "সততাই সম্বল", তার নিচে
     // ম্যানেজারের স্বাক্ষর; বাম পাশে লাল কালিতে নোটিশ ("এখনই হিসাব বুঝে
     // নিন, পরে প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
     y += 16;
@@ -3966,9 +3966,9 @@ async function downloadReportPdf(report, filename) {
     ensure(sigShift + 140);
     const topY = y;
     const lineY = topY + sigShift + 95;
-    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, কালো কালিতে বোল্ড
+    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, সবুজ কালিতে বোল্ড
     ctx().textAlign = "right";
-    ctx().fillStyle = "#141414";
+    ctx().fillStyle = "#0a7a4b";
     ctx().font = `700 16px ${FONT}`;
     ctx().fillText("সততাই সম্বল", M + CW, topY + sigShift);
     // ম্যানেজারের সিগনেচার — সিগনেচারের লাইনের উপরে ম্যানেজারের নাম
