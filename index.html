@@ -3954,7 +3954,7 @@ async function downloadReportPdf(report, filename) {
     }
     // শেষের অংশ — ডান পাশে উপরে সবুজ কালিতে "সততাই সম্বল", তার নিচে
     // ম্যানেজারের স্বাক্ষর; বাম পাশে লাল কালিতে নোটিশ ("এখনই হিসাব বুঝে
-    // নিন, পরে প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
+    // নিন, ২৪ ঘণ্টা পর আর প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
     y += 16;
     const sigW = 300;
     const sigX = M + CW - sigW;
@@ -4105,7 +4105,7 @@ var EXTRA_CATEGORIES = ["বুয়ার বিল", "বাসা ভাড�
 var DEFAULT_SETTINGS = {
   appTitle: "মেস ম্যানেজার", manager: "Emon",
   tagline: "বাজার • জমা • মিল • মাসিক হিসাব — সব এক জায়গায়",
-  reportTitle: "মেসের মাসিক হিসাব", footerNote: "এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না"
+  reportTitle: "মেসের মাসিক হিসাব", footerNote: "এখনই হিসাব বুঝে নিন, ২৪ ঘণ্টা পর আর প্রশ্ন করতে পারবেন না"
 };
 
 function todayISO() {
@@ -13106,7 +13106,7 @@ function applyImport(d) {
     manager: str(s.manager, DEFAULT_SETTINGS.manager),
     tagline: str(s.tagline, DEFAULT_SETTINGS.tagline),
     reportTitle: str(s.reportTitle, DEFAULT_SETTINGS.reportTitle),
-    footerNote: str(s.footerNote, DEFAULT_SETTINGS.footerNote)
+    footerNote: (function (v) { return v === "এখনই হিসাব বুঝে নিন, পরে প্রশ্ন করতে পারবেন না" ? DEFAULT_SETTINGS.footerNote : v; })(str(s.footerNote, DEFAULT_SETTINGS.footerNote))
   };
   var autoRaw = s.autoMeals || {};
   var autoIds, autoSince = {};
