@@ -3748,12 +3748,12 @@ async function downloadReportPdf(report, filename) {
         ctx().stroke();
     };
     quoteLine();
-    y += 9;
+    y += 10;
     ctx().fillStyle = "#141414";
-    ctx().font = `italic 600 12px ${FONT}`;
+    ctx().font = `italic 800 14px ${FONT}`;
     for (const line of wrap(ctx(), "“হিসাব যত স্বচ্ছ, সম্পর্ক তত মজবুত।”", quoteW - 24)) {
         ctx().fillText(line, W / 2, y);
-        y += 18;
+        y += 20;
     }
     y += 2;
     quoteLine();
