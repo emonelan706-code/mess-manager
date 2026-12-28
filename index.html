@@ -4158,7 +4158,7 @@ try {
       "budget","backup","install","update","share"];
     if (validSubs.indexOf(uiSaved.setSub) >= 0) setSub = uiSaved.setSub;
     var validAdminSubs = ["support","notice","logo","name","users","update",
-      "settings","accounts","admProfile","admLanguage","admFont","admTheme"];
+      "settings","accounts","admProfile","admLanguage","admFont","admTheme","admPassword"];
     if (validAdminSubs.indexOf(uiSaved.adminSub) >= 0) {
       restoredAdminSub = uiSaved.adminSub;
     }
@@ -9639,6 +9639,7 @@ function adminSettingsHtml() {
   h += '</div><div class="mm-set-group" style="margin-bottom:9px">';
   h += admRowSvgHtml("accounts", "ic-purple", SET_ICONS.accounts, "অ্যাকাউন্ট সুইচ",
     '<span data-no-translate>' + esc(currentAccountName()) + "</span>");
+  h += admRowSvgHtml("admPassword", "ic-teal", SET_ICONS.security, "পাসওয়ার্ড বদলাও", "");
   h += '</div><div class="mm-set-group" style="margin-bottom:0">';
   h += '<button type="button" class="mm-set-menu-row logout-menu" id="admin-logout">' +
     '<span class="mm-set-menu-ic ic-red">' + SET_ICONS.logout + "</span>" +
@@ -9720,6 +9721,19 @@ function viewAdmin() {
       accountsSectionHtml(false);
   }
   if (adminSub === "settings") return adminSettingsHtml();
+  if (adminSub === "admPassword") {
+    return admSubHeadHtml("পাসওয়ার্ড বদলাও", "settings") +
+      '<p class="adm-sub-psub">অ্যাডমিন অ্যাকাউন্টের পাসওয়ার্ড বদলাও। নতুন পাসওয়ার্ড দিয়েই মেস ম্যানেজার আর সাইট এস্টিমেটর — দুই অ্যাপেই ঢুকতে হবে।</p>' +
+      '<div class="adm-card">' +
+      '<label class="adm-field-lbl" for="adm-pass-current">বর্তমান পাসওয়ার্ড</label>' +
+      '<input id="adm-pass-current" class="mm-input" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;margin-bottom:14px">' +
+      '<label class="adm-field-lbl" for="adm-pass-new">নতুন পাসওয়ার্ড</label>' +
+      '<input id="adm-pass-new" class="mm-input" type="password" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin-bottom:14px">' +
+      '<label class="adm-field-lbl" for="adm-pass-confirm">নতুন পাসওয়ার্ড আবার লিখো</label>' +
+      '<input id="adm-pass-confirm" class="mm-input" type="password" autocomplete="new-password" style="width:100%;box-sizing:border-box;margin-bottom:16px">' +
+      '<button type="button" class="adm-save-btn wide" id="adm-pass-save">পাসওয়ার্ড বদলাও</button>' +
+      '<p class="adm-hint">নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে। পাসওয়ার্ড অ্যাপে সেভ হয় না।</p></div>';
+  }
   if (adminSub === "admProfile") {
     return admSubHeadHtml("প্রোফাইল", "settings") +
       '<div class="mm-card mm-set-app">' +
@@ -9969,6 +9983,40 @@ function bindAdminView(view) {
   });
   var logout = view.querySelector("#admin-logout");
   if (logout) logout.addEventListener("click", cloudSignOut);
+  var admPassSave = view.querySelector("#adm-pass-save");
+  if (admPassSave) admPassSave.addEventListener("click", function () {
+    var curEl = view.querySelector("#adm-pass-current");
+    var newEl = view.querySelector("#adm-pass-new");
+    var confEl = view.querySelector("#adm-pass-confirm");
+    var cur = curEl ? curEl.value : "";
+    var next = newEl ? newEl.value : "";
+    var conf = confEl ? confEl.value : "";
+    if (!cur) { notice("আগে বর্তমান পাসওয়ার্ডটা দাও ভাই।"); if (curEl) curEl.focus(); return; }
+    if (next.length < 6) { notice("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও ভাই।"); if (newEl) newEl.focus(); return; }
+    if (next !== conf) { notice("নতুন পাসওয়ার্ড দুইবার একই হয় নাই ভাই — আবার লিখো।"); if (confEl) confEl.focus(); return; }
+    if (!cloudUser || !window.firebase || !firebase.auth) {
+      notice("ইন্টারনেট চালু করে আবার চেষ্টা করো ভাই।"); return;
+    }
+    admPassSave.disabled = true;
+    var cred = firebase.auth.EmailAuthProvider.credential(ADMIN_EMAIL, cur);
+    cloudUser.reauthenticateWithCredential(cred)
+      .then(function () { return cloudUser.updatePassword(next); })
+      .then(function () {
+        if (curEl) curEl.value = "";
+        if (newEl) newEl.value = "";
+        if (confEl) confEl.value = "";
+        notice("পাসওয়ার্ড বদলানো হইছে ✓ এখন নতুন পাসওয়ার্ড দিয়ে দুই অ্যাপেই লগইন করো।");
+      })
+      .catch(function (e) {
+        var code = e && e.code ? String(e.code) : "";
+        notice(code.indexOf("wrong-password") >= 0 || code.indexOf("invalid-credential") >= 0
+          ? "বর্তমান পাসওয়ার্ডটা ঠিক হয় নাই ভাই — আবার দেখে দাও।"
+          : code.indexOf("weak-password") >= 0
+            ? "নতুন পাসওয়ার্ডটা আরেকটু শক্ত দাও ভাই।"
+            : "পাসওয়ার্ড বদলানো যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করো ভাই।");
+      })
+      .then(function () { admPassSave.disabled = false; });
+  });
   var logoBtn = view.querySelector("#admin-logo-btn");
   var logoFile = view.querySelector("#admin-logo-file");
   if (logoBtn && logoFile) {
