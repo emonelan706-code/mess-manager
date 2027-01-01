@@ -2671,7 +2671,7 @@ const EN = {
     "অ্যাপের নাম": "App name",
     "পরিচিতি": "Tagline",
     "PDF-এর শিরোনাম": "PDF title",
-    "PDF-এর নিচের লেখা": "PDF footer text",
+    "PDF-এর নোটিশের লেখা": "PDF notice text",
     "এই লেখাগুলো মাস শেষ হলেও auto বদলাবে না — নতুন মাসেও হুবহু এমনই থাকবে। আপনি নিজে বদলালে তবেই বদলাবে। PIN-ও মাস বদলালে বদলায় না।": "These texts do not change automatically at month end — they stay exactly the same in the new month. They change only if you change them. The PIN also does not change with the month.",
     "⚙️ লেখা ও ম্যানেজারের তথ্য পরিবর্তন": "⚙️ Edit Texts & Manager Info",
     "ম্যানেজারের নাম (ইংরেজিতে)": "Manager name (in English)",
@@ -3770,15 +3770,33 @@ async function downloadReportPdf(report, filename) {
     }
     y += 2;
     quoteLine();
-    y += 18;
+    y += 12;
+    // নোটিশ — উক্তি আর শিরোনামের মাঝখানে, লাল কালিতে বোল্ড (Emon 2 Jan 2027)
+    const headerNotice = String(report.footer || "").trim();
+    if (headerNotice) {
+        ctx().textAlign = "center";
+        ctx().fillStyle = "#d92d20";
+        ctx().font = `700 13px ${FONT}`;
+        for (const line of wrap(ctx(), headerNotice, CW)) {
+            ctx().fillText(line, W / 2, y);
+            y += 19;
+        }
+        y += 4;
+    }
     ctx().textAlign = "left";
-    // শিরোনাম
+    // শিরোনাম — বাম পাশে; ডান পাশে একই লাইনে সবুজ কালিতে "সততাই সম্বল"
+    const titleY = y;
     ctx().fillStyle = DARK;
     ctx().font = `700 20px ${FONT}`;
-    for (const line of wrap(ctx(), report.title, CW)) {
+    for (const line of wrap(ctx(), report.title, CW - 150)) {
         ctx().fillText(line, M, y);
         y += 26;
     }
+    ctx().textAlign = "right";
+    ctx().fillStyle = "#0a7a4b";
+    ctx().font = `700 16px ${FONT}`;
+    ctx().fillText("সততাই সম্বল", M + CW, titleY + 3);
+    ctx().textAlign = "left";
     ctx().fillStyle = MUTED;
     ctx().font = `400 10px ${FONT}`;
     ctx().fillText(report.meta, M, y + 2);
@@ -3965,47 +3983,27 @@ async function downloadReportPdf(report, filename) {
         ctx().fillText(line, M, y);
         y += 13;
     }
-    // শেষের অংশ — ডান পাশে উপরে সবুজ কালিতে "সততাই সম্বল", তার নিচে
-    // ম্যানেজারের স্বাক্ষর; বাম পাশে লাল কালিতে নোটিশ ("এখনই হিসাব বুঝে
-    // নিন, ২৪ ঘণ্টা পর আর প্রশ্ন করতে পারবেন না") "সততাই সম্বল"-এর সমান উপরে থেকে।
+    // শেষের অংশ — ম্যানেজারের স্বাক্ষর ("সততাই সম্বল" আর ২৪ ঘণ্টার
+    // নোটিশ এখন PDF-এর উপরে, Emon 2 Jan 2027)
     y += 16;
     const sigW = 300;
     const sigX = M + CW - sigW;
-    const footerText = String(report.footer || "").trim();
-    ctx().font = `700 13px ${FONT}`;
-    const footerLines = footerText ? wrap(ctx(), footerText, sigX - M - 16) : [];
-    const footerLineH = 20;
-    const sigShift = Math.max(0, footerLines.length * footerLineH + 16 - 95);
-    ensure(sigShift + 140);
+    ensure(120);
     const topY = y;
-    const lineY = topY + sigShift + 95;
-    // "সততাই সম্বল" — স্বাক্ষরের ডান পাশে উপরে, সবুজ কালিতে বোল্ড
-    ctx().textAlign = "right";
-    ctx().fillStyle = "#0a7a4b";
-    ctx().font = `700 16px ${FONT}`;
-    ctx().fillText("সততাই সম্বল", M + CW, topY + sigShift);
-    // ম্যানেজারের সিগনেচার — সিগনেচারের লাইনের উপরে ম্যানেজারের নাম
+    const lineY = topY + 95;
     ctx().textAlign = "center";
     ctx().fillStyle = DARK;
     ctx().font = `italic 700 18px ${FONT}`;
-    ctx().fillText(report.managerName || "", sigX + sigW / 2, topY + sigShift + 28);
+    ctx().fillText(report.managerName || "", sigX + sigW / 2, topY + 28);
     ctx().strokeStyle = "#526273";
     ctx().lineWidth = 1;
     ctx().beginPath();
-    ctx().moveTo(sigX, topY + sigShift + 53);
-    ctx().lineTo(sigX + sigW, topY + sigShift + 53);
+    ctx().moveTo(sigX, topY + 53);
+    ctx().lineTo(sigX + sigW, topY + 53);
     ctx().stroke();
     ctx().fillStyle = "#182235";
     ctx().font = `700 11px ${FONT}`;
-    ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, topY + sigShift + 61);
-    // নোটিশ — বাম পাশে, লাল কালিতে বোল্ড; প্রথম লাইন "সততাই সম্বল"-এর
-    // সমান উপরে থেকে শুরু (ম্যানেজারের নামের উপরে), Emon 27 Dec 2026
-    ctx().textAlign = "left";
-    ctx().fillStyle = "#d92d20";
-    ctx().font = `700 13px ${FONT}`;
-    footerLines.forEach((line, i) => {
-        ctx().fillText(line, M, topY + sigShift + i * footerLineH);
-    });
+    ctx().fillText("ম্যানেজারের স্বাক্ষর", sigX + sigW / 2, topY + 61);
     ctx().strokeStyle = BORDER;
     ctx().beginPath();
     ctx().moveTo(M, lineY);
@@ -11036,7 +11034,7 @@ function viewManager() {
   var s = S.settings;
   var rows = [
     ["ম্যানেজারের নাম", s.manager || "Emon"], ["অ্যাপের নাম", s.appTitle || "মেস ম্যানেজার"],
-    ["পরিচিতি", s.tagline], ["PDF-এর শিরোনাম", s.reportTitle], ["PDF-এর নিচের লেখা", s.footerNote]
+    ["পরিচিতি", s.tagline], ["PDF-এর শিরোনাম", s.reportTitle], ["PDF-এর নোটিশের লেখা", s.footerNote]
   ];
   var h = '<div class="mm-panel"><h2>👤 ম্যানেজারের তথ্য</h2>';
   rows.forEach(function (r) {
@@ -11049,7 +11047,7 @@ function viewManager() {
   h += field("ম্যানেজারের নাম (ইংরেজিতে)", '<input name="manager" aria-label="ম্যানেজারের নাম" class="mm-input" value="' + esc(s.manager) + '">');
   h += field("অ্যাপের নিচের পরিচিতি/স্লোগান", '<input name="tagline" aria-label="অ্যাপের পরিচিতি" class="mm-input" value="' + esc(s.tagline) + '">', true);
   h += field("PDF-এর শিরোনাম", '<input name="reportTitle" aria-label="PDF-এর শিরোনাম" class="mm-input" value="' + esc(s.reportTitle) + '">', true);
-  h += field("PDF-এর নিচের লেখা", '<input name="footerNote" aria-label="PDF-এর নিচের লেখা" class="mm-input" value="' + esc(s.footerNote) + '">', true);
+  h += field("PDF-এর নোটিশের লেখা", '<input name="footerNote" aria-label="PDF-এর নোটিশের লেখা" class="mm-input" value="' + esc(s.footerNote) + '">', true);
   h += '</div><button type="submit" class="mm-primary">লেখাগুলো সেভ করুন</button></form>' +
     '<p class="mm-note">এখান থেকে অ্যাপের নাম, পরিচিতি, ম্যানেজারের নাম এবং PDF-এর শিরোনাম/শেষের লেখা বদলাতে পারবে।</p></div>';
   return h;
